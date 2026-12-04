@@ -1,31 +1,33 @@
-# 外置题库（无需重装 APK）
+# External question packs (no APK reinstall)
 
-所有现有玩法的题目都从 **应用私有外置目录** 读 manifest。路径与 `assets/` 内相对路径一致：**外置文件存在则优先使用**，否则用 APK 内置。改完文件后重启应用即可，不必重装。
+**[简体中文](EXTERNAL_CONTENT.zh-CN.md)**
 
-## 目录位置
+Every built-in mini-game reads its **manifest** from the app's **private external storage**. Paths match those under `assets/`: **if a file exists on disk, it wins**; otherwise the APK bundled copy is used. After changing files, restart the app — no reinstall.
+
+## Folder
 
 ```text
 Android/data/com.example.tvgame/files/content/
 ```
 
-冷启动时会 `mkdirs()`。电视上可用 adb、文件管理器（若可访问应用数据）或自研下发把文件放到该目录。
+Created on cold start via `mkdirs()`. On TV, use adb, a file manager (if it can reach app data), or your own delivery pipeline.
 
-## 方式一：覆盖内置关卡题目（不增加选关卡片）
+## Mode 1: Replace built-in level questions (no new level card)
 
-把与内置**同名** manifest 放到 `content/` 根目录，并带上它引用的子文件：
+Put a manifest with the **same filename** as built-in at the `content/` root, plus any referenced files:
 
-| 玩法 | 同名文件（放到 `content/` 根目录） | `gameType` |
-|------|----------------------------------|-------------|
-| 找同色果子 第 1 / 2 关、果子侦探 | `color_match_level1_manifest.json` 等 + `color_match/...` | `color_match` |
-| 数数有几只 | `number_sheep_count_manifest.json` | `number_count` |
-| 比一比谁更多 | `number_compare_more_manifest.json` | `number_compare` |
-| 大中小排队 | `logic_bear_sort_manifest.json` | `logic_bear_sort` |
-| 颜料魔法锅 | `color_mix_cauldron_manifest.json` | `color_mix` |
-| 听音辨乐器 | `music_instrument_quiz_manifest.json` | `music_listen` |
+| Game | Same-name files (`content/` root) | `gameType` |
+|------|-----------------------------------|------------|
+| Color match levels 1 / 2, fruit detective | `color_match_level1_manifest.json`, etc. + `color_match/...` | `color_match` |
+| Counting sheep | `number_sheep_count_manifest.json` | `number_count` |
+| More or less | `number_compare_more_manifest.json` | `number_compare` |
+| Bear size ordering | `logic_bear_sort_manifest.json` | `logic_bear_sort` |
+| Color cauldron | `color_mix_cauldron_manifest.json` | `color_mix` |
+| Instrument listening | `music_instrument_quiz_manifest.json` | `music_listen` |
 
-可从工程 `app/src/main/assets/` 拷贝整棵 `color_match/` 与 manifest 再改题。**杀掉进程后重新打开应用**（不必重装 APK）即可生效。
+Copy the tree from `app/src/main/assets/` (including `color_match/`), edit questions, then **force-stop and reopen** the app (no APK reinstall).
 
-### adb 示例（模拟器 / 已授权 adb 的电视）
+### adb example (emulator / authorized TV)
 
 ```bash
 adb shell mkdir -p /sdcard/Android/data/com.example.tvgame/files/content/color_match/level1
@@ -33,16 +35,16 @@ adb push app/src/main/assets/color_match/items_fruits.json \
   /sdcard/Android/data/com.example.tvgame/files/content/color_match/items_fruits.json
 adb push app/src/main/assets/color_match_level1_manifest.json \
   /sdcard/Android/data/com.example.tvgame/files/content/color_match_level1_manifest.json
-# 再 push 你改过的 ch01.json …
+# push your edited ch01.json, etc.
 ```
 
-## 方式二：新增一张选关卡片（外置包）
+## Mode 2: New level-select card (external pack)
 
-在 `content/packs/` 下放新的 `*_manifest.json`，并包含 **`plugin`** 块（结构与章节题相同，见下）。
+Place a new `*_manifest.json` under `content/packs/` with a **`plugin`** block (same shape as chapter metadata; see below).
 
-启动时 `GamePluginRegistry.registerExternalContentPacks` 会扫描注册；**同 `plugin.id` 仅注册一次**。
+On startup, `GamePluginRegistry.registerExternalContentPacks` scans and registers; **only one registration per `plugin.id`**.
 
-### 示例 `content/packs/summer_pack_manifest.json`
+### Example `content/packs/summer_pack_manifest.json`
 
 ```json
 {
@@ -68,26 +70,26 @@ adb push app/src/main/assets/color_match_level1_manifest.json \
 }
 ```
 
-`ch01.json` 格式与内置章文件相同（`questions` 数组）。`itemsAsset` / `questionsAsset` 路径均相对 **`content/` 根目录**。
+`ch01.json` matches built-in chapter files (`questions` array). `itemsAsset` / `questionsAsset` paths are relative to the **`content/` root**.
 
-工程内可参考模板：[`content_pack_example/summer_pack_manifest.json`](content_pack_example/summer_pack_manifest.json)。
+Template in repo: [`content_pack_example/summer_pack_manifest.json`](content_pack_example/summer_pack_manifest.json).
 
-### 验证示例包
+### Validate the example pack
 
-| 方式 | 命令 |
-|------|------|
-| 本机自动校验（推荐） | `./gradlew :app:testDebugUnitTest --tests com.example.tvgame.game.ExternalContentExamplePackTest` |
-| 推到已连接设备手动试玩 | `./scripts/push_example_content_pack.sh`，然后杀掉应用再进颜色岛，应出现「【示例】夏日加题」 |
+| Method | Command |
+|--------|---------|
+| Automated (recommended) | `./gradlew :app:testDebugUnitTest --tests com.example.tvgame.game.ExternalContentExamplePackTest` |
+| On a connected device | `./scripts/push_example_content_pack.sh`, force-stop app, open Color island — look for the example summer card |
 
-单元测试会把 `content_pack_example/` 安装到模拟外置目录，检查扫描、`parseMeta`、`ColorMatchJsonLoader.loadPack` 与 `registerExternalContentPacks`。
+The unit test installs `content_pack_example/` into a fake external dir and checks scanning, `parseMeta`, `ColorMatchJsonLoader.loadPack`, and `registerExternalContentPacks`.
 
-## 限制
+## Limits
 
-- 外置包只能复用已有玩法（找色、数数、比多少、排队、混色、听音），不能新增全新交互。
-- 混色选项 id 只能是 `orange` / `green` / `purple`；听音 instrument 只能是 `DRUM` / `PIANO` / `BELL`；排队 `initialOrder` 只能是 `LARGE` / `MEDIUM` / `SMALL`。
-- 修改外置文件后需 **重新启动应用**（当前未做热刷新）。
+- External packs can only use existing game types (color match, count, compare, sort, mix, listen) — not new interactions.
+- Mix option ids: `orange` / `green` / `purple` only. Listen: `DRUM` / `PIANO` / `BELL` only. Sort `initialOrder`: `LARGE` / `MEDIUM` / `SMALL` only.
+- After editing external files, **restart the app** (no hot reload yet).
 
-## 代码入口
+## Code entry points
 
 - [`ExternalContentStorage.kt`](app/src/main/java/com/example/tvgame/game/ExternalContentStorage.kt)
 - [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ExternalColorPackRegistrar.kt`](app/src/main/java/com/example/tvgame/plugin/ExternalColorPackRegistrar.kt)

@@ -7,7 +7,7 @@ window.TVGAME_LOCALES = {
     es: "Español",
     fr: "Français",
   },
-  LANGUAGES: ["zh", "en", "ja", "ko", "es", "fr"],
+  LANGUAGES: ["en", "zh", "ja", "ko", "es", "fr"],
   meta: {
     zh: {
       title: "魔法森林探险 · Android TV 低幼游戏",
@@ -43,6 +43,7 @@ window.TVGAME_LOCALES = {
   ui: {
     zh: {
       skip: "跳到正文",
+      brandName: "魔法森林|探险",
       github: "在 GitHub 查看源码",
       heroBadge: "Android TV · 3–5 岁 · 遥控器",
       heroTitle: "在电视上，和孩子一起走进魔法森林",
@@ -100,6 +101,7 @@ window.TVGAME_LOCALES = {
     },
     en: {
       skip: "Skip to content",
+      brandName: "Magic Forest| Quest",
       github: "View source on GitHub",
       heroBadge: "Android TV · ages 3–5 · remote only",
       heroTitle: "A picture-book forest on your TV",
@@ -166,6 +168,7 @@ window.TVGAME_LOCALES = {
 const extra = {
   ja: {
     skip: "本文へスキップ",
+    brandName: "魔法の森|ぼうけん",
     github: "GitHub でソース",
     heroBadge: "Android TV · 3〜5歳 · リモコン",
     heroTitle: "テレビで絵本の森へ",
@@ -210,6 +213,7 @@ const extra = {
   },
   ko: {
     skip: "본문으로",
+    brandName: "마법 숲| 탐험",
     github: "GitHub 소스",
     heroBadge: "Android TV · 3–5세 · 리모컨",
     heroTitle: "TV에서 그림책 숲으로",
@@ -253,6 +257,7 @@ const extra = {
   },
   es: {
     skip: "Ir al contenido",
+    brandName: "Aventura en el| Bosque Mágico",
     github: "Código en GitHub",
     heroBadge: "Android TV · 3–5 años · mando",
     heroTitle: "Un bosque de cuento en tu tele",
@@ -297,6 +302,7 @@ const extra = {
   },
   fr: {
     skip: "Aller au contenu",
+    brandName: "Aventure Forêt| Magique",
     github: "Code sur GitHub",
     heroBadge: "Android TV · 3–5 ans · télécommande",
     heroTitle: "Une forêt illustrée sur votre TV",

@@ -31,7 +31,13 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      el.textContent = t(lang, key);
+      const value = t(lang, key);
+      if (key === "brandName" && value.includes("|")) {
+        const parts = value.split("|");
+        el.innerHTML = parts[0] + "<span>" + parts[1] + "</span>";
+      } else {
+        el.textContent = value;
+      }
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
@@ -82,7 +88,8 @@
       const lines = text.trim().split("\n").slice(0, 8);
       pre.textContent = lines.join("\n") + "\n…";
     } catch {
-      pre.textContent = "（无法加载 agent-prompt.md，请在仓库 docs 目录查看）";
+      pre.textContent =
+        "(Could not load agent-prompt.md — see docs/ in the repo.)";
     }
   }
 

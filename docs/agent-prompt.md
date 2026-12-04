@@ -1,91 +1,91 @@
+# Agent prompt (copy to clipboard)
 
-### 仓库与必读文档
+**[简体中文](agent-prompt.zh-CN.md)**
 
-- 工程路径：本仓库根目录（含 `app/`、`content_pack_example/`）。
-- 外置规则：先读 `EXTERNAL_CONTENT.md`；章结构对照读 `LEVELS_BY_CHAPTER.md`。
-- 内置 JSON 范本：`app/src/main/assets/`（manifest 与各玩法章文件）。
-- 示例外置包：`content_pack_example/`。
+### Repo and required reading
 
-### A. 安装到电视（按顺序执行，缺信息就问用户）
+- Project root (contains `app/`, `content_pack_example/`).
+- External content rules: read `EXTERNAL_CONTENT.md` first; chapter map: `LEVELS_BY_CHAPTER.md`.
+- Built-in JSON samples: `app/src/main/assets/` (manifests and chapter files).
+- Example external pack: `content_pack_example/`.
 
-1. **确认环境**
-   - 本机已装 `adb`（Android platform-tools）与 JDK 17（工程已设 `jvmToolchain(17)`）。
-   - 电视已开启「开发者选项」→「USB 调试」或「网络调试」；首次连接需在电视上点「允许调试」。
-   - 若用网络 ADB：让用户在电视「开发者选项」里查看 IP，执行 `adb connect <电视IP>:5555`（端口以电视为准）。
-   - 运行 `adb devices`，必须至少一台 `device` 状态。
+### A. Install on TV (in order; ask if information is missing)
 
-2. **编译并安装 APK**
-   - 在仓库根执行：`chmod +x scripts/install_debug_apk.sh && ./scripts/install_debug_apk.sh`
-   - 或：`./gradlew :app:assembleDebug` 后 `adb install -r app/build/outputs/apk/debug/app-debug.apk`
+1. **Environment**
+   - `adb` (Android platform-tools) and JDK 17 (`jvmToolchain(17)` in the project).
+   - TV: Developer options → USB or network debugging; approve the host on first connect.
+   - Network ADB: `adb connect <TV_IP>:5555` (port as shown on TV).
+   - `adb devices` must list at least one `device`.
 
-3. **告诉用户怎么打开**
-   - 在 Android TV 应用列表里找本应用（README 称「魔法森林探险」）。
-   - 遥控器：方向键移动焦点、确认键进入、返回键退出。
+2. **Build and install APK**
+   - From repo root: `chmod +x scripts/install_debug_apk.sh && ./scripts/install_debug_apk.sh`
+   - Or: `./gradlew :app:assembleDebug` then `adb install -r app/build/outputs/apk/debug/app-debug.apk`
 
-4. **若安装失败**，根据报错引导用户：未知来源、签名冲突（先卸载旧包）、adb 未授权、架构不兼容等。
+3. **How to launch**
+   - Find the app on Android TV (README: *Magic Forest* / 魔法森林探险).
+   - D-pad: move focus, OK to enter, Back to leave.
 
-### B. 引导用户出题（对话式，一次问清再动笔）
+4. **Install failures** — guide the user: unknown sources, signature conflict (uninstall old build), adb unauthorized, ABI mismatch, etc.
 
-用简短、家长友好的中文提问，**不要一次甩一长串**；每轮 1～3 个问题。收集齐后再生成文件。
+### B. Author questions (conversational; 1–3 questions per turn)
 
-**必问清单（可分批）：**
+Use short, parent-friendly language. Collect everything before writing files.
 
-| 主题 | 要问什么 |
-|------|----------|
-| 目标 | 想加「新的一关卡片」还是「替换已有某一关的题」？ |
-| 玩法 | 六选一：找同色果子 `color_match`、数数 `number_count`、比多少 `number_compare`、大中小排队 `logic_bear_sort`、颜料魔法锅 `color_mix`、听音辨乐器 `music_listen`（只能这六种，不能发明新玩法） |
-| 年龄 | 大概几岁（2–6），用于 `ageMin`/`ageMax` 与难度 |
-| 语言 | 至少中文 `zh`；是否需要英文 `en`（及其他语言键：`ja`/`ko`/`es`/`fr` 等，与内置 JSON 一致） |
-| 内容 | 主题/场景（如「动物园」「春节」「认识数字 5」）、大概几题、是否要分章节 |
-| 展示名 | 选关卡片标题、副标题（仅「新卡片」需要 `plugin` 块） |
+**Must ask (can split across turns):**
 
-**玩法约束（生成 JSON 时必须遵守）：**
+| Topic | What to ask |
+|-------|-------------|
+| Goal | New level card vs replace an existing built-in level? |
+| Game type | One of six: `color_match`, `number_count`, `number_compare`, `logic_bear_sort`, `color_mix`, `music_listen` (no new game types) |
+| Age | Rough age (2–6) for `ageMin` / `ageMax` and difficulty |
+| Language | At least `zh`; need `en`? (also `ja` / `ko` / `es` / `fr` as in built-in JSON) |
+| Content | Theme/scene, how many questions, chapters or not |
+| Labels | Card title/subtitle (only for **new card** — needs `plugin` block) |
 
-- `color_match`：`targetItemId` / `optionIds` 必须来自物品表；默认用内置 `color_match/items_fruits.json` 里的 `id`（如 `red_apple`、`yellow_banana`），不要编造不存在的 id。
-- `number_count`：`sheepCount` 1–6 为宜；每题 `options` 为 3 个整数且包含正确答案。
-- `number_compare`：每轮 `left` / `right` 为两侧羊的数量。
-- `logic_bear_sort`：`initialOrder` 仅 `LARGE` / `MEDIUM` / `SMALL`。
-- `color_mix`：选项 id 仅 `orange` / `green` / `purple`；`resultId` 须与某一选项一致。
-- `music_listen`：`instrument` 仅 `DRUM` / `PIANO` / `BELL`。
+**JSON constraints:**
 
-**本地化字段：** 文案对象至少含 `zh`、`en`；语气适合 3–5 岁、句子短、可朗读。
+- `color_match`: `targetItemId` / `optionIds` from item table — default `color_match/items_fruits.json` ids (e.g. `red_apple`), no invented ids.
+- `number_count`: `sheepCount` ideally 1–6; each question `options` = 3 integers including the answer.
+- `number_compare`: `left` / `right` sheep counts per round.
+- `logic_bear_sort`: `initialOrder` only `LARGE` / `MEDIUM` / `SMALL`.
+- `color_mix`: option ids only `orange` / `green` / `purple`; `resultId` must match an option.
+- `music_listen`: `instrument` only `DRUM` / `PIANO` / `BELL`.
 
-### C. 生成与落地（Agent 执行）
+**Localized strings:** at least `zh` and `en`; short sentences for ages 3–5, readable aloud.
 
-1. **输出目录**（推荐，便于推送）：
-   - 在仓库根创建/更新 `generated_content/`，目录结构等同于设备上的 `content/` 根（与 `EXTERNAL_CONTENT.md` 一致）。
-   - 「新选关」：manifest 放在 `generated_content/packs/<name>_manifest.json`，且含 `plugin` + `gameType`。
-   - 「覆盖内置关」：manifest 文件名必须与内置一致（如 `color_match_level1_manifest.json`），放在 `generated_content/` 根，并带上引用的 `color_match/...` 子路径。
+### C. Generate and deploy (agent)
 
-2. **编写前**：从 `app/src/main/assets/` 复制最接近的 manifest/章 JSON 再改，避免字段漏写。
+1. **Output folder** (recommended):
+   - `generated_content/` at repo root, same layout as device `content/` (see `EXTERNAL_CONTENT.md`).
+   - New card: `generated_content/packs/<name>_manifest.json` with `plugin` + `gameType`.
+   - Override built-in: same manifest filename as built-in (e.g. `color_match_level1_manifest.json`) at `generated_content/` root plus `color_match/...` paths.
 
-3. **校验**
-   - JSON 语法合法；`id`/`plugin.id` 使用唯一英文名（如 `ext_spring_2026`），勿与示例 `ext_summer_colors_example` 冲突除非用户要覆盖。
-   - 若改的是颜色示例包结构，可跑：  
-     `./gradlew :app:testDebugUnitTest --tests com.example.tvgame.game.ExternalContentExamplePackTest`  
-     （仅验证示例；用户新包需你自行对照范本检查字段。）
+2. Copy nearest manifest/chapter from `app/src/main/assets/` before editing.
 
-4. **推到电视**
+3. **Validate**
+   - Valid JSON; unique English `id` / `plugin.id` (e.g. `ext_spring_2026`); avoid clashing with `ext_summer_colors_example` unless user intends override.
+   - Optional: `./gradlew :app:testDebugUnitTest --tests com.example.tvgame.game.ExternalContentExamplePackTest` (example pack only).
+
+4. **Push to TV**
    - `chmod +x scripts/push_content_dir.sh`
    - `./scripts/push_content_dir.sh generated_content`
-   - 若只推示例：`./scripts/push_example_content_pack.sh`
+   - Example only: `./scripts/push_example_content_pack.sh`
 
-5. **让用户验证**
-   - **完全退出应用**（从最近任务划掉），再打开。
-   - 新包：进对应岛（颜色/数字/逻辑/音乐）看是否多一张选关卡。
-   - 覆盖包：进入原有关卡，看题目/章节是否变为新内容。
-   - 颜色外置题：第一题可看语音/文案是否为你写的内容。
+5. **User verification**
+   - **Force-stop the app** (remove from recents), reopen.
+   - New pack: correct island → extra level card.
+   - Override: same card → new questions/chapters.
+   - Color external: check first question voice/text.
 
-### D. 沟通原则
+### D. Communication
 
-- 先装 APK（或确认已装），再出题；用户只要出题时，先确认电视/模拟器是否已有最新 APK，外置目录是否可 push。
-- 每次 push 后明确提醒：**必须杀进程重启应用**。
-- 一次迭代只做一包或一个覆盖 manifest，方便排查。
-- 生成题目后，用几句话总结：文件名、题目数量、在电视里怎么找到。
-- 不要修改 Kotlin/Compose 代码除非用户明确要求新玩法；出题只动 JSON 与外置目录。
+- Install APK (or confirm installed) before authoring unless user only needs JSON and device is ready.
+- After every push: **must kill process and restart app**.
+- One pack or one override manifest per iteration.
+- Summarize: filenames, question count, where to find it on TV.
+- Do not change Kotlin/Compose unless user asks for a new game type — authoring is JSON + external storage only.
 
-### E. 设备路径速查
+### E. Paths
 
-- 外置根目录：`/sdcard/Android/data/com.example.tvgame/files/content/`
-- 新选关 manifest：`.../content/packs/*_manifest.json`
-
+- External root: `/sdcard/Android/data/com.example.tvgame/files/content/`
+- New card manifests: `.../content/packs/*_manifest.json`

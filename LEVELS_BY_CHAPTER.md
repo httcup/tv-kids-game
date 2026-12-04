@@ -1,51 +1,53 @@
-# 关卡章节与题库文件对照
+# Level chapters vs content files
 
-## 颜色岛（JSON 按章拆分）
+**[简体中文](LEVELS_BY_CHAPTER.zh-CN.md)**
 
-公共物品词典：[`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)
+## Color island (JSON by chapter)
 
-| 选关插件 | 清单 manifest | 章节文件（仅 `questions`） |
-|----------|---------------|---------------------------|
-| 第 1 关 | `color_match_level1_manifest.json` | `level1/ch01.json`（题 1–2）· `ch02`（3–5）· `ch03`（6–8） |
-| 第 2 关 | `color_match_level2_manifest.json` | `level2/ch01`（1–3）· `ch02`（4–6）· `ch03`（7–8） |
-| 果子侦探 | `color_match_detective_manifest.json` | `detective/ch01`（1–3）· `ch02`（4–6） |
+Shared item dictionary: [`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)
 
-游玩时顶栏会显示 **关卡名 · 章节名**；进入新章会简短播报章节标题。
+| Level plugin | Manifest | Chapter files (`questions` only) |
+|--------------|----------|-----------------------------------|
+| Level 1 | `color_match_level1_manifest.json` | `level1/ch01.json` (Q1–2) · `ch02` (3–5) · `ch03` (6–8) |
+| Level 2 | `color_match_level2_manifest.json` | `level2/ch01` (1–3) · `ch02` (4–6) · `ch03` (7–8) |
+| Fruit detective | `color_match_detective_manifest.json` | `detective/ch01` (1–3) · `ch02` (4–6) |
 
-仍保留整包旧文件（如 `color_match_level1.json`）作回退；推荐只改章文件 + manifest。
+In play, the top bar shows **level name · chapter name**; entering a new chapter plays a short chapter title.
 
-加载逻辑：[`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
+Legacy full-pack files (e.g. `color_match_level1.json`) remain as fallback; prefer editing chapter files + manifest.
 
-### 新增一章的步骤
+Loader: [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
 
-1. 在对应目录新增 `chXX.json`（`questions` 数组）。
-2. 在 manifest 的 `chapters` 里追加一条：`id`、`title`（多语言）、`questionsAsset` 路径。
-3. 无需改 Kotlin。
+### Add a chapter
 
----
-
-## 数字岛 · 数数（代码内章节）
-
-[`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt) 中 `numberChapters`：
-
-| 章 | 题号 | 内容 |
-|----|------|------|
-| 第一章 | 1–3 | 数 2、3、4 只羊 |
-| 第二章 | 4–6 | 5 只、1 只、5 只（选项到 6） |
-| 第三章 | 7–10 | 巩固 3、4、2、5 |
-
-## 数字岛 · 比多少
-
-[`NumberCompareScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCompareScreen.kt)：`compareRounds` 8 轮，可按前半/后半自行视为两章（尚未拆顶栏标题）。
+1. Add `chXX.json` under the right folder (`questions` array).
+2. Append to manifest `chapters`: `id`, multilingual `title`, `questionsAsset` path.
+3. No Kotlin changes required.
 
 ---
 
-## 逻辑岛
+## Number island · counting
 
-[`LogicSortScreen.kt`](app/src/main/java/com/example/tvgame/game/LogicSortScreen.kt)：6 轮，`logicChapterTitles` 每 **2 轮** 一章（共 3 章）。
+[`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt) — `numberChapters`:
+
+| Chapter | Questions | Content |
+|---------|-----------|---------|
+| 1 | 1–3 | Count 2, 3, 4 sheep |
+| 2 | 4–6 | 5, 1, 5 sheep (options up to 6) |
+| 3 | 7–10 | Reinforce 3, 4, 2, 5 |
+
+## Number island · compare more
+
+[`NumberCompareScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCompareScreen.kt): `compareRounds` — 8 rounds; you may treat first/second half as two chapters (top bar not split yet).
 
 ---
 
-## 颜料魔法锅 / 音乐岛
+## Logic island
 
-题量仍在单文件列表中（`colorMixRounds`、`instrumentCatalog`）。若要按章拆，可沿用颜色岛 manifest 模式或在该列表旁加 `chapter` 注释分组。
+[`LogicSortScreen.kt`](app/src/main/java/com/example/tvgame/game/LogicSortScreen.kt): 6 rounds; `logicChapterTitles` — one chapter title every **2 rounds** (3 chapters).
+
+---
+
+## Color cauldron / music island
+
+Round lists still live in single code lists (`colorMixRounds`, `instrumentCatalog`). To split by chapter, follow the color-island manifest pattern or group with `chapter` comments in those lists.

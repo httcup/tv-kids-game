@@ -1,5 +1,7 @@
 # GitHub Pages setup
 
+**[简体中文](GITHUB_PAGES.zh-CN.md)**
+
 The marketing site is a static site in this folder (`/docs`).
 
 ## Steps
