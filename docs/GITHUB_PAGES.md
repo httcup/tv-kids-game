@@ -1,43 +1,44 @@
-# 启用 GitHub Pages
+# GitHub Pages setup
 
-本站为静态页面，位于本目录（`/docs`）。
+The marketing site is a static site in this folder (`/docs`).
 
-## 步骤
+## Steps
 
-1. 将仓库推到 GitHub。
-2. 打开仓库 **Settings → Pages**。
-3. **Build and deployment → Source** 选 **Deploy from a branch**。
-4. **Branch** 选 `main`（或你的默认分支），文件夹选 **`/docs`**，保存。
-5. 等待一两分钟，访问：  
-   `https://<你的用户名>.github.io/<仓库名>/`  
-   例如 `https://octocat.github.io/tvgame/`。
+1. Push the repo to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Set **Branch** to `main` (or your default branch) and folder to **`/docs`**, then save.
+5. After a minute or two, visit:  
+   `https://sliiu.github.io/tv-kids-game/`  
+   (For org repos: `https://<org>.github.io/<repo>/`.)
 
-## 发布前请改一处配置
+## Repo link in the site
 
-编辑 [index.html](index.html) 里的 meta：
+[index.html](index.html) sets the GitHub link via:
 
 ```html
-<meta name="github-repo" content="https://github.com/YOUR_USERNAME/tvgame" />
+<meta name="github-repo" content="https://github.com/sliiu/tv-kids-game" />
+
 ```
 
-把 `YOUR_USERNAME` 和仓库名改成真实值，页头「GitHub」与文档链接才会指向正确地址。
+If you fork or rename the repo, update this meta tag so the header **GitHub** link and doc URLs stay correct.
 
-## 本地预览
+## Local preview
 
-在仓库根目录：
+From the repository root:
 
 ```bash
 python3 -m http.server 8765 --directory docs
 ```
 
-浏览器打开 <http://localhost:8765>。
+Open <http://localhost:8765> in a browser.
 
-## 文件说明
+## Files
 
-| 文件 | 作用 |
+| File | Role |
 |------|------|
-| `index.html` | 多语言首页 |
-| `css/site.css` | 绘本风样式 |
-| `js/locales.js` / `js/i18n.js` | 六语文案与切换 |
-| `agent-prompt.md` | 「复制提示词」按钮拉取的完整 Agent 指令 |
-| `AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md` | 含教程说明的源文档 |
+| `index.html` | Multilingual landing page |
+| `css/site.css` | Picture-book styling |
+| `js/locales.js` / `js/i18n.js` | Six languages + language switcher |
+| `agent-prompt.md` | Full agent instructions for the “Copy prompt” button |
+| `AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md` | Source doc with tutorial notes |
