@@ -1,6 +1,6 @@
 # Magic Forest Adventure (Android TV kids education)
 
-**[简体中文](README.zh-CN.md)**
+**[简体中文](README.zh-CN.md)** · License: [MIT](LICENSE)
 
 A **non-touch Android TV** learning game framework for **ages 3–5**, with a **low-saturation, eye-friendly picture-book look**. It supports **six UI/voice languages**, **plugin-based categories and mini-games**, **dual-track audio (recorded voice first, TTS fallback)**, and a **parent eye-care break** flow.
 
