@@ -7,12 +7,28 @@
         android:fillColor="#FFF5E6"
         android:pathData="M0,0h320v180h-320z" />
     <path
+        android:fillColor="#FFE66D"
+        android:pathData="M42,36m-16,0a16,16 0 1,1 32,0a16,16 0 1,1 -32,0" />
+    <path
+        android:fillColor="#B8E0C8"
+        android:pathData="M-20,110 Q160,70 340,110 L340,180 L-20,180 Z" />
+    <path
+        android:fillColor="#8FD4A8"
+        android:pathData="M-20,125 Q160,88 340,125 L340,180 L-20,180 Z" />
+    <!-- Island dots (color / number / logic / music) -->
+    <path
         android:fillColor="#FF6B6B"
-        android:pathData="M85,90m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
+        android:pathData="M72,98m-22,0a22,22 0 1,1 44,0a22,22 0 1,1 -44,0" />
     <path
         android:fillColor="#FFD93D"
-        android:pathData="M160,90m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
+        android:pathData="M128,98m-22,0a22,22 0 1,1 44,0a22,22 0 1,1 -44,0" />
     <path
         android:fillColor="#4D96FF"
-        android:pathData="M235,90m-28,0a28,28 0 1,1 56,0a28,28 0 1,1 -56,0" />
+        android:pathData="M192,98m-22,0a22,22 0 1,1 44,0a22,22 0 1,1 -44,0" />
+    <path
+        android:fillColor="#9B6BFF"
+        android:pathData="M248,98m-22,0a22,22 0 1,1 44,0a22,22 0 1,1 -44,0" />
+    <path
+        android:fillColor="#5CB88A"
+        android:pathData="M160,52m-20,0a20,20 0 1,1 40,0a20,20 0 1,1 -40,0" />
 </vector>
