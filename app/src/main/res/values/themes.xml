@@ -1,6 +1,6 @@
 <resources>
     <style name="Theme.TvKidsEduGame" parent="android:Theme.Material.NoActionBar.Fullscreen">
-        <item name="android:windowBackground">#FBF3E2</item>
+        <item name="android:windowBackground">@drawable/splash_window</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>

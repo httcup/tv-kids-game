@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -12,6 +14,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -26,8 +29,10 @@ import com.example.tvgame.game.ProfilePickerScreen
 import com.example.tvgame.game.StickerHomeScreen
 import com.example.tvgame.plugin.GamePluginRegistry
 import com.example.tvgame.plugin.music.MusicIslandRegistrar
+import com.example.tvgame.ui.splash.AppLaunchSplash
 import com.example.tvgame.ui.theme.TvKidsEduTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private sealed interface NavRoute {
@@ -65,13 +70,18 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // 异步扫描外置内容包，避免冷启动时在低配 TV 盒子的主线程执行磁盘 I/O
+            var showLaunchSplash by remember { mutableStateOf(true) }
             var contentPackRevision by remember { mutableIntStateOf(0) }
             LaunchedEffect(Unit) {
+                val started = System.currentTimeMillis()
                 withContext(Dispatchers.IO) {
                     runCatching { GamePluginRegistry.registerExternalContentPacks(applicationContext) }
                 }
                 contentPackRevision += 1
+                val minSplashMs = 1_600L
+                val elapsed = System.currentTimeMillis() - started
+                if (elapsed < minSplashMs) delay(minSplashMs - elapsed)
+                showLaunchSplash = false
             }
 
             val progress by progressStore.progress.collectAsState()
@@ -87,6 +97,7 @@ class MainActivity : ComponentActivity() {
                 GamePluginRegistry.getCategories(language = progress.language)
             }
 
+            Box(modifier = Modifier.fillMaxSize()) {
             TvKidsEduTheme {
                 when (val route = currentRoute) {
                     NavRoute.Home -> HomeIslandScreen(
@@ -199,6 +210,8 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
+            }
+            AppLaunchSplash(visible = showLaunchSplash)
             }
         }
     }
