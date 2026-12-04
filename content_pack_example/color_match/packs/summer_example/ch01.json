@@ -1,0 +1,13 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "targetItemId": "red_apple",
+      "optionIds": ["red_apple", "yellow_banana"],
+      "showGuideHint": true,
+      "promptText": { "zh": "外置示例：找红色苹果", "en": "External sample: red apple" },
+      "spokenPrompt": { "zh": "这是外置题库示例题。", "en": "This is an external pack sample." }
+    }
+  ]
+}

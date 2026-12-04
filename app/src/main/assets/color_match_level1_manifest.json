@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "packId": "color_match_level1",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "入门：红与黄",
+        "en": "Red & Yellow",
+        "ja": "入门：红与黄",
+        "ko": "入门：红与黄",
+        "es": "Red & Yellow",
+        "fr": "Red & Yellow"
+      },
+      "questionsAsset": "color_match/level1/ch01.json"
+    },
+    {
+      "id": "ch02",
+      "title": {
+        "zh": "探索：蓝绿橙紫",
+        "en": "Blue, Green, Orange & Purple",
+        "ja": "探索：蓝绿橙紫",
+        "ko": "探索：蓝绿橙紫",
+        "es": "Blue, Green, Orange & Purple",
+        "fr": "Blue, Green, Orange & Purple"
+      },
+      "questionsAsset": "color_match/level1/ch02.json"
+    },
+    {
+      "id": "ch03",
+      "title": {
+        "zh": "加餐：橙粉紫红",
+        "en": "Bonus: Orange, Pink & Review",
+        "ja": "加餐：橙粉紫红",
+        "ko": "加餐：橙粉紫红",
+        "es": "Bonus: Orange, Pink & Review",
+        "fr": "Bonus: Orange, Pink & Review"
+      },
+      "questionsAsset": "color_match/level1/ch03.json"
+    }
+  ]
+}

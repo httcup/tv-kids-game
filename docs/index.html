@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="绘本风 Android TV 低幼教育应用：外置题库与 AI 安装出题提示词。"
+    />
+    <!-- 发布 GitHub Pages 前改成你的仓库地址，例如 https://github.com/username/tvgame -->
+    <meta name="github-repo" content="https://github.com/YOUR_USERNAME/tvgame" />
+    <title>魔法森林探险</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+
+    <header class="site-header">
+      <a class="brand" href="#" data-github="root"
+        >魔法森林<span>探险</span></a
+      >
+      <div class="lang-wrap">
+        <span class="lang-label" data-i18n="langLabel">语言</span>
+        <div id="lang-switch" role="group" aria-label="Language"></div>
+        <a class="github-link" data-github="root" href="#" data-i18n="github"
+          >GitHub</a
+        >
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="hero-badge" data-i18n="heroBadge">Android TV</p>
+          <h1 id="hero-title" data-i18n="heroTitle">标题</h1>
+          <p class="hero-lead" data-i18n="heroLead">简介</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" id="hero-copy" data-i18n="ctaAgent">
+              复制提示词
+            </button>
+            <a
+              class="btn btn-secondary"
+              data-github="external"
+              href="../EXTERNAL_CONTENT.md"
+              data-i18n="ctaDocs"
+              >外置说明</a
+            >
+          </div>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hill hill-far"></div>
+          <div class="hill hill-near"></div>
+          <div class="islands">
+            <div class="island-dot"></div>
+            <div class="island-dot"></div>
+            <div class="island-dot"></div>
+            <div class="island-dot"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="feat-title">
+        <h2 id="feat-title" data-i18n="featuresTitle">特性</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3 data-i18n="f1Title">1</h3>
+            <p data-i18n="f1Body"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f2Title">2</h3>
+            <p data-i18n="f2Body"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f3Title">3</h3>
+            <p data-i18n="f3Body"></p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="f4Title">4</h3>
+            <p data-i18n="f4Body"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ext-title">
+        <h2 id="ext-title" data-i18n="externalTitle">外置</h2>
+        <div class="external-box card-accent">
+          <p data-i18n="externalBody"></p>
+          <strong data-i18n="externalPath">路径</strong>
+          <code class="code-path" data-i18n="externalPathValue"></code>
+          <strong data-i18n="externalModes">模式</strong>
+          <ul class="external-list">
+            <li data-i18n="modeNew"></li>
+            <li data-i18n="modeReplace"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section tutorial" id="tutorial" aria-labelledby="tut-title">
+        <h2 id="tut-title" data-i18n="tutorialTitle">教程</h2>
+        <p data-i18n="tutorialIntro"></p>
+
+        <ol class="steps">
+          <li>
+            <span class="step-mark" aria-hidden="true">1</span>
+            <div>
+              <strong data-i18n="step1"></strong>
+              <span data-i18n="step1Detail"></span>
+            </div>
+          </li>
+          <li>
+            <span class="step-mark" aria-hidden="true">2</span>
+            <div>
+              <strong data-i18n="step2"></strong>
+              <span data-i18n="step2Detail"></span>
+            </div>
+          </li>
+          <li>
+            <span class="step-mark" aria-hidden="true">3</span>
+            <div>
+              <strong data-i18n="step3"></strong>
+              <span data-i18n="step3Detail"></span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="copy-row">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="copy-prompt-btn"
+            data-i18n="copyBtn"
+          >
+            复制完整提示词
+          </button>
+        </div>
+
+        <p class="prompt-preview-label">
+          <strong data-i18n="promptPreviewLabel">预览</strong>
+        </p>
+        <pre class="prompt-preview" id="prompt-preview" tabindex="0"></pre>
+
+        <div class="example-bubble">
+          <strong data-i18n="exampleTitle">示例</strong>
+          <p data-i18n="exampleMsg"></p>
+        </div>
+
+        <p style="margin-top: 1.25rem">
+          <a data-github="agent-doc" href="AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md"
+            >AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md</a
+          >
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="scr-title">
+        <h2 id="scr-title" data-i18n="installTitle">脚本</h2>
+        <ul class="script-list">
+          <li data-i18n="installInstall"></li>
+          <li data-i18n="installPush"></li>
+          <li data-i18n="installExample"></li>
+        </ul>
+      </section>
+
+      <footer class="site-footer">
+        <p data-i18n="footer"></p>
+      </footer>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/locales.js"></script>
+    <script src="js/i18n.js"></script>
+  </body>
+</html>

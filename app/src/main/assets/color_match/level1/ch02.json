@@ -1,0 +1,103 @@
+{
+  "chapterId": "ch02",
+  "questions": [
+    {
+      "id": 3,
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "red_apple",
+        "orange_fruit",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "帮小熊找绿色的果子",
+        "zh_tw": "幫小熊找綠色的果子",
+        "en": "Find the GREEN fruit for Bear",
+        "ja": "みどりのくだものをさがそう",
+        "ko": "초록색 과일을 찾아줘요",
+        "es": "Busca la fruta VERDE",
+        "fr": "Trouve le fruit VERT",
+        "vi": "Giúp Gấu tìm quả màu XANH LÁ nhé",
+        "pt": "Encontre a fruta VERDE para o Urso"
+      },
+      "spokenPrompt": {
+        "zh": "小熊想要绿色的果子，快帮它找出来吧！",
+        "zh_tw": "小熊想要綠色的果子，快幫牠找出來吧！",
+        "en": "Little Bear wants the green fruit! Can you find it?",
+        "ja": "くまさんにみどりのくだものをあげよう！",
+        "ko": "곰돌이가 초록색 과일을 찾고 있어요!",
+        "es": "El osito quiere la fruta verde.",
+        "fr": "L'ourson veut le fruit vert.",
+        "vi": "Bạn Gấu muốn quả màu xanh lá, bé tìm giúp bạn ấy nhé!",
+        "pt": "O ursinho quer a fruta verde! Você consegue achar?"
+      }
+    },
+    {
+      "id": 4,
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "yellow_banana",
+        "blue_berry",
+        "purple_grape",
+        "orange_fruit"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找找紫色的果子吧！",
+        "zh_tw": "找找紫色的果子吧！",
+        "en": "Find the PURPLE fruit!",
+        "ja": "むらさきのくだものはどれ？",
+        "ko": "보라색 과일을 찾아보세요!",
+        "es": "Busca la fruta MORADA",
+        "fr": "Trouve le fruit VIOLET !",
+        "vi": "Tìm quả màu TÍM nào!",
+        "pt": "Encontre a fruta ROXA!"
+      },
+      "spokenPrompt": {
+        "zh": "哪个是紫色的果子呢？",
+        "zh_tw": "哪個是紫色的果子呢？",
+        "en": "Which fruit is purple?",
+        "ja": "むらさきのくだものはどれかな？",
+        "ko": "보라색 과일은 무엇일까요?",
+        "es": "¿Cuál es la fruta morada?",
+        "fr": "Quel fruit est violet ?",
+        "vi": "Quả nào có màu tím nhỉ?",
+        "pt": "Qual fruta é roxa?"
+      }
+    },
+    {
+      "id": 5,
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "red_apple",
+        "orange_fruit",
+        "yellow_banana",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "加餐挑战：找到橙色的果子！",
+        "zh_tw": "加碼挑戰：找到橘色的果子！",
+        "en": "Bonus Round: Find the ORANGE fruit!",
+        "ja": "ボーナス：オレンジのくだものは？",
+        "ko": "보너스! 주황색 과일을 찾아요!",
+        "es": "¡Extra! Busca la fruta NARANJA",
+        "fr": "Bonus : trouve le fruit ORANGE !",
+        "vi": "Thử thách thêm: Tìm quả màu CAM!",
+        "pt": "Fase Bônus: Ache a fruta LARANJA!"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题啦！快帮小熊找到橙色的橘子吧！",
+        "zh_tw": "最後一題啦！快幫小熊找到橘色的橘子吧！",
+        "en": "Bonus round! Can you find the orange fruit?",
+        "ja": "さいごだよ！オレンジのみかんをみつけてね！",
+        "ko": "마지막 문제예요! 주황색 귤을 찾아보세요!",
+        "es": "Busca la naranja de color naranja.",
+        "fr": "Trouve l'orange !",
+        "vi": "Câu cuối rồi! Bé tìm quả cam màu cam nhé!",
+        "pt": "Última rodada! Encontre a laranja!"
+      }
+    }
+  ]
+}

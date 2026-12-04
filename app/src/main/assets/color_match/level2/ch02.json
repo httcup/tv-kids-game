@@ -1,0 +1,83 @@
+{
+  "chapterId": "ch02",
+  "questions": [
+    {
+      "id": 4,
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "red_apple",
+        "pink_strawberry",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "promptText": {
+        "zh": "找到粉色的小草莓",
+        "en": "Find the PINK strawberry",
+        "ja": "ピンクのいちごをさがそう",
+        "ko": "분홍 딸기를 찾아요",
+        "es": "Busca la fresa ROSA",
+        "fr": "Trouve la fraise ROSE"
+      },
+      "spokenPrompt": {
+        "zh": "粉色比红色更浅一点，哪颗是草莓？",
+        "en": "Pink is lighter than red. Where is the strawberry?",
+        "ja": "ピンクのいちごはどれ？",
+        "ko": "분홍 딸기는 어디 있을까요?",
+        "es": "¿Dónde está la fresa rosa?",
+        "fr": "Où est la fraise rose ?"
+      }
+    },
+    {
+      "id": 5,
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "yellow_banana",
+        "blue_berry",
+        "green_pear",
+        "orange_fruit"
+      ],
+      "promptText": {
+        "zh": "挑战关：绿色的果子是？",
+        "en": "Challenge: the GREEN fruit?",
+        "ja": "チャレンジ：みどりのくだもの",
+        "ko": "도전! 초록 과일은?",
+        "es": "Reto: ¿fruta VERDE?",
+        "fr": "Défi : fruit VERT ?"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！草地上的绿色小梨在哪？",
+        "en": "Last one! Where is the green pear?",
+        "ja": "さいごだよ！みどりのなしはどれ？",
+        "ko": "마지막! 초록 배를 찾아요!",
+        "es": "¡Última! ¿Pera verde?",
+        "fr": "Dernier : la poire verte !"
+      }
+    },
+    {
+      "id": 6,
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "pink_strawberry",
+        "red_apple",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "promptText": {
+        "zh": "红和粉分清楚",
+        "en": "RED apple, not pink",
+        "ja": "あかいりんごをえらんで",
+        "ko": "빨간 사과예요",
+        "es": "Manzana ROJA",
+        "fr": "Pomme ROUGE"
+      },
+      "spokenPrompt": {
+        "zh": "草莓是粉色，苹果是红色！",
+        "en": "Strawberry is pink—the apple is red!",
+        "ja": "いちごはピンク、りんごはあか！",
+        "ko": "딸기는 분홍, 사과는 빨강!",
+        "es": "Fresa rosa, manzana roja.",
+        "fr": "Fraise rose, pomme rouge."
+      }
+    }
+  ]
+}

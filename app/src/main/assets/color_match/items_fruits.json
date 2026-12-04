@@ -1,0 +1,272 @@
+{
+  "items": [
+    {
+      "id": "red_apple",
+      "audioKey": "item_red_apple",
+      "colorHex": "#EF5B5B",
+      "fruitType": "APPLE",
+      "colorName": {
+        "zh": "红色",
+        "zh_tw": "紅色",
+        "en": "Red",
+        "ja": "あか",
+        "ko": "빨간",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Đỏ",
+        "pt": "Vermelho"
+      },
+      "itemName": {
+        "zh": "苹果",
+        "zh_tw": "蘋果",
+        "en": "Apple",
+        "ja": "りんご",
+        "ko": "사과",
+        "es": "Manzana",
+        "fr": "Pomme",
+        "vi": "Táo",
+        "pt": "Maçã"
+      },
+      "spokenLabel": {
+        "zh": "红色的苹果",
+        "zh_tw": "紅色的蘋果",
+        "en": "Red Apple",
+        "ja": "あかいりんご",
+        "ko": "빨간 사과",
+        "es": "Manzana roja",
+        "fr": "Pomme rouge",
+        "vi": "Quả táo màu đỏ",
+        "pt": "Maçã vermelha"
+      }
+    },
+    {
+      "id": "yellow_banana",
+      "colorHex": "#F6C65B",
+      "fruitType": "BANANA",
+      "colorName": {
+        "zh": "黄色",
+        "zh_tw": "黃色",
+        "en": "Yellow",
+        "ja": "きいろ",
+        "ko": "노란",
+        "es": "Amarillo",
+        "fr": "Jaune",
+        "vi": "Vàng",
+        "pt": "Amarelo"
+      },
+      "itemName": {
+        "zh": "香蕉",
+        "zh_tw": "香蕉",
+        "en": "Banana",
+        "ja": "バナナ",
+        "ko": "바나나",
+        "es": "Plátano",
+        "fr": "Banane",
+        "vi": "Chuối",
+        "pt": "Banana"
+      },
+      "spokenLabel": {
+        "zh": "黄色的香蕉",
+        "zh_tw": "黃色的香蕉",
+        "en": "Yellow Banana",
+        "ja": "きいろいバナナ",
+        "ko": "노란 바나나",
+        "es": "Plátano amarillo",
+        "fr": "Banane jaune",
+        "vi": "Quả chuối màu vàng",
+        "pt": "Banana amarela"
+      }
+    },
+    {
+      "id": "blue_berry",
+      "colorHex": "#3CAED8",
+      "fruitType": "BLUEBERRY",
+      "colorName": {
+        "zh": "蓝色",
+        "zh_tw": "藍色",
+        "en": "Blue",
+        "ja": "あお",
+        "ko": "파란",
+        "es": "Azul",
+        "fr": "Bleu",
+        "vi": "Xanh dương",
+        "pt": "Azul"
+      },
+      "itemName": {
+        "zh": "蓝莓",
+        "zh_tw": "藍莓",
+        "en": "Blueberry",
+        "ja": "ブルーベリー",
+        "ko": "블루베리",
+        "es": "Arándano",
+        "fr": "Myrtille",
+        "vi": "Việt quất",
+        "pt": "Mirtilo"
+      },
+      "spokenLabel": {
+        "zh": "蓝色的蓝莓",
+        "zh_tw": "藍色的藍莓",
+        "en": "Blue Blueberry",
+        "ja": "あおいブルーベリー",
+        "ko": "파란 블루베리",
+        "es": "Arándano azul",
+        "fr": "Myrtille bleue",
+        "vi": "Quả việt quất xanh dương",
+        "pt": "Mirtilo azul"
+      }
+    },
+    {
+      "id": "green_pear",
+      "colorHex": "#6AB04C",
+      "fruitType": "PEAR",
+      "colorName": {
+        "zh": "绿色",
+        "zh_tw": "綠色",
+        "en": "Green",
+        "ja": "みどり",
+        "ko": "초록",
+        "es": "Verde",
+        "fr": "Vert",
+        "vi": "Xanh lá",
+        "pt": "Verde"
+      },
+      "itemName": {
+        "zh": "小梨",
+        "zh_tw": "小梨子",
+        "en": "Pear",
+        "ja": "なし",
+        "ko": "배",
+        "es": "Pera",
+        "fr": "Poire",
+        "vi": "Lê",
+        "pt": "Pera"
+      },
+      "spokenLabel": {
+        "zh": "绿色的小梨",
+        "zh_tw": "綠色的小梨子",
+        "en": "Green Pear",
+        "ja": "みどりのなし",
+        "ko": "초록 배",
+        "es": "Pera verde",
+        "fr": "Poire verte",
+        "vi": "Quả lê xanh lá",
+        "pt": "Pera verde"
+      }
+    },
+    {
+      "id": "orange_fruit",
+      "colorHex": "#FF8C42",
+      "fruitType": "ORANGE",
+      "colorName": {
+        "zh": "橙色",
+        "zh_tw": "橘色",
+        "en": "Orange",
+        "ja": "オレンジ",
+        "ko": "주황",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Cam",
+        "pt": "Laranja"
+      },
+      "itemName": {
+        "zh": "橘子",
+        "zh_tw": "橘子",
+        "en": "Orange",
+        "ja": "みかん",
+        "ko": "귤",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Cam",
+        "pt": "Laranja"
+      },
+      "spokenLabel": {
+        "zh": "橙色的橘子",
+        "zh_tw": "橘色的橘子",
+        "en": "Orange",
+        "ja": "オレンジのみかん",
+        "ko": "주황 귤",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Quả cam màu cam",
+        "pt": "Laranja"
+      }
+    },
+    {
+      "id": "purple_grape",
+      "colorHex": "#8C6FD1",
+      "fruitType": "GRAPE",
+      "colorName": {
+        "zh": "紫色",
+        "zh_tw": "紫色",
+        "en": "Purple",
+        "ja": "むらさき",
+        "ko": "보라",
+        "es": "Morado",
+        "fr": "Violet",
+        "vi": "Tím",
+        "pt": "Roxo"
+      },
+      "itemName": {
+        "zh": "葡萄",
+        "zh_tw": "葡萄",
+        "en": "Grape",
+        "ja": "ぶどう",
+        "ko": "포도",
+        "es": "Uva",
+        "fr": "Raisin",
+        "vi": "Nho",
+        "pt": "Uva"
+      },
+      "spokenLabel": {
+        "zh": "紫色的葡萄",
+        "zh_tw": "紫色的葡萄",
+        "en": "Purple Grape",
+        "ja": "むらさきのぶどう",
+        "ko": "보라 포도",
+        "es": "Uva morada",
+        "fr": "Raisin violet",
+        "vi": "Chùm nho màu tím",
+        "pt": "Uva roxa"
+      }
+    },
+    {
+      "id": "pink_strawberry",
+      "audioKey": "item_pink_strawberry",
+      "colorHex": "#FF7EB3",
+      "fruitType": "STRAWBERRY",
+      "colorName": {
+        "zh": "粉色",
+        "zh_tw": "粉色",
+        "en": "Pink",
+        "ja": "ピンク",
+        "ko": "분홍",
+        "es": "Rosa",
+        "fr": "Rose",
+        "vi": "Hồng",
+        "pt": "Rosa"
+      },
+      "itemName": {
+        "zh": "草莓",
+        "zh_tw": "草莓",
+        "en": "Strawberry",
+        "ja": "いちご",
+        "ko": "딸기",
+        "es": "Fresa",
+        "fr": "Fraise",
+        "vi": "Dâu tây",
+        "pt": "Morango"
+      },
+      "spokenLabel": {
+        "zh": "粉色的小草莓",
+        "zh_tw": "粉色的小草莓",
+        "en": "Pink Strawberry",
+        "ja": "ピンクのいちご",
+        "ko": "분홍 딸기",
+        "es": "Fresa rosa",
+        "fr": "Fraise rose",
+        "vi": "Dâu tây màu hồng",
+        "pt": "Morango rosa"
+      }
+    }
+  ]
+}

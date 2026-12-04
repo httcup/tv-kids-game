@@ -1,0 +1,83 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "orange_fruit",
+        "yellow_banana",
+        "red_apple",
+        "pink_strawberry"
+      ],
+      "promptText": {
+        "zh": "第 2 关：找出黄色的果子",
+        "en": "Level 2: Find the YELLOW fruit",
+        "ja": "レベル2：きいろのくだもの",
+        "ko": "2단계: 노란 과일을 찾아요",
+        "es": "Nivel 2: fruta AMARILLA",
+        "fr": "Niveau 2 : fruit JAUNE"
+      },
+      "spokenPrompt": {
+        "zh": "橙和红很像哦，看看哪一个是黄色的香蕉？",
+        "en": "Orange and red look alike! Which one is the yellow banana?",
+        "ja": "きいろのバナナはどれかな？",
+        "ko": "노란 바나나는 어느 것일까요?",
+        "es": "¿Cuál es el plátano amarillo?",
+        "fr": "Quelle banane est jaune ?"
+      }
+    },
+    {
+      "id": 2,
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "red_apple",
+        "orange_fruit",
+        "yellow_banana",
+        "purple_grape"
+      ],
+      "promptText": {
+        "zh": "哪一种果子是橙色的？",
+        "en": "Which fruit is ORANGE?",
+        "ja": "オレンジのくだものは？",
+        "ko": "주황색 과일은 무엇일까요?",
+        "es": "¿Cuál es NARANJA?",
+        "fr": "Quel fruit est orange ?"
+      },
+      "spokenPrompt": {
+        "zh": "不是红色的苹果，找找橙色的橘子！",
+        "en": "Not the red apple—find the orange fruit!",
+        "ja": "あかりんごじゃないよ。オレンジのみかんをさがして！",
+        "ko": "빨간 사과가 아니에요. 주황 귤을 찾아보세요!",
+        "es": "No es la manzana roja. ¡Busca la naranja!",
+        "fr": "Ce n'est pas la pomme rouge. Trouve l'orange !"
+      }
+    },
+    {
+      "id": 3,
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "purple_grape",
+        "blue_berry",
+        "green_pear",
+        "pink_strawberry"
+      ],
+      "promptText": {
+        "zh": "蓝和紫要像分清楚哦",
+        "en": "Tell BLUE from PURPLE",
+        "ja": "あおとむらさきをくらべよう",
+        "ko": "파랑과 보라를 구별해요",
+        "es": "Distingue AZUL y MORADO",
+        "fr": "Bleu ou violet ?"
+      },
+      "spokenPrompt": {
+        "zh": "蓝莓是蓝色的，你能找出来吗？",
+        "en": "Blueberries are blue. Can you find them?",
+        "ja": "ブルーベリーはあおいよ。みつけられるかな？",
+        "ko": "블루베리는 파란색이에요. 찾아보세요!",
+        "es": "El arándano es azul. ¿Lo ves?",
+        "fr": "La myrtille est bleue. Tu la vois ?"
+      }
+    }
+  ]
+}

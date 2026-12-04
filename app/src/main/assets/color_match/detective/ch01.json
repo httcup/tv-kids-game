@@ -1,0 +1,59 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry",
+        "purple_grape",
+        "green_pear",
+        "pink_strawberry"
+      ],
+      "promptText": {
+        "zh": "果子侦探：蓝色的在哪？",
+        "en": "Detective: find BLUE"
+      },
+      "spokenPrompt": {
+        "zh": "四种颜色里，只有蓝莓是蓝色的！",
+        "en": "Only the blueberry is blue!"
+      }
+    },
+    {
+      "id": 2,
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "red_apple",
+        "yellow_banana",
+        "orange_fruit",
+        "green_pear"
+      ],
+      "promptText": {
+        "zh": "不是红也不是黄，是？",
+        "en": "Not red, not yellow—what is it?"
+      },
+      "spokenPrompt": {
+        "zh": "橘子在中间：比红浅、比黄深！",
+        "en": "Orange is between red and yellow!"
+      }
+    },
+    {
+      "id": 3,
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "red_apple",
+        "pink_strawberry",
+        "purple_grape",
+        "orange_fruit"
+      ],
+      "promptText": {
+        "zh": "尖尖的粉色果子",
+        "en": "Pointy PINK fruit"
+      },
+      "spokenPrompt": {
+        "zh": "草莓尖尖的，颜色是可爱的粉色！",
+        "en": "Strawberries are pointy and pink!"
+      }
+    }
+  ]
+}

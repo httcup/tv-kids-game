@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "packId": "color_match_detective",
+  "items": [
+    {"id": "red_apple", "colorHex": "#EF5B5B", "fruitType": "APPLE",
+      "colorName": {"zh": "红色", "en": "Red"}, "itemName": {"zh": "苹果", "en": "Apple"},
+      "spokenLabel": {"zh": "红色的苹果", "en": "Red apple"}},
+    {"id": "yellow_banana", "colorHex": "#F6C65B", "fruitType": "BANANA",
+      "colorName": {"zh": "黄色", "en": "Yellow"}, "itemName": {"zh": "香蕉", "en": "Banana"},
+      "spokenLabel": {"zh": "黄色的香蕉", "en": "Yellow banana"}},
+    {"id": "blue_berry", "colorHex": "#3CAED8", "fruitType": "BLUEBERRY",
+      "colorName": {"zh": "蓝色", "en": "Blue"}, "itemName": {"zh": "蓝莓", "en": "Blueberry"},
+      "spokenLabel": {"zh": "蓝色的蓝莓", "en": "Blue blueberry"}},
+    {"id": "green_pear", "colorHex": "#6AB04C", "fruitType": "PEAR",
+      "colorName": {"zh": "绿色", "en": "Green"}, "itemName": {"zh": "小梨", "en": "Pear"},
+      "spokenLabel": {"zh": "绿色的小梨", "en": "Green pear"}},
+    {"id": "orange_fruit", "colorHex": "#FF8C42", "fruitType": "ORANGE",
+      "colorName": {"zh": "橙色", "en": "Orange"}, "itemName": {"zh": "橘子", "en": "Orange"},
+      "spokenLabel": {"zh": "橙色的橘子", "en": "Orange fruit"}},
+    {"id": "purple_grape", "colorHex": "#8C6FD1", "fruitType": "GRAPE",
+      "colorName": {"zh": "紫色", "en": "Purple"}, "itemName": {"zh": "葡萄", "en": "Grape"},
+      "spokenLabel": {"zh": "紫色的葡萄", "en": "Purple grape"}},
+    {"id": "pink_strawberry", "colorHex": "#FF7EB3", "fruitType": "STRAWBERRY",
+      "colorName": {"zh": "粉色", "en": "Pink"}, "itemName": {"zh": "草莓", "en": "Strawberry"},
+      "spokenLabel": {"zh": "粉色的小草莓", "en": "Pink strawberry"}}
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "targetItemId": "blue_berry",
+      "optionIds": ["blue_berry", "purple_grape", "green_pear", "pink_strawberry"],
+      "promptText": {"zh": "果子侦探：蓝色的在哪？", "en": "Detective: find BLUE"},
+      "spokenPrompt": {"zh": "四种颜色里，只有蓝莓是蓝色的！", "en": "Only the blueberry is blue!"}
+    },
+    {
+      "id": 2,
+      "targetItemId": "orange_fruit",
+      "optionIds": ["red_apple", "yellow_banana", "orange_fruit", "green_pear"],
+      "promptText": {"zh": "不是红也不是黄，是？", "en": "Not red, not yellow—what is it?"},
+      "spokenPrompt": {"zh": "橘子在中间：比红浅、比黄深！", "en": "Orange is between red and yellow!"}
+    },
+    {
+      "id": 3,
+      "targetItemId": "pink_strawberry",
+      "optionIds": ["red_apple", "pink_strawberry", "purple_grape", "orange_fruit"],
+      "promptText": {"zh": "尖尖的粉色果子", "en": "Pointy PINK fruit"},
+      "spokenPrompt": {"zh": "草莓尖尖的，颜色是可爱的粉色！", "en": "Strawberries are pointy and pink!"}
+    },
+    {
+      "id": 4,
+      "targetItemId": "green_pear",
+      "optionIds": ["yellow_banana", "blue_berry", "green_pear", "purple_grape"],
+      "promptText": {"zh": "草地上的绿色果子", "en": "GREEN on the grass"},
+      "spokenPrompt": {"zh": "小梨绿绿的，像小树丛！", "en": "The pear is green like leaves!"}
+    },
+    {
+      "id": 5,
+      "targetItemId": "purple_grape",
+      "optionIds": ["blue_berry", "purple_grape", "red_apple", "pink_strawberry"],
+      "promptText": {"zh": "一串紫色的", "en": "A bunch of PURPLE"},
+      "spokenPrompt": {"zh": "好多小圆球连在一起的是葡萄！", "en": "Many purple balls—that's grapes!"}
+    },
+    {
+      "id": 6,
+      "targetItemId": "yellow_banana",
+      "optionIds": ["orange_fruit", "red_apple", "yellow_banana", "green_pear"],
+      "promptText": {"zh": "侦探最后一案：香蕉", "en": "Last case: banana"},
+      "spokenPrompt": {"zh": "弯弯亮亮黄色，就是香蕉！", "en": "Curvy bright yellow—banana!"}
+    }
+  ]
+}

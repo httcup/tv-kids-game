@@ -1,0 +1,57 @@
+{
+  "chapterId": "ch03",
+  "questions": [
+    {
+      "id": 7,
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "blue_berry",
+        "green_pear",
+        "purple_grape",
+        "pink_strawberry"
+      ],
+      "promptText": {
+        "zh": "葡萄还是蓝莓？",
+        "en": "Grape or blueberry?",
+        "ja": "ぶどう？ブルーベリー？",
+        "ko": "포도? 블루베리?",
+        "es": "¿Uva o arándano?",
+        "fr": "Raisin ou myrtille ?"
+      },
+      "spokenPrompt": {
+        "zh": "一整串紫色的是葡萄哦！",
+        "en": "A whole bunch of purple—that's grapes!",
+        "ja": "むらさきのぶどうだよ！",
+        "ko": "포도 한 송이예요!",
+        "es": "¡Es un racimo de uvas!",
+        "fr": "C'est une grappe de raisin !"
+      }
+    },
+    {
+      "id": 8,
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "orange_fruit",
+        "yellow_banana",
+        "green_pear",
+        "blue_berry"
+      ],
+      "promptText": {
+        "zh": "第 2 关最后一题：香蕉",
+        "en": "Level 2 finale: banana",
+        "ja": "さいご：バナナ",
+        "ko": "마지막: 바나나",
+        "es": "Final: plátano",
+        "fr": "Dernier : banane"
+      },
+      "spokenPrompt": {
+        "zh": "弯弯的黄色香蕉，胜利在望！",
+        "en": "Curvy yellow banana—you've got this!",
+        "ja": "きいろいバナナだね！",
+        "ko": "노란 바나나 찾았어요!",
+        "es": "¡Plátano amarillo!",
+        "fr": "Banane jaune !"
+      }
+    }
+  ]
+}

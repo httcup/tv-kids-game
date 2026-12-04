@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "packId": "color_match_level2",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "易混色：黄橙",
+        "en": "Yellow vs Orange"
+      },
+      "questionsAsset": "color_match/level2/ch01.json"
+    },
+    {
+      "id": "ch02",
+      "title": {
+        "zh": "易混色：蓝紫粉",
+        "en": "Blue, Purple & Pink"
+      },
+      "questionsAsset": "color_match/level2/ch02.json"
+    },
+    {
+      "id": "ch03",
+      "title": {
+        "zh": "综合巩固",
+        "en": "Final mix"
+      },
+      "questionsAsset": "color_match/level2/ch03.json"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "packId": "detective",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "侦探上篇：三种颜色",
+        "en": "Detective · Part 1"
+      },
+      "questionsAsset": "color_match/detective/ch01.json"
+    },
+    {
+      "id": "ch02",
+      "title": {
+        "zh": "侦探下篇：收官三题",
+        "en": "Detective · Part 2"
+      },
+      "questionsAsset": "color_match/detective/ch02.json"
+    }
+  ]
+}

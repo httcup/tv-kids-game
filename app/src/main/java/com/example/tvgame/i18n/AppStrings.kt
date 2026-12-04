@@ -1,0 +1,493 @@
+package com.example.tvgame.i18n
+
+import java.util.Locale
+
+enum class AppLanguage(
+    val code: String,
+    val badgeLabel: String,
+    val nativeName: String,
+    val ttsLocale: Locale
+) {
+    ZH("zh", "简体", "简体中文", Locale.SIMPLIFIED_CHINESE),
+    ZH_TW("zh_tw", "繁體", "繁體中文", Locale.TRADITIONAL_CHINESE),
+    EN("en", "EN", "English", Locale.US),
+    JA("ja", "日本語", "日本語", Locale.JAPAN),
+    KO("ko", "한국어", "한국어", Locale.KOREA),
+    ES("es", "ES", "Español", Locale("es", "ES")),
+    FR("fr", "FR", "Français", Locale.FRANCE),
+    VI("vi", "VI", "Tiếng Việt", Locale("vi", "VN")),
+    PT("pt", "PT", "Português", Locale("pt", "BR"));
+
+    fun next(): AppLanguage {
+        val list = entries
+        return list[(ordinal + 1) % list.size]
+    }
+
+    companion object {
+        fun fromCode(code: String?): AppLanguage {
+            if (!code.isNullOrBlank()) {
+                entries.firstOrNull { it.code.equals(code, ignoreCase = true) }?.let { return it }
+            }
+            val sys = Locale.getDefault()
+            return when (sys.language.lowercase(Locale.ROOT)) {
+                "zh" -> {
+                    val isTrad = sys.country.equals("TW", true) ||
+                        sys.country.equals("HK", true) ||
+                        sys.country.equals("MO", true) ||
+                        sys.script.equals("Hant", true)
+                    if (isTrad) ZH_TW else ZH
+                }
+                "ja" -> JA
+                "ko" -> KO
+                "es" -> ES
+                "fr" -> FR
+                "vi" -> VI
+                "pt" -> PT
+                else -> EN
+            }
+        }
+    }
+}
+
+/**
+ * 通用多语言文本容器（支持 9 种常用语言，未填写时自动优雅回退）
+ */
+data class LocalizedText(
+    val zh: String,
+    val en: String,
+    val ja: String = en,
+    val ko: String = en,
+    val es: String = en,
+    val fr: String = en,
+    val zhTw: String = zh,
+    val vi: String = en,
+    val pt: String = en
+) {
+    fun get(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ZH -> zh
+        AppLanguage.ZH_TW -> zhTw
+        AppLanguage.EN -> en
+        AppLanguage.JA -> ja
+        AppLanguage.KO -> ko
+        AppLanguage.ES -> es
+        AppLanguage.FR -> fr
+        AppLanguage.VI -> vi
+        AppLanguage.PT -> pt
+    }
+}
+
+data class AppStrings(
+    val appTitle: String,
+    val appSubtitle: String,
+    val starsUnit: (Int) -> String,
+    val stickersUnit: (Int, Int) -> String,
+    val homeWelcomeVoice: String,
+    val islandHomeTitle: String,
+    val islandHomeSub: String,
+    val islandHomeVoice: String,
+    val guideHome: List<String>,
+    val exitTitle: String,
+    val exitSub: String,
+    val exitVoice: String,
+    val btnContinue: String,
+    val btnExit: String,
+    val backToHomeVoice: String,
+    val btnBackHome: String,
+    val btnReplay: String,
+    val btnOpenBox: String,
+    val tryMeBadge: String,
+    val unlockedBadge: String,
+    val lockedBadge: String,
+    val categoryPickPrompt: (String) -> String,
+    val categoryPickSub: String,
+    val mixTitle: String,
+    val mixPrompt: (String, String) -> String,
+    val mixVoice: (String, String) -> String,
+    val mixSubDefault: String,
+    val mixSuccess: (String) -> String,
+    val mixSuccessVoice: (String, String, String) -> String,
+    val mixRetry: (String) -> String,
+    val mixRetryVoice: (String, String) -> String,
+    val mixRewardTitleLocked: String,
+    val mixRewardTitleOpened: String,
+    val mixRewardVoice: String,
+    val mixStickerOpenedVoice: String,
+    val guideMix: List<String>,
+    val eyeCareTitle: String,
+    val eyeCareSub: String,
+    val eyeCareVoice: String,
+    val eyeCareGatePrompt: (Int, Int) -> String,
+    val eyeCareWrongHint: String,
+    val eyeCareUnlockedVoice: String,
+    val eyeCareGuide: List<String>,
+    val stickerHomeTitle: String,
+    val stickerSummary: (Int, Int, Int) -> String,
+    val stickerDefaultBubble: String,
+    val stickerTapHint: String,
+    val stickerLockedVoice: (String) -> String,
+    val stickerIntroEmpty: String,
+    val stickerIntroHas: (Int) -> String,
+    val guideSticker: List<String>
+)
+
+object AppStringsProvider {
+    fun get(language: AppLanguage): AppStrings = when (language) {
+        AppLanguage.ZH -> zhStrings
+        AppLanguage.ZH_TW -> zhTwStrings
+        AppLanguage.EN -> enStrings
+        AppLanguage.JA -> jaStrings
+        AppLanguage.KO -> koStrings
+        AppLanguage.ES -> esStrings
+        AppLanguage.FR -> frStrings
+        AppLanguage.VI -> viStrings
+        AppLanguage.PT -> ptStrings
+    }
+
+    private val zhStrings = AppStrings(
+        appTitle = "魔法森林探险",
+        appSubtitle = "3–5 岁遥控器启蒙小游戏",
+        starsUnit = { "$it 颗星" },
+        stickersUnit = { u, t -> "$u / $t 贴纸" },
+        homeWelcomeVoice = "欢迎来到魔法森林！用左右键选一个好玩的小岛吧！",
+        islandHomeTitle = "贴纸家园",
+        islandHomeSub = "看我的贴纸",
+        islandHomeVoice = "贴纸家园，看看我收集的小动物贴纸",
+        guideHome = listOf("◀ ▶ 选一个小岛", "▲ 切换语言", "● OK 键进入", "↩ 防误触退出"),
+        exitTitle = "要休息一下眼睛吗？",
+        exitSub = "防止误按返回键退出游戏",
+        exitVoice = "要休息一下退出魔法森林吗？",
+        btnContinue = "继续探险",
+        btnExit = "休息退出",
+        backToHomeVoice = "回到魔法森林首页",
+        btnBackHome = "回小岛首页",
+        btnReplay = "再玩一次",
+        btnOpenBox = "打开魔法宝箱 (OK)",
+        tryMeBadge = "试一试",
+        unlockedBadge = "★ 已收集",
+        lockedBadge = "未解锁",
+        categoryPickPrompt = { cat -> "欢迎来到$cat，选一关开始吧！" },
+        categoryPickSub = "按左右键选关卡，按 OK 键开始",
+        mixTitle = "颜色岛 · 颜料魔法锅",
+        mixPrompt = { a, b -> "$a + $b 会变成什么颜色？" },
+        mixVoice = { a, b -> "咕嘟咕嘟！$a 加上 $b，会变成什么颜色呢？" },
+        mixSubDefault = "用 ◀ ▶ 选颜料瓶，按 OK 键倒进魔法锅",
+        mixSuccess = { res -> "变出来啦！神奇的$res ★" },
+        mixSuccessVoice = { a, b, res -> "太棒啦！$a 加 $b 变成了 $res！" },
+        mixRetry = { "锅里冒泡泡啦，再想想会变成哪种颜色呢？" },
+        mixRetryVoice = { a, b -> "再试一次哦，$a 加 $b 会变成什么颜色呀？" },
+        mixRewardTitleLocked = "★ ★ ★ 魔法混色成功！",
+        mixRewardTitleOpened = "获得贴纸：魔法颜料锅！",
+        mixRewardVoice = "太厉害啦！你学会了三种魔法混色，按确认键打开贴纸吧！",
+        mixStickerOpenedVoice = "哇！你获得了魔法颜料锅贴纸，已经放进贴纸家园啦！",
+        guideMix = listOf("◀ ▶ 选颜料瓶", "● OK 键倒入魔法锅", "↩ 返回上一页"),
+        eyeCareTitle = "小动物要睡觉啦，休息一下眼睛吧",
+        eyeCareSub = "已经连续完成 3 个关卡，看看远处放松 2 分钟吧",
+        eyeCareVoice = "小动物打哈欠要睡觉啦，我们也休息一下眼睛吧！如果想继续玩，请爸爸妈妈帮忙答题解锁。",
+        eyeCareGatePrompt = { a, b -> "家长验证：$a + $b = ?" },
+        eyeCareWrongHint = "答错啦，请爸爸妈妈再算一算哦",
+        eyeCareUnlockedVoice = "验证成功，欢迎回到魔法森林！",
+        eyeCareGuide = listOf("◀ ▶ 家长选择正确得数", "● OK 键解锁继续玩", "护眼模式：每 3 关自动提醒"),
+        stickerHomeTitle = "我的贴纸家园",
+        stickerSummary = { u, t, s -> "已收集 $u / $t 枚贴纸（累计 $s ★）" },
+        stickerDefaultBubble = "用左右键选一枚贴纸，按 OK 键和它打招呼吧！",
+        stickerTapHint = "按 OK 键听它说话",
+        stickerLockedVoice = { island -> "去$island 闯关就能获得这枚贴纸啦！" },
+        stickerIntroEmpty = "欢迎来到贴纸家园！去各个小岛闯关就能收集可爱贴纸哦！",
+        stickerIntroHas = { c -> "欢迎来到贴纸家园！你已经收集了 $c 枚贴纸，按确认键听听它们说话吧！" },
+        guideSticker = listOf("◀ ▶ 浏览我的贴纸", "● OK 键与贴纸互动", "↩ 返回魔法森林首页")
+    )
+
+    private val zhTwStrings = AppStrings(
+        appTitle = "魔法森林探險",
+        appSubtitle = "3–5 歲遙控器啟蒙小遊戲",
+        starsUnit = { "$it 顆星" },
+        stickersUnit = { u, t -> "$u / $t 貼紙" },
+        homeWelcomeVoice = "歡迎來到魔法森林！用左右鍵選一個好玩的小島吧！",
+        islandHomeTitle = "貼紙家園",
+        islandHomeSub = "看我的貼紙",
+        islandHomeVoice = "貼紙家園，看看我收集的小動物貼紙",
+        guideHome = listOf("◀ ▶ 選一個小島", "▲ 切換語言", "● OK 鍵進入", "↩ 防誤觸退出"),
+        exitTitle = "要休息一下眼睛嗎？",
+        exitSub = "防止誤按返回鍵退出遊戲",
+        exitVoice = "要休息一下退出魔法森林嗎？",
+        btnContinue = "繼續探險",
+        btnExit = "休息退出",
+        backToHomeVoice = "回到魔法森林首頁",
+        btnBackHome = "回小島首頁",
+        btnReplay = "再玩一次",
+        btnOpenBox = "打開魔法寶箱 (OK)",
+        tryMeBadge = "試一試",
+        unlockedBadge = "★ 已收集",
+        lockedBadge = "未解鎖",
+        categoryPickPrompt = { cat -> "歡迎來到$cat，選一關開始吧！" },
+        categoryPickSub = "按左右鍵選關卡，按 OK 鍵開始",
+        mixTitle = "顏色島 · 顏料魔法鍋",
+        mixPrompt = { a, b -> "$a + $b 會變成什麼顏色？" },
+        mixVoice = { a, b -> "咕嘟咕嘟！$a 加上 $b，會變成什麼顏色呢？" },
+        mixSubDefault = "用 ◀ ▶ 選顏料瓶，按 OK 鍵倒進魔法鍋",
+        mixSuccess = { res -> "變出來啦！神奇的$res ★" },
+        mixSuccessVoice = { a, b, res -> "太棒啦！$a 加 $b 變成了 $res！" },
+        mixRetry = { "鍋裡冒泡泡啦，再想想會變成哪種顏色呢？" },
+        mixRetryVoice = { a, b -> "再試一次喔，$a 加 $b 會變成什麼顏色呀？" },
+        mixRewardTitleLocked = "★ ★ ★ 魔法混色成功！",
+        mixRewardTitleOpened = "獲得貼紙：魔法顏料鍋！",
+        mixRewardVoice = "太厲害啦！你學會了三種魔法混色，按確認鍵打開貼紙吧！",
+        mixStickerOpenedVoice = "哇！你獲得了魔法顏料鍋貼紙，已經放進貼紙家園啦！",
+        guideMix = listOf("◀ ▶ 選顏料瓶", "● OK 鍵倒入魔法鍋", "↩ 返回上一頁"),
+        eyeCareTitle = "小動物要睡覺啦，休息一下眼睛吧",
+        eyeCareSub = "已經連續完成 3 個關卡，看看遠處放鬆 2 分鐘吧",
+        eyeCareVoice = "小動物打哈欠要睡覺啦，我們也休息一下眼睛吧！如果想繼續玩，請爸爸媽媽幫忙答題解鎖。",
+        eyeCareGatePrompt = { a, b -> "家長驗證：$a + $b = ?" },
+        eyeCareWrongHint = "答錯啦，請爸爸媽媽再算一算喔",
+        eyeCareUnlockedVoice = "驗證成功，歡迎回到魔法森林！",
+        eyeCareGuide = listOf("◀ ▶ 家長選擇正確答案", "● OK 鍵解鎖繼續玩", "護眼模式：每 3 關自動提醒"),
+        stickerHomeTitle = "我的貼紙家園",
+        stickerSummary = { u, t, s -> "已收集 $u / $t 枚貼紙（累計 $s ★）" },
+        stickerDefaultBubble = "用左右鍵選一枚貼紙，按 OK 鍵和它打招呼吧！",
+        stickerTapHint = "按 OK 鍵聽它說話",
+        stickerLockedVoice = { island -> "去$island 闖關就能獲得這枚貼紙啦！" },
+        stickerIntroEmpty = "歡迎來到貼紙家園！去各個小島闖關就能收集可愛貼紙喔！",
+        stickerIntroHas = { c -> "歡迎來到貼紙家園！你已經收集了 $c 枚貼紙，按確認鍵聽聽它們說話吧！" },
+        guideSticker = listOf("◀ ▶ 瀏覽我的貼紙", "● OK 鍵與貼紙互動", "↩ 返回魔法森林首頁")
+    )
+
+    private val enStrings = AppStrings(
+        appTitle = "Magic Forest",
+        appSubtitle = "TV Learning Game for Ages 3–5",
+        starsUnit = { "$it Stars" },
+        stickersUnit = { u, t -> "$u / $t Stickers" },
+        homeWelcomeVoice = "Welcome to Magic Forest! Use left and right buttons to pick an island.",
+        islandHomeTitle = "Sticker Home",
+        islandHomeSub = "My Stickers",
+        islandHomeVoice = "Sticker Home. Play with your collected stickers.",
+        guideHome = listOf("◀ ▶ Choose Island", "▲ Switch Language", "● OK to Play", "↩ Safe Exit"),
+        exitTitle = "Time for a little break?",
+        exitSub = "Press Keep Playing to stay in the forest",
+        exitVoice = "Would you like to take a break and exit?",
+        btnContinue = "Keep Playing",
+        btnExit = "Exit Game",
+        backToHomeVoice = "Back to Magic Forest home.",
+        btnBackHome = "Back to Home",
+        btnReplay = "Play Again",
+        btnOpenBox = "Open Magic Box (OK)",
+        tryMeBadge = "Try Me",
+        unlockedBadge = "★ Unlocked",
+        lockedBadge = "Locked",
+        categoryPickPrompt = { cat -> "Welcome to $cat! Pick a game." },
+        categoryPickSub = "Use ◀ ▶ to choose and press OK",
+        mixTitle = "Color Island · Magic Color Pot",
+        mixPrompt = { a, b -> "What color does $a + $b make?" },
+        mixVoice = { a, b -> "Bubble bubble! What color do you get when you mix $a and $b?" },
+        mixSubDefault = "Use ◀ ▶ to pick a paint bottle and press OK",
+        mixSuccess = { res -> "Ta-da! You made $res! ★" },
+        mixSuccessVoice = { a, b, res -> "Awesome! $a plus $b makes $res!" },
+        mixRetry = { "Hmm, try another magic bottle!" },
+        mixRetryVoice = { a, b -> "Try again! What color does $a plus $b make?" },
+        mixRewardTitleLocked = "★ ★ ★ Color Magic Complete!",
+        mixRewardTitleOpened = "New Sticker: Magic Color Pot!",
+        mixRewardVoice = "Amazing! Press OK to open your Magic Color Pot sticker!",
+        mixStickerOpenedVoice = "Yay! You unlocked the Magic Color Pot sticker!",
+        guideMix = listOf("◀ ▶ Pick a bottle", "● OK to pour", "↩ Back"),
+        eyeCareTitle = "Time to Rest Our Eyes",
+        eyeCareSub = "You finished 3 levels! Look far away and rest for 2 minutes.",
+        eyeCareVoice = "The little animals are sleepy! Let's rest our eyes. Ask a parent to unlock.",
+        eyeCareGatePrompt = { a, b -> "Parent Check: $a + $b = ?" },
+        eyeCareWrongHint = "Oops, please ask a parent to try again.",
+        eyeCareUnlockedVoice = "Unlocked! Welcome back to Magic Forest.",
+        eyeCareGuide = listOf("◀ ▶ Parent picks answer", "● OK to continue", "Eye Care: Every 3 levels"),
+        stickerHomeTitle = "My Sticker Home",
+        stickerSummary = { u, t, s -> "$u / $t Stickers ($s ★)" },
+        stickerDefaultBubble = "Pick a sticker with ◀ ▶ and press OK to say hi!",
+        stickerTapHint = "Press OK to say hi",
+        stickerLockedVoice = { island -> "Finish $island to unlock this sticker!" },
+        stickerIntroEmpty = "Welcome to Sticker Home! Play the islands to collect cute stickers.",
+        stickerIntroHas = { c -> "Welcome to Sticker Home! You have $c stickers. Press OK to play!" },
+        guideSticker = listOf("◀ ▶ Browse Stickers", "● OK to Interact", "↩ Back to Home")
+    )
+
+    private val jaStrings = enStrings.copy(
+        appTitle = "まほうの森",
+        appSubtitle = "3〜5さい向け テレビ知育ゲーム",
+        starsUnit = { "ほし $it こ" },
+        stickersUnit = { u, t -> "シール $u / $t" },
+        homeWelcomeVoice = "まほうの森へようこそ！リモコンで好きな島をえらんでね。",
+        islandHomeTitle = "シールのおうち",
+        islandHomeSub = "あつめたシール",
+        guideHome = listOf("◀ ▶ 島をえらぶ", "▲ 言語切替", "● 決定でスタート", "↩ もどる"),
+        exitTitle = "すこしおやすみする？",
+        exitSub = "まちがえて終了しないための確認です",
+        btnContinue = "まだあそぶ",
+        btnExit = "おやすみする",
+        btnBackHome = "ホームへ",
+        btnReplay = "もういちど",
+        btnOpenBox = "たからばこをあける (OK)",
+        tryMeBadge = "ここだよ",
+        unlockedBadge = "★ ゲット",
+        lockedBadge = "まだだよ",
+        eyeCareTitle = "目をやすめようね",
+        eyeCareSub = "3ステージあそんだよ！遠くを見てすこし休もうね。",
+        eyeCareGatePrompt = { a, b -> "保護者確認：$a + $b = ?" },
+        stickerHomeTitle = "シールのおうち"
+    )
+
+    private val koStrings = enStrings.copy(
+        appTitle = "마법의 숲",
+        appSubtitle = "3–5세 TV 리모컨 놀이 학습",
+        starsUnit = { "별 $it 개" },
+        stickersUnit = { u, t -> "스티커 $u / $t" },
+        homeWelcomeVoice = "마법의 숲에 오신 것을 환영해요! 방향키로 섬을 골라보세요.",
+        islandHomeTitle = "스티커 하우스",
+        islandHomeSub = "내 스티커 보기",
+        guideHome = listOf("◀ ▶ 섬 선택", "▲ 언어 변경", "● 확인 시작", "↩ 나가기 보호"),
+        exitTitle = "잠시 쉬어갈까요?",
+        btnContinue = "계속 놀기",
+        btnExit = "쉬기",
+        btnBackHome = "홈으로",
+        btnReplay = "다시 하기",
+        btnOpenBox = "보물상자 열기 (OK)",
+        tryMeBadge = "눌러봐요",
+        unlockedBadge = "★ 획득",
+        lockedBadge = "잠김",
+        eyeCareTitle = "눈을 잠깐 쉬어줘요",
+        eyeCareGatePrompt = { a, b -> "보호자 확인: $a + $b = ?" },
+        stickerHomeTitle = "내 스티커 하우스"
+    )
+
+    private val esStrings = enStrings.copy(
+        appTitle = "Bosque Mágico",
+        appSubtitle = "Juego TV para 3–5 años",
+        starsUnit = { "$it Estrellas" },
+        stickersUnit = { u, t -> "$u / $t Pegatinas" },
+        homeWelcomeVoice = "¡Bienvenido al Bosque Mágico! Elige una isla con el mando.",
+        islandHomeTitle = "Casa Pegatinas",
+        islandHomeSub = "Mis pegatinas",
+        btnContinue = "Seguir",
+        btnExit = "Salir",
+        btnBackHome = "Inicio",
+        btnReplay = "Jugar otra vez",
+        btnOpenBox = "Abrir caja mágica (OK)",
+        tryMeBadge = "Prueba",
+        unlockedBadge = "★ Ganada",
+        lockedBadge = "Bloqueada",
+        eyeCareTitle = "Hora de descansar los ojos",
+        eyeCareGatePrompt = { a, b -> "Control parental: $a + $b = ?" },
+        stickerHomeTitle = "Mi Casa de Pegatinas"
+    )
+
+    private val frStrings = enStrings.copy(
+        appTitle = "Forêt Magique",
+        appSubtitle = "Jeu TV éducatif 3–5 ans",
+        starsUnit = { "$it Étoiles" },
+        stickersUnit = { u, t -> "$u / $t Autocollants" },
+        homeWelcomeVoice = "Bienvenue dans la Forêt Magique ! Choisis une île avec la télécommande.",
+        islandHomeTitle = "Mes Autocollants",
+        islandHomeSub = "Ma collection",
+        btnContinue = "Continuer",
+        btnExit = "Quitter",
+        btnBackHome = "Accueil",
+        btnReplay = "Rejouer",
+        btnOpenBox = "Ouvrir le coffre (OK)",
+        tryMeBadge = "Essaie",
+        unlockedBadge = "★ Gagné",
+        lockedBadge = "Verrouillé",
+        eyeCareTitle = "Reposons nos yeux",
+        eyeCareGatePrompt = { a, b -> "Vérification parent : $a + $b = ?" },
+        stickerHomeTitle = "Ma Maison d'Autocollants"
+    )
+
+    private val viStrings = enStrings.copy(
+        appTitle = "Khu Rừng Phép Thuật",
+        appSubtitle = "Trò chơi TV cho bé 3–5 tuổi",
+        starsUnit = { "$it Ngôi sao" },
+        stickersUnit = { u, t -> "$u / $t Nhãn dán" },
+        homeWelcomeVoice = "Chào mừng bé đến với Khu Rừng Phép Thuật! Hãy dùng phím trái phải để chọn hòn đảo nhé!",
+        islandHomeTitle = "Nhà Nhãn Dán",
+        islandHomeSub = "Bộ sưu tập của bé",
+        islandHomeVoice = "Nhà Nhãn Dán. Cùng chơi với các nhãn dán bé đã sưu tầm nhé!",
+        guideHome = listOf("◀ ▶ Chọn đảo", "▲ Đổi ngôn ngữ", "● OK để chơi", "↩ Thoát an toàn"),
+        exitTitle = "Bé muốn nghỉ ngơi một chút không?",
+        exitSub = "Nhấn Chơi tiếp để ở lại khu rừng nhé",
+        exitVoice = "Bé có muốn nghỉ ngơi và thoát trò chơi không?",
+        btnContinue = "Chơi tiếp",
+        btnExit = "Nghỉ ngơi",
+        backToHomeVoice = "Quay lại trang chủ Khu Rừng Phép Thuật.",
+        btnBackHome = "Về trang chủ",
+        btnReplay = "Chơi lại",
+        btnOpenBox = "Mở hộp phép thuật (OK)",
+        tryMeBadge = "Thử nhé",
+        unlockedBadge = "★ Đã mở",
+        lockedBadge = "Chưa mở",
+        categoryPickPrompt = { cat -> "Chào mừng đến $cat! Chọn màn chơi nhé." },
+        categoryPickSub = "Dùng ◀ ▶ để chọn và nhấn OK",
+        mixTitle = "Đảo Màu Sắc · Nồi Pha Màu",
+        mixPrompt = { a, b -> "$a + $b tạo thành màu gì nhỉ?" },
+        mixVoice = { a, b -> "Ùng ục! Trộn $a với $b sẽ ra màu gì nào?" },
+        mixSubDefault = "Chọn lọ màu bằng ◀ ▶ rồi nhấn OK",
+        mixSuccess = { res -> "Tuyệt quá! Ra màu $res rồi ★" },
+        mixSuccessVoice = { a, b, res -> "Giỏi lắm! $a cộng $b tạo thành $res!" },
+        mixRetry = { "Thử chọn lọ màu khác xem sao nhé!" },
+        mixRetryVoice = { a, b -> "Thử lại nhé! $a trộn với $b ra màu gì nào?" },
+        mixRewardTitleLocked = "★ ★ ★ Hoàn thành pha màu!",
+        mixRewardTitleOpened = "Nhãn dán mới: Nồi Pha Màu!",
+        eyeCareTitle = "Đến giờ nghỉ mắt rồi bé ơi",
+        eyeCareSub = "Bé đã hoàn thành 3 màn chơi! Hãy nhìn ra xa và nghỉ 2 phút nhé.",
+        eyeCareVoice = "Các bạn thú nhỏ buồn ngủ rồi, chúng mình cũng nghỉ mắt một chút nhé!",
+        eyeCareGatePrompt = { a, b -> "Xác nhận phụ huynh: $a + $b = ?" },
+        eyeCareWrongHint = "Chưa đúng rồi, nhờ ba mẹ tính lại giúp nhé",
+        eyeCareUnlockedVoice = "Đã mở khóa! Chào mừng bé quay lại Khu Rừng Phép Thuật.",
+        eyeCareGuide = listOf("◀ ▶ Phụ huynh chọn đáp án", "● OK để tiếp tục", "Bảo vệ mắt: sau mỗi 3 màn"),
+        stickerHomeTitle = "Nhà Nhãn Dán Của Bé",
+        stickerSummary = { u, t, s -> "Đã sưu tầm $u / $t nhãn dán ($s ★)" },
+        stickerDefaultBubble = "Chọn một nhãn dán bằng ◀ ▶ rồi nhấn OK để nghe bạn ấy nói nhé!",
+        stickerTapHint = "Nhấn OK để trò chuyện",
+        guideSticker = listOf("◀ ▶ Xem nhãn dán", "● OK tương tác", "↩ Về trang chủ")
+    )
+
+    private val ptStrings = enStrings.copy(
+        appTitle = "Floresta Mágica",
+        appSubtitle = "Jogo de TV educativo (3–5 anos)",
+        starsUnit = { "$it Estrelas" },
+        stickersUnit = { u, t -> "$u / $t Figurinhas" },
+        homeWelcomeVoice = "Bem-vindo à Floresta Mágica! Use as setas do controle para escolher uma ilha!",
+        islandHomeTitle = "Casa de Figurinhas",
+        islandHomeSub = "Minhas figurinhas",
+        islandHomeVoice = "Casa de Figurinhas. Brinque com suas figurinhas colecionadas!",
+        guideHome = listOf("◀ ▶ Escolher ilha", "▲ Idioma", "● OK Jogar", "↩ Sair seguro"),
+        exitTitle = "Hora de descansar um pouquinho?",
+        exitSub = "Aperte Continuar para seguir brincando",
+        exitVoice = "Você quer descansar e sair do jogo?",
+        btnContinue = "Continuar",
+        btnExit = "Sair",
+        backToHomeVoice = "Voltando para o início da Floresta Mágica.",
+        btnBackHome = "Início",
+        btnReplay = "Jogar de novo",
+        btnOpenBox = "Abrir baú mágico (OK)",
+        tryMeBadge = "Tente",
+        unlockedBadge = "★ Ganhou",
+        lockedBadge = "Bloqueado",
+        categoryPickPrompt = { cat -> "Bem-vindo à $cat! Escolha uma fase." },
+        categoryPickSub = "Use ◀ ▶ para escolher e aperte OK",
+        mixTitle = "Ilha das Cores · Caldeirão Mágico",
+        mixPrompt = { a, b -> "Que cor dá misturar $a + $b?" },
+        mixVoice = { a, b -> "Borbulhando! Que cor aparece quando misturamos $a e $b?" },
+        mixSubDefault = "Use ◀ ▶ para escolher o frasco e aperte OK",
+        mixSuccess = { res -> "Incrível! Virou $res! ★" },
+        mixSuccessVoice = { a, b, res -> "Muito bem! $a com $b faz $res!" },
+        mixRetry = { "Tente outro frasco mágico!" },
+        mixRetryVoice = { a, b -> "Tente de novo! Que cor dá $a com $b?" },
+        mixRewardTitleLocked = "★ ★ ★ Mistura Mágica Completa!",
+        mixRewardTitleOpened = "Nova figurinha: Caldeirão Mágico!",
+        eyeCareTitle = "Hora de descansar os olhinhos",
+        eyeCareSub = "Você completou 3 fases! Olhe para longe e descanse 2 minutos.",
+        eyeCareVoice = "Os bichinhos estão com sono! Vamos descansar os olhinhos também.",
+        eyeCareGatePrompt = { a, b -> "Verificação dos pais: $a + $b = ?" },
+        eyeCareWrongHint = "Ops, peça a um adulto para tentar novamente.",
+        eyeCareUnlockedVoice = "Desbloqueado! Bem-vindo de volta à Floresta Mágica.",
+        eyeCareGuide = listOf("◀ ▶ Pais escolhem a resposta", "● OK para continuar", "Descanso a cada 3 fases"),
+        stickerHomeTitle = "Minha Casa de Figurinhas",
+        stickerSummary = { u, t, s -> "$u / $t Figurinhas ($s ★)" },
+        stickerDefaultBubble = "Escolha uma figurinha com ◀ ▶ e aperte OK para ouvir!",
+        stickerTapHint = "Aperte OK para brincar",
+        guideSticker = listOf("◀ ▶ Ver figurinhas", "● OK interagir", "↩ Voltar ao início")
+    )
+}

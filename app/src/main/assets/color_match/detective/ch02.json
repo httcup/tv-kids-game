@@ -1,0 +1,59 @@
+{
+  "chapterId": "ch02",
+  "questions": [
+    {
+      "id": 4,
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "yellow_banana",
+        "blue_berry",
+        "green_pear",
+        "purple_grape"
+      ],
+      "promptText": {
+        "zh": "草地上的绿色果子",
+        "en": "GREEN on the grass"
+      },
+      "spokenPrompt": {
+        "zh": "小梨绿绿的，像小树丛！",
+        "en": "The pear is green like leaves!"
+      }
+    },
+    {
+      "id": 5,
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "blue_berry",
+        "purple_grape",
+        "red_apple",
+        "pink_strawberry"
+      ],
+      "promptText": {
+        "zh": "一串紫色的",
+        "en": "A bunch of PURPLE"
+      },
+      "spokenPrompt": {
+        "zh": "好多小圆球连在一起的是葡萄！",
+        "en": "Many purple balls—that's grapes!"
+      }
+    },
+    {
+      "id": 6,
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "orange_fruit",
+        "red_apple",
+        "yellow_banana",
+        "green_pear"
+      ],
+      "promptText": {
+        "zh": "侦探最后一案：香蕉",
+        "en": "Last case: banana"
+      },
+      "spokenPrompt": {
+        "zh": "弯弯亮亮黄色，就是香蕉！",
+        "en": "Curvy bright yellow—banana!"
+      }
+    }
+  ]
+}

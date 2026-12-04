@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "gameType": "music_listen",
+  "packId": "music_instrument_quiz",
+  "rounds": [
+    {
+      "instrument": "DRUM"
+    },
+    {
+      "instrument": "PIANO"
+    },
+    {
+      "instrument": "BELL"
+    },
+    {
+      "instrument": "PIANO"
+    },
+    {
+      "instrument": "BELL"
+    },
+    {
+      "instrument": "DRUM"
+    }
+  ]
+}

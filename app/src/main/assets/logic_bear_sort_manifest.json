@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "gameType": "logic_bear_sort",
+  "packId": "logic_bear_sort",
+  "chapterTitles": [
+    {
+      "zh": "第一章 入门",
+      "en": "Ch.1 Basics"
+    },
+    {
+      "zh": "第二章 加难",
+      "en": "Ch.2 Harder"
+    },
+    {
+      "zh": "第三章 巩固",
+      "en": "Ch.3 Practice"
+    }
+  ],
+  "rounds": [
+    {
+      "id": 1,
+      "bodyColor": "#C68B59",
+      "bellyColor": "#FFF1E0",
+      "initialOrder": [
+        "SMALL",
+        "LARGE",
+        "MEDIUM"
+      ]
+    },
+    {
+      "id": 2,
+      "bodyColor": "#8C6FD1",
+      "bellyColor": "#F0E9FF",
+      "initialOrder": [
+        "MEDIUM",
+        "SMALL",
+        "LARGE"
+      ]
+    },
+    {
+      "id": 3,
+      "bodyColor": "#3CAED8",
+      "bellyColor": "#E3F6FC",
+      "initialOrder": [
+        "LARGE",
+        "SMALL",
+        "MEDIUM"
+      ]
+    },
+    {
+      "id": 4,
+      "bodyColor": "#E07070",
+      "bellyColor": "#FFECEC",
+      "initialOrder": [
+        "MEDIUM",
+        "LARGE",
+        "SMALL"
+      ]
+    },
+    {
+      "id": 5,
+      "bodyColor": "#6AB04C",
+      "bellyColor": "#E8F8E0",
+      "initialOrder": [
+        "LARGE",
+        "MEDIUM",
+        "SMALL"
+      ]
+    },
+    {
+      "id": 6,
+      "bodyColor": "#FFB347",
+      "bellyColor": "#FFF3E0",
+      "initialOrder": [
+        "SMALL",
+        "MEDIUM",
+        "LARGE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "gameType": "number_count",
+  "packId": "number_sheep_count",
+  "chapters": [
+    {
+      "title": {
+        "zh": "第一章 数一数 1~3",
+        "en": "Ch.1 Count 1–3"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "sheepCount": 2,
+          "options": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": 2,
+          "sheepCount": 3,
+          "options": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 3,
+          "sheepCount": 4,
+          "options": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "第二章 数一数 4~5",
+        "en": "Ch.2 Count 4–5"
+      },
+      "questions": [
+        {
+          "id": 4,
+          "sheepCount": 5,
+          "options": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 5,
+          "sheepCount": 1,
+          "options": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": 6,
+          "sheepCount": 5,
+          "options": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "第三章 巩固",
+        "en": "Ch.3 Practice"
+      },
+      "questions": [
+        {
+          "id": 7,
+          "sheepCount": 3,
+          "options": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": 8,
+          "sheepCount": 4,
+          "options": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": 9,
+          "sheepCount": 2,
+          "options": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": 10,
+          "sheepCount": 5,
+          "options": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}

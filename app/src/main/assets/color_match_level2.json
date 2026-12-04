@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "packId": "color_match_level2",
+  "items": [
+    {
+      "id": "red_apple",
+      "colorHex": "#EF5B5B",
+      "fruitType": "APPLE",
+      "colorName": { "zh": "红色", "en": "Red", "ja": "あか", "ko": "빨간", "es": "Rojo", "fr": "Rouge" },
+      "itemName": { "zh": "苹果", "en": "Apple", "ja": "りんご", "ko": "사과", "es": "Manzana", "fr": "Pomme" },
+      "spokenLabel": { "zh": "红色的苹果", "en": "Red apple", "ja": "あかいりんご", "ko": "빨간 사과", "es": "Manzana roja", "fr": "Pomme rouge" }
+    },
+    {
+      "id": "yellow_banana",
+      "colorHex": "#F6C65B",
+      "fruitType": "BANANA",
+      "colorName": { "zh": "黄色", "en": "Yellow", "ja": "きいろ", "ko": "노란", "es": "Amarillo", "fr": "Jaune" },
+      "itemName": { "zh": "香蕉", "en": "Banana", "ja": "バナナ", "ko": "바나나", "es": "Plátano", "fr": "Banane" },
+      "spokenLabel": { "zh": "黄色的香蕉", "en": "Yellow banana", "ja": "きいろいバナナ", "ko": "노란 바나나", "es": "Plátano amarillo", "fr": "Banane jaune" }
+    },
+    {
+      "id": "blue_berry",
+      "colorHex": "#3CAED8",
+      "fruitType": "BLUEBERRY",
+      "colorName": { "zh": "蓝色", "en": "Blue", "ja": "あお", "ko": "파란", "es": "Azul", "fr": "Bleu" },
+      "itemName": { "zh": "蓝莓", "en": "Blueberry", "ja": "ブルーベリー", "ko": "블루베리", "es": "Arándano", "fr": "Myrtille" },
+      "spokenLabel": { "zh": "蓝色的蓝莓", "en": "Blue blueberry", "ja": "あおいブルーベリー", "ko": "파란 블루베리", "es": "Arándano azul", "fr": "Myrtille bleue" }
+    },
+    {
+      "id": "green_pear",
+      "colorHex": "#6AB04C",
+      "fruitType": "PEAR",
+      "colorName": { "zh": "绿色", "en": "Green", "ja": "みどり", "ko": "초록", "es": "Verde", "fr": "Vert" },
+      "itemName": { "zh": "小梨", "en": "Pear", "ja": "なし", "ko": "배", "es": "Pera", "fr": "Poire" },
+      "spokenLabel": { "zh": "绿色的小梨", "en": "Green pear", "ja": "みどりのなし", "ko": "초록 배", "es": "Pera verde", "fr": "Poire verte" }
+    },
+    {
+      "id": "orange_fruit",
+      "colorHex": "#FF8C42",
+      "fruitType": "ORANGE",
+      "colorName": { "zh": "橙色", "en": "Orange", "ja": "オレンジ", "ko": "주황", "es": "Naranja", "fr": "Orange" },
+      "itemName": { "zh": "橘子", "en": "Orange", "ja": "みかん", "ko": "귤", "es": "Naranja", "fr": "Orange" },
+      "spokenLabel": { "zh": "橙色的橘子", "en": "Orange fruit", "ja": "オレンジのみかん", "ko": "주황 귤", "es": "Naranja", "fr": "Orange" }
+    },
+    {
+      "id": "purple_grape",
+      "colorHex": "#8C6FD1",
+      "fruitType": "GRAPE",
+      "colorName": { "zh": "紫色", "en": "Purple", "ja": "むらさき", "ko": "보라", "es": "Morado", "fr": "Violet" },
+      "itemName": { "zh": "葡萄", "en": "Grape", "ja": "ぶどう", "ko": "포도", "es": "Uva", "fr": "Raisin" },
+      "spokenLabel": { "zh": "紫色的葡萄", "en": "Purple grape", "ja": "むらさきのぶどう", "ko": "보라 포도", "es": "Uva morada", "fr": "Raisin violet" }
+    },
+    {
+      "id": "pink_strawberry",
+      "colorHex": "#FF7EB3",
+      "fruitType": "STRAWBERRY",
+      "colorName": { "zh": "粉色", "en": "Pink", "ja": "ピンク", "ko": "분홍", "es": "Rosa", "fr": "Rose" },
+      "itemName": { "zh": "草莓", "en": "Strawberry", "ja": "いちご", "ko": "딸기", "es": "Fresa", "fr": "Fraise" },
+      "spokenLabel": { "zh": "粉色的小草莓", "en": "Pink strawberry", "ja": "ピンクのいちご", "ko": "분홍 딸기", "es": "Fresa rosa", "fr": "Fraise rose" }
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "targetItemId": "yellow_banana",
+      "optionIds": ["orange_fruit", "yellow_banana", "red_apple", "pink_strawberry"],
+      "promptText": {
+        "zh": "第 2 关：找出黄色的果子",
+        "en": "Level 2: Find the YELLOW fruit",
+        "ja": "レベル2：きいろのくだもの",
+        "ko": "2단계: 노란 과일을 찾아요",
+        "es": "Nivel 2: fruta AMARILLA",
+        "fr": "Niveau 2 : fruit JAUNE"
+      },
+      "spokenPrompt": {
+        "zh": "橙和红很像哦，看看哪一个是黄色的香蕉？",
+        "en": "Orange and red look alike! Which one is the yellow banana?",
+        "ja": "きいろのバナナはどれかな？",
+        "ko": "노란 바나나는 어느 것일까요?",
+        "es": "¿Cuál es el plátano amarillo?",
+        "fr": "Quelle banane est jaune ?"
+      }
+    },
+    {
+      "id": 2,
+      "targetItemId": "orange_fruit",
+      "optionIds": ["red_apple", "orange_fruit", "yellow_banana", "purple_grape"],
+      "promptText": {
+        "zh": "哪一种果子是橙色的？",
+        "en": "Which fruit is ORANGE?",
+        "ja": "オレンジのくだものは？",
+        "ko": "주황색 과일은 무엇일까요?",
+        "es": "¿Cuál es NARANJA?",
+        "fr": "Quel fruit est orange ?"
+      },
+      "spokenPrompt": {
+        "zh": "不是红色的苹果，找找橙色的橘子！",
+        "en": "Not the red apple—find the orange fruit!",
+        "ja": "あかりんごじゃないよ。オレンジのみかんをさがして！",
+        "ko": "빨간 사과가 아니에요. 주황 귤을 찾아보세요!",
+        "es": "No es la manzana roja. ¡Busca la naranja!",
+        "fr": "Ce n'est pas la pomme rouge. Trouve l'orange !"
+      }
+    },
+    {
+      "id": 3,
+      "targetItemId": "blue_berry",
+      "optionIds": ["purple_grape", "blue_berry", "green_pear", "pink_strawberry"],
+      "promptText": {
+        "zh": "蓝和紫要像分清楚哦",
+        "en": "Tell BLUE from PURPLE",
+        "ja": "あおとむらさきをくらべよう",
+        "ko": "파랑과 보라를 구별해요",
+        "es": "Distingue AZUL y MORADO",
+        "fr": "Bleu ou violet ?"
+      },
+      "spokenPrompt": {
+        "zh": "蓝莓是蓝色的，你能找出来吗？",
+        "en": "Blueberries are blue. Can you find them?",
+        "ja": "ブルーベリーはあおいよ。みつけられるかな？",
+        "ko": "블루베리는 파란색이에요. 찾아보세요!",
+        "es": "El arándano es azul. ¿Lo ves?",
+        "fr": "La myrtille est bleue. Tu la vois ?"
+      }
+    },
+    {
+      "id": 4,
+      "targetItemId": "pink_strawberry",
+      "optionIds": ["red_apple", "pink_strawberry", "orange_fruit", "purple_grape"],
+      "promptText": {
+        "zh": "找到粉色的小草莓",
+        "en": "Find the PINK strawberry",
+        "ja": "ピンクのいちごをさがそう",
+        "ko": "분홍 딸기를 찾아요",
+        "es": "Busca la fresa ROSA",
+        "fr": "Trouve la fraise ROSE"
+      },
+      "spokenPrompt": {
+        "zh": "粉色比红色更浅一点，哪颗是草莓？",
+        "en": "Pink is lighter than red. Where is the strawberry?",
+        "ja": "ピンクのいちごはどれ？",
+        "ko": "분홍 딸기는 어디 있을까요?",
+        "es": "¿Dónde está la fresa rosa?",
+        "fr": "Où est la fraise rose ?"
+      }
+    },
+    {
+      "id": 5,
+      "targetItemId": "green_pear",
+      "optionIds": ["yellow_banana", "blue_berry", "green_pear", "orange_fruit"],
+      "promptText": {
+        "zh": "挑战关：绿色的果子是？",
+        "en": "Challenge: the GREEN fruit?",
+        "ja": "チャレンジ：みどりのくだもの",
+        "ko": "도전! 초록 과일은?",
+        "es": "Reto: ¿fruta VERDE?",
+        "fr": "Défi : fruit VERT ?"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！草地上的绿色小梨在哪？",
+        "en": "Last one! Where is the green pear?",
+        "ja": "さいごだよ！みどりのなしはどれ？",
+        "ko": "마지막! 초록 배를 찾아요!",
+        "es": "¡Última! ¿Pera verde?",
+        "fr": "Dernier : la poire verte !"
+      }
+    },
+    {
+      "id": 6,
+      "targetItemId": "red_apple",
+      "optionIds": ["pink_strawberry", "red_apple", "orange_fruit", "purple_grape"],
+      "promptText": {
+        "zh": "红和粉分清楚",
+        "en": "RED apple, not pink",
+        "ja": "あかいりんごをえらんで",
+        "ko": "빨간 사과예요",
+        "es": "Manzana ROJA",
+        "fr": "Pomme ROUGE"
+      },
+      "spokenPrompt": {
+        "zh": "草莓是粉色，苹果是红色！",
+        "en": "Strawberry is pink—the apple is red!",
+        "ja": "いちごはピンク、りんごはあか！",
+        "ko": "딸기는 분홍, 사과는 빨강!",
+        "es": "Fresa rosa, manzana roja.",
+        "fr": "Fraise rose, pomme rouge."
+      }
+    },
+    {
+      "id": 7,
+      "targetItemId": "purple_grape",
+      "optionIds": ["blue_berry", "green_pear", "purple_grape", "pink_strawberry"],
+      "promptText": {
+        "zh": "葡萄还是蓝莓？",
+        "en": "Grape or blueberry?",
+        "ja": "ぶどう？ブルーベリー？",
+        "ko": "포도? 블루베리?",
+        "es": "¿Uva o arándano?",
+        "fr": "Raisin ou myrtille ?"
+      },
+      "spokenPrompt": {
+        "zh": "一整串紫色的是葡萄哦！",
+        "en": "A whole bunch of purple—that's grapes!",
+        "ja": "むらさきのぶどうだよ！",
+        "ko": "포도 한 송이예요!",
+        "es": "¡Es un racimo de uvas!",
+        "fr": "C'est une grappe de raisin !"
+      }
+    },
+    {
+      "id": 8,
+      "targetItemId": "yellow_banana",
+      "optionIds": ["orange_fruit", "yellow_banana", "green_pear", "blue_berry"],
+      "promptText": {
+        "zh": "第 2 关最后一题：香蕉",
+        "en": "Level 2 finale: banana",
+        "ja": "さいご：バナナ",
+        "ko": "마지막: 바나나",
+        "es": "Final: plátano",
+        "fr": "Dernier : banane"
+      },
+      "spokenPrompt": {
+        "zh": "弯弯的黄色香蕉，胜利在望！",
+        "en": "Curvy yellow banana—you've got this!",
+        "ja": "きいろいバナナだね！",
+        "ko": "노란 바나나 찾았어요!",
+        "es": "¡Plátano amarillo!",
+        "fr": "Banane jaune !"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "packId": "summer_pack_example",
+  "itemsAsset": "color_match/items_fruits.json",
+  "plugin": {
+    "id": "ext_summer_colors_example",
+    "categoryId": "color",
+    "ageMin": 3,
+    "ageMax": 5,
+    "title": { "zh": "【示例】夏日加题", "en": "[Example] Summer pack" },
+    "subtitle": { "zh": "复制到外置 content/packs/ 后改名使用", "en": "Copy to device content/packs/" },
+    "levelTitle": { "zh": "颜色岛 · 夏日加题", "en": "Color Island · Summer" }
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": { "zh": "示例一章", "en": "Sample chapter" },
+      "questionsAsset": "color_match/packs/summer_example/ch01.json"
+    }
+  ]
+}

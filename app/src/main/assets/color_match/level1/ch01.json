@@ -1,0 +1,69 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "promptAudioKey": "q_color_red",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "把红色的果子放进篮子吧",
+        "zh_tw": "把紅色的果子放進籃子吧",
+        "en": "Put the RED fruit in the basket",
+        "ja": "あかいくだものを入れよう",
+        "ko": "빨간 과일을 바구니에 넣어요",
+        "es": "Pon la fruta ROJA en la cesta",
+        "fr": "Mets le fruit ROUGE dans le panier",
+        "vi": "Hãy bỏ quả màu ĐỎ vào giỏ nhé",
+        "pt": "Coloque a fruta VERMELHA na cesta"
+      },
+      "spokenPrompt": {
+        "zh": "请用左右键选一选，把红色的果子放进篮子吧！",
+        "zh_tw": "請用左右鍵選一選，把紅色的果子放進籃子吧！",
+        "en": "Use left and right buttons to put the red fruit in the basket!",
+        "ja": "あかいくだものをえらんでね！",
+        "ko": "빨간 과일을 골라 바구니에 넣어보세요!",
+        "es": "Pon la fruta roja en la cesta.",
+        "fr": "Mets le fruit rouge dans le panier.",
+        "vi": "Bé hãy chọn quả màu đỏ bỏ vào giỏ nhé!",
+        "pt": "Use o controle para colocar a fruta vermelha na cesta!"
+      }
+    },
+    {
+      "id": 2,
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "yellow_banana",
+        "blue_berry",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "哪个是蓝色的果子呢？",
+        "zh_tw": "哪個是藍色的果子呢？",
+        "en": "Which fruit is BLUE?",
+        "ja": "あおいくだものはどれかな？",
+        "ko": "파란색 과일은 어느 것일까요?",
+        "es": "¿Cuál es la fruta AZUL?",
+        "fr": "Quel fruit est BLEU ?",
+        "vi": "Quả nào màu XANH DƯƠNG nhỉ?",
+        "pt": "Qual fruta é AZUL?"
+      },
+      "spokenPrompt": {
+        "zh": "找一找，哪个是蓝色的果子呢？",
+        "zh_tw": "找一找，哪個是藍色的果子呢？",
+        "en": "Find the blue fruit!",
+        "ja": "あおいくだものをみつけてね！",
+        "ko": "파란색 과일을 찾아보세요!",
+        "es": "Busca la fruta azul.",
+        "fr": "Trouve le fruit bleu.",
+        "vi": "Tìm quả màu xanh dương nào!",
+        "pt": "Encontre a fruta azul!"
+      }
+    }
+  ]
+}
