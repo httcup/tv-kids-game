@@ -55,7 +55,12 @@ chmod +x gradlew
 ./gradlew :app:testDebugUnitTest
 ```
 
-Open the repo in **Android Studio**, run the `app` module on an **Android TV (1080p)** emulator. CI on `main` runs unit tests; pushing a **`v*`** tag builds release + debug APKs via [`.github/workflows/release.yml`](.github/workflows/release.yml):
+Open the repo in **Android Studio**, run the `app` module on an **Android TV (1080p)** emulator. Regenerate launcher / README PNGs from the HTML template (not SVG):
+
+```bash
+./scripts/render_app_icon.sh
+```
+CI on `main` runs unit tests; pushing a **`v*`** tag builds release + debug APKs via [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
 ```bash
 git tag -a v1.1.0 -m "v1.1.0"
