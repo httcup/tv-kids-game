@@ -8,6 +8,7 @@ import android.media.ToneGenerator
 import android.speech.tts.TextToSpeech
 import com.example.tvgame.i18n.AppLanguage
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -37,7 +38,7 @@ enum class VoiceCue(val rawKey: String) {
  * 双轨音频管理器：
  * 1. SoundPool 预加载/按需加载 res/raw 真人配音，播放零延迟且自动打断上一条语音（防打架）。
  * 2. 缺失真人音频时自动回退至多语言 TTS（QUEUE_FLUSH）。
- * 3. 支持运行时无缝切换中/英文语言。
+ * 3. 对低版本 Android TV 残缺 TTS 引擎与音频 HAL 做全面异常兜底，支持后台即时静音。
  */
 class KidsAudioManager(context: Context) {
     private val appContext = context.applicationContext
@@ -46,6 +47,7 @@ class KidsAudioManager(context: Context) {
     private var tts: TextToSpeech? = null
     private var isTtsReady = false
     private var pendingTtsText: String? = null
+    private var pendingReplayJob: Job? = null
 
     private val soundPool: SoundPool = SoundPool.Builder()
         .setMaxStreams(2)
@@ -70,7 +72,6 @@ class KidsAudioManager(context: Context) {
         soundPool.setOnLoadCompleteListener { pool, sampleId, status ->
             if (status == 0) {
                 readySoundIds.add(sampleId)
-                // 若是刚按需加载的语音，加载完毕立即播放
                 if (pendingSoundId == sampleId) {
                     pendingSoundId = null
                     playLoadedStream(pool, sampleId)
@@ -78,15 +79,17 @@ class KidsAudioManager(context: Context) {
             }
         }
 
-        tts = TextToSpeech(appContext) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                applyTtsLanguage(currentLanguage)
-                pendingTtsText?.let {
-                    speakTtsOnly(it)
-                    pendingTtsText = null
+        tts = runCatching {
+            TextToSpeech(appContext) { status ->
+                if (status == TextToSpeech.SUCCESS) {
+                    applyTtsLanguage(currentLanguage)
+                    pendingTtsText?.let {
+                        speakTtsOnly(it)
+                        pendingTtsText = null
+                    }
                 }
             }
-        }
+        }.getOrNull()
     }
 
     private var pendingSoundId: Int? = null
@@ -99,15 +102,18 @@ class KidsAudioManager(context: Context) {
     }
 
     private fun applyTtsLanguage(language: AppLanguage) {
-        val result = tts?.setLanguage(language.ttsLocale)
-        isTtsReady = result != TextToSpeech.LANG_MISSING_DATA &&
+        val result = runCatching { tts?.setLanguage(language.ttsLocale) }.getOrNull()
+        isTtsReady = result != null &&
+            result != TextToSpeech.LANG_MISSING_DATA &&
             result != TextToSpeech.LANG_NOT_SUPPORTED
         val isCjk = language == AppLanguage.ZH ||
             language == AppLanguage.ZH_TW ||
             language == AppLanguage.JA ||
             language == AppLanguage.KO
-        tts?.setSpeechRate(if (isCjk) 0.86f else 0.82f)
-        tts?.setPitch(if (isCjk) 1.04f else 1.0f)
+        runCatching {
+            tts?.setSpeechRate(if (isCjk) 0.86f else 0.82f)
+            tts?.setPitch(if (isCjk) 1.04f else 1.0f)
+        }
     }
 
     private fun preloadAvailableCues(language: AppLanguage) {
@@ -133,6 +139,8 @@ class KidsAudioManager(context: Context) {
      * 优先查找 res/raw/<lang>_<rawKey>.mp3（或 .ogg），不存在时自动回退 TTS。
      */
     fun speakByKey(fallbackText: String, rawKey: String?) {
+        pendingReplayJob?.cancel()
+        pendingReplayJob = null
         stopCurrentVoice()
         if (!rawKey.isNullOrBlank()) {
             val resName = "${currentLanguage.code}_${rawKey.lowercase()}"
@@ -159,37 +167,48 @@ class KidsAudioManager(context: Context) {
 
     private fun playLoadedStream(pool: SoundPool, soundId: Int) {
         if (activeVoiceStreamId != 0) {
-            pool.stop(activeVoiceStreamId)
+            runCatching { pool.stop(activeVoiceStreamId) }
         }
-        activeVoiceStreamId = pool.play(soundId, 1f, 1f, 1, 0, 1f)
+        activeVoiceStreamId = runCatching { pool.play(soundId, 1f, 1f, 1, 0, 1f) }.getOrDefault(0)
     }
 
     private fun speakTtsOnly(text: String) {
+        if (text.isBlank()) return
         if (!isTtsReady) {
             pendingTtsText = text
             return
         }
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tv_kids_${System.currentTimeMillis()}")
+        runCatching {
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tv_kids_${System.currentTimeMillis()}")
+        }
     }
 
     private fun stopCurrentVoice() {
         if (activeVoiceStreamId != 0) {
-            soundPool.stop(activeVoiceStreamId)
+            runCatching { soundPool.stop(activeVoiceStreamId) }
             activeVoiceStreamId = 0
         }
-        tts?.stop()
+        runCatching { tts?.stop() }
+    }
+
+    /** 应用退到后台（按电视主页键）时立即静音并取消待重读任务 */
+    fun pauseAudio() {
+        pendingReplayJob?.cancel()
+        pendingReplayJob = null
+        pendingSoundId = null
+        stopCurrentVoice()
     }
 
     fun playFocusTick() {
-        toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, 40)
+        runCatching { toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, 40) }
     }
 
     fun playSuccessChime() {
-        toneGenerator?.startTone(ToneGenerator.TONE_PROP_ACK, 180)
+        runCatching { toneGenerator?.startTone(ToneGenerator.TONE_PROP_ACK, 180) }
     }
 
     fun playGentleRetry() {
-        toneGenerator?.startTone(ToneGenerator.TONE_PROP_NACK, 120)
+        runCatching { toneGenerator?.startTone(ToneGenerator.TONE_PROP_NACK, 120) }
     }
 
     /** 答对：随机温柔鼓励（优先真人 feedback_great，否则 TTS）。 */
@@ -198,7 +217,7 @@ class KidsAudioManager(context: Context) {
     }
 
     /**
-     * 答错：简短安抚 + 间隔后自动重读题目（真人配音或 TTS）。
+     * 答错：简短安抚 + 间隔后自动重读题目（真人配音或 TTS），连续答错会自动取消上次未执行的重读。
      */
     fun speakWrongThenReplayQuestion(
         scope: CoroutineScope,
@@ -211,7 +230,8 @@ class KidsAudioManager(context: Context) {
         playGentleRetry()
         val gentle = extraGentleHint ?: KidsVoicePhrases.gentleWrongHint(language)
         speak(gentle, VoiceCue.FEEDBACK_RETRY)
-        scope.launch {
+        pendingReplayJob?.cancel()
+        pendingReplayJob = scope.launch {
             delay(estimatePauseAfterSpeech(gentle))
             if (replayAction != null) {
                 replayAction()
@@ -228,10 +248,10 @@ class KidsAudioManager(context: Context) {
     }
 
     fun release() {
-        stopCurrentVoice()
-        tts?.shutdown()
+        pauseAudio()
+        runCatching { tts?.shutdown() }
         tts = null
-        soundPool.release()
-        toneGenerator?.release()
+        runCatching { soundPool.release() }
+        runCatching { toneGenerator?.release() }
     }
 }

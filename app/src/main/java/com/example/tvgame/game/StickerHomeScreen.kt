@@ -136,7 +136,7 @@ fun StickerHomeScreen(
 
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp),
+                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
                 horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {

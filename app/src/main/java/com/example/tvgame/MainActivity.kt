@@ -1,6 +1,7 @@
 package com.example.tvgame
 
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.DisposableEffect
@@ -11,6 +12,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.game.CategoryHubScreen
@@ -21,6 +27,8 @@ import com.example.tvgame.game.StickerHomeScreen
 import com.example.tvgame.plugin.GamePluginRegistry
 import com.example.tvgame.plugin.music.MusicIslandRegistrar
 import com.example.tvgame.ui.theme.TvKidsEduTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private sealed interface NavRoute {
     data object Home : NavRoute
@@ -36,15 +44,34 @@ private const val LEVELS_BEFORE_EYE_CARE = 3
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureTvWindow()
+
         GamePluginRegistry.ensureBuiltInRegistered()
         MusicIslandRegistrar.register()
-        GamePluginRegistry.registerExternalContentPacks(this)
         val progressStore = KidsProgressStore(this)
 
         setContent {
             val audioManager = remember { KidsAudioManager(this) }
             DisposableEffect(Unit) {
-                onDispose { audioManager.release() }
+                val observer = LifecycleEventObserver { _, event ->
+                    if (event == Lifecycle.Event.ON_STOP) {
+                        audioManager.pauseAudio()
+                    }
+                }
+                lifecycle.addObserver(observer)
+                onDispose {
+                    lifecycle.removeObserver(observer)
+                    audioManager.release()
+                }
+            }
+
+            // 异步扫描外置内容包，避免冷启动时在低配 TV 盒子的主线程执行磁盘 I/O
+            var contentPackRevision by remember { mutableIntStateOf(0) }
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) {
+                    runCatching { GamePluginRegistry.registerExternalContentPacks(applicationContext) }
+                }
+                contentPackRevision += 1
             }
 
             val progress by progressStore.progress.collectAsState()
@@ -56,7 +83,7 @@ class MainActivity : ComponentActivity() {
             var sessionCompletedLevels by remember { mutableIntStateOf(0) }
             var needsEyeCareBreak by remember { mutableStateOf(false) }
 
-            val categories = remember(progress.language) {
+            val categories = remember(progress.language, contentPackRevision) {
                 GamePluginRegistry.getCategories(language = progress.language)
             }
 
@@ -108,10 +135,12 @@ class MainActivity : ComponentActivity() {
 
                     is NavRoute.CategoryHub -> {
                         val category = GamePluginRegistry.getCategory(route.categoryId)
-                        val plugins = GamePluginRegistry.getPluginsByCategory(
-                            categoryId = route.categoryId,
-                            language = progress.language
-                        )
+                        val plugins = remember(route.categoryId, progress.language, contentPackRevision) {
+                            GamePluginRegistry.getPluginsByCategory(
+                                categoryId = route.categoryId,
+                                language = progress.language
+                            )
+                        }
                         if (category != null) {
                             CategoryHubScreen(
                                 category = category,
@@ -171,6 +200,17 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    private fun configureTvWindow() {
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        runCatching {
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+            val controller = WindowInsetsControllerCompat(window, window.decorView)
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
     }
 }

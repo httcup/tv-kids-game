@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,7 +54,9 @@ import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RainbowBasketIllustration
 import com.example.tvgame.ui.components.RemoteGuideBar
+import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StorybookTvScaffold
+import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
@@ -141,6 +141,7 @@ fun ColorMatchScreen(
         if (isLevelComplete) {
             ColorIslandRewardView(
                 language = language,
+                audioManager = audioManager,
                 stickerOpened = stickerOpened,
                 onOpenSticker = {
                     stickerOpened = true
@@ -388,6 +389,7 @@ private fun FruitToyCard(
 @Composable
 private fun ColorIslandRewardView(
     language: AppLanguage,
+    audioManager: KidsAudioManager,
     stickerOpened: Boolean,
     onOpenSticker: () -> Unit,
     onBackToHome: () -> Unit,
@@ -411,60 +413,63 @@ private fun ColorIslandRewardView(
             fontWeight = FontWeight.ExtraBold,
             color = TextWarmDark
         )
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
-        Box(
-            modifier = Modifier
-                .size(174.dp)
-                .clip(CircleShape)
-                .background(if (stickerOpened) Color(0xFFFFF1C1) else Color(0xFFFFE082))
-                .border(6.dp, FocusRingGold, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            if (stickerOpened) {
-                RainbowBasketIllustration(modifier = Modifier.size(124.dp))
-            } else {
-                Text(text = "🎁", fontSize = 68.sp)
+        Box(contentAlignment = Alignment.Center) {
+            if (stickerOpened) { RotatingSunburst(modifier = Modifier.size(230.dp)) }
+            Box(
+                modifier = Modifier
+                    .size(174.dp)
+                    .clip(CircleShape)
+                    .background(if (stickerOpened) Color(0xFFFFF1C1) else Color(0xFFFFE082))
+                    .border(6.dp, FocusRingGold, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                if (stickerOpened) {
+                    RainbowBasketIllustration(modifier = Modifier.size(124.dp))
+                } else {
+                    Text(text = "🎁", fontSize = 68.sp)
+                }
             }
         }
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         if (!stickerOpened) {
-            Button(
+            ToyActionButton(
+                text = strings.btnOpenBox,
+                containerColor = IslandColorMain,
+                fontSize = 22.sp,
+                onFocused = { audioManager.playFocusTick() },
                 onClick = onOpenSticker,
-                colors = ButtonDefaults.buttonColors(containerColor = IslandColorMain),
-                shape = RoundedCornerShape(28.dp),
                 modifier = Modifier
                     .focusRequester(primaryFocus)
-                    .height(62.dp)
-                    .width(280.dp)
-            ) {
-                Text(strings.btnOpenBox, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-            }
+                    .height(66.dp)
+                    .width(290.dp)
+            )
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                Button(
+            Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                ToyActionButton(
+                    text = strings.btnBackHome,
+                    containerColor = IslandHomeMain,
+                    fontSize = 21.sp,
+                    onFocused = { audioManager.playFocusTick() },
                     onClick = onBackToHome,
-                    colors = ButtonDefaults.buttonColors(containerColor = IslandHomeMain),
-                    shape = RoundedCornerShape(26.dp),
                     modifier = Modifier
                         .focusRequester(primaryFocus)
-                        .height(60.dp)
-                        .width(220.dp)
-                ) {
-                    Text(strings.btnBackHome, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                }
-                Button(
+                        .height(64.dp)
+                        .width(230.dp)
+                )
+                ToyActionButton(
+                    text = strings.btnReplay,
+                    containerColor = IslandColorMain,
+                    fontSize = 21.sp,
+                    onFocused = { audioManager.playFocusTick() },
                     onClick = onReplay,
-                    colors = ButtonDefaults.buttonColors(containerColor = IslandColorMain),
-                    shape = RoundedCornerShape(26.dp),
                     modifier = Modifier
-                        .height(60.dp)
-                        .width(200.dp)
-                ) {
-                    Text(strings.btnReplay, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                }
+                        .height(64.dp)
+                        .width(210.dp)
+                )
             }
         }
     }

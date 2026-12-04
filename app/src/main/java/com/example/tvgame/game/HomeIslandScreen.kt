@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,6 +53,7 @@ import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.StorybookTvScaffold
+import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
@@ -84,9 +83,17 @@ fun HomeIslandScreen(
     var showExitDialog by remember { mutableStateOf(false) }
     var showLanguageDropdown by remember { mutableStateOf(false) }
 
+    var restoreFocusToLang by remember { mutableStateOf(false) }
+
     BackHandler {
         when {
-            showLanguageDropdown -> showLanguageDropdown = false
+            showLanguageDropdown -> {
+                showLanguageDropdown = false
+                restoreFocusToLang = true
+            }
+            showExitDialog -> {
+                showExitDialog = false
+            }
             else -> {
                 showExitDialog = true
                 audioManager.speak(strings.exitVoice, VoiceCue.EXIT_CONFIRM)
@@ -97,8 +104,20 @@ fun HomeIslandScreen(
     LaunchedEffect(lang, progress.activeProfile.id) {
         audioManager.speak(strings.homeWelcomeVoice, VoiceCue.HOME_WELCOME)
         delay(120L)
-        if (!showLanguageDropdown) {
+        if (!showLanguageDropdown && !showExitDialog) {
             runCatching { firstFocus.requestFocus() }
+        }
+    }
+
+    LaunchedEffect(showLanguageDropdown, showExitDialog) {
+        if (!showLanguageDropdown && !showExitDialog) {
+            delay(80L)
+            if (restoreFocusToLang) {
+                restoreFocusToLang = false
+                runCatching { langButtonFocus.requestFocus() }
+            } else {
+                runCatching { firstFocus.requestFocus() }
+            }
         }
     }
 
@@ -264,7 +283,7 @@ fun HomeIslandScreen(
             // 中部纯游戏主题小岛卡片列表（严格同心居中舞台 + 柔和呼吸光环）
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
                 horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -314,6 +333,7 @@ fun HomeIslandScreen(
         if (showExitDialog) {
             HomeExitDialog(
                 language = lang,
+                audioManager = audioManager,
                 onContinue = { showExitDialog = false },
                 onConfirmExit = onExitApp
             )
@@ -350,8 +370,8 @@ private fun LanguageDropdownOverlay(
                 .border(4.dp, FocusRingGold, RoundedCornerShape(28.dp))
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 itemsIndexed(AppLanguage.entries, key = { _, item -> item.code }) { _, item ->
                     val isSelected = item == currentLanguage
@@ -510,6 +530,7 @@ private fun IslandPosterCard(
 @Composable
 private fun HomeExitDialog(
     language: AppLanguage,
+    audioManager: KidsAudioManager,
     onContinue: () -> Unit,
     onConfirmExit: () -> Unit
 ) {
@@ -530,7 +551,7 @@ private fun HomeExitDialog(
             shape = RoundedCornerShape(34.dp),
             color = CreamCard,
             modifier = Modifier
-                .width(460.dp)
+                .width(480.dp)
                 .border(4.dp, IslandHomeMain, RoundedCornerShape(34.dp))
         ) {
             Column(
@@ -553,24 +574,25 @@ private fun HomeExitDialog(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Button(
+                    ToyActionButton(
+                        text = strings.btnContinue,
+                        containerColor = IslandHomeMain,
+                        onFocused = { audioManager.playFocusTick() },
                         onClick = onContinue,
-                        colors = ButtonDefaults.buttonColors(containerColor = IslandHomeMain),
-                        shape = RoundedCornerShape(22.dp),
                         modifier = Modifier
                             .focusRequester(continueFocus)
-                            .height(54.dp)
-                    ) {
-                        Text(strings.btnContinue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    }
-                    Button(
+                            .width(196.dp)
+                            .height(60.dp)
+                    )
+                    ToyActionButton(
+                        text = strings.btnExit,
+                        containerColor = IslandColorMain,
+                        onFocused = { audioManager.playFocusTick() },
                         onClick = onConfirmExit,
-                        colors = ButtonDefaults.buttonColors(containerColor = IslandColorMain),
-                        shape = RoundedCornerShape(22.dp),
-                        modifier = Modifier.height(54.dp)
-                    ) {
-                        Text(strings.btnExit, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    }
+                        modifier = Modifier
+                            .width(176.dp)
+                            .height(60.dp)
+                    )
                 }
             }
         }

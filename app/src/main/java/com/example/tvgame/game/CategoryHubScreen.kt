@@ -101,7 +101,7 @@ fun CategoryHubScreen(
 
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 32.dp, vertical = 14.dp),
+                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
                 horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {

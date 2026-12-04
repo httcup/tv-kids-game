@@ -4,7 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -25,7 +24,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -51,20 +50,25 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingBright
@@ -72,6 +76,7 @@ import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.HillBack
 import com.example.tvgame.ui.theme.HillFar
 import com.example.tvgame.ui.theme.HillFront
+import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.OutlineWarm
 import com.example.tvgame.ui.theme.SkyBottom
 import com.example.tvgame.ui.theme.SkyMid
@@ -86,7 +91,10 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-private const val DPAD_THROTTLE_MS = 200L
+// 130ms 既能防止低龄儿童连按/长按方向键失控，又保证老旧电视盒子切焦点跟手流畅
+private const val DPAD_THROTTLE_MS = 130L
+// 防止部分 Android TV 固件同时触发 KeyUp 与 clickable 导致连击
+private const val SELECT_DEBOUNCE_MS = 260L
 
 @Composable
 fun StorybookTvScaffold(
@@ -95,51 +103,10 @@ fun StorybookTvScaffold(
     content: @Composable BoxScope.() -> Unit
 ) {
     var lastDpadTime by remember { mutableLongStateOf(0L) }
-    val infinite = rememberInfiniteTransition(label = "living_storybook")
-
-    val cloudDriftSlow by infinite.animateFloat(
-        initialValue = -26f,
-        targetValue = 26f,
-        animationSpec = infiniteRepeatable(tween(7200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "cloud_slow"
-    )
-    val cloudDriftFast by infinite.animateFloat(
-        initialValue = 20f,
-        targetValue = -20f,
-        animationSpec = infiniteRepeatable(tween(5400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "cloud_fast"
-    )
-    val sunSpin by infinite.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(26000, easing = LinearEasing), RepeatMode.Restart),
-        label = "sun_spin"
-    )
-    val sparklePulse by infinite.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 1.0f,
-        animationSpec = infiniteRepeatable(tween(2400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "sparkle_pulse"
-    )
-    val treeSway by infinite.animateFloat(
-        initialValue = -4f,
-        targetValue = 4f,
-        animationSpec = infiniteRepeatable(tween(3400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "tree_sway"
-    )
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colorStops = arrayOf(
-                        0.0f to skyTopColor,
-                        0.45f to SkyMid,
-                        1.0f to skyBottomColor
-                    )
-                )
-            )
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.type == KeyEventType.KeyDown &&
                     (keyEvent.key == Key.DirectionLeft ||
@@ -154,68 +121,100 @@ fun StorybookTvScaffold(
                 false
             }
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
+        // 独立绘本背景层：将路径与渐变缓存到 drawWithCache，状态读取下沉到绘制阶段，零额外重组
+        StorybookLivingBackground(
+            skyTopColor = skyTopColor,
+            skyBottomColor = skyBottomColor,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        // TV 5% 过扫描安全边距（适配老旧电视过扫描裁剪）
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 48.dp, vertical = 26.dp),
+            content = content
+        )
+    }
+}
+
+@Composable
+private fun StorybookLivingBackground(
+    skyTopColor: Color,
+    skyBottomColor: Color,
+    modifier: Modifier = Modifier
+) {
+    val enableAmbient = LocalTvPerformanceProfile.current.enableAmbientAnimations
+
+    val cloudDriftSlowState: State<Float>
+    val cloudDriftFastState: State<Float>
+    val sunSpinState: State<Float>
+    val sparklePulseState: State<Float>
+    val treeSwayState: State<Float>
+
+    if (enableAmbient) {
+        val infinite = rememberInfiniteTransition(label = "living_storybook")
+        cloudDriftSlowState = infinite.animateFloat(
+            initialValue = -26f,
+            targetValue = 26f,
+            animationSpec = infiniteRepeatable(tween(7200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "cloud_slow"
+        )
+        cloudDriftFastState = infinite.animateFloat(
+            initialValue = 20f,
+            targetValue = -20f,
+            animationSpec = infiniteRepeatable(tween(5400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "cloud_fast"
+        )
+        sunSpinState = infinite.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(tween(26000, easing = LinearEasing), RepeatMode.Restart),
+            label = "sun_spin"
+        )
+        sparklePulseState = infinite.animateFloat(
+            initialValue = 0.45f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(tween(2400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "sparkle_pulse"
+        )
+        treeSwayState = infinite.animateFloat(
+            initialValue = -4f,
+            targetValue = 4f,
+            animationSpec = infiniteRepeatable(tween(3400, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "tree_sway"
+        )
+    } else {
+        cloudDriftSlowState = remember { mutableStateOf(0f) }
+        cloudDriftFastState = remember { mutableStateOf(0f) }
+        sunSpinState = remember { mutableStateOf(0f) }
+        sparklePulseState = remember { mutableStateOf(0.75f) }
+        treeSwayState = remember { mutableStateOf(0f) }
+    }
+
+    Box(
+        modifier = modifier.drawWithCache {
             val w = size.width
             val h = size.height
 
-            val sunCenter = Offset(w * 0.90f, h * 0.14f)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(SunGlow, Color.Transparent),
-                    center = sunCenter,
-                    radius = 128f
-                ),
-                radius = 128f,
-                center = sunCenter
-            )
-            rotate(degrees = sunSpin, pivot = sunCenter) {
-                for (i in 0 until 12) {
-                    val angle = (i * 30.0) * PI / 180.0
-                    val start = Offset(
-                        sunCenter.x + (54f * cos(angle)).toFloat(),
-                        sunCenter.y + (54f * sin(angle)).toFloat()
-                    )
-                    val end = Offset(
-                        sunCenter.x + (72f * cos(angle)).toFloat(),
-                        sunCenter.y + (72f * sin(angle)).toFloat()
-                    )
-                    drawLine(
-                        color = SunYellow.copy(alpha = 0.78f),
-                        start = start,
-                        end = end,
-                        strokeWidth = 7f,
-                        cap = StrokeCap.Round
-                    )
-                }
-            }
-            drawClaySphere(sunCenter, 44f, SunYellow, lightOffset = Offset(-14f, -16f))
-
-            drawStoryCloud(Offset(w * 0.15f + cloudDriftSlow, h * 0.14f), 1.15f)
-            drawStoryCloud(Offset(w * 0.56f + cloudDriftFast, h * 0.10f), 0.85f)
-            drawStoryCloud(Offset(w * 0.76f + cloudDriftSlow * 0.6f, h * 0.22f), 0.65f)
-
-            drawRoundRect(
-                brush = Brush.verticalGradient(
-                    colors = listOf(Color.Transparent, Color(0xFF4A6B55).copy(alpha = 0.06f)),
-                    startY = h * 0.55f,
-                    endY = h
-                ),
-                topLeft = Offset.Zero,
-                size = Size(w, h)
-            )
-
-            listOf(
-                Offset(w * 0.28f, h * 0.25f + cloudDriftFast * 0.3f),
-                Offset(w * 0.44f, h * 0.19f - cloudDriftSlow * 0.2f),
-                Offset(w * 0.68f, h * 0.30f + cloudDriftSlow * 0.25f),
-                Offset(w * 0.12f, h * 0.36f - cloudDriftFast * 0.2f)
-            ).forEach { pos ->
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.65f * sparklePulse),
-                    radius = 5.5f * sparklePulse,
-                    center = pos
+            val skyBrush = Brush.verticalGradient(
+                colorStops = arrayOf(
+                    0.0f to skyTopColor,
+                    0.45f to SkyMid,
+                    1.0f to skyBottomColor
                 )
-            }
+            )
+            val sunCenter = Offset(w * 0.90f, h * 0.14f)
+            val sunGlowBrush = Brush.radialGradient(
+                colors = listOf(SunGlow, Color.Transparent),
+                center = sunCenter,
+                radius = 128f
+            )
+            val groundVignette = Brush.verticalGradient(
+                colors = listOf(Color.Transparent, Color(0xFF4A6B55).copy(alpha = 0.06f)),
+                startY = h * 0.55f,
+                endY = h
+            )
 
             val farHill = Path().apply {
                 moveTo(0f, h * 0.78f)
@@ -225,8 +224,6 @@ fun StorybookTvScaffold(
                 lineTo(0f, h)
                 close()
             }
-            drawHillWithPaperDepth(farHill, HillFar, Color(0xFF9EC9A8))
-
             val midHill = Path().apply {
                 moveTo(0f, h * 0.84f)
                 quadraticTo(w * 0.30f, h * 0.73f, w * 0.60f, h * 0.83f)
@@ -235,11 +232,6 @@ fun StorybookTvScaffold(
                 lineTo(0f, h)
                 close()
             }
-            drawHillWithPaperDepth(midHill, HillBack, Color(0xFF7FB893))
-
-            drawLollipopTree(Offset(w * 0.055f, h * 0.80f), 1.0f, treeSway, Color(0xFF76C296))
-            drawLollipopTree(Offset(w * 0.945f, h * 0.78f), 1.08f, -treeSway, Color(0xFF6BB78C))
-
             val frontHill = Path().apply {
                 moveTo(0f, h * 0.90f)
                 quadraticTo(w * 0.34f, h * 0.81f, w * 0.68f, h * 0.90f)
@@ -248,31 +240,74 @@ fun StorybookTvScaffold(
                 lineTo(0f, h)
                 close()
             }
-            drawHillWithPaperDepth(
-                frontHill,
-                HillFront,
-                Color(0xFF5FA878)
-            )
 
-            listOf(
+            val sunRayOffsets = List(12) { i ->
+                val angle = (i * 30.0) * PI / 180.0
+                val c = cos(angle).toFloat()
+                val s = sin(angle).toFloat()
+                Offset(sunCenter.x + 54f * c, sunCenter.y + 54f * s) to
+                    Offset(sunCenter.x + 72f * c, sunCenter.y + 72f * s)
+            }
+
+            val flowers = listOf(
                 Triple(w * 0.09f, h * 0.93f, Color(0xFFFFB3C6)),
                 Triple(w * 0.22f, h * 0.90f, Color(0xFFFFE066)),
                 Triple(w * 0.38f, h * 0.94f, Color(0xFFFFFFFF)),
                 Triple(w * 0.78f, h * 0.92f, Color(0xFFFFB3C6)),
                 Triple(w * 0.90f, h * 0.90f, Color(0xFFFFE066))
-            ).forEach { (fx, fy, petal) ->
-                drawCircle(color = petal, radius = 8f, center = Offset(fx, fy))
-                drawCircle(color = SunYellow, radius = 3.5f, center = Offset(fx, fy))
+            )
+
+            onDrawBehind {
+                val cloudDriftSlow = cloudDriftSlowState.value
+                val cloudDriftFast = cloudDriftFastState.value
+                val sunSpin = sunSpinState.value
+                val sparklePulse = sparklePulseState.value
+                val treeSway = treeSwayState.value
+
+                drawRect(brush = skyBrush)
+
+                drawCircle(brush = sunGlowBrush, radius = 128f, center = sunCenter)
+                rotate(degrees = sunSpin, pivot = sunCenter) {
+                    sunRayOffsets.forEach { (start, end) ->
+                        drawLine(
+                            color = SunYellow.copy(alpha = 0.78f),
+                            start = start,
+                            end = end,
+                            strokeWidth = 7f,
+                            cap = StrokeCap.Round
+                        )
+                    }
+                }
+                drawClaySphere(sunCenter, 44f, SunYellow, lightOffset = Offset(-14f, -16f))
+
+                drawStoryCloud(Offset(w * 0.15f + cloudDriftSlow, h * 0.14f), 1.15f)
+                drawStoryCloud(Offset(w * 0.56f + cloudDriftFast, h * 0.10f), 0.85f)
+                drawStoryCloud(Offset(w * 0.76f + cloudDriftSlow * 0.6f, h * 0.22f), 0.65f)
+
+                drawRect(brush = groundVignette)
+
+                val sparkleColor = Color.White.copy(alpha = 0.65f * sparklePulse)
+                val sparkleRadius = 5.5f * sparklePulse
+                drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.28f, h * 0.25f + cloudDriftFast * 0.3f))
+                drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.44f, h * 0.19f - cloudDriftSlow * 0.2f))
+                drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.68f, h * 0.30f + cloudDriftSlow * 0.25f))
+                drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.12f, h * 0.36f - cloudDriftFast * 0.2f))
+
+                drawHillWithPaperDepth(farHill, HillFar, Color(0xFF9EC9A8))
+                drawHillWithPaperDepth(midHill, HillBack, Color(0xFF7FB893))
+
+                drawLollipopTree(Offset(w * 0.055f, h * 0.80f), 1.0f, treeSway, Color(0xFF76C296))
+                drawLollipopTree(Offset(w * 0.945f, h * 0.78f), 1.08f, -treeSway, Color(0xFF6BB78C))
+
+                drawHillWithPaperDepth(frontHill, HillFront, Color(0xFF5FA878))
+
+                flowers.forEach { (fx, fy, petal) ->
+                    drawCircle(color = petal, radius = 8f, center = Offset(fx, fy))
+                    drawCircle(color = SunYellow, radius = 3.5f, center = Offset(fx, fy))
+                }
             }
         }
-
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 48.dp, vertical = 26.dp),
-            content = content
-        )
-    }
+    )
 }
 
 private fun DrawScope.drawStoryCloud(center: Offset, scale: Float) {
@@ -283,7 +318,6 @@ private fun DrawScope.drawStoryCloud(center: Offset, scale: Float) {
 private fun DrawScope.drawLollipopTree(base: Offset, scale: Float, sway: Float, foliage: Color) {
     val trunkDark = Color(0xFF8B6342)
     val trunkLight = Color(0xFFC89A6A)
-    val trunkTop = Offset(base.x + sway * 0.4f, base.y - 46f * scale)
     drawRoundRect(
         brush = Brush.linearGradient(
             listOf(trunkLight, trunkDark),
@@ -300,8 +334,15 @@ private fun DrawScope.drawLollipopTree(base: Offset, scale: Float, sway: Float, 
     drawClaySphere(crownCenter + Offset(0f, -10f * scale), 24f * scale, lerp(foliage, Color.White, 0.12f))
 }
 
+private val FocusRingWarmWhite = Color(0xFFFFFDF8)
+private val FocusShadowWarm = Color(0xFF2B2118)
+
 /**
- * 立体绘本积木质感卡片（无错位光晕、无遮挡顶条，聚焦时柔和上浮与金色呼吸边框）
+ * 立体绘本积木质感卡片：
+ * - 聚焦时采用纯净暖白高光边框 + 柔和立体悬浮投影 + 弹性放大上浮，清爽不抢插画风头
+ * - 使用 graphicsLayer 硬件加速缩放与上浮，避免焦点切换触发布局重排
+ * - 仅在真正聚焦且设备支持时开启细腻呼吸高光，未聚焦卡片零持续动画开销
+ * - 内置遥控器 OK/Enter/Space 确认防抖，兼容 Android TV 5.0–15 各类固件
  */
 @Composable
 fun ToyFocusCard(
@@ -311,38 +352,71 @@ fun ToyFocusCard(
     cornerRadius: Dp = 32.dp,
     focusedScale: Float = 1.09f,
     selectedRingColor: Color? = null,
+    focusBorderColor: Color = FocusRingWarmWhite,
+    focusShadowColor: Color = FocusShadowWarm,
     onFocused: () -> Unit = {},
     onSelected: () -> Unit,
     content: @Composable BoxScope.(isFocused: Boolean) -> Unit
 ) {
+    val perf = LocalTvPerformanceProfile.current
+    val density = LocalDensity.current
     var isFocused by remember { mutableStateOf(false) }
+    var lastSelectMs by remember { mutableLongStateOf(0L) }
+
+    val triggerSelect: () -> Unit = {
+        val now = System.currentTimeMillis()
+        if (now - lastSelectMs >= SELECT_DEBOUNCE_MS) {
+            lastSelectMs = now
+            onSelected()
+        }
+    }
 
     val scale by animateFloatAsState(
         targetValue = if (isFocused) focusedScale else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
+        animationSpec = if (perf.isLowPowerDevice) {
+            tween(durationMillis = 120, easing = FastOutSlowInEasing)
+        } else {
+            spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            )
+        },
         label = "toy_card_scale"
     )
-    val liftY by animateDpAsState(
-        targetValue = if (isFocused) (-5).dp else 0.dp,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+    val liftPx by animateFloatAsState(
+        targetValue = if (isFocused) with(density) { (-6).dp.toPx() } else 0f,
+        animationSpec = if (perf.isLowPowerDevice) {
+            tween(durationMillis = 120, easing = FastOutSlowInEasing)
+        } else {
+            spring(dampingRatio = Spring.DampingRatioMediumBouncy)
+        },
         label = "toy_card_lift"
     )
 
-    val pulseTransition = rememberInfiniteTransition(label = "focus_halo_pulse")
-    val haloAlpha by pulseTransition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.90f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "halo_alpha"
-    )
+    // 仅在卡片处于聚焦态且高配模式时运行细腻暖白呼吸高光，未聚焦卡片零空转开销
+    val haloAlpha = if (isFocused && perf.enableFocusPulse) {
+        val pulseTransition = rememberInfiniteTransition(label = "focus_halo_pulse")
+        val anim by pulseTransition.animateFloat(
+            initialValue = 0.78f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(tween(950, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "halo_alpha"
+        )
+        anim
+    } else {
+        0.96f
+    }
+
+    val shape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
 
     Box(
         modifier = modifier
-            .offset(y = liftY)
-            .scale(scale)
+            .zIndex(if (isFocused) 1f else 0f)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                translationY = liftPx
+            }
             .onFocusChanged { state ->
                 val newlyFocused = state.isFocused && !isFocused
                 isFocused = state.isFocused
@@ -352,53 +426,121 @@ fun ToyFocusCard(
                 if (keyEvent.type == KeyEventType.KeyUp &&
                     (keyEvent.key == Key.DirectionCenter ||
                         keyEvent.key == Key.Enter ||
-                        keyEvent.key == Key.NumPadEnter)
+                        keyEvent.key == Key.NumPadEnter ||
+                        keyEvent.key == Key.Spacebar)
                 ) {
-                    onSelected()
+                    triggerSelect()
                     true
                 } else {
                     false
                 }
             }
             .focusable()
-            .clickable { onSelected() }
+            .clickable { triggerSelect() }
     ) {
-        // 积木 3D 底部厚度与对称柔和光影
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .padding(top = 7.dp)
-                .shadow(
-                    elevation = if (isFocused) 20.dp else 6.dp,
-                    shape = RoundedCornerShape(cornerRadius),
-                    ambientColor = if (isFocused) FocusRingGold else Color.Black,
-                    spotColor = if (isFocused) FocusRingGold else Color.Black
-                )
-                .clip(RoundedCornerShape(cornerRadius))
-                .background(depthColor)
-        )
+        // 积木 3D 底部厚度与柔和悬浮投影（聚焦时投影加深拉出立体悬浮感）
+        val baseModifier = Modifier
+            .matchParentSize()
+            .padding(top = 7.dp)
+            .let { mod ->
+                if (perf.enableRichShadows) {
+                    mod.shadow(
+                        elevation = if (isFocused) 18.dp else 5.dp,
+                        shape = shape,
+                        ambientColor = if (isFocused) focusShadowColor else Color.Black,
+                        spotColor = if (isFocused) focusShadowColor else Color.Black
+                    )
+                } else {
+                    mod.shadow(
+                        elevation = if (isFocused) 9.dp else 2.dp,
+                        shape = shape
+                    )
+                }
+            }
+            .clip(shape)
+            .background(depthColor)
 
-        // 卡片本体
+        Box(modifier = baseModifier)
+
+        // 卡片本体与纯净暖白高光边框
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .padding(bottom = 7.dp)
-                .clip(RoundedCornerShape(cornerRadius))
+                .clip(shape)
                 .background(baseColor)
                 .border(
-                    width = if (isFocused || selectedRingColor != null) 4.5.dp else 1.5.dp,
+                    width = if (isFocused) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp,
                     color = when {
-                        selectedRingColor != null -> selectedRingColor
-                        isFocused -> FocusRingGold.copy(alpha = 0.65f + 0.35f * haloAlpha)
+                        selectedRingColor != null && !isFocused -> selectedRingColor
+                        isFocused -> focusBorderColor.copy(alpha = haloAlpha)
                         else -> depthColor.copy(alpha = 0.45f)
                     },
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = shape
                 )
         ) {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                drawPaperSheenStrip(cornerRadius = cornerRadius.toPx())
-            }
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .drawWithCache {
+                        val radiusPx = cornerRadius.toPx()
+                        onDrawBehind {
+                            drawPaperSheenStrip(
+                                cornerRadius = radiusPx,
+                                alpha = if (isFocused) 0.36f else 0.24f
+                            )
+                        }
+                    }
+            )
             content(isFocused)
+        }
+    }
+}
+
+/**
+ * TV 遥控器专用立体绘本操作按钮：
+ * 聚焦时采用纯净暖白高光边框 + 柔和外投影 + 轻盈弹性上浮。
+ */
+@Composable
+fun ToyActionButton(
+    text: String,
+    containerColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onFocused: () -> Unit = {},
+    contentColor: Color = Color.White,
+    fontSize: TextUnit = 20.sp,
+    cornerRadius: Dp = 26.dp
+) {
+    val depthColor = remember(containerColor) {
+        lerp(containerColor, Color(0xFF1A120E), 0.30f)
+    }
+    ToyFocusCard(
+        modifier = modifier,
+        baseColor = containerColor,
+        depthColor = depthColor,
+        cornerRadius = cornerRadius,
+        focusedScale = 1.08f,
+        focusBorderColor = FocusRingWarmWhite,
+        focusShadowColor = FocusShadowWarm,
+        onFocused = onFocused,
+        onSelected = onClick
+    ) { isFocused ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (isFocused) Color.White.copy(alpha = 0.14f) else Color.Transparent)
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = text,
+                fontSize = fontSize,
+                fontWeight = FontWeight.ExtraBold,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
@@ -409,15 +551,23 @@ fun FloatingJoyBox(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val infinite = rememberInfiniteTransition(label = "joy_bob")
-    val bobY by infinite.animateFloat(
-        initialValue = 0f,
-        targetValue = -6f,
-        animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bob_y"
-    )
+    val enableAmbient = LocalTvPerformanceProfile.current.enableAmbientAnimations
+    val density = LocalDensity.current
+    val bobPx = if (active && enableAmbient) {
+        val infinite = rememberInfiniteTransition(label = "joy_bob")
+        val bobDp by infinite.animateFloat(
+            initialValue = 0f,
+            targetValue = -6f,
+            animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "bob_y"
+        )
+        with(density) { bobDp.dp.toPx() }
+    } else {
+        0f
+    }
+
     Box(
-        modifier = modifier.offset(y = if (active) bobY.dp else 0.dp),
+        modifier = modifier.graphicsLayer { translationY = bobPx },
         contentAlignment = Alignment.Center,
         content = content
     )
@@ -428,30 +578,41 @@ fun RotatingSunburst(
     color: Color = FocusRingBright,
     modifier: Modifier = Modifier
 ) {
-    val infinite = rememberInfiniteTransition(label = "sunburst")
-    val angle by infinite.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(14000, easing = LinearEasing), RepeatMode.Restart),
-        label = "burst_angle"
-    )
-    Canvas(modifier = modifier) {
-        val c = Offset(size.width / 2f, size.height / 2f)
-        val r = size.minDimension / 2f
-        rotate(angle, pivot = c) {
-            for (i in 0 until 10) {
-                val a1 = (i * 36.0) * PI / 180.0
-                val a2 = (i * 36.0 + 16.0) * PI / 180.0
-                val path = Path().apply {
+    val enableAmbient = LocalTvPerformanceProfile.current.enableAmbientAnimations
+    val angleState: State<Float> = if (enableAmbient) {
+        val infinite = rememberInfiniteTransition(label = "sunburst")
+        infinite.animateFloat(
+            initialValue = 0f,
+            targetValue = 360f,
+            animationSpec = infiniteRepeatable(tween(14000, easing = LinearEasing), RepeatMode.Restart),
+            label = "burst_angle"
+        )
+    } else {
+        remember { mutableStateOf(0f) }
+    }
+
+    Box(
+        modifier = modifier.drawWithCache {
+            val c = Offset(size.width / 2f, size.height / 2f)
+            val r = size.minDimension / 2f
+            val raysPath = Path().apply {
+                for (i in 0 until 10) {
+                    val a1 = (i * 36.0) * PI / 180.0
+                    val a2 = (i * 36.0 + 16.0) * PI / 180.0
                     moveTo(c.x, c.y)
                     lineTo(c.x + (r * cos(a1)).toFloat(), c.y + (r * sin(a1)).toFloat())
                     lineTo(c.x + (r * cos(a2)).toFloat(), c.y + (r * sin(a2)).toFloat())
                     close()
                 }
-                drawPath(path, color = color.copy(alpha = 0.38f))
+            }
+            val rayColor = color.copy(alpha = 0.38f)
+            onDrawBehind {
+                rotate(angleState.value, pivot = c) {
+                    drawPath(raysPath, color = rayColor)
+                }
             }
         }
-    }
+    )
 }
 
 @Composable
@@ -461,6 +622,7 @@ fun KidsLevelTopBar(
     earnedStars: Int,
     totalStars: Int
 ) {
+    val perf = LocalTvPerformanceProfile.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -469,7 +631,7 @@ fun KidsLevelTopBar(
         Surface(
             color = CreamCard,
             shape = RoundedCornerShape(28.dp),
-            shadowElevation = 5.dp
+            shadowElevation = if (perf.enableRichShadows) 5.dp else 1.dp
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -488,7 +650,9 @@ fun KidsLevelTopBar(
                     text = islandTitle,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = TextWarmDark
+                    color = TextWarmDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -496,7 +660,7 @@ fun KidsLevelTopBar(
         Surface(
             color = CreamCard.copy(alpha = 0.94f),
             shape = RoundedCornerShape(28.dp),
-            shadowElevation = 4.dp
+            shadowElevation = if (perf.enableRichShadows) 4.dp else 1.dp
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -508,14 +672,21 @@ fun KidsLevelTopBar(
                 repeat(totalStars) { idx ->
                     val filled = idx < earnedStars
                     val starScale by animateFloatAsState(
-                        targetValue = if (filled) 1.18f else 1f,
-                        animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
+                        targetValue = if (filled) 1.16f else 1f,
+                        animationSpec = if (perf.isLowPowerDevice) {
+                            tween(150)
+                        } else {
+                            spring(dampingRatio = Spring.DampingRatioLowBouncy)
+                        },
                         label = "star_pop"
                     )
                     Box(
                         modifier = Modifier
                             .size(40.dp)
-                            .scale(starScale)
+                            .graphicsLayer {
+                                scaleX = starScale
+                                scaleY = starScale
+                            }
                             .clip(CircleShape)
                             .background(if (filled) StarGold else StarEmpty),
                         contentAlignment = Alignment.Center
@@ -539,10 +710,11 @@ fun MascotPromptBubble(
     accentColor: Color,
     leadingContent: (@Composable () -> Unit)? = null
 ) {
+    val perf = LocalTvPerformanceProfile.current
     Surface(
         shape = RoundedCornerShape(36.dp),
         color = CreamCard,
-        shadowElevation = 8.dp
+        shadowElevation = if (perf.enableRichShadows) 8.dp else 2.dp
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -648,9 +820,9 @@ fun LittleBearAvatar(modifier: Modifier = Modifier, cheer: Boolean = false) {
 @Composable
 fun RemoteGuideBar(hints: List<String>) {
     Surface(
-        color = CreamCard.copy(alpha = 0.88f),
+        color = CreamCard.copy(alpha = 0.90f),
         shape = RoundedCornerShape(24.dp),
-        shadowElevation = 2.dp
+        shadowElevation = 1.dp
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(22.dp),

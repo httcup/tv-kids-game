@@ -3,6 +3,7 @@ package com.example.tvgame.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 
 // 绘本风低幼护眼分层配色（柔和暖调背景 + 温暖奶油载体 + 明快童趣主角）
@@ -64,8 +65,11 @@ private val KidsTvColorScheme = lightColorScheme(
 
 @Composable
 fun TvKidsEduTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = KidsTvColorScheme,
-        content = content
-    )
+    val perfProfile = rememberTvPerformanceProfile()
+    CompositionLocalProvider(LocalTvPerformanceProfile provides perfProfile) {
+        MaterialTheme(
+            colorScheme = KidsTvColorScheme,
+            content = content
+        )
+    }
 }

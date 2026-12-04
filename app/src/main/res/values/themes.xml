@@ -1,5 +1,8 @@
 <resources>
-    <style name="Theme.TvKidsEduGame" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+    <style name="Theme.TvKidsEduGame" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#FBF3E2</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
     </style>
 </resources>

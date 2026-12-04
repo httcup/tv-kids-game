@@ -77,16 +77,22 @@ fun EyeCareRestScreen(
     var hintMessage by remember { mutableStateOf<String?>(null) }
     val firstFocus = remember { FocusRequester() }
 
-    val infiniteTransition = rememberInfiniteTransition(label = "sleep_anim")
-    val zzzFloat by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = -16f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1600, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "zzz_float"
-    )
+    val enableAmbient = com.example.tvgame.ui.theme.LocalTvPerformanceProfile.current.enableAmbientAnimations
+    val zzzFloat = if (enableAmbient) {
+        val infiniteTransition = rememberInfiniteTransition(label = "sleep_anim")
+        val anim by infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = -16f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(1600, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "zzz_float"
+        )
+        anim
+    } else {
+        -6f
+    }
 
     // 拦截返回键，防止孩子直接按返回跳过护眼提醒
     BackHandler {

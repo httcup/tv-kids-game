@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +48,7 @@ import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.StorybookTvScaffold
+import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
@@ -145,20 +144,20 @@ fun NumberCompareScreen(
                     delay(80L)
                     runCatching { focus.requestFocus() }
                 }
-                Button(
+                ToyActionButton(
+                    text = strings.btnBackHome,
+                    containerColor = IslandNumberMain,
+                    fontSize = 21.sp,
+                    onFocused = { audioManager.playFocusTick() },
                     onClick = {
                         onStageCompleted()
                         onBackToHub()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = IslandNumberMain),
-                    shape = RoundedCornerShape(26.dp),
                     modifier = Modifier
                         .focusRequester(focus)
-                        .height(58.dp)
-                        .width(260.dp)
-                ) {
-                    Text(strings.btnBackHome, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                }
+                        .height(64.dp)
+                        .width(268.dp)
+                )
             }
         } else {
             Column(

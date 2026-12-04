@@ -37,3 +37,14 @@ A **non-touch Android TV** learning game framework for **ages 3–5**, with a **
 ## Project site (GitHub Pages)
 
 Multilingual static site (including **copy AI prompt** tutorial): [docs/GITHUB_PAGES.md](docs/GITHUB_PAGES.md). When enabled: **https://sliiu.github.io/tv-kids-game/**
+
+## Releases (APK)
+
+Push an annotated tag `v*` (e.g. `v1.1.0`) to trigger [`.github/workflows/release.yml`](.github/workflows/release.yml): unit tests, then **release** + **debug** APKs attached to the GitHub Release.
+
+```bash
+git tag -a v1.1.0 -m "v1.1.0"
+git push origin v1.1.0
+```
+
+`main` pushes run CI tests only ([`ci.yml`](.github/workflows/ci.yml)). Release APKs are minified and signed with the debug keystore for TV sideload (`adb install -r`); for Play Store you would use your own signing config/secrets later.

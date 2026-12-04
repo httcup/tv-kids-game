@@ -1,0 +1,126 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag label for artifact names (e.g. v1.1.0)"
+        required: true
+        default: v0.0.0-manual
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run unit tests
+        run: >
+          ./gradlew :app:testDebugUnitTest
+          -x lint
+          --no-daemon
+
+      - name: Build release APK (TV sideload, debug-signed)
+        run: >
+          ./gradlew :app:assembleRelease
+          -Ptvgame.signReleaseWithDebugKey=true
+          -x lintVitalAnalyzeRelease
+          -x lintVitalReportRelease
+          -x lintVitalRelease
+          -x lint
+          --no-daemon
+
+      - name: Rename APK
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          SRC="app/build/outputs/apk/release/app-release.apk"
+          if [[ ! -f "$SRC" ]]; then
+            SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
+          fi
+          if [[ ! -f "$SRC" ]]; then
+            echo "No release APK found" >&2
+            ls -laR app/build/outputs/apk/ || true
+            exit 1
+          fi
+          DEST="tv-kids-game-${TAG}.apk"
+          cp "$SRC" "$DEST"
+          echo "apk=$DEST" >> "$GITHUB_OUTPUT"
+          echo "bytes=$(wc -c < "$DEST")" >> "$GITHUB_OUTPUT"
+        id: apk
+
+      - name: Build debug APK
+        run: >
+          ./gradlew :app:assembleDebug
+          -x lint
+          --no-daemon
+
+      - name: Stage debug artifact
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          cp app/build/outputs/apk/debug/app-debug.apk "tv-kids-game-${TAG}-debug.apk"
+
+      - name: Read app version from Gradle
+        id: ver
+        run: |
+          VC=$(grep -E 'versionCode\s*=' app/build.gradle.kts | head -1 | sed 's/[^0-9]*//g')
+          VN=$(grep -E 'versionName\s*=' app/build.gradle.kts | head -1 | sed 's/.*"\([^"]*\)".*/\1/')
+          echo "code=$VC" >> "$GITHUB_OUTPUT"
+          echo "name=$VN" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }} (versionName ${{ steps.ver.outputs.name }})
+          generate_release_notes: true
+          body: |
+            ## Android TV install
+
+            - **Recommended:** `${{ steps.apk.outputs.apk }}` — `release` build (minified), signed for sideload with the standard debug key (`adb install -r`).
+            - **Alternative:** `tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk` — faster iteration, matches `./scripts/install_debug_apk.sh`.
+
+            ```bash
+            adb install -r tv-kids-game-${{ steps.meta.outputs.tag }}.apk
+            ```
+
+            External content: `/sdcard/Android/data/com.example.tvgame/files/content/`
+          files: |
+            ${{ steps.apk.outputs.apk }}
+            tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload workflow artifacts (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ steps.meta.outputs.tag }}
+          path: |
+            tv-kids-game-${{ steps.meta.outputs.tag }}.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk

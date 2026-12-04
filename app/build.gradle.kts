@@ -14,19 +14,31 @@ android {
 
     defaultConfig {
         applicationId = "com.example.tvgame"
-        minSdk = 24
+        // 适配低版本 Android TV（Android 5.0 Lollipop / API 21 起）
+        minSdk = 21
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+        vectorDrawables {
+            useSupportLibrary = true
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // GitHub Actions: -Ptvgame.signReleaseWithDebugKey=true for sideloadable release APK
+            if (project.findProperty("tvgame.signReleaseWithDebugKey") == "true") {
+                signingConfig = signingConfigs.getByName("debug")
+            }
+        }
+        debug {
+            isMinifyEnabled = false
         }
     }
 
@@ -35,12 +47,19 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
+        buildConfig = false
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "/META-INF/LICENSE*",
+                "/META-INF/NOTICE*"
+            )
+        }
     }
 
     testOptions {

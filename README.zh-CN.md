@@ -37,3 +37,14 @@
 ## 项目介绍站（GitHub Pages）
 
 多语言静态页（含 **复制 AI 提示词** 教程）：见 [docs/GITHUB_PAGES.md](docs/GITHUB_PAGES.md)。启用后访问 **https://sliiu.github.io/tv-kids-game/**
+
+## 版本发布（APK）
+
+推送附注 tag `v*`（如 `v1.1.0`）会触发 [`.github/workflows/release.yml`](.github/workflows/release.yml)：跑单元测试后，在 GitHub Release 附上 **release**（混淆缩资源）与 **debug** APK。
+
+```bash
+git tag -a v1.1.0 -m "v1.1.0"
+git push origin v1.1.0
+```
+
+推 `main` 仅跑测试（[`ci.yml`](.github/workflows/ci.yml)）。Release 包用 debug 证书签名，便于电视 adb 侧载；上架商店需自行配置正式签名。

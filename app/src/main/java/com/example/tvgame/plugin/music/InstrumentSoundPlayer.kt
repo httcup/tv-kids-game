@@ -3,10 +3,13 @@ package com.example.tvgame.plugin.music
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.SoundPool
+import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -16,7 +19,7 @@ import kotlin.random.Random
 
 /**
  * 音乐岛乐器试听：优先 `res/raw/instrument_<drum|piano|bell>.ogg`（或 .mp3），
- * 无文件时用短时 PCM 合成，不再用 TTS 读拟声词。
+ * 无文件时用预缓存的短时 PCM 合成播放，并兼容 Android 5.0 (API 21+) 的 AudioTrack 构造方式。
  */
 class InstrumentSoundPlayer(context: Context) {
     private val appContext = context.applicationContext
@@ -34,6 +37,7 @@ class InstrumentSoundPlayer(context: Context) {
     private val loaded = mutableMapOf<InstrumentType, Int>()
     private val ready = mutableSetOf<Int>()
     private var pendingType: InstrumentType? = null
+    private var activeSynthJob: Job? = null
 
     init {
         soundPool.setOnLoadCompleteListener { _, sampleId, status ->
@@ -66,11 +70,14 @@ class InstrumentSoundPlayer(context: Context) {
             pendingType = type
             return
         }
-        InstrumentSynth.play(scope, type)
+        activeSynthJob?.cancel()
+        activeSynthJob = InstrumentSynth.play(scope, type)
     }
 
     fun release() {
-        soundPool.release()
+        activeSynthJob?.cancel()
+        activeSynthJob = null
+        runCatching { soundPool.release() }
     }
 }
 
@@ -84,15 +91,18 @@ private val InstrumentType.rawAssetName: String
 private object InstrumentSynth {
     private const val SAMPLE_RATE = 22050
 
-    fun play(scope: CoroutineScope, type: InstrumentType) {
-        scope.launch(Dispatchers.Default) {
-            val samples = when (type) {
-                InstrumentType.DRUM -> buildDrumPattern()
-                InstrumentType.PIANO -> buildPianoArpeggio()
-                InstrumentType.BELL -> buildBellRing()
-            }
-            playPcmBlocking(samples)
+    // 缓存已合成的短时 PCM 样本，避免低性能 TV 盒子每次点击重复做大量三角函数计算
+    private val drumSamples: ShortArray by lazy { buildDrumPattern() }
+    private val pianoSamples: ShortArray by lazy { buildPianoArpeggio() }
+    private val bellSamples: ShortArray by lazy { buildBellRing() }
+
+    fun play(scope: CoroutineScope, type: InstrumentType): Job = scope.launch(Dispatchers.Default) {
+        val samples = when (type) {
+            InstrumentType.DRUM -> drumSamples
+            InstrumentType.PIANO -> pianoSamples
+            InstrumentType.BELL -> bellSamples
         }
+        playPcmBlocking(samples)
     }
 
     private fun buildDrumPattern(): ShortArray {
@@ -173,32 +183,53 @@ private object InstrumentSynth {
             AudioFormat.CHANNEL_OUT_MONO,
             AudioFormat.ENCODING_PCM_16BIT
         ).coerceAtLeast(samples.size * 2)
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setSampleRate(SAMPLE_RATE)
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build()
-            )
-            .setBufferSizeInBytes(minBuf)
-            .setTransferMode(AudioTrack.MODE_STATIC)
+
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_GAME)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
+        val audioFormat = AudioFormat.Builder()
+            .setSampleRate(SAMPLE_RATE)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build()
+
+        val track = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                AudioTrack.Builder()
+                    .setAudioAttributes(audioAttributes)
+                    .setAudioFormat(audioFormat)
+                    .setBufferSizeInBytes(minBuf)
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .build()
+            } else {
+                AudioTrack(
+                    audioAttributes,
+                    audioFormat,
+                    minBuf,
+                    AudioTrack.MODE_STATIC,
+                    AudioManager.AUDIO_SESSION_ID_GENERATE
+                )
+            }
+        }.getOrNull() ?: return
+
+        if (track.state != AudioTrack.STATE_INITIALIZED) {
+            runCatching { track.release() }
+            return
+        }
+
         try {
             track.write(samples, 0, samples.size)
             track.play()
             val durationMs = (samples.size * 1000L) / SAMPLE_RATE + 80L
             delay(durationMs)
         } finally {
-            track.stop()
-            track.release()
+            runCatching {
+                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                    track.stop()
+                }
+            }
+            runCatching { track.release() }
         }
     }
 }
-

@@ -19,8 +19,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +52,7 @@ import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.StorybookTvScaffold
+import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
@@ -148,7 +147,7 @@ fun ProfilePickerScreen(
 
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp),
+                        contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
                         horizontalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -336,23 +335,18 @@ fun ProfilePickerScreen(
                             }
                         }
 
-                        Button(
+                        ToyActionButton(
+                            text = LocalizedText("完成创建并进入 (OK)", "Create & Play (OK)").get(lang),
+                            containerColor = IslandHomeMain,
+                            onFocused = { audioManager.playFocusTick() },
                             onClick = {
                                 audioManager.playSuccessChime()
                                 onAddProfile(selectedAvatar, selectedAge)
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = IslandHomeMain),
-                            shape = RoundedCornerShape(26.dp),
                             modifier = Modifier
-                                .height(56.dp)
-                                .width(260.dp)
-                        ) {
-                            Text(
-                                text = LocalizedText("完成创建并进入 (OK)", "Create & Play (OK)").get(lang),
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                                .height(62.dp)
+                                .width(280.dp)
+                        )
                     }
                 }
 
@@ -426,7 +420,7 @@ fun ProfilePickerScreen(
 
                     LazyRow(
                         modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp),
+                        contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
                         horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -521,44 +515,34 @@ fun ProfilePickerScreen(
                                 }
 
                                 Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                                    Button(
+                                    ToyActionButton(
+                                        text = LocalizedText("保存年龄 (OK)", "Save Age").get(lang),
+                                        containerColor = IslandHomeMain,
+                                        onFocused = { audioManager.playFocusTick() },
                                         onClick = {
                                             audioManager.playSuccessChime()
                                             onUpdateProfileAge(target.id, editingAge)
                                             mode = ProfileMode.SELECT
                                         },
-                                        colors = ButtonDefaults.buttonColors(containerColor = IslandHomeMain),
-                                        shape = RoundedCornerShape(24.dp),
                                         modifier = Modifier
-                                            .height(56.dp)
-                                            .width(210.dp)
-                                    ) {
-                                        Text(
-                                            text = LocalizedText("保存年龄 (OK)", "Save Age").get(lang),
-                                            fontSize = 19.sp,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
+                                            .height(62.dp)
+                                            .width(220.dp)
+                                    )
 
                                     if (canDelete) {
-                                        Button(
+                                        ToyActionButton(
+                                            text = LocalizedText("删除此档案", "Delete Profile").get(lang),
+                                            containerColor = IslandColorMain,
+                                            onFocused = { audioManager.playFocusTick() },
                                             onClick = {
                                                 audioManager.playGentleRetry()
                                                 onDeleteProfile(target.id)
                                                 mode = ProfileMode.SELECT
                                             },
-                                            colors = ButtonDefaults.buttonColors(containerColor = IslandColorMain),
-                                            shape = RoundedCornerShape(24.dp),
                                             modifier = Modifier
-                                                .height(56.dp)
-                                                .width(210.dp)
-                                        ) {
-                                            Text(
-                                                text = LocalizedText("删除此档案", "Delete Profile").get(lang),
-                                                fontSize = 19.sp,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                        }
+                                                .height(62.dp)
+                                                .width(220.dp)
+                                        )
                                     }
                                 }
 
