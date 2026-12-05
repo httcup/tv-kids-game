@@ -110,9 +110,21 @@ window.TVGAME_LOCALES = {
       brandHisenseName: "海信",
       brandHisenseSteps:
         "普通设置里通常没有开发者选项：设置 → 声音，关掉杜比全景声；声音 → 专业音响设置 →<b>声音平衡</b>，快速交替按<b>确认</b>和<b>菜单</b>，直到左上角出现绿色 M。菜单 → 选项，把<b>To Fac</b>从 U 改成 M，关机重启。重启后进原生设置，关于里连按<b>版本号</b>，系统 → 开发者选项打开<b>USB 调试</b>和<b>无线调试</b>，弹窗选允许。<b>只改 To Fac，别动工厂菜单里的其他选项。</b><br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandSkyworthName: "创维",
+      brandSkyworthSteps:
+        "酷开电视：设置 → 关于 →<b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部「更多」里打开<b>ADB</b>。创维盒子：设置 → 关于 → 连点<b>版本号</b>，开发者选项打开<b>网络调试</b>；移动高清盒子若没有开关，菜单键连按 10 次再按下键，出现 open 即打开。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandSonyName: "索尼",
+      brandSonySteps:
+        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build）7 次，开发者选项打开<b>USB 调试</b>。Android 14 的 BRAVIA 往往只有<b>无线调试</b>：打开后选<b>使用配对码配对设备</b>，电脑先 <code>adb pair 电视IP:配对屏端口</code> 输入 6 位码，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandGoogleName: "Google TV",
+      brandGoogleSteps:
+        "设置 → 系统 → 关于 → 连按<b>Android TV OS 版本号</b>（Build）7 次，系统 → 开发者选项打开<b>USB 调试</b>。Chromecast（Google TV）和较新的 Google TV 只有<b>无线调试</b>：先选<b>使用配对码配对设备</b>，<code>adb pair 电视IP:配对屏端口</code>，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。<br>IP 也显示在无线调试页面上。",
+      brandShieldName: "Shield",
+      brandShieldSteps:
+        "设置 → 设备偏好设置 → 关于 → 连按<b>版本</b> 7 次，开发者选项同时打开<b>USB 调试</b>和<b>网络调试</b>。这台直接 <code>adb connect 电视IP:5555</code>，不用配对。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       brandOtherName: "其他",
       brandOtherSteps:
-        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。索尼、Google TV、Shield、创维 / 酷开多半是这条路径。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       step1: "填写 IP 并复制",
       step1Detail:
         "输入 IP 后点「复制完整提示词」——已写入 IP、最新版本号与 APK 下载安装命令。",
@@ -234,9 +246,21 @@ window.TVGAME_LOCALES = {
       brandHisenseName: "Hisense",
       brandHisenseSteps:
         "Developer options are usually hidden: Settings → Sound, turn Dolby Atmos off; Sound → Professional audio → <b>Sound balance</b>, alternate <b>OK</b> and <b>Menu</b> until a green M appears. Menu → Options, change <b>To Fac</b> from U to M, then reboot. In the native settings, tap <b>Build number</b>, then System → Developer options → enable <b>USB debugging</b> and <b>Wireless debugging</b>. <b>Change only To Fac.</b><br>The IP is under Settings → Network → connected network.",
+      brandSkyworthName: "Skyworth",
+      brandSkyworthSteps:
+        "Coocaa TVs: Settings → About → <b>Device info</b>, quickly press <b>Up, Down, Left, Right</b>, then turn on <b>ADB</b> under More. Skyworth boxes: Settings → About → tap <b>Build</b>, then enable <b>Network debugging</b>. On some China Mobile boxes with no switch, press Menu 10 times, then Down, until “open” appears.<br>The IP is under Settings → Network → connected network.",
+      brandSonyName: "Sony",
+      brandSonySteps:
+        "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable <b>USB debugging</b>. BRAVIA on Android 14 often has only <b>Wireless debugging</b>: open Pair device with pairing code, run <code>adb pair TV_IP:pairing-port</code>, enter the 6-digit code, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.<br>The IP is under Settings → Network → connected network.",
+      brandGoogleName: "Google TV",
+      brandGoogleSteps:
+        "Settings → System → About → tap <b>Android TV OS build</b> 7 times, then System → Developer options → <b>USB debugging</b>. Chromecast with Google TV and newer Google TVs often have only <b>Wireless debugging</b>: pair with <code>adb pair TV_IP:pairing-port</code>, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.<br>The IP is also shown on the wireless debugging screen.",
+      brandShieldName: "Shield",
+      brandShieldSteps:
+        "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable both <b>USB debugging</b> and <b>Network debugging</b>. Connect directly with <code>adb connect TV_IP:5555</code>; no pairing step.<br>The IP is under Settings → Network → connected network.",
       brandOtherName: "Other",
       brandOtherSteps:
-        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options. Sony, Google TV, Shield, and Skyworth / Coocaa usually follow this path.<br>The IP is under Settings → Network → connected network.",
+        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options.<br>The IP is under Settings → Network → connected network.",
       step1: "Enter IP & copy",
       step1Detail:
         "Type the IP, then Copy full prompt—it embeds IP, release tag, and curl/adb install commands.",
