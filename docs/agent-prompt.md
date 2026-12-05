@@ -2,7 +2,7 @@
 
 **[简体中文](agent-prompt.zh-CN.md)**
 
-The Pages site fills TV IP and the latest release, then tells the assistant to **execute** [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md). Prefer copying from the [project site](https://sliiu.github.io/tv-kids-game/#tutorial). Manual paste:
+The Pages site fills the TV IP and the **current site language**, then tells the assistant to **execute** the English skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md). The skill downloads whatever GitHub currently marks as the latest Release. Prefer copying from the [project site](https://sliiu.github.io/tv-kids-game/#tutorial). Manual paste:
 
 ```markdown
 Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.
@@ -12,10 +12,11 @@ https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SK
 
 If you cannot fetch that URL, clone https://github.com/sliiu/tv-kids-game and open `skills/tv-kids-game/SKILL.md`.
 
-**User context:**
-- TV network ADB: `<TV_IP>:5555`
-- Release to install: latest from https://github.com/sliiu/tv-kids-game/releases/latest
-- Repo: https://github.com/sliiu/tv-kids-game
+**Site language:** English (`en`). Talk to the user in this language. Question JSON still needs at least `zh` and `en`.
 
-Start at track A (connect, install, launch with `am start`). Then ask whether they want extra questions, using the examples in the skill. Do not write JSON until they say yes.
+**TV:** `<TV_IP>:5555`
+
+Install the **current** GitHub latest Release. Do not use a version, tag, or APK URL from this message.
+
+Start at track A (connect, download releases/latest, install, launch with `am start`). Then ask whether they want extra questions, using the examples in the skill. Do not write JSON until they say yes.
 ```

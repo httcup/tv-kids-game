@@ -43,7 +43,7 @@ Built-in hubs cover **color**, **number**, **logic**, and **music**, plus a **st
 
 Picture-book 3D styling is documented in [VISUAL_STYLE_3D.md](VISUAL_STYLE_3D.md); chapter ↔ file mapping in [LEVELS_BY_CHAPTER.md](LEVELS_BY_CHAPTER.md).
 
-To **install on TV and author questions with an AI assistant**, copy the prompt from the [project site](https://sliiu.github.io/tv-kids-game/). It points the assistant at [`skills/tv-kids-game/SKILL.md`](skills/tv-kids-game/SKILL.md) ([Chinese](skills/tv-kids-game/SKILL.zh-CN.md)).
+To **install on TV and author questions with an AI assistant**, copy the prompt from the [project site](https://sliiu.github.io/tv-kids-game/). It includes the current site language and points the assistant at [`skills/tv-kids-game/SKILL.md`](skills/tv-kids-game/SKILL.md), which installs the latest GitHub Release.
 
 ## Develop
 

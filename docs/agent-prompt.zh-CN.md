@@ -2,20 +2,21 @@
 
 **[English](agent-prompt.md)**
 
-站点会填入电视 IP 和最新 Release，并要求助手**按** [`skills/tv-kids-game/SKILL.zh-CN.md`](../skills/tv-kids-game/SKILL.zh-CN.md) **执行**。优先从[项目站](https://sliiu.github.io/tv-kids-game/#tutorial)复制。手工粘贴：
+站点会填入电视 IP 和**当前页面语言**，并要求助手执行英文 skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md)。skill 自己去拉 GitHub 当前最新 Release，不指定版本。优先从[项目站](https://sliiu.github.io/tv-kids-game/#tutorial)复制。手工粘贴：
 
 ```markdown
-请**严格按**「魔法森林探险」skill 执行，先拉取再动手，不要自己发明安装或 JSON 规则。
+Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.
 
-Skill（必读，原始 Markdown）：
-https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.zh-CN.md
+Skill (raw markdown, required reading):
+https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md
 
-若打不开该 URL，克隆 https://github.com/sliiu/tv-kids-game，打开 `skills/tv-kids-game/SKILL.zh-CN.md`。
+If you cannot fetch that URL, clone https://github.com/sliiu/tv-kids-game and open `skills/tv-kids-game/SKILL.md`.
 
-**用户上下文：**
-- 电视网络 adb：`<电视IP>:5555`
-- 要安装的版本：https://github.com/sliiu/tv-kids-game/releases/latest
-- 仓库：https://github.com/sliiu/tv-kids-game
+**Site language:** 简体中文 (`zh`). Talk to the user in this language. Question JSON still needs at least `zh` and `en`.
 
-从 A 开始：连接、安装、用 `am start` 启动应用。然后按 skill 里的例子询问要不要加题。对方说要之前不要写 JSON。
+**TV:** `<电视IP>:5555`
+
+Install the **current** GitHub latest Release. Do not use a version, tag, or APK URL from this message.
+
+Start at track A (connect, download releases/latest, install, launch with `am start`). Then ask whether they want extra questions, using the examples in the skill. Do not write JSON until they say yes.
 ```

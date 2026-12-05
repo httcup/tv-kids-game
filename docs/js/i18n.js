@@ -90,12 +90,10 @@
     const P = window.TVGAME_PROMPT;
     const input = document.getElementById("tv-ip");
     const tvIp = normalizeTvIp(input?.value || localStorage.getItem(TV_IP_KEY) || "");
-    const fn = lang === "zh" ? P.zh.bind(P) : P.en.bind(P);
-    return fn(tvIp, releaseCache);
+    return P.build(tvIp, lang, langNames[lang] || lang);
   }
 
   async function ensurePromptReady() {
-    await fetchLatestRelease();
     return buildPromptText(localStorage.getItem(STORAGE_KEY) || detectLang());
   }
 
@@ -267,7 +265,7 @@
         fillBrandPanel(localStorage.getItem(STORAGE_KEY) || detectLang());
       });
     });
-    fetchLatestRelease().then(() => applyLang(lang));
+    fetchLatestRelease().then(() => applyLang(localStorage.getItem(STORAGE_KEY) || detectLang()));
 
     document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {
       copyPrompt(localStorage.getItem(STORAGE_KEY) || lang);

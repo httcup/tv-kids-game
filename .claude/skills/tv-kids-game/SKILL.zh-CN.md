@@ -1,1 +1,0 @@
-../../../skills/tv-kids-game/SKILL.zh-CN.md

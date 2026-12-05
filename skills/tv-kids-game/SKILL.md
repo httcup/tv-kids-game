@@ -8,15 +8,13 @@ metadata:
 
 # Magic Forest Quest — TV install and questions
 
-**[简体中文](SKILL.zh-CN.md)**
-
 Android TV kids app, package `com.example.tvgame`. Two tracks: **A. Install + launch**, then **ask** whether to add questions; **B. External JSON** only after they say yes. Do not rebuild the APK for new questions.
 
 Repo: https://github.com/sliiu/tv-kids-game
 
 ## Hard rules
 
-1. Prefer the **GitHub Release APK**. Do not clone and compile unless the download fails or the user asks for a debug build.
+1. Install the **current GitHub latest Release APK**. Resolve it at run time from `releases/latest`. Do not use a version, tag, or APK URL from the project site or from chat — it can be stale. Do not clone and compile unless that download fails or the user asks for a debug build.
 2. After `adb install`, **you** launch the app. Do not wait for the user to find it in the TV app list.
 3. After launch, **ask** whether to add or replace questions. Give the examples below. Do not write JSON until they say yes.
 4. JSON only — no Kotlin/Compose unless they ask for a new game type.
@@ -38,7 +36,7 @@ Repo: https://github.com/sliiu/tv-kids-game
 | Listen `instrument` | `DRUM` `PIANO` `BELL` |
 | Sort `initialOrder` | `LARGE` `MEDIUM` `SMALL` |
 
-If the user (or the project site) already filled TV IP / release / APK URL, use those. Do not ask again unless connect fails.
+If the user (or the project site) already filled the TV IP, use it. Do not ask again unless connect fails. Ignore any release tag or APK URL they pasted.
 
 Default ADB target: `{{TV_IP}}:5555` unless the IP already includes a port.
 
@@ -53,17 +51,21 @@ Default ADB target: `{{TV_IP}}:5555` unless the IP already includes a port.
    adb devices -l
    ```
    Expect `{{TV_ADB}} device`. `unauthorized` → Allow on TV. `offline` → toggle network debugging. No route → same LAN / wrong IP.
-4. **Download latest release APK** (asset `tv-kids-game-v*.apk`, not `*-debug.apk`)
+4. **Download whatever GitHub calls latest** — asset name `tv-kids-game-v*.apk`, never `*-debug.apk`. Do not substitute a version.
    ```bash
-   curl -fsSL -o /tmp/tv-kids-game.apk "{{APK_URL}}"
+   url=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+     https://api.github.com/repos/sliiu/tv-kids-game/releases/latest \
+     | awk -F'"' '/"name":/ { name=$4 } /"browser_download_url":/ && name ~ /tv-kids-game-.*\.apk$/ && name !~ /debug/ { print $4; exit }')
+   curl -fsSL -L -o /tmp/tv-kids-game.apk "$url"
    ```
-   On 404: `GET https://api.github.com/repos/sliiu/tv-kids-game/releases/latest` and curl `browser_download_url` of the non-debug APK.
+   If `url` is empty, stop and say the latest release has no sideload APK.
 5. **Install**
    ```bash
    adb -s {{TV_ADB}} install -r /tmp/tv-kids-game.apk
    ```
    Failures: unknown sources, uninstall old package, ABI mismatch.
-6. **Launch yourself**
+6. **No narration** — follow [## TTS / voice fix](#tts--voice-fix) below; do not stop at “turn up volume” if focus ticks already work.
+7. **Launch yourself**
    ```bash
    adb -s {{TV_ADB}} shell am start -n com.example.tvgame/.MainActivity
    ```
@@ -125,6 +127,64 @@ Localized strings: short sentences a 3–5 year old can hear read aloud.
    ```
 5. Tell them where to look: new card on the matching island, or the same built-in card with new questions.
 
+## TTS / voice fix
+
+When the user says there is **no voice**, **no read-aloud**, or **only a beep when moving focus**, use this section. Also use it during install support — do not confuse **narration** with **silent media volume**.
+
+### Triage
+
+| What they report | Likely cause | What to do first |
+|------------------|--------------|------------------|
+| Short **beep** on focus, but no welcome / question voice | Media volume OK; **narration** path broken (old APK without `res/raw`, or system **TTS** not ready) | Sideload **current latest Release** (plays bundled MP3 when present), or install a **Chinese TTS engine** |
+| No beep and no voice | **Media / video volume** muted | Raise TV **media** volume, then retest |
+| One language silent | Missing `res/raw` for that lang + no TTS data | Try **Simplified Chinese**; add voice files or language pack |
+
+Narration is handled by `KidsAudioManager`: play `res/raw/<langCode>_<rawKey>.mp3` via SoundPool when the file exists, else **TextToSpeech** fallback. Names: [`VOICE_ASSET_GUIDE.md`](../../VOICE_ASSET_GUIDE.md) and `VoiceCue`.
+
+### Fix on the TV (guide the user)
+
+1. **First: install the current latest Release APK** (recent builds ship zh/en cues under `res/raw` so core lines work **without TTS**). Then:
+   ```bash
+   adb -s {{TV_ADB}} shell am force-stop com.example.tvgame
+   adb -s {{TV_ADB}} shell am start -n com.example.tvgame/.MainActivity
+   ```
+   Home screen should speak a welcome line.
+
+2. **Still no narration but beeps work** (old APK or content that only uses TTS):
+   - Install **Google Speech Services** (Google TV) or **iFlytek** voice (common on Chinese TVs).
+   - **Xiaomi TV / Mi Box**: Settings → Additional settings → Language & input → **Text-to-speech output** → default engine → download **Chinese** voice data.
+   - Other brands: Accessibility / Language → Text-to-speech — same idea.
+   - `force-stop` and launch the game again.
+
+3. **Optional adb** (may fail on some ROMs):
+   ```bash
+   adb -s {{TV_ADB}} shell am start -a android.speech.tts.engine.INSTALL_TTS_DATA
+   ```
+
+4. In-game language on the home screen should match bundled files (e.g. **简体中文** ↔ `zh_*` mp3).
+
+### In-app TTS hardening (for agents — do not edit Kotlin unless user asks for a release fix)
+
+`app/.../audio/KidsAudioManager.kt`:
+
+- **AudioFocus** + TTS on **STREAM_MUSIC** (TV “media volume”).
+- Prefer installed engines **`com.google.android.tts`**, iFlytek packages; Chinese **locale fallback** on `setLanguage`.
+- **pendingTtsText** if TTS init is late; short delay before home welcome.
+- UI **beeps** are separate from TTS (user often hears beep but not speech).
+
+### Regenerate voice assets / ship a new APK (only if user wants a build from source)
+
+```bash
+./scripts/generate_voice_raw.sh   # macOS: say + ffmpeg → app/src/main/res/raw
+```
+
+See [`VOICE_ASSET_GUIDE.md`](../../VOICE_ASSET_GUIDE.md). JSON `audioKey` / `promptAudioKey` map to `<lang>_<key>` raw files.
+
+### Short prompts to ask
+
+- “Do you hear a little beep when you move between islands?” — yes → latest APK or TTS engine.
+- “Absolutely no sound at all?” — no → raise **media** volume.
+
 ## Start
 
-Connect to `{{TV_ADB}}`, install **{{RELEASE_TAG}}**, launch the app, then ask whether to add questions using the examples above.
+Connect to `{{TV_ADB}}`, download and install the **current** `releases/latest` APK (not a named version), launch the app, then ask whether to add questions using the examples above.
