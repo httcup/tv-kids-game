@@ -8,11 +8,19 @@
       content="Picture-book Android TV learning app: external question packs and an AI install-and-authoring prompt."
     />
     <meta name="github-repo" content="https://github.com/sliiu/tv-kids-game" />
+    <meta property="og:title" content="Magic Forest Quest · Android TV for Kids" />
+    <meta
+      property="og:description"
+      content="A soft picture-book Android TV learning framework with island mini-games, external JSON packs and AI-assisted setup."
+    />
+    <meta property="og:image" content="assets/magic-forest-splash.jpg" />
+    <meta property="og:type" content="website" />
     <title>Magic Forest Quest</title>
+    <link rel="icon" type="image/png" href="assets/favicon-128.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css" />
@@ -20,23 +28,81 @@
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
 
+    <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="i-palette" viewBox="0 0 24 24">
+        <path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3-3.5 3H16a2 2 0 0 0-1.4 3.4c.4.5.4 1.1 0 1.6A2 2 0 0 1 12 22Z" />
+        <circle cx="7.5" cy="11.5" r="1" />
+        <circle cx="10.5" cy="7.5" r="1" />
+        <circle cx="15" cy="7.5" r="1" />
+        <circle cx="17.5" cy="11.5" r="1" />
+      </symbol>
+      <symbol id="i-numbers" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+        <circle cx="18" cy="17" r="2.2" />
+      </symbol>
+      <symbol id="i-logic" viewBox="0 0 24 24">
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="12" cy="12" r="2.2" />
+        <circle cx="18" cy="12" r="1.4" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V5l10-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="16" cy="16" r="3" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z" />
+      </symbol>
+      <symbol id="i-island" viewBox="0 0 24 24">
+        <path d="M3 17c2.5 1.5 5.5 1.5 9 0s6.5-1.5 9 0" />
+        <path d="M7 16c1.2-4 3.2-6 5-6s3.8 2 5 6" />
+        <path d="M12 10V5" />
+        <path d="M12 5c-2 0-3.5 1-4 2.5C10 7 11 6.5 12 6.5s2 .5 4 1c-.5-1.5-2-2.5-4-2.5Z" />
+      </symbol>
+      <symbol id="i-plugin" viewBox="0 0 24 24">
+        <path d="M10 3h4v3a2 2 0 1 0 4 0h3v4h-3a2 2 0 1 0 0 4h3v4h-4v-3a2 2 0 1 0-4 0v3H9v-4H6a2 2 0 1 1 0-4H3V7h4V3h3Z" />
+      </symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+    </svg>
+
     <header class="site-header">
-      <a class="brand" href="#" data-github="root" data-i18n="brandName"
-        >Magic Forest Quest</a
-      >
-      <div class="lang-wrap">
-        <span class="lang-label" data-i18n="langLabel">语言</span>
-        <div id="lang-switch" role="group" aria-label="Language"></div>
-        <a class="github-link" data-github="root" href="#" data-i18n="github"
-          >GitHub</a
-        >
+      <div class="header-inner">
+        <a class="brand" href="#" data-github="root" aria-label="Magic Forest Quest">
+          <img class="brand-mark" src="assets/magic-forest-logo.png" alt="" width="42" height="39" />
+          <span class="brand-text" data-i18n="brandName">Magic Forest Quest</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation" data-i18n-aria-label="navAria">
+          <a href="#features" data-i18n="navFeatures">玩法</a>
+          <a href="#islands" data-i18n="navIslands">岛屿</a>
+          <a href="#external" data-i18n="navExternal">题库</a>
+          <a href="#tutorial" data-i18n="navTutorial">AI 教程</a>
+          <a href="#scripts" data-i18n="navScripts">脚本</a>
+        </nav>
+
+        <div class="lang-wrap">
+          <span class="lang-label" data-i18n="langLabel">语言</span>
+          <div id="lang-switch" role="group" aria-label="Language"></div>
+          <a class="github-link" data-github="root" href="#" data-i18n="github">GitHub</a>
+        </div>
       </div>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <p class="hero-badge" data-i18n="heroBadge">Android TV</p>
+        <div class="hero-copy">
+          <p class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Android TV</span>
+          </p>
           <h1 id="hero-title" data-i18n="heroTitle">标题</h1>
           <p class="hero-lead" data-i18n="heroLead">简介</p>
           <div class="hero-cta">
@@ -51,59 +117,150 @@
               >外置说明</a
             >
           </div>
+          <ul class="hero-meta" aria-label="Project highlights">
+            <li data-i18n="heroStatAge">3–5 岁</li>
+            <li data-i18n="heroStatLang">6 种语言</li>
+            <li data-i18n="heroStatRemote">遥控器友好</li>
+            <li data-i18n="heroStatOpen">MIT 开源</li>
+          </ul>
         </div>
-        <div class="hero-scene" aria-hidden="true">
-          <div class="hero-sun"></div>
-          <div class="hill hill-far"></div>
-          <div class="hill hill-near"></div>
-          <div class="islands">
-            <div class="island-dot"></div>
-            <div class="island-dot"></div>
-            <div class="island-dot"></div>
-            <div class="island-dot"></div>
+
+        <div class="tv-stage" aria-label="Magic Forest TV splash preview">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <img
+                src="assets/magic-forest-splash.jpg"
+                alt=""
+                width="1600"
+                height="900"
+                fetchpriority="high"
+              />
+              <div class="tv-screen-gloss" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="tv-stand" aria-hidden="true"><span></span></div>
+          <div class="tv-float-icon" aria-hidden="true">
+            <img src="assets/magic-forest-icon-512.png" alt="" width="96" height="96" />
+          </div>
+          <div class="tv-remote-hint" data-i18n="remoteHint">
+            方向键移动 · Enter 确认 · Esc 返回
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="feat-title">
-        <h2 id="feat-title" data-i18n="featuresTitle">特性</h2>
+      <section class="section islands" id="islands" aria-labelledby="islands-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="islandsEyebrow">岛屿地图</p>
+          <h2 id="islands-title" data-i18n="islandsTitle">五座小岛，边玩边学</h2>
+          <p class="section-intro" data-i18n="islandsIntro"></p>
+        </div>
+        <div class="island-grid">
+          <article class="island-card island-color">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+            </div>
+            <h3 data-i18n="islandColor">颜色岛</h3>
+            <p data-i18n="islandColorDesc"></p>
+          </article>
+          <article class="island-card island-number">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-numbers"></use></svg>
+            </div>
+            <h3 data-i18n="islandNumber">数字岛</h3>
+            <p data-i18n="islandNumberDesc"></p>
+          </article>
+          <article class="island-card island-logic">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-logic"></use></svg>
+            </div>
+            <h3 data-i18n="islandLogic">逻辑岛</h3>
+            <p data-i18n="islandLogicDesc"></p>
+          </article>
+          <article class="island-card island-music">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg>
+            </div>
+            <h3 data-i18n="islandMusic">音乐岛</h3>
+            <p data-i18n="islandMusicDesc"></p>
+          </article>
+          <article class="island-card island-home">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            </div>
+            <h3 data-i18n="islandHome">贴纸家园</h3>
+            <p data-i18n="islandHomeDesc"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="features" aria-labelledby="feat-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="featuresEyebrow">项目能力</p>
+          <h2 id="feat-title" data-i18n="featuresTitle">特性</h2>
+        </div>
         <div class="card-grid">
-          <article class="card">
+          <article class="card feature-card">
+            <div class="feature-icon feature-icon-green">
+              <svg class="icon" aria-hidden="true"><use href="#i-island"></use></svg>
+            </div>
             <h3 data-i18n="f1Title">1</h3>
             <p data-i18n="f1Body"></p>
           </article>
-          <article class="card">
+          <article class="card feature-card">
+            <div class="feature-icon feature-icon-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-plugin"></use></svg>
+            </div>
             <h3 data-i18n="f2Title">2</h3>
             <p data-i18n="f2Body"></p>
           </article>
-          <article class="card">
+          <article class="card feature-card">
+            <div class="feature-icon feature-icon-gold">
+              <svg class="icon" aria-hidden="true"><use href="#i-voice"></use></svg>
+            </div>
             <h3 data-i18n="f3Title">3</h3>
             <p data-i18n="f3Body"></p>
           </article>
-          <article class="card">
+          <article class="card feature-card">
+            <div class="feature-icon feature-icon-purple">
+              <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+            </div>
             <h3 data-i18n="f4Title">4</h3>
             <p data-i18n="f4Body"></p>
           </article>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="ext-title">
-        <h2 id="ext-title" data-i18n="externalTitle">外置</h2>
-        <div class="external-box card-accent">
-          <p data-i18n="externalBody"></p>
-          <strong data-i18n="externalPath">路径</strong>
-          <code class="code-path" data-i18n="externalPathValue"></code>
-          <strong data-i18n="externalModes">模式</strong>
-          <ul class="external-list">
-            <li data-i18n="modeNew"></li>
-            <li data-i18n="modeReplace"></li>
-          </ul>
+      <section class="section" id="external" aria-labelledby="ext-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="externalEyebrow">内容扩展</p>
+          <h2 id="ext-title" data-i18n="externalTitle">外置</h2>
+        </div>
+        <div class="external-layout">
+          <div class="external-box card-accent">
+            <p data-i18n="externalBody"></p>
+            <div class="code-block">
+              <span data-i18n="externalPath">路径</span>
+              <code class="code-path" data-i18n="externalPathValue"></code>
+            </div>
+          </div>
+          <div class="mode-grid">
+            <article class="mode-card">
+              <h3 data-i18n="externalModes">模式</h3>
+              <ul class="external-list">
+                <li data-i18n="modeNew"></li>
+                <li data-i18n="modeReplace"></li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section tutorial" id="tutorial" aria-labelledby="tut-title">
-        <h2 id="tut-title" data-i18n="tutorialTitle">教程</h2>
-        <p data-i18n="tutorialIntro"></p>
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="tutorialEyebrow">AI 工作流</p>
+          <h2 id="tut-title" data-i18n="tutorialTitle">教程</h2>
+        </div>
+        <p class="tutorial-intro" data-i18n="tutorialIntro"></p>
 
         <ol class="steps">
           <li>
@@ -150,15 +307,18 @@
           <p data-i18n="exampleMsg"></p>
         </div>
 
-        <p style="margin-top: 1.25rem">
+        <p class="agent-doc-link">
           <a data-github="agent-doc" href="AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md"
             >AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md</a
           >
         </p>
       </section>
 
-      <section class="section" aria-labelledby="scr-title">
-        <h2 id="scr-title" data-i18n="installTitle">脚本</h2>
+      <section class="section" id="scripts" aria-labelledby="scr-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="scriptsEyebrow">开发者</p>
+          <h2 id="scr-title" data-i18n="installTitle">脚本</h2>
+        </div>
         <ul class="script-list">
           <li data-i18n="installInstall"></li>
           <li data-i18n="installPush"></li>
@@ -167,7 +327,12 @@
       </section>
 
       <footer class="site-footer">
+        <div class="footer-brand">
+          <img src="assets/magic-forest-logo.png" alt="" width="34" height="32" />
+          <span data-i18n="brandName">Magic Forest Quest</span>
+        </div>
         <p data-i18n="footer"></p>
+        <a class="footer-github" data-github="root" href="#" data-i18n="github"></a>
       </footer>
     </main>
 

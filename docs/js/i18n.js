@@ -45,6 +45,14 @@
       el.setAttribute("placeholder", t(lang, key));
     });
 
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria-label");
+      el.setAttribute("aria-label", t(lang, key));
+    });
+
+    const langSwitch = document.getElementById("lang-switch");
+    if (langSwitch) langSwitch.setAttribute("aria-label", t(lang, "langLabel"));
+
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       const isActive = btn.dataset.lang === lang;
       btn.setAttribute("aria-pressed", isActive ? "true" : "false");
@@ -159,3 +167,4 @@
     });
   });
 })();
+//（注：内容由AI生成）
