@@ -15,20 +15,20 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28])
 class AgeFitHintTest {
     @Test
-    fun fit_showsCheck() {
+    fun fit_showsModerate() {
         val s = formatAgeBadgeWithHint(4, 3..5, AppLanguage.ZH)
-        assertTrue(s.startsWith("✓"))
+        assertTrue(s.contains("适中"))
     }
 
     @Test
-    fun tooYoung_showsHint() {
+    fun tooYoung_showsHarder() {
         assertEquals(AgeFitKind.TOO_YOUNG, ageFitKind(2, 4..6))
         val s = formatAgeBadgeWithHint(2, 4..6, AppLanguage.ZH)
-        assertTrue(s.contains("偏小"))
+        assertTrue(s.contains("偏难"))
     }
 
     @Test
-    fun tooOld_showsHint() {
+    fun tooOld_showsEasier() {
         assertEquals(AgeFitKind.TOO_OLD, ageFitKind(6, 2..4))
         val s = formatAgeBadgeWithHint(6, 2..4, AppLanguage.ZH)
         assertTrue(s.contains("偏易"))

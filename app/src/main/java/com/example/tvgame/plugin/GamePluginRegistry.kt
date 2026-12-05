@@ -62,13 +62,6 @@ interface MiniGamePlugin {
 
     fun ageBadge(language: AppLanguage): String = formatAgeRange(ageRange, language)
 
-    fun languageBadge(): String =
-        if (supportedLanguages.size == AppLanguage.entries.size) {
-            "🌐 ${supportedLanguages.size}"
-        } else {
-            supportedLanguages.joinToString("/") { it.badgeLabel }
-        }
-
     @Composable
     fun Icon(modifier: Modifier)
 
@@ -107,29 +100,42 @@ fun ageFitKind(childAge: Int, range: IntRange): AgeFitKind = when {
 fun isChildAgeInRange(childAge: Int, range: IntRange): Boolean =
     childAge in range
 
-/** Home / hub badge: age range + optional gentle hint (still playable). */
+/** Home / hub badge: recommended age + relative difficulty (still playable). */
 fun formatAgeBadgeWithHint(childAge: Int, range: IntRange, language: AppLanguage): String {
     val base = formatAgeRange(range, language)
     return when (ageFitKind(childAge, range)) {
         AgeFitKind.FIT -> when (language) {
-            AppLanguage.ZH, AppLanguage.ZH_TW -> "✓ $base"
-            else -> "✓ $base"
+            AppLanguage.ZH -> "$base · 适中"
+            AppLanguage.ZH_TW -> "$base · 適中"
+            AppLanguage.EN -> "$base · Just right"
+            AppLanguage.JA -> "$base · ちょうどいい"
+            AppLanguage.KO -> "$base · 딱 맞아요"
+            AppLanguage.ES -> "$base · A su medida"
+            AppLanguage.FR -> "$base · Bien adapté"
+            AppLanguage.VI -> "$base · Vừa sức"
+            AppLanguage.PT -> "$base · Na medida"
         }
         AgeFitKind.TOO_YOUNG -> when (language) {
-            AppLanguage.ZH -> "$base · 偏小"
-            AppLanguage.ZH_TW -> "$base · 偏小"
-            AppLanguage.EN -> "$base · Younger"
+            AppLanguage.ZH -> "$base · 偏难"
+            AppLanguage.ZH_TW -> "$base · 偏難"
+            AppLanguage.EN -> "$base · Harder"
             AppLanguage.JA -> "$base · ややむずかしい"
-            AppLanguage.KO -> "$base · 어려울 수 있어요"
-            else -> "$base · +"
+            AppLanguage.KO -> "$base · 어려워요"
+            AppLanguage.ES -> "$base · Más difícil"
+            AppLanguage.FR -> "$base · Plus difficile"
+            AppLanguage.VI -> "$base · Hơi khó"
+            AppLanguage.PT -> "$base · Mais difícil"
         }
         AgeFitKind.TOO_OLD -> when (language) {
             AppLanguage.ZH -> "$base · 偏易"
             AppLanguage.ZH_TW -> "$base · 偏易"
             AppLanguage.EN -> "$base · Easier"
             AppLanguage.JA -> "$base · やさしい"
-            AppLanguage.KO -> "$base · 쉬울 수 있어요"
-            else -> "$base · −"
+            AppLanguage.KO -> "$base · 쉬워요"
+            AppLanguage.ES -> "$base · Más fácil"
+            AppLanguage.FR -> "$base · Plus facile"
+            AppLanguage.VI -> "$base · Hơi dễ"
+            AppLanguage.PT -> "$base · Mais fácil"
         }
     }
 }
@@ -138,6 +144,35 @@ fun formatAgeBadgeWithHint(childAge: Int, range: IntRange, language: AppLanguage
 fun ageMismatchContentAlpha(childAge: Int, range: IntRange, focused: Boolean): Float =
     if (isChildAgeInRange(childAge, range)) 1f
     else if (focused) 0.88f else 0.68f
+
+/** Hub badge only when the current UI language is not supported (no "🌐 N" when OK). */
+fun formatLanguageUnsupportedHint(plugin: MiniGamePlugin, language: AppLanguage): String? {
+    if (plugin.supportsLanguage(language)) return null
+    return when (language) {
+        AppLanguage.ZH, AppLanguage.ZH_TW -> "当前语言暂不支持"
+        AppLanguage.EN -> "Not in this language"
+        AppLanguage.JA -> "この言語では未対応"
+        AppLanguage.KO -> "현재 언어 미지원"
+        AppLanguage.ES -> "No disponible en este idioma"
+        AppLanguage.FR -> "Pas disponible dans cette langue"
+        AppLanguage.VI -> "Chưa hỗ trợ ngôn ngữ này"
+        AppLanguage.PT -> "Indisponível neste idioma"
+    }
+}
+
+fun languageMismatchContentAlpha(supportsCurrentLanguage: Boolean, focused: Boolean): Float =
+    if (supportsCurrentLanguage) 1f
+    else if (focused) 0.88f else 0.68f
+
+fun hubCardContentAlpha(
+    childAge: Int,
+    ageRange: IntRange,
+    supportsCurrentLanguage: Boolean,
+    focused: Boolean
+): Float = minOf(
+    ageMismatchContentAlpha(childAge, ageRange, focused),
+    languageMismatchContentAlpha(supportsCurrentLanguage, focused)
+)
 
 /**
  * 插件与类别注册中心（支持按语言与年龄段查询过滤）

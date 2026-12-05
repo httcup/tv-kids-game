@@ -39,8 +39,9 @@ import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.data.KidsProgress
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
-import com.example.tvgame.plugin.ageMismatchContentAlpha
 import com.example.tvgame.plugin.formatAgeBadgeWithHint
+import com.example.tvgame.plugin.formatLanguageUnsupportedHint
+import com.example.tvgame.plugin.hubCardContentAlpha
 import com.example.tvgame.plugin.isChildAgeInRange
 import com.example.tvgame.plugin.GameCategory
 import com.example.tvgame.plugin.MiniGamePlugin
@@ -129,6 +130,8 @@ fun CategoryHubScreen(
                     val childAge = progress.activeProfile.age
                     val ageFit = isChildAgeInRange(childAge, plugin.ageRange)
                     val ageBadgeText = formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
+                    val languageHint = formatLanguageUnsupportedHint(plugin, lang)
+                    val supportsLang = languageHint == null
                     ToyFocusCard(
                         modifier = (if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier)
                             .width(304.dp)
@@ -139,11 +142,23 @@ fun CategoryHubScreen(
                         focusedScale = 1.10f,
                         onFocused = {
                             audioManager.playFocusTick()
-                            audioManager.speak(plugin.title.get(lang))
+                            val voice = languageHint ?: plugin.title.get(lang)
+                            audioManager.speak(voice)
                         },
-                        onSelected = { onSelectPlugin(plugin) }
+                        onSelected = {
+                            if (!supportsLang) {
+                                languageHint?.let { audioManager.speak(it) }
+                            } else {
+                                onSelectPlugin(plugin)
+                            }
+                        }
                     ) { isFocused ->
-                        val contentAlpha = ageMismatchContentAlpha(childAge, plugin.ageRange, isFocused)
+                        val contentAlpha = hubCardContentAlpha(
+                            childAge = childAge,
+                            ageRange = plugin.ageRange,
+                            supportsCurrentLanguage = supportsLang,
+                            focused = isFocused
+                        )
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -193,16 +208,23 @@ fun CategoryHubScreen(
                                         )
                                         .padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
-                                Text(
-                                    text = plugin.languageBadge(),
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = TextWarmMuted,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(CreamCard.copy(alpha = 0.85f))
-                                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
+                                if (languageHint != null) {
+                                    Text(
+                                        text = languageHint,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextWarmMuted,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(Color(0xFFF0EBE3))
+                                            .border(
+                                                1.5.dp,
+                                                TextWarmMuted.copy(alpha = 0.4f),
+                                                RoundedCornerShape(12.dp)
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
                             }
 
                             if (completed) {

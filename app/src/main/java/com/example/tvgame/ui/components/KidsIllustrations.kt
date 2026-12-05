@@ -17,7 +17,7 @@ import com.example.tvgame.game.FruitType
 import com.example.tvgame.ui.theme.OutlineWarm
 
 /**
- * 柔和同色系描边 + 立体渐变的绘本风水果插画（告别生硬深黑粗边）
+ * 柔和同色系描边 + 立体渐变的绘本风水果插画（统一粘土光感与贴地阴影）
  */
 @Composable
 fun CuteFruitIllustration(
@@ -33,9 +33,17 @@ fun CuteFruitIllustration(
         val softOutline = lerp(color, Color(0xFF4A2E25), 0.32f)
         val lightTint = lerp(color, Color.White, 0.34f)
 
-        // 柔和落地投影
+        // 柔和落地投影 + 浅色展台（与选关卡片粉/红底区分开，图标更像「摆在盘上」）
         drawPictureBookGroundShadow(w * 0.5f, h * 0.90f, w * 0.52f, h * 0.10f, alpha = 0.18f)
-
+        drawOval(
+            brush = Brush.radialGradient(
+                colors = listOf(Color.White.copy(alpha = 0.55f), Color(0xFFFFF6E8).copy(alpha = 0.35f), Color.Transparent),
+                center = Offset(w * 0.5f, h * 0.58f),
+                radius = w * 0.46f
+            ),
+            topLeft = Offset(w * 0.08f, h * 0.22f),
+            size = Size(w * 0.84f, h * 0.68f)
+        )
         when (fruitType) {
             FruitType.APPLE, FruitType.ORANGE -> {
                 val center = Offset(w * 0.5f, h * 0.57f)
@@ -55,9 +63,22 @@ fun CuteFruitIllustration(
                     quadraticTo(w * 0.58f, h * 0.56f, w * 0.18f, h * 0.62f)
                     close()
                 }
-                drawPath(path = path, color = color)
-                drawPath(path = path, color = Color(0xFFE8B84A).copy(alpha = 0.35f))
-                drawPath(path = path, color = softOutline, style = Stroke(2.2f))
+                val peelLit = lerp(color, Color.White, 0.32f)
+                val peelShade = lerp(color, Color(0xFFC48A2A), 0.28f)
+                drawPath(
+                    path,
+                    brush = Brush.linearGradient(
+                        colors = listOf(peelLit, color, peelShade),
+                        start = Offset(w * 0.22f, h * 0.35f),
+                        end = Offset(w * 0.78f, h * 0.88f)
+                    )
+                )
+                val rib = Path().apply {
+                    moveTo(w * 0.38f, h * 0.68f)
+                    quadraticTo(w * 0.56f, h * 0.52f, w * 0.72f, h * 0.38f)
+                }
+                drawPath(rib, color = Color.White.copy(alpha = 0.22f), style = Stroke(width = 3.5f, cap = StrokeCap.Round))
+                drawPath(path, color = softOutline, style = Stroke(2.2f))
                 drawLine(stemColor, Offset(w * 0.82f, h * 0.28f), Offset(w * 0.88f, h * 0.14f), strokeWidth = 5f, cap = StrokeCap.Round)
                 drawOval(leafColor, Offset(w * 0.78f, h * 0.10f), Size(w * 0.18f, h * 0.10f))
                 drawCuteFace(Offset(w * 0.54f, h * 0.62f), w * 0.12f)
@@ -65,60 +86,110 @@ fun CuteFruitIllustration(
 
             FruitType.BLUEBERRY -> {
                 listOf(
-                    Offset(w * 0.37f, h * 0.58f),
-                    Offset(w * 0.63f, h * 0.58f),
-                    Offset(w * 0.50f, h * 0.39f)
-                ).forEach { c ->
-                    drawCircle(color = color, radius = w * 0.23f, center = c)
-                    drawCircle(color = softOutline, radius = w * 0.23f, center = c, style = Stroke(2f))
-                    drawCircle(color = Color.White.copy(alpha = 0.45f), radius = w * 0.055f, center = Offset(c.x - w * 0.07f, c.y - h * 0.07f))
+                    Offset(w * 0.37f, h * 0.58f) to w * 0.23f,
+                    Offset(w * 0.63f, h * 0.58f) to w * 0.23f,
+                    Offset(w * 0.50f, h * 0.39f) to w * 0.24f
+                ).forEach { (c, r) ->
+                    drawClaySphere(c, r, color)
+                    drawCircle(softOutline, radius = r, center = c, style = Stroke(1.8f))
                 }
                 drawCuteFace(Offset(w * 0.50f, h * 0.42f), w * 0.11f)
             }
 
             FruitType.PEAR -> {
-                drawCircle(color = color, radius = w * 0.29f, center = Offset(w * 0.50f, h * 0.64f))
-                drawCircle(color = color, radius = w * 0.19f, center = Offset(w * 0.50f, h * 0.38f))
-                drawCircle(color = color, radius = w * 0.17f, center = Offset(w * 0.50f, h * 0.49f))
+                val bottom = Offset(w * 0.50f, h * 0.66f)
+                val mid = Offset(w * 0.50f, h * 0.47f)
+                val top = Offset(w * 0.50f, h * 0.34f)
+                drawClaySphere(bottom, w * 0.29f, color)
+                drawClaySphere(mid, w * 0.22f, lerp(color, Color.White, 0.08f))
+                drawClaySphere(top, w * 0.17f, lerp(color, Color.White, 0.14f))
                 drawOval(Color.White.copy(alpha = 0.42f), Offset(w * 0.36f, h * 0.32f), Size(w * 0.10f, h * 0.07f))
                 drawLine(stemColor, Offset(w * 0.50f, h * 0.19f), Offset(w * 0.50f, h * 0.10f), strokeWidth = 6f, cap = StrokeCap.Round)
+                drawOval(leafColor, Offset(w * 0.52f, h * 0.08f), Size(w * 0.18f, h * 0.11f))
                 drawCuteFace(Offset(w * 0.50f, h * 0.64f), w * 0.14f)
             }
 
             FruitType.GRAPE -> {
+                val berryR = w * 0.125f
                 val centers = listOf(
-                    Offset(w * 0.36f, h * 0.39f),
-                    Offset(w * 0.50f, h * 0.39f),
-                    Offset(w * 0.64f, h * 0.39f),
-                    Offset(w * 0.43f, h * 0.56f),
-                    Offset(w * 0.57f, h * 0.56f),
-                    Offset(w * 0.50f, h * 0.72f)
+                    Offset(w * 0.34f, h * 0.36f),
+                    Offset(w * 0.50f, h * 0.34f),
+                    Offset(w * 0.66f, h * 0.36f),
+                    Offset(w * 0.40f, h * 0.52f),
+                    Offset(w * 0.60f, h * 0.52f),
+                    Offset(w * 0.46f, h * 0.66f),
+                    Offset(w * 0.54f, h * 0.66f),
+                    Offset(w * 0.50f, h * 0.78f)
                 )
-                centers.forEach { c ->
-                    drawCircle(color = color, radius = w * 0.14f, center = c)
-                    drawCircle(color = softOutline, radius = w * 0.14f, center = c, style = Stroke(1.8f))
+                centers.forEach { c -> drawClaySphere(c, berryR, color, lightOffset = Offset(-berryR * 0.28f, -berryR * 0.32f)) }
+                drawLine(
+                    color = stemColor,
+                    start = Offset(w * 0.50f, h * 0.22f),
+                    end = Offset(w * 0.50f, h * 0.05f),
+                    strokeWidth = 5.5f,
+                    cap = StrokeCap.Round
+                )
+                listOf(
+                    Offset(w * 0.34f, h * 0.10f) to Size(w * 0.14f, h * 0.10f),
+                    Offset(w * 0.48f, h * 0.06f) to Size(w * 0.16f, h * 0.11f),
+                    Offset(w * 0.62f, h * 0.10f) to Size(w * 0.14f, h * 0.10f)
+                ).forEach { (leafPos, leafSz) ->
+                    drawOval(
+                        brush = Brush.linearGradient(
+                            listOf(lerp(leafColor, Color.White, 0.3f), leafColor),
+                            start = leafPos,
+                            end = Offset(leafPos.x + leafSz.width, leafPos.y + leafSz.height)
+                        ),
+                        topLeft = leafPos,
+                        size = leafSz
+                    )
                 }
-                drawOval(leafColor, Offset(w * 0.44f, h * 0.13f), Size(w * 0.20f, h * 0.12f))
-                drawCuteFace(Offset(w * 0.50f, h * 0.42f), w * 0.10f)
+                drawCuteFace(Offset(w * 0.50f, h * 0.40f), w * 0.095f)
             }
 
             FruitType.STRAWBERRY -> {
+                // 上宽下尖 + 叶冠在顶，避免「上尖椭圆」被认成红薯
                 val body = Path().apply {
-                    moveTo(w * 0.5f, h * 0.22f)
-                    quadraticTo(w * 0.78f, h * 0.48f, w * 0.5f, h * 0.82f)
-                    quadraticTo(w * 0.22f, h * 0.48f, w * 0.5f, h * 0.22f)
+                    moveTo(w * 0.32f, h * 0.26f)
+                    quadraticTo(w * 0.50f, h * 0.20f, w * 0.68f, h * 0.26f)
+                    quadraticTo(w * 0.84f, h * 0.50f, w * 0.50f, h * 0.86f)
+                    quadraticTo(w * 0.16f, h * 0.50f, w * 0.32f, h * 0.26f)
                     close()
                 }
-                drawPath(body, color)
+                val berryLit = lerp(color, Color.White, 0.30f)
+                val berryShade = lerp(color, Color(0xFF8A3D6A), 0.24f)
+                drawPath(
+                    body,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(berryLit, color, berryShade),
+                        startY = h * 0.20f,
+                        endY = h * 0.86f
+                    )
+                )
                 drawPath(body, color = softOutline, style = Stroke(2.2f))
-                drawOval(leafColor, Offset(w * 0.38f, h * 0.10f), Size(w * 0.24f, h * 0.14f))
-                repeat(5) { si ->
-                    val fy = h * (0.42f + si * 0.08f)
-                    drawCircle(Color(0xFFFFE066).copy(alpha = 0.55f), radius = w * 0.028f, center = Offset(w * 0.42f, fy))
-                    drawCircle(Color(0xFFFFE066).copy(alpha = 0.55f), radius = w * 0.028f, center = Offset(w * 0.58f, fy))
+                val crown = Path().apply {
+                    moveTo(w * 0.50f, h * 0.24f)
+                    lineTo(w * 0.38f, h * 0.10f)
+                    lineTo(w * 0.44f, h * 0.20f)
+                    lineTo(w * 0.50f, h * 0.06f)
+                    lineTo(w * 0.56f, h * 0.20f)
+                    lineTo(w * 0.62f, h * 0.10f)
+                    close()
                 }
-                drawOval(Color.White.copy(alpha = 0.45f), Offset(w * 0.34f, h * 0.38f), Size(w * 0.11f, h * 0.06f))
-                drawCuteFace(Offset(w * 0.5f, h * 0.56f), w * 0.13f)
+                drawPath(crown, color = leafColor)
+                drawPath(crown, color = lerp(leafColor, Color(0xFF2E7A48), 0.2f), style = Stroke(1.8f))
+                repeat(7) { si ->
+                    val t = si / 6f
+                    val fy = h * (0.34f + t * 0.46f)
+                    val inset = t * 0.06f
+                    val seedR = w * 0.024f
+                    listOf(w * (0.38f + inset), w * (0.50f), w * (0.62f - inset)).forEach { sx ->
+                        drawCircle(Color(0xFFF5D76E), radius = seedR, center = Offset(sx, fy))
+                        drawCircle(Color(0xFFD4A832).copy(alpha = 0.65f), radius = seedR * 0.45f, center = Offset(sx, fy + seedR * 0.35f))
+                    }
+                }
+                drawOval(Color.White.copy(alpha = 0.50f), Offset(w * 0.34f, h * 0.34f), Size(w * 0.14f, h * 0.07f))
+                drawCuteFace(Offset(w * 0.5f, h * 0.54f), w * 0.12f)
             }
         }
     }

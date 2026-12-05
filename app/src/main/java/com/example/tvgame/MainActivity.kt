@@ -161,8 +161,7 @@ class MainActivity : ComponentActivity() {
                         val category = GamePluginRegistry.getCategory(route.categoryId)
                         val plugins = remember(route.categoryId, progress.language, contentPackRevision) {
                             GamePluginRegistry.getPluginsByCategory(
-                                categoryId = route.categoryId,
-                                language = progress.language
+                                categoryId = route.categoryId
                             )
                         }
                         if (category != null) {

@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.clipPath
 
@@ -33,6 +34,33 @@ fun DrawScope.drawPictureBookGroundShadow(
         ),
         topLeft = Offset(centerX - width * 0.5f, baseY - height * 0.4f),
         size = Size(width, height)
+    )
+}
+
+/** 绘本风果梗 + 叶片（左上暖光一致） */
+fun DrawScope.drawFruitStemAndLeaf(
+    stemTop: Offset,
+    stemBottom: Offset,
+    leafTopLeft: Offset,
+    leafSize: Size,
+    stemColor: Color = Color(0xFF9C6B4E),
+    leafColor: Color = Color(0xFF57C478)
+) {
+    drawLine(
+        color = lerp(stemColor, Color(0xFF3E2A1C), 0.2f),
+        start = stemBottom,
+        end = stemTop,
+        strokeWidth = 6f,
+        cap = StrokeCap.Round
+    )
+    drawOval(
+        brush = Brush.linearGradient(
+            colors = listOf(lerp(leafColor, Color.White, 0.35f), leafColor, lerp(leafColor, Color(0xFF2E7A48), 0.25f)),
+            start = leafTopLeft,
+            end = Offset(leafTopLeft.x + leafSize.width, leafTopLeft.y + leafSize.height)
+        ),
+        topLeft = leafTopLeft,
+        size = leafSize
     )
 }
 
