@@ -92,7 +92,7 @@ window.TVGAME_LOCALES = {
       promptPreviewLabel: "提示词预览（开头）",
       exampleTitle: "装好以后可以这样跟助手说",
       tvBrandsTitle: "在电视上打开 ADB 调试",
-      tvBrandsIntro: "选你的品牌，按遥控器操作。电脑和电视要连同一个网络。",
+      tvBrandsIntro: "按国内彩电保有量从高到低排。选你的品牌，按遥控器操作。电脑和电视要连同一个网络。",
       tvBrandsFootnote:
         "只有「无线调试」、没有 USB 调试 / 网络调试开关的 Android 11+ 电视（例如索尼 BRAVIA 的 Android 14）：先打开无线调试 → 使用配对码配对设备，电脑运行 adb pair 电视IP:配对屏端口，输入 6 位码，再 adb connect 电视IP:无线调试主页端口。两组端口不一样。之后想固定用 :5555，连上时再运行一次 adb tcpip 5555。",
       brandXiaomiName: "小米",
@@ -113,6 +113,12 @@ window.TVGAME_LOCALES = {
       brandSkyworthName: "创维",
       brandSkyworthSteps:
         "酷开电视：设置 → 关于 →<b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部「更多」里打开<b>ADB</b>。创维盒子：设置 → 关于 → 连点<b>版本号</b>，开发者选项打开<b>网络调试</b>；移动高清盒子若没有开关，菜单键连按 10 次再按下键，出现 open 即打开。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandChanghongName: "长虹",
+      brandChanghongSteps:
+        "设置 → 关于 / 关于本机 → 连按<b>版本号</b>（或软件版本）7 次，开发者选项打开<b>USB 调试</b>和<b>网络调试</b>。若开发者选项提示「此用户无法使用」：先到设置 → <b>添加配件</b>打开蓝牙，再回来打开调试。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandKonkaName: "康佳",
+      brandKonkaSteps:
+        "较新的 KKTV / 康佳安卓：设置 → 关于 → 连按<b>版本号</b> 7 次，开发者选项打开<b>USB 调试</b>。<b>老康佳</b>（设置里看不到版本号）目前打不开 ADB。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       brandSonyName: "索尼",
       brandSonySteps:
         "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build）7 次，开发者选项打开<b>USB 调试</b>。Android 14 的 BRAVIA 往往只有<b>无线调试</b>：打开后选<b>使用配对码配对设备</b>，电脑先 <code>adb pair 电视IP:配对屏端口</code> 输入 6 位码，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
@@ -124,7 +130,7 @@ window.TVGAME_LOCALES = {
         "设置 → 设备偏好设置 → 关于 → 连按<b>版本</b> 7 次，开发者选项同时打开<b>USB 调试</b>和<b>网络调试</b>。这台直接 <code>adb connect 电视IP:5555</code>，不用配对。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       brandOtherName: "其他",
       brandOtherSteps:
-        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。老乐视、荣耀智慧屏、设置里看不到版本号的老康佳目前打不开 ADB。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       step1: "填写 IP 并复制",
       step1Detail:
         "输入 IP 后点「复制完整提示词」——已写入 IP、最新版本号与 APK 下载安装命令。",
@@ -228,7 +234,7 @@ window.TVGAME_LOCALES = {
       promptPreviewLabel: "Prompt preview (start)",
       exampleTitle: "After install, you can say",
       tvBrandsTitle: "Turn on ADB on the TV",
-      tvBrandsIntro: "Pick your brand and follow the remote sequence. The computer and TV must be on the same network.",
+      tvBrandsIntro: "Brands are listed by China TV installed base, high to low. Pick yours and follow the remote sequence. The computer and TV must be on the same network.",
       tvBrandsFootnote:
         "Android 11+ TVs that only offer Wireless debugging (for example Sony BRAVIA on Android 14): open Wireless debugging → Pair device with pairing code, run adb pair TV_IP:pairing-port, enter the 6-digit code, then adb connect TV_IP:main-wireless-port. The two ports are different. To use :5555 later, run adb tcpip 5555 once while connected.",
       brandXiaomiName: "Xiaomi",
@@ -249,6 +255,12 @@ window.TVGAME_LOCALES = {
       brandSkyworthName: "Skyworth",
       brandSkyworthSteps:
         "Coocaa TVs: Settings → About → <b>Device info</b>, quickly press <b>Up, Down, Left, Right</b>, then turn on <b>ADB</b> under More. Skyworth boxes: Settings → About → tap <b>Build</b>, then enable <b>Network debugging</b>. On some China Mobile boxes with no switch, press Menu 10 times, then Down, until “open” appears.<br>The IP is under Settings → Network → connected network.",
+      brandChanghongName: "Changhong",
+      brandChanghongSteps:
+        "Settings → About → tap <b>Build</b> (or software version) 7 times, then enable <b>USB debugging</b> and <b>Network debugging</b>. If Developer options says this user cannot use them: open Settings → <b>Add accessory</b>, turn Bluetooth on, then return and enable debugging.<br>The IP is under Settings → Network → connected network.",
+      brandKonkaName: "Konka",
+      brandKonkaSteps:
+        "Newer KKTV / Konka Android: Settings → About → tap <b>Build</b> 7 times, then enable <b>USB debugging</b>. <b>Older Konka</b> sets (no Build number in Settings) cannot enable ADB.<br>The IP is under Settings → Network → connected network.",
       brandSonyName: "Sony",
       brandSonySteps:
         "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable <b>USB debugging</b>. BRAVIA on Android 14 often has only <b>Wireless debugging</b>: open Pair device with pairing code, run <code>adb pair TV_IP:pairing-port</code>, enter the 6-digit code, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.<br>The IP is under Settings → Network → connected network.",
@@ -260,7 +272,7 @@ window.TVGAME_LOCALES = {
         "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable both <b>USB debugging</b> and <b>Network debugging</b>. Connect directly with <code>adb connect TV_IP:5555</code>; no pairing step.<br>The IP is under Settings → Network → connected network.",
       brandOtherName: "Other",
       brandOtherSteps:
-        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options.<br>The IP is under Settings → Network → connected network.",
+        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options. Older Letv, Honor Vision, and older Konka sets with no Build number cannot enable ADB.<br>The IP is under Settings → Network → connected network.",
       step1: "Enter IP & copy",
       step1Detail:
         "Type the IP, then Copy full prompt—it embeds IP, release tag, and curl/adb install commands.",
