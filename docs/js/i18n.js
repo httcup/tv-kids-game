@@ -41,7 +41,24 @@
     return preferred || release.assets.find((a) => /\.apk$/i.test(a.name));
   }
 
+  function fillBrandPanel(lang) {
+    const active = document.querySelector(".brand-tab.is-active");
+    const panel = document.getElementById("brand-panel");
+    if (!active || !panel) return;
+    const key = active.getAttribute("data-brand-steps");
+    panel.setAttribute("data-i18n", key);
+    panel.innerHTML = t(lang, key).replace(/\n/g, "<br />");
+  }
+
   async function fetchLatestRelease() {
+    if (!window.TVGAME_PROMPT) {
+      releaseCache = {
+        tag_name: "latest",
+        html_url: "https://github.com/sliiu/tv-kids-game/releases/latest",
+        apkUrl: null,
+      };
+      return releaseCache;
+    }
     if (releaseCache) return releaseCache;
     if (releasePromise) return releasePromise;
     releasePromise = (async () => {
@@ -125,6 +142,7 @@
     });
 
     updateReleaseBadge();
+    fillBrandPanel(lang);
     refreshPromptPreview(lang);
 
     document.dispatchEvent(
@@ -235,6 +253,17 @@
     });
 
     const lang = detectLang();
+    document.querySelectorAll(".brand-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".brand-tab").forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        fillBrandPanel(localStorage.getItem(STORAGE_KEY) || detectLang());
+      });
+    });
     fetchLatestRelease().then(() => applyLang(lang));
 
     document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {

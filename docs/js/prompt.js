@@ -53,7 +53,7 @@ window.TVGAME_PROMPT = {
 
 ### A. Install on TV (execute in order)
 
-1. **ADB on the computer** — Install [Android platform-tools](https://developer.android.com/studio/releases/platform-tools) (`adb` in PATH). Same Wi‑Fi as the TV recommended for wireless adb.
+1. **ADB on the computer** — Install [Android platform-tools](https://developer.android.com/studio/releases/platform-tools) (\`adb\` in PATH). Same Wi‑Fi as the TV recommended for wireless adb.
 
 2. **Enable remote ADB on the TV (user must do this once)** — Walk the user through if not already done:
    - Open **Settings → Device preferences → About** (names vary by brand).
@@ -61,8 +61,8 @@ window.TVGAME_PROMPT = {
    - **Settings → Device preferences → Developer options** (or System → Developer options).
    - Turn on **USB debugging**.
    - Turn on **Network debugging** / **Wireless debugging** / **ADB over network** (wording varies). Leave this ON while installing.
-   - Note the **IP address** shown on that screen (or in Status → Network). User site already has IP `{{TV_IP}}` → use `{{TV_ADB}}` (append `:5555` if no port).
-   - **Android 11+ wireless debugging**: some TVs show a **pairing code** and port — then use `adb pair IP:PAIR_PORT` with the code, then `adb connect IP:5555`. If only classic "ADB debugging" with IP:5555, `adb connect {{TV_ADB}}` is enough.
+   - Note the **IP address** shown on that screen (or in Status → Network). User site already has IP \`{{TV_IP}}\` → use \`{{TV_ADB}}\` (append \`:5555\` if no port).
+   - **Android 11+ wireless debugging**: some TVs show a **pairing code** and port — then use \`adb pair IP:PAIR_PORT\` with the code, then \`adb connect IP:5555\`. If only classic "ADB debugging" with IP:5555, \`adb connect {{TV_ADB}}\` is enough.
    - When the TV shows **Allow USB debugging?**, user must select **Allow** (optionally "Always allow from this computer").
 
 3. **Connect from the computer**
@@ -72,7 +72,7 @@ window.TVGAME_PROMPT = {
    adb connect {{TV_ADB}}
    adb devices -l
    \`\`\`
-   Expect a line like `{{TV_ADB}} device`. States: `unauthorized` → accept on TV; `offline` → disable/re-enable network debugging; `no route` → same LAN or wrong IP.
+   Expect a line like \`{{TV_ADB}} device\`. States: \`unauthorized\` → accept on TV; \`offline\` → disable/re-enable network debugging; \`no route\` → same LAN or wrong IP.
 
 4. **Download latest release APK** (do not build from source unless download fails)
    \`\`\`bash
@@ -127,7 +127,7 @@ Start by connecting to \`{{TV_ADB}}\`, downloading {{RELEASE_TAG}} APK, and inst
 
 ### A. 安装到电视（按顺序执行）
 
-1. **电脑端 adb** — 安装 [Android platform-tools](https://developer.android.com/studio/releases/platform-tools)，终端能执行 `adb`。建议电脑与电视在同一 Wi‑Fi（无线 adb）。
+1. **电脑端 adb** — 安装 [Android platform-tools](https://developer.android.com/studio/releases/platform-tools)，终端能执行 \`adb\`。建议电脑与电视在同一 Wi‑Fi（无线 adb）。
 
 2. **在电视上开启远程 ADB（用户需先做一次）** — 若尚未开启，请引导用户：
    - **设置 → 设备偏好设置 → 关于**（各品牌名称略有不同）。
@@ -135,8 +135,8 @@ Start by connecting to \`{{TV_ADB}}\`, downloading {{RELEASE_TAG}} APK, and inst
    - 进入 **设置 → 开发者选项**（有的在「设备偏好设置」或「系统」下）。
    - 打开 **USB 调试**。
    - 打开 **网络调试 / 无线调试 / ADB 网络调试**（名称因品牌而异），安装期间保持开启。
-   - 在该页面或 **设置 → 网络 → 已连接网络 → IP 地址** 查看 IP；本站已填 `{{TV_IP}}`，连接地址为 `{{TV_ADB}}`（无端口时默认 `:5555`）。
-   - **Android 11+ 无线调试**：部分电视需先 **配对**（显示配对端口与 6 位码）→ 电脑执行 `adb pair 电视IP:配对端口`，输入配对码，再 `adb connect 电视IP:5555`。若仅显示「网络 ADB / IP:5555」，直接 `adb connect {{TV_ADB}}` 即可。
+   - 在该页面或 **设置 → 网络 → 已连接网络 → IP 地址** 查看 IP；本站已填 \`{{TV_IP}}\`，连接地址为 \`{{TV_ADB}}\`（无端口时默认 \`:5555\`）。
+   - **Android 11+ 无线调试**：部分电视需先 **配对**（显示配对端口与 6 位码）→ 电脑执行 \`adb pair 电视IP:配对端口\`，输入配对码，再 \`adb connect 电视IP:5555\`。若仅显示「网络 ADB / IP:5555」，直接 \`adb connect {{TV_ADB}}\` 即可。
    - 电视弹出 **允许 USB 调试？** 时点 **允许**（可勾选「始终允许此计算机」）。
 
 3. **电脑连接**
@@ -146,7 +146,7 @@ Start by connecting to \`{{TV_ADB}}\`, downloading {{RELEASE_TAG}} APK, and inst
    adb connect {{TV_ADB}}
    adb devices -l
    \`\`\`
-   应看到 `{{TV_ADB}} device`。`unauthorized` → 电视上点允许；`offline` → 关掉重开网络调试；连不上 → 检查同网段与 IP。
+   应看到 \`{{TV_ADB}} device\`。\`unauthorized\` → 电视上点允许；\`offline\` → 关掉重开网络调试；连不上 → 检查同网段与 IP。
 
 4. **下载最新 Release APK**（默认不要克隆仓库编译，除非下载失败）
    \`\`\`bash
