@@ -91,35 +91,28 @@ window.TVGAME_LOCALES = {
       copyFail: "复制失败，请手动选中预览区",
       promptPreviewLabel: "提示词预览（开头）",
       exampleTitle: "装好以后可以这样跟助手说",
-      tvBrandsTitle: "常见 Android TV 品牌：查 IP 与开网络 ADB",
-      tvBrandsIntro:
-        "不同菜单名称略有差异，但都需：连点版本号 7 次 → 开发者选项 → USB 调试 + 网络调试/无线调试 → 记下 IP，电脑 adb connect IP:5555。",
+      tvBrandsTitle: "在电视上打开 ADB 调试",
+      tvBrandsIntro: "选你的品牌，按遥控器操作。电脑和电视要连同一个网络。",
       tvBrandsFootnote:
-        "端口常见为 5555；部分 Android 11+ 需先在电视上无线调试里配对。电脑与电视请在同一局域网。",
-      brandGenericName: "通用 Android TV / Google TV",
-      brandGenericSteps:
-        "1）设置 → 设备偏好设置 → 关于 → 连点「版本号」7 次。\n2）返回 → 开发者选项 → 开启 USB 调试 + 网络调试（或无线调试）。\n3）在开发者选项或 设置→网络 查看 IP。\n4）电脑：adb connect IP:5555 → 电视上点「允许调试」。",
-      brandXiaomiName: "小米 / 红米 / 小米电视",
+        "只有「无线调试」、没有 USB 调试 / 网络调试开关的 Android 11+ 电视（例如索尼 BRAVIA 的 Android 14）：先打开无线调试 → 使用配对码配对设备，电脑运行 adb pair 电视IP:配对屏端口，输入 6 位码，再 adb connect 电视IP:无线调试主页端口。两组端口不一样。之后想固定用 :5555，连上时再运行一次 adb tcpip 5555。",
+      brandXiaomiName: "小米",
       brandXiaomiSteps:
-        "1）设置 → 关于 → 连点「Android 版本」或「MIUI 版本」7 次。\n2）设置 → 账号与安全 或 设置 → 更多 → 开发者选项 → USB 调试开、网络 ADB 开。\n3）部分机型：设置 → 网络 → 无线网络 → 已连接 Wi‑Fi → IP。\n4）adb connect IP:5555。",
+        "设置 → 关于 → 连续按<b>产品型号</b>，进入开发者模式；再到 设置 → 账号与安全，打开<b>ADB 调试</b>和<b>安装未知来源的应用</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       brandTclName: "TCL",
       brandTclSteps:
-        "1）设置 → 关于 → 连点「设备信息」/ Build 7 次。\n2）设置 → 开发者选项 → USB 调试、网络调试。\n3）设置 → 网络 → 网络状态 查看 IP。\n4）adb connect IP:5555。",
-      brandHisenseName: "海信 Hisense / VIDAA",
+        "设置 → 关于 →<b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部出现的「更多」里打开<b>ADB</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandHaierName: "海尔",
+      brandHaierSteps:
+        "按<b>电视机身上</b>的信号源键，弹出信号源菜单后，用遥控器按<b>左左上右</b>，进入「海尔工厂菜单」，把<b>ADB 调试开关</b>设为开。只改这一项，别动其他选项。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandOppoName: "OPPO",
+      brandOppoSteps:
+        "设置 → 系统 → 关于本机 →<b>设备型号</b>，按<b>上上右右</b>再按确认；然后到 设置 → 系统 →<b>开发者选项</b>，打开<b>USB 调试</b>（有的机型叫「ADB 调试」）。<br>IP 在 设置 → 网络 → 已连接的网络<b>最下面</b>。",
+      brandHisenseName: "海信",
       brandHisenseSteps:
-        "1）设置 → 系统 → 关于 → 连点「版本号」7 次。\n2）系统 → 开发者选项 → USB 调试 + ADB 网络调试。\n3）设置 → 网络 → 查看本机 IP。\n4）VIDAA 与 Android TV 机型菜单位置可能不同，以「开发者选项」为准。",
-      brandSonyName: "Sony BRAVIA (Android TV)",
-      brandSonySteps:
-        "1）设置 → 设备偏好设置 → 关于 → 连点「版本」7 次。\n2）设备偏好设置 → 开发者选项 → USB 调试、网络调试。\n3）设置 → 网络 → 互联网连接 → 已连接网络 → 高级 → IP。\n4）adb connect IP:5555。",
-      brandGoogleName: "Google TV / Chromecast with Google TV",
-      brandGoogleSteps:
-        "1）设置 → 系统 → 关于 → 连点「Android TV OS build」7 次。\n2）系统 → 开发者选项 → USB 调试；Android 11+ 打开「无线调试」可显示 IP/配对码。\n3）无线调试：先用 adb pair IP:配对端口 输入 6 位码，再 adb connect IP:5555。\n4）经典机型仅显示网络 ADB 时直接 adb connect IP:5555。",
-      brandShieldName: "NVIDIA Shield TV",
-      brandShieldSteps:
-        "1）设置 → 设备偏好设置 → 关于 → 连点「版本」7 次。\n2）开发者选项 → USB 调试、网络调试（默认常用 5555）。\n3）设置 → 网络 → 已连接网络 查看 IP。\n4）adb connect IP:5555（Shield 通常较稳定）。",
-      brandSkyworthName: "创维 Skyworth / 酷开 Coocaa",
-      brandSkyworthSteps:
-        "1）设置 → 关于本机 → 连点「版本号」7 次。\n2）设置 → 开发者选项 → USB 调试、网络 ADB。\n3）设置 → 网络 → 无线网络信息 查看 IP。\n4）adb connect IP:5555。",
+        "普通设置里通常没有开发者选项：设置 → 声音，关掉杜比全景声；声音 → 专业音响设置 →<b>声音平衡</b>，快速交替按<b>确认</b>和<b>菜单</b>，直到左上角出现绿色 M。菜单 → 选项，把<b>To Fac</b>从 U 改成 M，关机重启。重启后进原生设置，关于里连按<b>版本号</b>，系统 → 开发者选项打开<b>USB 调试</b>和<b>无线调试</b>，弹窗选允许。<b>只改 To Fac，别动工厂菜单里的其他选项。</b><br>IP 在 设置 → 网络 → 已连接的网络 里。",
+      brandOtherName: "其他",
+      brandOtherSteps:
+        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。索尼、Google TV、Shield、创维 / 酷开多半是这条路径。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
       step1: "填写 IP 并复制",
       step1Detail:
         "输入 IP 后点「复制完整提示词」——已写入 IP、最新版本号与 APK 下载安装命令。",
@@ -222,35 +215,28 @@ window.TVGAME_LOCALES = {
       copyFail: "Could not copy—select the preview area manually",
       promptPreviewLabel: "Prompt preview (start)",
       exampleTitle: "After install, you can say",
-      tvBrandsTitle: "Android TV brands: IP & network ADB",
-      tvBrandsIntro:
-        "Menus differ by brand, but the pattern is the same: tap Build 7 times → Developer options → USB debugging + network/wireless debugging → note IP → on PC: adb connect IP:5555.",
+      tvBrandsTitle: "Turn on ADB on the TV",
+      tvBrandsIntro: "Pick your brand and follow the remote sequence. The computer and TV must be on the same network.",
       tvBrandsFootnote:
-        "Default port is 5555. Some Android 11+ TVs require wireless-debug pairing first. PC and TV should be on the same LAN.",
-      brandGenericName: "Generic Android TV / Google TV",
-      brandGenericSteps:
-        "1) Settings → Device preferences → About → tap Build 7 times.\n2) Developer options → enable USB debugging + network debugging.\n3) Read IP on that screen or Settings → Network.\n4) PC: adb connect IP:5555 → Allow on TV.",
-      brandXiaomiName: "Xiaomi / Redmi TV",
+        "Android 11+ TVs that only offer Wireless debugging (for example Sony BRAVIA on Android 14): open Wireless debugging → Pair device with pairing code, run adb pair TV_IP:pairing-port, enter the 6-digit code, then adb connect TV_IP:main-wireless-port. The two ports are different. To use :5555 later, run adb tcpip 5555 once while connected.",
+      brandXiaomiName: "Xiaomi",
       brandXiaomiSteps:
-        "1) Settings → About → tap Android version 7 times.\n2) Developer options → USB debugging + network ADB on.\n3) Settings → Network → Wi‑Fi → connected network → IP.\n4) adb connect IP:5555.",
+        "Settings → About → tap <b>Model</b> until developer mode turns on, then Settings → Accounts & security → enable <b>ADB debugging</b> and <b>Install unknown apps</b>.<br>The IP is under Settings → Network → connected network.",
       brandTclName: "TCL",
       brandTclSteps:
-        "1) Settings → About → tap Build 7 times.\n2) Developer options → USB + network debugging.\n3) Settings → Network → status → IP.\n4) adb connect IP:5555.",
-      brandHisenseName: "Hisense / VIDAA",
+        "Settings → About → <b>Device info</b>. Quickly press <b>Up, Down, Left, Right</b> on the remote. In the More menu that appears at the bottom, turn on <b>ADB</b>.<br>The IP is under Settings → Network → connected network.",
+      brandHaierName: "Haier",
+      brandHaierSteps:
+        "Press the <b>input button on the TV chassis</b>. When the source menu appears, press <b>Left, Left, Up, Right</b> on the remote to open the Haier factory menu, and turn the <b>ADB debugging switch</b> on. Change only that item.<br>The IP is under Settings → Network → connected network.",
+      brandOppoName: "OPPO",
+      brandOppoSteps:
+        "Settings → System → About → <b>Model</b>, press <b>Up, Up, Right, Right</b>, then OK. Then Settings → System → <b>Developer options</b> → enable <b>USB debugging</b> (some models call it ADB debugging).<br>The IP is at the <b>bottom</b> of Settings → Network → connected network.",
+      brandHisenseName: "Hisense",
       brandHisenseSteps:
-        "1) Settings → System → About → tap version 7 times.\n2) Developer options → USB + network ADB.\n3) Network settings → TV IP.\n4) VIDAA vs Android TV layouts differ—use Developer options.",
-      brandSonyName: "Sony BRAVIA",
-      brandSonySteps:
-        "1) Settings → Device preferences → About → tap Version 7 times.\n2) Developer options → USB + network debugging.\n3) Network → connected → advanced → IP.\n4) adb connect IP:5555.",
-      brandGoogleName: "Google TV / Chromecast",
-      brandGoogleSteps:
-        "1) Settings → System → About → tap Android TV OS build 7 times.\n2) Developer options → USB debugging; on Android 11+ enable Wireless debugging.\n3) If pairing shown: adb pair IP:pair_port, code, then adb connect IP:5555.\n4) Else adb connect IP:5555.",
-      brandShieldName: "NVIDIA Shield TV",
-      brandShieldSteps:
-        "1) Settings → Device preferences → About → tap Build 7 times.\n2) Developer options → USB + network debugging.\n3) Network → IP.\n4) adb connect IP:5555.",
-      brandSkyworthName: "Skyworth / Coocaa",
-      brandSkyworthSteps:
-        "1) Settings → About → tap version 7 times.\n2) Developer options → USB + network ADB.\n3) Network → Wi‑Fi → IP.\n4) adb connect IP:5555.",
+        "Developer options are usually hidden: Settings → Sound, turn Dolby Atmos off; Sound → Professional audio → <b>Sound balance</b>, alternate <b>OK</b> and <b>Menu</b> until a green M appears. Menu → Options, change <b>To Fac</b> from U to M, then reboot. In the native settings, tap <b>Build number</b>, then System → Developer options → enable <b>USB debugging</b> and <b>Wireless debugging</b>. <b>Change only To Fac.</b><br>The IP is under Settings → Network → connected network.",
+      brandOtherName: "Other",
+      brandOtherSteps:
+        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options. Sony, Google TV, Shield, and Skyworth / Coocaa usually follow this path.<br>The IP is under Settings → Network → connected network.",
       step1: "Enter IP & copy",
       step1Detail:
         "Type the IP, then Copy full prompt—it embeds IP, release tag, and curl/adb install commands.",

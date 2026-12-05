@@ -47,7 +47,7 @@
     if (!active || !panel) return;
     const key = active.getAttribute("data-brand-steps");
     panel.setAttribute("data-i18n", key);
-    panel.innerHTML = t(lang, key).replace(/\n/g, "<br />");
+    panel.innerHTML = t(lang, key);
   }
 
   async function fetchLatestRelease() {
