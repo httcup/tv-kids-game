@@ -1,6 +1,10 @@
 (function () {
   const STORAGE_KEY = "tvgame-site-lang";
+  const TV_IP_KEY = "tvgame-tv-ip";
   const { LANGUAGES, langNames, meta, ui } = window.TVGAME_LOCALES;
+
+  let releaseCache = null;
+  let releasePromise = null;
 
   function detectLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -19,6 +23,65 @@
     return pack[key] ?? ui.en[key] ?? key;
   }
 
+  function normalizeTvIp(raw) {
+    const v = (raw || "").trim();
+    if (!v) return "";
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v)) return v;
+    if (/^\d{1,3}(\.\d{1,3}){3}:\d+$/.test(v)) return v;
+    return v;
+  }
+
+  function pickReleaseApkAsset(release) {
+    if (!release?.assets?.length) return null;
+    const preferred = release.assets.find(
+      (a) =>
+        /tv-kids-game-v.*\.apk$/i.test(a.name) &&
+        !/debug/i.test(a.name)
+    );
+    return preferred || release.assets.find((a) => /\.apk$/i.test(a.name));
+  }
+
+  async function fetchLatestRelease() {
+    if (releaseCache) return releaseCache;
+    if (releasePromise) return releasePromise;
+    releasePromise = (async () => {
+      try {
+        const res = await fetch(window.TVGAME_PROMPT.GITHUB_API_LATEST, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) throw new Error("release api");
+        const data = await res.json();
+        const asset = pickReleaseApkAsset(data);
+        releaseCache = {
+          tag_name: data.tag_name || "latest",
+          html_url: data.html_url || window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+          apkUrl: asset?.browser_download_url || null,
+        };
+      } catch {
+        releaseCache = {
+          tag_name: "latest",
+          html_url: window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+          apkUrl: null,
+        };
+      }
+      return releaseCache;
+    })();
+    return releasePromise;
+  }
+
+  function buildPromptText(lang) {
+    const P = window.TVGAME_PROMPT;
+    const input = document.getElementById("tv-ip");
+    const tvIp = normalizeTvIp(input?.value || localStorage.getItem(TV_IP_KEY) || "");
+    const fn = lang === "zh" ? P.zh.bind(P) : P.en.bind(P);
+    return fn(tvIp, releaseCache);
+  }
+
+  async function ensurePromptReady() {
+    await fetchLatestRelease();
+    return buildPromptText(localStorage.getItem(STORAGE_KEY) || detectLang());
+  }
+
   function applyLang(lang) {
     if (!LANGUAGES.includes(lang)) lang = "en";
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
@@ -35,6 +98,8 @@
       if (key === "brandName" && value.includes("|")) {
         const parts = value.split("|");
         el.innerHTML = parts[0] + "<span>" + parts[1] + "</span>";
+      } else if (key.startsWith("brand") && key.endsWith("Steps")) {
+        el.innerHTML = value.replace(/\n/g, "<br />");
       } else {
         el.textContent = value;
       }
@@ -59,9 +124,27 @@
       btn.classList.toggle("is-active", isActive);
     });
 
+    updateReleaseBadge();
+    refreshPromptPreview(lang);
+
     document.dispatchEvent(
       new CustomEvent("tvgame:lang", { detail: { lang } })
     );
+  }
+
+  function updateReleaseBadge() {
+    const el = document.getElementById("release-badge");
+    if (!el || !releaseCache) return;
+    const lang = localStorage.getItem(STORAGE_KEY) || detectLang();
+    el.textContent = t(lang, "releaseBadge").replace("{{TAG}}", releaseCache.tag_name);
+  }
+
+  function refreshPromptPreview(lang) {
+    const pre = document.getElementById("prompt-preview");
+    if (!pre || !window.TVGAME_PROMPT) return;
+    const text = buildPromptText(lang);
+    const lines = text.split("\n").slice(0, 14);
+    pre.textContent = lines.join("\n") + "\n…";
   }
 
   function buildLangSwitcher() {
@@ -78,29 +161,6 @@
     });
   }
 
-  let promptCache = null;
-
-  async function loadPrompt() {
-    if (promptCache) return promptCache;
-    const res = await fetch("agent-prompt.md");
-    if (!res.ok) throw new Error("prompt fetch failed");
-    promptCache = await res.text();
-    return promptCache;
-  }
-
-  async function initPromptPreview() {
-    const pre = document.getElementById("prompt-preview");
-    if (!pre) return;
-    try {
-      const text = await loadPrompt();
-      const lines = text.trim().split("\n").slice(0, 8);
-      pre.textContent = lines.join("\n") + "\n…";
-    } catch {
-      pre.textContent =
-        "(Could not load agent-prompt.md — see docs/ in the repo.)";
-    }
-  }
-
   function toast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
@@ -112,9 +172,17 @@
 
   async function copyPrompt(lang) {
     const btn = document.getElementById("copy-prompt-btn");
+    const ipInput = document.getElementById("tv-ip");
+    const ip = normalizeTvIp(ipInput?.value || "");
+    if (!ip) {
+      toast(t(lang, "tvIpRequired"));
+      ipInput?.focus();
+      return;
+    }
+    localStorage.setItem(TV_IP_KEY, ip);
     try {
-      const text = await loadPrompt();
-      await navigator.clipboard.writeText(text.trim());
+      const text = await ensurePromptReady();
+      await navigator.clipboard.writeText(text);
       toast(t(lang, "copyOk"));
       if (btn) {
         btn.textContent = t(lang, "copyBtnAgain");
@@ -137,27 +205,45 @@
       const kind = a.getAttribute("data-github");
       if (kind === "root") a.href = repo;
       if (kind === "external") a.href = repo + "/blob/main/EXTERNAL_CONTENT.md";
+      if (kind === "releases") a.href = repo + "/releases/latest";
       if (kind === "agent-doc")
         a.href = repo + "/blob/main/docs/AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md";
+    });
+  }
+
+  function initImageFallbacks() {
+    const fallback = "assets/magic-forest-logo.png";
+    document.querySelectorAll("img.brand-mark, .tv-float-icon img, .footer-brand img").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.src.endsWith(fallback)) return;
+        img.src = fallback;
+      }, { once: true });
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     buildLangSwitcher();
     repoLinks();
+    initImageFallbacks();
+
+    const ipInput = document.getElementById("tv-ip");
+    const savedIp = localStorage.getItem(TV_IP_KEY);
+    if (ipInput && savedIp) ipInput.value = savedIp;
+    ipInput?.addEventListener("input", () => {
+      const lang = localStorage.getItem(STORAGE_KEY) || detectLang();
+      refreshPromptPreview(lang);
+    });
+
     const lang = detectLang();
-    applyLang(lang);
-    initPromptPreview();
+    fetchLatestRelease().then(() => applyLang(lang));
 
     document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {
       copyPrompt(localStorage.getItem(STORAGE_KEY) || lang);
     });
     document.getElementById("hero-copy")?.addEventListener("click", (e) => {
       e.preventDefault();
-      document
-        .getElementById("tutorial")
-        ?.scrollIntoView({ behavior: "smooth" });
-      copyPrompt(localStorage.getItem(STORAGE_KEY) || lang);
+      document.getElementById("tutorial")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => ipInput?.focus(), 400);
     });
 
     document.addEventListener("tvgame:lang", (e) => {
@@ -167,4 +253,3 @@
     });
   });
 })();
-//（注：内容由AI生成）

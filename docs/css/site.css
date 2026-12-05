@@ -793,6 +793,117 @@ section[id] {
   max-width: 72ch;
 }
 
+.tv-setup {
+  margin: 1.5rem 0;
+}
+
+.tv-setup h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+}
+
+.tv-setup-hint,
+.tv-adb-callout {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0.35rem 0;
+}
+
+.tv-adb-callout {
+  padding: 0.75rem 1rem;
+  background: rgba(77, 150, 255, 0.1);
+  border: 1px solid rgba(77, 150, 255, 0.25);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.tv-ip-label {
+  display: block;
+  font-weight: 600;
+  margin: 1rem 0 0.4rem;
+}
+
+.tv-ip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.tv-ip-row input {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 1.05rem;
+  border: 1px solid var(--cream-border);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.release-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(92, 184, 138, 0.2);
+  color: #2d6b4a;
+  white-space: nowrap;
+}
+
+.tv-setup-note {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.tv-brands {
+  margin: 2rem 0 1.5rem;
+}
+
+.tv-brands h3 {
+  font-family: var(--font-display);
+  margin-bottom: 0.35rem;
+}
+
+.tv-brands-intro,
+.tv-brands-footnote {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.brand-accordion {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.brand-details {
+  border: 1px solid rgba(228, 214, 187, 0.9);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.brand-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  list-style-position: outside;
+}
+
+.brand-details[open] summary {
+  border-bottom: 1px solid rgba(228, 214, 187, 0.6);
+}
+
+.brand-body {
+  padding: 0.85rem 1rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
 .steps {
   list-style: none;
   padding: 0;

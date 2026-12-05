@@ -73,24 +73,64 @@ window.TVGAME_LOCALES = {
       modeReplace: "根目录放与内置同名的 manifest → 只换题，不增卡片",
       tutorialTitle: "用 AI 装电视并给孩子出题",
       tutorialIntro:
-        "把下方提示词整段复制到 Claude / Cursor 等新会话。助手会先引导 adb 安装，再通过对话收集主题、年龄和玩法，生成 JSON 并推到电视。",
-      step1: "复制提示词",
-      step1Detail:
-        "点击「复制完整提示词」。内容与本站 agent-prompt.md 及仓库 docs 内文件一致。",
-      step2: "粘贴并说明需求",
-      step2Detail:
-        "在 AI 会话第一句粘贴提示词，再接一句你的具体需求。",
-      step3: "按助手步骤验证",
-      step3Detail:
-        "push 题目后务必杀掉应用进程再打开，才能在岛上看到新关卡。",
+        "填写电视 IP，复制提示词到新会话。助手会下载 GitHub 最新 Release APK、adb 安装到电视，再按你的描述生成外置 JSON 并推送。",
+      tvSetupTitle: "连接你的电视",
+      tvSetupHint:
+        "电视打开「开发者选项」→ 网络调试，记下 IP（常见端口 5555）。本机需已安装 adb。",
+      tvIpLabel: "电视 IP",
+      tvIpPlaceholder: "例如 192.168.1.50",
+      tvSetupNote: "提示词会自动包含最新 Release 安装步骤（",
+      tvReleaseLink: "查看 APK 发布页",
+      releaseBadge: "将安装 {{TAG}}",
+      tvIpRequired: "请先填写电视 IP",
+      tvAdbCallout:
+        "必须先开启开发者选项里的 USB 调试 + 网络调试，电脑安装 adb 后执行 adb connect IP:5555；详见下方品牌教程。",
       copyBtn: "复制完整提示词",
       copyBtnAgain: "再复制一次",
       copyOk: "已复制到剪贴板",
-      copyFail: "复制失败，请手动选中下方预览区",
+      copyFail: "复制失败，请手动选中预览区",
       promptPreviewLabel: "提示词预览（开头）",
-      exampleTitle: "可以这样跟助手说",
+      exampleTitle: "装好以后可以这样跟助手说",
+      tvBrandsTitle: "常见 Android TV 品牌：查 IP 与开网络 ADB",
+      tvBrandsIntro:
+        "不同菜单名称略有差异，但都需：连点版本号 7 次 → 开发者选项 → USB 调试 + 网络调试/无线调试 → 记下 IP，电脑 adb connect IP:5555。",
+      tvBrandsFootnote:
+        "端口常见为 5555；部分 Android 11+ 需先在电视上无线调试里配对。电脑与电视请在同一局域网。",
+      brandGenericName: "通用 Android TV / Google TV",
+      brandGenericSteps:
+        "1）设置 → 设备偏好设置 → 关于 → 连点「版本号」7 次。\n2）返回 → 开发者选项 → 开启 USB 调试 + 网络调试（或无线调试）。\n3）在开发者选项或 设置→网络 查看 IP。\n4）电脑：adb connect IP:5555 → 电视上点「允许调试」。",
+      brandXiaomiName: "小米 / 红米 / 小米电视",
+      brandXiaomiSteps:
+        "1）设置 → 关于 → 连点「Android 版本」或「MIUI 版本」7 次。\n2）设置 → 账号与安全 或 设置 → 更多 → 开发者选项 → USB 调试开、网络 ADB 开。\n3）部分机型：设置 → 网络 → 无线网络 → 已连接 Wi‑Fi → IP。\n4）adb connect IP:5555。",
+      brandTclName: "TCL",
+      brandTclSteps:
+        "1）设置 → 关于 → 连点「设备信息」/ Build 7 次。\n2）设置 → 开发者选项 → USB 调试、网络调试。\n3）设置 → 网络 → 网络状态 查看 IP。\n4）adb connect IP:5555。",
+      brandHisenseName: "海信 Hisense / VIDAA",
+      brandHisenseSteps:
+        "1）设置 → 系统 → 关于 → 连点「版本号」7 次。\n2）系统 → 开发者选项 → USB 调试 + ADB 网络调试。\n3）设置 → 网络 → 查看本机 IP。\n4）VIDAA 与 Android TV 机型菜单位置可能不同，以「开发者选项」为准。",
+      brandSonyName: "Sony BRAVIA (Android TV)",
+      brandSonySteps:
+        "1）设置 → 设备偏好设置 → 关于 → 连点「版本」7 次。\n2）设备偏好设置 → 开发者选项 → USB 调试、网络调试。\n3）设置 → 网络 → 互联网连接 → 已连接网络 → 高级 → IP。\n4）adb connect IP:5555。",
+      brandGoogleName: "Google TV / Chromecast with Google TV",
+      brandGoogleSteps:
+        "1）设置 → 系统 → 关于 → 连点「Android TV OS build」7 次。\n2）系统 → 开发者选项 → USB 调试；Android 11+ 打开「无线调试」可显示 IP/配对码。\n3）无线调试：先用 adb pair IP:配对端口 输入 6 位码，再 adb connect IP:5555。\n4）经典机型仅显示网络 ADB 时直接 adb connect IP:5555。",
+      brandShieldName: "NVIDIA Shield TV",
+      brandShieldSteps:
+        "1）设置 → 设备偏好设置 → 关于 → 连点「版本」7 次。\n2）开发者选项 → USB 调试、网络调试（默认常用 5555）。\n3）设置 → 网络 → 已连接网络 查看 IP。\n4）adb connect IP:5555（Shield 通常较稳定）。",
+      brandSkyworthName: "创维 Skyworth / 酷开 Coocaa",
+      brandSkyworthSteps:
+        "1）设置 → 关于本机 → 连点「版本号」7 次。\n2）设置 → 开发者选项 → USB 调试、网络 ADB。\n3）设置 → 网络 → 无线网络信息 查看 IP。\n4）adb connect IP:5555。",
+      step1: "填写 IP 并复制",
+      step1Detail:
+        "输入 IP 后点「复制完整提示词」——已写入 IP、最新版本号与 APK 下载安装命令。",
+      step2: "粘贴到 AI 并执行安装",
+      step2Detail:
+        "把整段提示词作为新会话第一条消息；助手应 adb connect、curl 下载 APK 并 install -r。",
+      step3: "出题后再 push",
+      step3Detail:
+        "安装成功后说明想教什么；push 题目后务必杀掉应用再打开。",
       exampleMsg:
-        "电视 IP 是 192.168.1.50，先帮我装好游戏。再给孩子加 5 道 3 岁用的数羊题，要新的一关卡片，标题写「春日数羊」。",
+        "按提示词先装好应用。再给孩子加 5 道 3 岁数羊题，新的一关卡片，标题「春日数羊」。",
       installTitle: "本机脚本（开发者）",
       installInstall: "./scripts/install_debug_apk.sh",
       installPush: "./scripts/push_content_dir.sh",
@@ -164,24 +204,64 @@ window.TVGAME_LOCALES = {
         "Same filename as built-in at content root → replace questions only",
       tutorialTitle: "Install on TV and author questions with AI",
       tutorialIntro:
-        "Copy the full prompt into a new Claude or Cursor chat. The assistant walks through adb install, asks what you want to teach, writes JSON, and pushes it to the TV.",
-      step1: "Copy the prompt",
-      step1Detail:
-        "Use Copy full prompt. Same text as agent-prompt.md in this repo.",
-      step2: "Paste and add your request",
-      step2Detail:
-        "Paste as the first message, then one sentence about your topic and age.",
-      step3: "Verify on TV",
-      step3Detail:
-        "After push, fully exit the app before reopening to see new levels.",
+        "Enter your TV IP and copy the prompt into a new chat. The assistant downloads the latest GitHub Release APK, installs via adb, then authors and pushes external JSON when you ask.",
+      tvSetupTitle: "Connect your TV",
+      tvSetupHint:
+        "On the TV: Developer options → network debugging. Note the IP (port 5555 is common). You need adb on your computer.",
+      tvIpLabel: "TV IP address",
+      tvIpPlaceholder: "e.g. 192.168.1.50",
+      tvSetupNote: "The prompt includes the latest release install steps (",
+      tvReleaseLink: "releases page",
+      releaseBadge: "Installs {{TAG}}",
+      tvIpRequired: "Enter your TV IP first",
+      tvAdbCallout:
+        "Enable USB debugging + network/wireless debugging in Developer options, install adb on your PC, then adb connect IP:5555 — see brand guides below.",
       copyBtn: "Copy full prompt",
       copyBtnAgain: "Copy again",
       copyOk: "Copied to clipboard",
       copyFail: "Could not copy—select the preview area manually",
       promptPreviewLabel: "Prompt preview (start)",
-      exampleTitle: "Example follow-up message",
+      exampleTitle: "After install, you can say",
+      tvBrandsTitle: "Android TV brands: IP & network ADB",
+      tvBrandsIntro:
+        "Menus differ by brand, but the pattern is the same: tap Build 7 times → Developer options → USB debugging + network/wireless debugging → note IP → on PC: adb connect IP:5555.",
+      tvBrandsFootnote:
+        "Default port is 5555. Some Android 11+ TVs require wireless-debug pairing first. PC and TV should be on the same LAN.",
+      brandGenericName: "Generic Android TV / Google TV",
+      brandGenericSteps:
+        "1) Settings → Device preferences → About → tap Build 7 times.\n2) Developer options → enable USB debugging + network debugging.\n3) Read IP on that screen or Settings → Network.\n4) PC: adb connect IP:5555 → Allow on TV.",
+      brandXiaomiName: "Xiaomi / Redmi TV",
+      brandXiaomiSteps:
+        "1) Settings → About → tap Android version 7 times.\n2) Developer options → USB debugging + network ADB on.\n3) Settings → Network → Wi‑Fi → connected network → IP.\n4) adb connect IP:5555.",
+      brandTclName: "TCL",
+      brandTclSteps:
+        "1) Settings → About → tap Build 7 times.\n2) Developer options → USB + network debugging.\n3) Settings → Network → status → IP.\n4) adb connect IP:5555.",
+      brandHisenseName: "Hisense / VIDAA",
+      brandHisenseSteps:
+        "1) Settings → System → About → tap version 7 times.\n2) Developer options → USB + network ADB.\n3) Network settings → TV IP.\n4) VIDAA vs Android TV layouts differ—use Developer options.",
+      brandSonyName: "Sony BRAVIA",
+      brandSonySteps:
+        "1) Settings → Device preferences → About → tap Version 7 times.\n2) Developer options → USB + network debugging.\n3) Network → connected → advanced → IP.\n4) adb connect IP:5555.",
+      brandGoogleName: "Google TV / Chromecast",
+      brandGoogleSteps:
+        "1) Settings → System → About → tap Android TV OS build 7 times.\n2) Developer options → USB debugging; on Android 11+ enable Wireless debugging.\n3) If pairing shown: adb pair IP:pair_port, code, then adb connect IP:5555.\n4) Else adb connect IP:5555.",
+      brandShieldName: "NVIDIA Shield TV",
+      brandShieldSteps:
+        "1) Settings → Device preferences → About → tap Build 7 times.\n2) Developer options → USB + network debugging.\n3) Network → IP.\n4) adb connect IP:5555.",
+      brandSkyworthName: "Skyworth / Coocaa",
+      brandSkyworthSteps:
+        "1) Settings → About → tap version 7 times.\n2) Developer options → USB + network ADB.\n3) Network → Wi‑Fi → IP.\n4) adb connect IP:5555.",
+      step1: "Enter IP & copy",
+      step1Detail:
+        "Type the IP, then Copy full prompt—it embeds IP, release tag, and curl/adb install commands.",
+      step2: "Paste into AI & install",
+      step2Detail:
+        "Send the whole prompt as the first message; the assistant should adb connect, download the APK, and install -r.",
+      step3: "Author & push content",
+      step3Detail:
+        "After install, say what to teach; after push, force-stop and reopen the app.",
       exampleMsg:
-        "TV IP is 192.168.1.50—install the app first. Then add five counting-sheep questions for age 3 as a new level card titled Spring counting.",
+        "Follow the prompt to install first. Then add five age-3 counting-sheep questions as a new level card titled Spring counting.",
       installTitle: "Developer scripts",
       installInstall: "./scripts/install_debug_apk.sh",
       installPush: "./scripts/push_content_dir.sh",

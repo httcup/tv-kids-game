@@ -262,6 +262,70 @@
         </div>
         <p class="tutorial-intro" data-i18n="tutorialIntro"></p>
 
+        <div class="tv-setup card-accent" aria-labelledby="tv-setup-title">
+          <h3 id="tv-setup-title" data-i18n="tvSetupTitle">Connect your TV</h3>
+          <p class="tv-setup-hint" data-i18n="tvSetupHint"></p>
+          <p class="tv-adb-callout" data-i18n="tvAdbCallout"></p>
+          <label class="tv-ip-label" for="tv-ip" data-i18n="tvIpLabel">TV IP address</label>
+          <div class="tv-ip-row">
+            <input
+              type="text"
+              id="tv-ip"
+              name="tv-ip"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-placeholder="tvIpPlaceholder"
+              placeholder="192.168.1.50"
+            />
+            <span class="release-pill" id="release-badge" data-i18n="releaseBadge">Release {{TAG}}</span>
+          </div>
+          <p class="tv-setup-note">
+            <span data-i18n="tvSetupNote"></span>
+            <a data-github="releases" href="#" data-i18n="tvReleaseLink">Latest APK</a>
+          </p>
+        </div>
+
+        <section class="tv-brands" aria-labelledby="tv-brands-title">
+          <h3 id="tv-brands-title" data-i18n="tvBrandsTitle">Find IP by TV brand</h3>
+          <p class="tv-brands-intro" data-i18n="tvBrandsIntro"></p>
+          <div class="brand-accordion">
+            <details class="brand-details" open>
+              <summary data-i18n="brandGenericName">Android TV (general)</summary>
+              <div class="brand-body" data-i18n="brandGenericSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandXiaomiName">Xiaomi</summary>
+              <div class="brand-body" data-i18n="brandXiaomiSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandTclName">TCL</summary>
+              <div class="brand-body" data-i18n="brandTclSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandHisenseName">Hisense</summary>
+              <div class="brand-body" data-i18n="brandHisenseSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandSonyName">Sony BRAVIA</summary>
+              <div class="brand-body" data-i18n="brandSonySteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandGoogleName">Google TV / Chromecast</summary>
+              <div class="brand-body" data-i18n="brandGoogleSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandShieldName">NVIDIA Shield</summary>
+              <div class="brand-body" data-i18n="brandShieldSteps"></div>
+            </details>
+            <details class="brand-details">
+              <summary data-i18n="brandSkyworthName">Skyworth / Coocaa</summary>
+              <div class="brand-body" data-i18n="brandSkyworthSteps"></div>
+            </details>
+          </div>
+          <p class="tv-brands-footnote" data-i18n="tvBrandsFootnote"></p>
+        </section>
+
         <ol class="steps">
           <li>
             <span class="step-mark" aria-hidden="true">1</span>
@@ -339,6 +403,7 @@
     <div id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/locales.js"></script>
+    <script src="js/prompt.js"></script>
     <script src="js/i18n.js"></script>
   </body>
 </html>
