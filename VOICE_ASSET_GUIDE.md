@@ -6,6 +6,8 @@
 - Drop `.mp3` or `.ogg` under `app/src/main/res/raw/` and the game plays them via `SoundPool` with low latency.
 - Missing files fall back to multilingual `TextToSpeech` (`QUEUE_FLUSH` to avoid overlap) — fine for development.
 
+For **natural multi-language offline** dynamic speech (not system TTS), see [`docs/EMBEDDED_TTS.md`](docs/EMBEDDED_TTS.md) (Piper + Sherpa-ONNX per `AppLanguage`).
+
 ## Naming: `<lang>_<VoiceCue.rawKey>.mp3`
 
 | VoiceCue | Chinese file (`zh`) | English file (`en`) | Suggested line (gentle, slow) |

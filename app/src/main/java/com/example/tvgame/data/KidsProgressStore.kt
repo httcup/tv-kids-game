@@ -220,6 +220,30 @@ class KidsProgressStore(context: Context) {
         return true
     }
 
+    fun isOnboardingComplete(): Boolean =
+        prefs.getBoolean(KEY_ONBOARDING_DONE, false)
+
+    /**
+     * First launch: language + child age (creates first profile). Marks onboarding done.
+     */
+    fun completeFirstLaunch(language: AppLanguage, age: Int, avatar: ProfileAvatar = ProfileAvatar.BEAR) {
+        val clampedAge = age.coerceIn(2, 6)
+        val name = avatar.displayName.get(language)
+        val profile = ChildProfile(
+            id = "child_1",
+            name = name,
+            age = clampedAge,
+            avatar = avatar
+        )
+        saveProfiles(listOf(profile))
+        prefs.edit()
+            .putString(KEY_ACTIVE_PROFILE, profile.id)
+            .putString(KEY_LANGUAGE, language.code)
+            .putBoolean(KEY_ONBOARDING_DONE, true)
+            .apply()
+        _progress.value = buildProgress(listOf(profile), profile, language)
+    }
+
     fun setLanguage(language: AppLanguage) {
         prefs.edit().putString(KEY_LANGUAGE, language.code).apply()
         _progress.value = _progress.value.copy(language = language)
@@ -250,5 +274,6 @@ class KidsProgressStore(context: Context) {
         private const val KEY_PROFILES_LIST = "family_profiles"
         private const val KEY_ACTIVE_PROFILE = "active_profile_id"
         private const val KEY_LANGUAGE = "app_language"
+        private const val KEY_ONBOARDING_DONE = "onboarding_complete"
     }
 }

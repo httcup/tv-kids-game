@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "notes": "Main APK does not include Piper models. Chinese pack prefers a China-reachable GitHub accelerator, then GitHub Release tts-packs-v1. Other languages still unpublished.",
+  "packs": [
+    {
+      "languageCode": "zh",
+      "packId": "zh_CN-huayan-medium",
+      "version": 1,
+      "sizeBytes": 67411677,
+      "sha256": "8b8fec50dd8f7dc43c9734dce760c85041bfaa1c6a026e8ec1bb292015ac0db7",
+      "downloadUrl": "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
+      "downloadUrls": [
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
+        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
+      ],
+      "entryFiles": ["model.onnx", "tokens.txt"],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
+    },
+    {
+      "languageCode": "en",
+      "packId": "en_US-lessac-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "zh_tw",
+      "packId": "zh_TW-huayan-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "ja",
+      "packId": "ja_JP-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "ko",
+      "packId": "ko_KR-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "es",
+      "packId": "es_ES-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "fr",
+      "packId": "fr_FR-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "vi",
+      "packId": "vi_VN-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    },
+    {
+      "languageCode": "pt",
+      "packId": "pt_BR-medium",
+      "version": 1,
+      "sizeBytes": 0,
+      "sha256": "",
+      "downloadUrl": "",
+      "entryFiles": ["model.onnx", "tokens.txt"]
+    }
+  ]
+}

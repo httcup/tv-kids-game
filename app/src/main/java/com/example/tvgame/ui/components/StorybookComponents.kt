@@ -416,6 +416,8 @@ fun ToyFocusCard(
                 scaleX = scale
                 scaleY = scale
                 translationY = liftPx
+                this.shape = shape
+                clip = true
             }
             .onFocusChanged { state ->
                 val newlyFocused = state.isFocused && !isFocused
@@ -438,35 +440,33 @@ fun ToyFocusCard(
             .focusable()
             .clickable { triggerSelect() }
     ) {
-        // 积木 3D 底部厚度与柔和悬浮投影（聚焦时投影加深拉出立体悬浮感）
+        // 积木 3D 底部厚度（不用 platform shadow，避免圆角外露出父级背景）
         val baseModifier = Modifier
             .matchParentSize()
             .padding(top = 7.dp)
-            .let { mod ->
-                if (perf.enableRichShadows) {
-                    mod.shadow(
-                        elevation = if (isFocused) 18.dp else 5.dp,
-                        shape = shape,
-                        ambientColor = if (isFocused) focusShadowColor else Color.Black,
-                        spotColor = if (isFocused) focusShadowColor else Color.Black
-                    )
-                } else {
-                    mod.shadow(
-                        elevation = if (isFocused) 9.dp else 2.dp,
-                        shape = shape
-                    )
-                }
-            }
             .clip(shape)
             .background(depthColor)
 
         Box(modifier = baseModifier)
+
+        val faceShadowElevation = when {
+            !perf.enableRichShadows -> if (isFocused) 6.dp else 2.dp
+            isFocused -> 12.dp
+            else -> 4.dp
+        }
 
         // 卡片本体与纯净暖白高光边框
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .padding(bottom = 7.dp)
+                .shadow(
+                    elevation = faceShadowElevation,
+                    shape = shape,
+                    clip = true,
+                    ambientColor = if (isFocused) focusShadowColor.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.35f),
+                    spotColor = if (isFocused) focusShadowColor.copy(alpha = 0.45f) else Color.Black.copy(alpha = 0.28f)
+                )
                 .clip(shape)
                 .background(baseColor)
                 .border(
@@ -482,6 +482,7 @@ fun ToyFocusCard(
             Box(
                 modifier = Modifier
                     .matchParentSize()
+                    .clip(shape)
                     .drawWithCache {
                         val radiusPx = cornerRadius.toPx()
                         onDrawBehind {
@@ -491,8 +492,9 @@ fun ToyFocusCard(
                             )
                         }
                     }
-            )
-            content(isFocused)
+            ) {
+                content(isFocused)
+            }
         }
     }
 }

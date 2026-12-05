@@ -96,6 +96,49 @@ fun formatAgeRange(range: IntRange, language: AppLanguage): String {
     }
 }
 
+enum class AgeFitKind { FIT, TOO_YOUNG, TOO_OLD }
+
+fun ageFitKind(childAge: Int, range: IntRange): AgeFitKind = when {
+    childAge < range.first -> AgeFitKind.TOO_YOUNG
+    childAge > range.last -> AgeFitKind.TOO_OLD
+    else -> AgeFitKind.FIT
+}
+
+fun isChildAgeInRange(childAge: Int, range: IntRange): Boolean =
+    childAge in range
+
+/** Home / hub badge: age range + optional gentle hint (still playable). */
+fun formatAgeBadgeWithHint(childAge: Int, range: IntRange, language: AppLanguage): String {
+    val base = formatAgeRange(range, language)
+    return when (ageFitKind(childAge, range)) {
+        AgeFitKind.FIT -> when (language) {
+            AppLanguage.ZH, AppLanguage.ZH_TW -> "✓ $base"
+            else -> "✓ $base"
+        }
+        AgeFitKind.TOO_YOUNG -> when (language) {
+            AppLanguage.ZH -> "$base · 偏小"
+            AppLanguage.ZH_TW -> "$base · 偏小"
+            AppLanguage.EN -> "$base · Younger"
+            AppLanguage.JA -> "$base · ややむずかしい"
+            AppLanguage.KO -> "$base · 어려울 수 있어요"
+            else -> "$base · +"
+        }
+        AgeFitKind.TOO_OLD -> when (language) {
+            AppLanguage.ZH -> "$base · 偏易"
+            AppLanguage.ZH_TW -> "$base · 偏易"
+            AppLanguage.EN -> "$base · Easier"
+            AppLanguage.JA -> "$base · やさしい"
+            AppLanguage.KO -> "$base · 쉬울 수 있어요"
+            else -> "$base · −"
+        }
+    }
+}
+
+/** Slight dim alpha for non-matching age (mild — card stays selectable). */
+fun ageMismatchContentAlpha(childAge: Int, range: IntRange, focused: Boolean): Float =
+    if (isChildAgeInRange(childAge, range)) 1f
+    else if (focused) 0.88f else 0.68f
+
 /**
  * 插件与类别注册中心（支持按语言与年龄段查询过滤）
  */

@@ -172,6 +172,10 @@ Narration is handled by `KidsAudioManager`: play `res/raw/<langCode>_<rawKey>.mp
 - **pendingTtsText** if TTS init is late; short delay before home welcome.
 - UI **beeps** are separate from TTS (user often hears beep but not speech).
 
+### Natural multilingual offline TTS (product direction)
+
+For **natural** voice across all `AppLanguage` values without system TTS: **pre-recorded `res/raw`** for fixed lines + **Piper models (Sherpa-ONNX)** per language for dynamic text — not one universal eSpeak binary. Design: [`docs/EMBEDDED_TTS.md`](../../docs/EMBEDDED_TTS.md). Prefer **Wi‑Fi download per language** to keep the sideload APK small. Chinese pack URLs try a **China-reachable GitHub accelerator first** (`gh-proxy.com`), then GitHub origin; the zip SHA-256 in `voice_packs.json` is the integrity check. Many TVs still cannot reach either — then `adb push` the unzipped pack to `files/tts/zh/v1/` (see [`docs/TTS_VOICE_PACKS.md`](../../docs/TTS_VOICE_PACKS.md)).
+
 ### Regenerate voice assets / ship a new APK (only if user wants a build from source)
 
 ```bash

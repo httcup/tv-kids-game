@@ -31,16 +31,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.audio.VoiceCue
+import com.example.tvgame.audio.tts.TtsVoicePackDownloader
 import com.example.tvgame.data.KidsProgress
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
@@ -48,6 +51,8 @@ import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.plugin.GameCategory
 import com.example.tvgame.plugin.GamePluginRegistry
+import com.example.tvgame.plugin.formatAgeBadgeWithHint
+import com.example.tvgame.plugin.ageMismatchContentAlpha
 import com.example.tvgame.plugin.formatAgeRange
 import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.LittleBearAvatar
@@ -76,17 +81,31 @@ fun HomeIslandScreen(
     onSwitchLanguage: (AppLanguage) -> Unit,
     onExitApp: () -> Unit
 ) {
+    val context = LocalContext.current
+    val voicePackDownloader = remember { TtsVoicePackDownloader(context) }
     val lang = progress.language
     val strings = AppStringsProvider.get(lang)
     val firstFocus = remember { FocusRequester() }
     val langButtonFocus = remember { FocusRequester() }
     var showExitDialog by remember { mutableStateOf(false) }
     var showLanguageDropdown by remember { mutableStateOf(false) }
+    var voicePackOverlay by remember { mutableStateOf<VoicePackOverlayState>(VoicePackOverlayState.Hidden) }
 
     var restoreFocusToLang by remember { mutableStateOf(false) }
 
     BackHandler {
         when {
+            voicePackOverlay !is VoicePackOverlayState.Hidden -> {
+                if (voicePackOverlay !is VoicePackOverlayState.Downloading) {
+                    val langToApply = when (val o = voicePackOverlay) {
+                        is VoicePackOverlayState.OfferDownload -> o.language
+                        is VoicePackOverlayState.Failed -> o.language
+                        else -> null
+                    }
+                    if (langToApply != null) onSwitchLanguage(langToApply)
+                    voicePackOverlay = VoicePackOverlayState.Hidden
+                }
+            }
             showLanguageDropdown -> {
                 showLanguageDropdown = false
                 restoreFocusToLang = true
@@ -102,15 +121,16 @@ fun HomeIslandScreen(
     }
 
     LaunchedEffect(lang, progress.activeProfile.id) {
+        delay(350L)
         audioManager.speak(strings.homeWelcomeVoice, VoiceCue.HOME_WELCOME)
         delay(120L)
-        if (!showLanguageDropdown && !showExitDialog) {
+        if (!showLanguageDropdown && !showExitDialog && voicePackOverlay is VoicePackOverlayState.Hidden) {
             runCatching { firstFocus.requestFocus() }
         }
     }
 
     LaunchedEffect(showLanguageDropdown, showExitDialog) {
-        if (!showLanguageDropdown && !showExitDialog) {
+        if (!showLanguageDropdown && !showExitDialog && voicePackOverlay is VoicePackOverlayState.Hidden) {
             delay(80L)
             if (restoreFocusToLang) {
                 restoreFocusToLang = false
@@ -288,13 +308,10 @@ fun HomeIslandScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 itemsIndexed(categories, key = { _, c -> c.id }) { idx, category ->
+                    val childAge = progress.activeProfile.age
                     val catPlugins = GamePluginRegistry.getPluginsByCategory(category.id, language = lang)
                     val ageRange = GamePluginRegistry.getCategoryAgeRange(category.id, language = lang)
-                    val isAgeFit = ageRange != null && progress.activeProfile.age in ageRange
-                    val ageBadge = ageRange?.let {
-                        val base = formatAgeRange(it, lang)
-                        if (isAgeFit) "✓ $base" else base
-                    }
+                    val ageBadge = ageRange?.let { formatAgeBadgeWithHint(childAge, it, lang) }
                     val isCompleted = catPlugins.isNotEmpty() && catPlugins.all {
                         it.rewardSticker in progress.unlockedStickers
                     }
@@ -302,6 +319,8 @@ fun HomeIslandScreen(
                         title = category.title.get(lang),
                         subtitle = category.subtitle.get(lang),
                         ageBadge = ageBadge,
+                        ageRange = ageRange,
+                        childAge = childAge,
                         accentColor = category.accentColor,
                         depthColor = category.depthColor,
                         isCompleted = isCompleted,
@@ -325,7 +344,13 @@ fun HomeIslandScreen(
                 audioManager = audioManager,
                 onSelectLanguage = { picked ->
                     showLanguageDropdown = false
-                    onSwitchLanguage(picked)
+                    if (picked != lang) {
+                        if (voicePackDownloader.needsDownload(picked)) {
+                            voicePackOverlay = VoicePackOverlayState.OfferDownload(picked)
+                        } else {
+                            onSwitchLanguage(picked)
+                        }
+                    }
                 }
             )
         }
@@ -338,6 +363,16 @@ fun HomeIslandScreen(
                 onConfirmExit = onExitApp
             )
         }
+
+        VoicePackDownloadOverlay(
+            state = voicePackOverlay,
+            downloader = voicePackDownloader,
+            audioManager = audioManager,
+            uiLanguage = lang,
+            onDismiss = { voicePackOverlay = VoicePackOverlayState.Hidden },
+            onLanguageApplied = onSwitchLanguage,
+            onStateChange = { voicePackOverlay = it }
+        )
     }
 }
 
@@ -424,6 +459,8 @@ private fun IslandPosterCard(
     title: String,
     subtitle: String,
     ageBadge: String?,
+    ageRange: IntRange?,
+    childAge: Int,
     accentColor: Color,
     depthColor: Color,
     isCompleted: Boolean,
@@ -443,9 +480,12 @@ private fun IslandPosterCard(
         onFocused = onFocused,
         onSelected = onSelected
     ) { isFocused ->
+        val contentAlpha = ageRange?.let { ageMismatchContentAlpha(childAge, it, isFocused) } ?: 1f
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .graphicsLayer { alpha = contentAlpha }
+                .clip(RoundedCornerShape(34.dp))
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -467,8 +507,19 @@ private fun IslandPosterCard(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .size(112.dp)
+                        .clip(RoundedCornerShape(26.dp))
                 ) {
-                    illustration()
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(0.9f),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            illustration()
+                        }
+                    }
                 }
 
                 if (ageBadge != null) {

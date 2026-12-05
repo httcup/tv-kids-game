@@ -55,7 +55,7 @@ chmod +x gradlew
 ./gradlew :app:testDebugUnitTest
 ```
 
-Open the repo in **Android Studio**, run the `app` module on an **Android TV (1080p)** emulator. Regenerate launcher / README PNGs from [`.github/magic-forest-logo.webp`](.github/magic-forest-logo.webp):
+Open the repo in **Android Studio**, run the `app` module on an **Android TV (1080p)** emulator. The **launcher icon** matches the site logo; after editing [`.github/magic-forest-logo.webp`](.github/magic-forest-logo.webp), regenerate assets:
 
 ```bash
 ./scripts/render_app_icon.sh

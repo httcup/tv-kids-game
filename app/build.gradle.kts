@@ -17,8 +17,8 @@ android {
         // 适配低版本 Android TV（Android 5.0 Lollipop / API 21 起）
         minSdk = 21
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.2.1"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -70,6 +70,7 @@ android {
 }
 
 dependencies {
+    implementation(files("libs/sherpa-onnx-2.0.3.aar"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

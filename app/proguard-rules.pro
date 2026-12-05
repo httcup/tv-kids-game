@@ -13,3 +13,9 @@
 # Keep Android TV Leanback & Compose runtime internals safely
 -dontwarn android.os.OutcomeReceiver
 -dontwarn androidx.tv.**
+
+# sherpa-onnx JNI (Piper offline TTS)
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+-keepclasseswithmembernames class * {
+    native <methods>;
+}

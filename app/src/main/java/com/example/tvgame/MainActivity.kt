@@ -24,6 +24,7 @@ import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.game.CategoryHubScreen
 import com.example.tvgame.game.EyeCareRestScreen
+import com.example.tvgame.game.FirstLaunchOnboardingScreen
 import com.example.tvgame.game.HomeIslandScreen
 import com.example.tvgame.game.ProfilePickerScreen
 import com.example.tvgame.game.StickerHomeScreen
@@ -85,6 +86,9 @@ class MainActivity : ComponentActivity() {
             }
 
             val progress by progressStore.progress.collectAsState()
+            var showOnboarding by remember {
+                mutableStateOf(!progressStore.isOnboardingComplete())
+            }
             LaunchedEffect(progress.language) {
                 audioManager.setLanguage(progress.language)
             }
@@ -99,7 +103,16 @@ class MainActivity : ComponentActivity() {
 
             Box(modifier = Modifier.fillMaxSize()) {
             TvKidsEduTheme {
-                when (val route = currentRoute) {
+                if (showOnboarding) {
+                    FirstLaunchOnboardingScreen(
+                        audioManager = audioManager,
+                        onFinished = { language, age ->
+                            progressStore.completeFirstLaunch(language, age)
+                            audioManager.setLanguage(language)
+                            showOnboarding = false
+                        }
+                    )
+                } else when (val route = currentRoute) {
                     NavRoute.Home -> HomeIslandScreen(
                         categories = categories,
                         progress = progress,

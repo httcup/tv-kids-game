@@ -30,12 +30,18 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.data.KidsProgress
+import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
+import com.example.tvgame.plugin.ageMismatchContentAlpha
+import com.example.tvgame.plugin.formatAgeBadgeWithHint
+import com.example.tvgame.plugin.isChildAgeInRange
 import com.example.tvgame.plugin.GameCategory
 import com.example.tvgame.plugin.MiniGamePlugin
 import com.example.tvgame.ui.components.FloatingJoyBox
@@ -73,7 +79,20 @@ fun CategoryHubScreen(
     }
 
     LaunchedEffect(category.id, lang) {
-        audioManager.speak(strings.categoryPickPrompt(category.title.get(lang)), category.voiceCue)
+        val prompt = when {
+            category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN) ->
+                when (lang) {
+                    AppLanguage.ZH -> "欢迎来到颜色岛！选果子配对，还是玩魔法颜料锅呢？"
+                    else -> "Welcome to Color Island! Match fruits or try the magic cauldron?"
+                }
+            else -> strings.categoryPickPrompt(category.title.get(lang))
+        }
+        val cue = if (category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN)) {
+            VoiceCue.COLOR_HUB_WELCOME
+        } else {
+            category.voiceCue
+        }
+        audioManager.speak(prompt, cue)
         delay(120L)
         runCatching { firstFocus.requestFocus() }
     }
@@ -107,6 +126,9 @@ fun CategoryHubScreen(
             ) {
                 itemsIndexed(plugins, key = { _, p -> p.id }) { idx, plugin ->
                     val completed = plugin.rewardSticker in progress.unlockedStickers
+                    val childAge = progress.activeProfile.age
+                    val ageFit = isChildAgeInRange(childAge, plugin.ageRange)
+                    val ageBadgeText = formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
                     ToyFocusCard(
                         modifier = (if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier)
                             .width(304.dp)
@@ -121,9 +143,12 @@ fun CategoryHubScreen(
                         },
                         onSelected = { onSelectPlugin(plugin) }
                     ) { isFocused ->
+                        val contentAlpha = ageMismatchContentAlpha(childAge, plugin.ageRange, isFocused)
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
+                                .graphicsLayer { alpha = contentAlpha }
+                                .clip(RoundedCornerShape(36.dp))
                                 .background(
                                     Brush.verticalGradient(
                                         colors = listOf(
@@ -150,14 +175,22 @@ fun CategoryHubScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = plugin.ageBadge(lang),
+                                    text = ageBadgeText,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = TextWarmDark,
+                                    color = if (ageFit) TextWarmDark else TextWarmMuted,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(CreamCard.copy(alpha = 0.92f))
-                                        .border(1.5.dp, category.accentColor.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                                        .background(
+                                            if (ageFit) CreamCard.copy(alpha = 0.92f)
+                                            else Color(0xFFF0EBE3)
+                                        )
+                                        .border(
+                                            1.5.dp,
+                                            if (ageFit) category.accentColor.copy(alpha = 0.45f)
+                                            else TextWarmMuted.copy(alpha = 0.35f),
+                                            RoundedCornerShape(12.dp)
+                                        )
                                         .padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                                 Text(
@@ -196,9 +229,16 @@ fun CategoryHubScreen(
                             ) {
                                 FloatingJoyBox(
                                     active = isFocused,
-                                    modifier = Modifier.size(116.dp)
+                                    modifier = Modifier
+                                        .size(116.dp)
+                                        .clip(RoundedCornerShape(28.dp))
                                 ) {
-                                    plugin.Icon(modifier = Modifier.size(110.dp))
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        plugin.Icon(modifier = Modifier.fillMaxSize(0.92f))
+                                    }
                                 }
 
                                 Column(

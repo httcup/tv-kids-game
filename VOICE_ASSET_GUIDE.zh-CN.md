@@ -6,6 +6,8 @@
 - 只要把对应语言的 `.mp3` 或 `.ogg` 文件放入 `app/src/main/res/raw/`，游戏会自动用 `SoundPool` 零延迟播放真人配音；
 - 若某个文件尚未录制放入，系统会自动回退到对应语言的 `TextToSpeech`（`QUEUE_FLUSH` 防打架），不影响开发调试。
 
+**要更自然、且多语言尽量不依赖电视系统 TTS**：固定句继续用本表 `res/raw`；动态朗读（读题、选项名、外置 JSON）规划见 [`docs/EMBEDDED_TTS.zh-CN.md`](docs/EMBEDDED_TTS.zh-CN.md)（推荐 **Piper + Sherpa-ONNX**，按语言下载或内置模型）。
+
 ## 文件命名规范：`<语言代码>_<VoiceCue.rawKey>.mp3`
 
 | VoiceCue 枚举 | 中文文件名 (`zh`) | 英文文件名 (`en`) | 建议台词（温柔慢速） |

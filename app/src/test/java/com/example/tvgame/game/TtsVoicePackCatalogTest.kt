@@ -1,0 +1,70 @@
+package com.example.tvgame.game
+
+import com.example.tvgame.audio.tts.TtsVoicePackCatalog
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28])
+
+class TtsVoicePackCatalogTest {
+    @Test
+    fun parseManifest_findsZhPack() {
+        val json = """
+            {
+              "schemaVersion": 1,
+              "packs": [
+                {
+                  "languageCode": "zh",
+                  "packId": "zh_CN-huayan-medium",
+                  "version": 2,
+                  "sizeBytes": 12345,
+                  "sha256": "abc",
+                  "downloadUrl": "https://example.com/tts_zh.zip",
+                  "entryFiles": ["model.onnx", "tokens.txt"]
+                }
+              ]
+            }
+        """.trimIndent()
+        val manifest = TtsVoicePackCatalog.parseManifest(json)
+        assertEquals(1, manifest.schemaVersion)
+        assertEquals(1, manifest.packs.size)
+        val zh = manifest.packs.first()
+        assertEquals("zh", zh.languageCode)
+        assertEquals(2, zh.version)
+        assertTrue(zh.hasPublishedUrl())
+        assertEquals("https://example.com/tts_zh.zip", zh.downloadUrl)
+        assertEquals(listOf("https://example.com/tts_zh.zip"), zh.publishedUrls())
+    }
+
+    @Test
+    fun parseManifest_mergesChinaCdnThenGithub() {
+        val json = """
+            {
+              "schemaVersion": 1,
+              "packs": [
+                {
+                  "languageCode": "zh",
+                  "downloadUrl": "https://cdn.example/tts_zh_v1.zip",
+                  "downloadUrls": [
+                    "https://cdn.example/tts_zh_v1.zip",
+                    "https://github.com/example/tts_zh_v1.zip"
+                  ]
+                }
+              ]
+            }
+        """.trimIndent()
+        val zh = TtsVoicePackCatalog.parseManifest(json).packs.first()
+        assertEquals(
+            listOf(
+                "https://cdn.example/tts_zh_v1.zip",
+                "https://github.com/example/tts_zh_v1.zip"
+            ),
+            zh.publishedUrls()
+        )
+    }
+}
