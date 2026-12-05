@@ -228,7 +228,7 @@
       if (kind === "external") a.href = repo + "/blob/main/EXTERNAL_CONTENT.md";
       if (kind === "releases") a.href = repo + "/releases/latest";
       if (kind === "agent-doc")
-        a.href = repo + "/blob/main/docs/AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md";
+        a.href = repo + "/blob/main/skills/tv-kids-game/SKILL.md";
     });
   }
 

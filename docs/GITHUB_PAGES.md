@@ -41,6 +41,5 @@ Open <http://localhost:8765> in a browser.
 |------|------|
 | `index.html` | Multilingual landing page |
 | `css/site.css` | Picture-book styling |
-| `js/locales.js` / `js/i18n.js` | Six languages + language switcher |
-| `agent-prompt.md` | Full agent instructions for the “Copy prompt” button |
-| `AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.md` | Source doc with tutorial notes |
+| `js/locales.js` / `js/i18n.js` / `js/prompt.js` | Six languages, language switcher, clipboard prompt |
+| `../skills/tv-kids-game/SKILL.md` | Install + authoring skill the prompt tells the assistant to follow |

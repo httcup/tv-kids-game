@@ -73,7 +73,7 @@ window.TVGAME_LOCALES = {
       modeReplace: "根目录放与内置同名的 manifest → 只换题，不增卡片",
       tutorialTitle: "用 AI 装电视并给孩子出题",
       tutorialIntro:
-        "按品牌打开 ADB，把 IP 填在品牌教程下面，复制提示词到新会话。助手会下载最新 Release APK、安装并启动应用，然后询问要不要加题（带例子）。",
+        "按品牌打开 ADB，把 IP 填在品牌教程下面，复制提示词。助手会按仓库 skill 下载最新 Release APK、安装并启动应用，然后询问要不要加题（带例子）。",
       tvSetupTitle: "连接你的电视",
       tvSetupHint:
         "先按品牌打开 ADB，再把 IP 填到品牌教程下面。本机需已安装 adb。",
@@ -217,7 +217,7 @@ window.TVGAME_LOCALES = {
         "Same filename as built-in at content root → replace questions only",
       tutorialTitle: "Install on TV and author questions with AI",
       tutorialIntro:
-        "Turn on ADB with the brand steps, enter the IP below the brand panel, then copy the prompt. The assistant downloads the latest GitHub Release APK, installs it, launches the app, and asks whether to add questions — with examples.",
+        "Turn on ADB with the brand steps, enter the IP below the brand panel, then copy the prompt. The assistant follows the repo skill: download the latest Release APK, install, launch, then ask whether to add questions — with examples.",
       tvSetupTitle: "Connect your TV",
       tvSetupHint:
         "Turn on ADB with the brand steps first, then enter the IP below the brand panel. You need adb on your computer.",

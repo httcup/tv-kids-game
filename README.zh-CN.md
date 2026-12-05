@@ -43,7 +43,7 @@ adb install -r tv-kids-game-v*.apk
 
 绘本 3D 视觉见 [VISUAL_STYLE_3D.zh-CN.md](VISUAL_STYLE_3D.zh-CN.md)；章节对照 [LEVELS_BY_CHAPTER.zh-CN.md](LEVELS_BY_CHAPTER.zh-CN.md)。
 
-用 **AI 助手装电视并出题**：在 [介绍站](https://sliiu.github.io/tv-kids-game/) 复制提示词，或阅读 [docs/agent-prompt.zh-CN.md](docs/agent-prompt.zh-CN.md)（[完整教程](docs/AGENT_TV_INSTALL_AND_QUESTIONS_PROMPT.zh-CN.md)）。
+用 **AI 助手装电视并出题**：在 [介绍站](https://sliiu.github.io/tv-kids-game/) 复制提示词。它会要求助手按 [`skills/tv-kids-game/SKILL.zh-CN.md`](skills/tv-kids-game/SKILL.zh-CN.md) 执行（[English](skills/tv-kids-game/SKILL.md)）。
 
 ## 开发
 
