@@ -73,10 +73,10 @@ window.TVGAME_LOCALES = {
       modeReplace: "根目录放与内置同名的 manifest → 只换题，不增卡片",
       tutorialTitle: "用 AI 装电视并给孩子出题",
       tutorialIntro:
-        "填写电视 IP，复制提示词到新会话。助手会下载 GitHub 最新 Release APK、adb 安装到电视，再按你的描述生成外置 JSON 并推送。",
+        "按品牌打开 ADB，把 IP 填在品牌教程下面，复制提示词到新会话。助手会下载最新 Release APK、安装并启动应用，然后询问要不要加题（带例子）。",
       tvSetupTitle: "连接你的电视",
       tvSetupHint:
-        "电视打开「开发者选项」→ 网络调试，记下 IP（常见端口 5555）。本机需已安装 adb。",
+        "先按品牌打开 ADB，再把 IP 填到品牌教程下面。本机需已安装 adb。",
       tvIpLabel: "电视 IP",
       tvIpPlaceholder: "例如 192.168.1.50",
       tvSetupNote: "提示词会自动包含最新 Release 安装步骤（",
@@ -92,56 +92,58 @@ window.TVGAME_LOCALES = {
       promptPreviewLabel: "提示词预览（开头）",
       exampleTitle: "装好以后可以这样跟助手说",
       tvBrandsTitle: "在电视上打开 ADB 调试",
-      tvBrandsIntro: "按国内彩电保有量从高到低排。选你的品牌，按遥控器操作。电脑和电视要连同一个网络。",
+      tvBrandsIntro: "按国内彩电保有量从高到低排。选你的品牌，按序号用遥控器操作。电脑和电视要连同一个网络。IP 填在下面。",
+      tvBrandsIp:
+        "IP 地址在 <b>设置 → 网络 → 已连接的网络</b>。OPPO 在该页最下面；Google TV 也显示在无线调试页。记下后填到下方输入框。",
       tvBrandsFootnote:
         "只有「无线调试」、没有 USB 调试 / 网络调试开关的 Android 11+ 电视（例如索尼 BRAVIA 的 Android 14）：先打开无线调试 → 使用配对码配对设备，电脑运行 adb pair 电视IP:配对屏端口，输入 6 位码，再 adb connect 电视IP:无线调试主页端口。两组端口不一样。之后想固定用 :5555，连上时再运行一次 adb tcpip 5555。",
       brandXiaomiName: "小米",
       brandXiaomiSteps:
-        "设置 → 关于 → 连续按<b>产品型号</b>，进入开发者模式；再到 设置 → 账号与安全，打开<b>ADB 调试</b>和<b>安装未知来源的应用</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 关于 → 连续按<b>产品型号</b>，进入开发者模式。</li><li>设置 → 账号与安全，打开<b>ADB 调试</b>和<b>安装未知来源的应用</b>。</li></ol>",
       brandTclName: "TCL",
       brandTclSteps:
-        "设置 → 关于 →<b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部出现的「更多」里打开<b>ADB</b>。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 关于 → <b>本机信息</b>。</li><li>快速按遥控器<b>上下左右</b>。</li><li>在底部「更多」里打开<b>ADB</b>。</li></ol>",
       brandHaierName: "海尔",
       brandHaierSteps:
-        "按<b>电视机身上</b>的信号源键，弹出信号源菜单后，用遥控器按<b>左左上右</b>，进入「海尔工厂菜单」，把<b>ADB 调试开关</b>设为开。只改这一项，别动其他选项。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>按<b>电视机身上</b>的信号源键，弹出信号源菜单。</li><li>遥控器按<b>左左上右</b>，进入「海尔工厂菜单」。</li><li>把<b>ADB 调试开关</b>设为开。只改这一项，别动其他选项。</li></ol>",
       brandOppoName: "OPPO",
       brandOppoSteps:
-        "设置 → 系统 → 关于本机 →<b>设备型号</b>，按<b>上上右右</b>再按确认；然后到 设置 → 系统 →<b>开发者选项</b>，打开<b>USB 调试</b>（有的机型叫「ADB 调试」）。<br>IP 在 设置 → 网络 → 已连接的网络<b>最下面</b>。",
+        "<ol><li>设置 → 系统 → 关于本机 → <b>设备型号</b>。</li><li>按<b>上上右右</b>再按确认。</li><li>设置 → 系统 → <b>开发者选项</b>，打开<b>USB 调试</b>（有的机型叫「ADB 调试」）。</li></ol>",
       brandHisenseName: "海信",
       brandHisenseSteps:
-        "普通设置里通常没有开发者选项：设置 → 声音，关掉杜比全景声；声音 → 专业音响设置 →<b>声音平衡</b>，快速交替按<b>确认</b>和<b>菜单</b>，直到左上角出现绿色 M。菜单 → 选项，把<b>To Fac</b>从 U 改成 M，关机重启。重启后进原生设置，关于里连按<b>版本号</b>，系统 → 开发者选项打开<b>USB 调试</b>和<b>无线调试</b>，弹窗选允许。<b>只改 To Fac，别动工厂菜单里的其他选项。</b><br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 声音，关掉杜比全景声。</li><li>声音 → 专业音响设置 → <b>声音平衡</b>，快速交替按<b>确认</b>和<b>菜单</b>，直到左上角出现绿色 M。</li><li>菜单 → 选项，把<b>To Fac</b>从 U 改成 M，关机重启。<b>只改 To Fac，别动工厂菜单里的其他选项。</b></li><li>重启后进原生设置，关于里连按<b>版本号</b>。</li><li>系统 → 开发者选项打开<b>USB 调试</b>和<b>无线调试</b>，弹窗选允许。</li></ol>",
       brandSkyworthName: "创维",
       brandSkyworthSteps:
-        "酷开电视：设置 → 关于 →<b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部「更多」里打开<b>ADB</b>。创维盒子：设置 → 关于 → 连点<b>版本号</b>，开发者选项打开<b>网络调试</b>；移动高清盒子若没有开关，菜单键连按 10 次再按下键，出现 open 即打开。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>酷开电视：设置 → 关于 → <b>本机信息</b>，快速按遥控器<b>上下左右</b>，在底部「更多」里打开<b>ADB</b>。</li><li>创维盒子：设置 → 关于 → 连点<b>版本号</b>，开发者选项打开<b>网络调试</b>。</li><li>移动高清盒子若没有开关：菜单键连按 10 次再按下键，出现 open 即打开。</li></ol>",
       brandChanghongName: "长虹",
       brandChanghongSteps:
-        "设置 → 关于 / 关于本机 → 连按<b>版本号</b>（或软件版本）7 次，开发者选项打开<b>USB 调试</b>和<b>网络调试</b>。若开发者选项提示「此用户无法使用」：先到设置 → <b>添加配件</b>打开蓝牙，再回来打开调试。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 关于 / 关于本机 → 连按<b>版本号</b>（或软件版本）7 次。</li><li>开发者选项打开<b>USB 调试</b>和<b>网络调试</b>。</li><li>若提示「此用户无法使用」：先到设置 → <b>添加配件</b>打开蓝牙，再回来打开调试。</li></ol>",
       brandKonkaName: "康佳",
       brandKonkaSteps:
-        "较新的 KKTV / 康佳安卓：设置 → 关于 → 连按<b>版本号</b> 7 次，开发者选项打开<b>USB 调试</b>。<b>老康佳</b>（设置里看不到版本号）目前打不开 ADB。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>较新的 KKTV / 康佳安卓：设置 → 关于 → 连按<b>版本号</b> 7 次。</li><li>开发者选项打开<b>USB 调试</b>。</li><li><b>老康佳</b>（设置里看不到版本号）目前打不开 ADB。</li></ol>",
       brandSonyName: "索尼",
       brandSonySteps:
-        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build）7 次，开发者选项打开<b>USB 调试</b>。Android 14 的 BRAVIA 往往只有<b>无线调试</b>：打开后选<b>使用配对码配对设备</b>，电脑先 <code>adb pair 电视IP:配对屏端口</code> 输入 6 位码，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build）7 次。</li><li>开发者选项打开<b>USB 调试</b>。</li><li>Android 14 的 BRAVIA 往往只有<b>无线调试</b>：打开后选<b>使用配对码配对设备</b>，电脑先 <code>adb pair 电视IP:配对屏端口</code> 输入 6 位码，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。</li></ol>",
       brandGoogleName: "Google TV",
       brandGoogleSteps:
-        "设置 → 系统 → 关于 → 连按<b>Android TV OS 版本号</b>（Build）7 次，系统 → 开发者选项打开<b>USB 调试</b>。Chromecast（Google TV）和较新的 Google TV 只有<b>无线调试</b>：先选<b>使用配对码配对设备</b>，<code>adb pair 电视IP:配对屏端口</code>，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。<br>IP 也显示在无线调试页面上。",
+        "<ol><li>设置 → 系统 → 关于 → 连按<b>Android TV OS 版本号</b>（Build）7 次。</li><li>系统 → 开发者选项打开<b>USB 调试</b>。</li><li>Chromecast（Google TV）和较新的 Google TV 只有<b>无线调试</b>：先选<b>使用配对码配对设备</b>，<code>adb pair 电视IP:配对屏端口</code>，再 <code>adb connect 电视IP:无线调试主页端口</code>。两个端口不一样。</li></ol>",
       brandShieldName: "Shield",
       brandShieldSteps:
-        "设置 → 设备偏好设置 → 关于 → 连按<b>版本</b> 7 次，开发者选项同时打开<b>USB 调试</b>和<b>网络调试</b>。这台直接 <code>adb connect 电视IP:5555</code>，不用配对。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 设备偏好设置 → 关于 → 连按<b>版本</b> 7 次。</li><li>开发者选项同时打开<b>USB 调试</b>和<b>网络调试</b>。</li><li>直接 <code>adb connect 电视IP:5555</code>，不用配对。</li></ol>",
       brandOtherName: "其他",
       brandOtherSteps:
-        "设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次，再在开发者选项里打开<b>USB 调试</b>。老乐视、荣耀智慧屏、设置里看不到版本号的老康佳目前打不开 ADB。<br>IP 在 设置 → 网络 → 已连接的网络 里。",
+        "<ol><li>设置 → 设备偏好设置 → 关于 → 连按<b>内部版本号</b>（Build，不是「Android 版本」）7 次。</li><li>开发者选项打开<b>USB 调试</b>。</li><li>老乐视、荣耀智慧屏、设置里看不到版本号的老康佳目前打不开 ADB。</li></ol>",
       step1: "填写 IP 并复制",
       step1Detail:
         "输入 IP 后点「复制完整提示词」——已写入 IP、最新版本号与 APK 下载安装命令。",
-      step2: "粘贴到 AI 并执行安装",
+      step2: "粘贴到 AI：安装并启动",
       step2Detail:
-        "把整段提示词作为新会话第一条消息；助手应 adb connect、curl 下载 APK 并 install -r。",
-      step3: "出题后再 push",
+        "把整段提示词作为新会话第一条消息；助手应 adb connect、安装 APK，并用 adb 自己打开应用。",
+      step3: "助手会问要不要加题",
       step3Detail:
-        "安装成功后说明想教什么；push 题目后务必杀掉应用再打开。",
+        "应用跑起来后，助手会询问是否增加题目并给出例子。说要之后才会生成 JSON 并 push。",
       exampleMsg:
-        "按提示词先装好应用。再给孩子加 5 道 3 岁数羊题，新的一关卡片，标题「春日数羊」。",
+        "助手装好并打开应用后，会问要不要加题。可以说：给孩子加 5 道 3 岁数羊题，新的一关卡片，标题「春日数羊」。",
       installTitle: "本机脚本（开发者）",
       installInstall: "./scripts/install_debug_apk.sh",
       installPush: "./scripts/push_content_dir.sh",
@@ -215,10 +217,10 @@ window.TVGAME_LOCALES = {
         "Same filename as built-in at content root → replace questions only",
       tutorialTitle: "Install on TV and author questions with AI",
       tutorialIntro:
-        "Enter your TV IP and copy the prompt into a new chat. The assistant downloads the latest GitHub Release APK, installs via adb, then authors and pushes external JSON when you ask.",
+        "Turn on ADB with the brand steps, enter the IP below the brand panel, then copy the prompt. The assistant downloads the latest GitHub Release APK, installs it, launches the app, and asks whether to add questions — with examples.",
       tvSetupTitle: "Connect your TV",
       tvSetupHint:
-        "On the TV: Developer options → network debugging. Note the IP (port 5555 is common). You need adb on your computer.",
+        "Turn on ADB with the brand steps first, then enter the IP below the brand panel. You need adb on your computer.",
       tvIpLabel: "TV IP address",
       tvIpPlaceholder: "e.g. 192.168.1.50",
       tvSetupNote: "The prompt includes the latest release install steps (",
@@ -234,56 +236,58 @@ window.TVGAME_LOCALES = {
       promptPreviewLabel: "Prompt preview (start)",
       exampleTitle: "After install, you can say",
       tvBrandsTitle: "Turn on ADB on the TV",
-      tvBrandsIntro: "Brands are listed by China TV installed base, high to low. Pick yours and follow the remote sequence. The computer and TV must be on the same network.",
+      tvBrandsIntro: "Brands are listed by China TV installed base, high to low. Pick yours and follow the numbered remote sequence. The computer and TV must be on the same network. Enter the IP below.",
+      tvBrandsIp:
+        "The IP is under <b>Settings → Network → connected network</b>. On OPPO it is at the bottom of that page; on Google TV it is also on the wireless debugging screen. Type it in the box below.",
       tvBrandsFootnote:
         "Android 11+ TVs that only offer Wireless debugging (for example Sony BRAVIA on Android 14): open Wireless debugging → Pair device with pairing code, run adb pair TV_IP:pairing-port, enter the 6-digit code, then adb connect TV_IP:main-wireless-port. The two ports are different. To use :5555 later, run adb tcpip 5555 once while connected.",
       brandXiaomiName: "Xiaomi",
       brandXiaomiSteps:
-        "Settings → About → tap <b>Model</b> until developer mode turns on, then Settings → Accounts & security → enable <b>ADB debugging</b> and <b>Install unknown apps</b>.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → About → tap <b>Model</b> until developer mode turns on.</li><li>Settings → Accounts & security → enable <b>ADB debugging</b> and <b>Install unknown apps</b>.</li></ol>",
       brandTclName: "TCL",
       brandTclSteps:
-        "Settings → About → <b>Device info</b>. Quickly press <b>Up, Down, Left, Right</b> on the remote. In the More menu that appears at the bottom, turn on <b>ADB</b>.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → About → <b>Device info</b>.</li><li>Quickly press <b>Up, Down, Left, Right</b> on the remote.</li><li>In the More menu at the bottom, turn on <b>ADB</b>.</li></ol>",
       brandHaierName: "Haier",
       brandHaierSteps:
-        "Press the <b>input button on the TV chassis</b>. When the source menu appears, press <b>Left, Left, Up, Right</b> on the remote to open the Haier factory menu, and turn the <b>ADB debugging switch</b> on. Change only that item.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Press the <b>input button on the TV chassis</b> to open the source menu.</li><li>Press <b>Left, Left, Up, Right</b> on the remote to open the Haier factory menu.</li><li>Turn the <b>ADB debugging switch</b> on. Change only that item.</li></ol>",
       brandOppoName: "OPPO",
       brandOppoSteps:
-        "Settings → System → About → <b>Model</b>, press <b>Up, Up, Right, Right</b>, then OK. Then Settings → System → <b>Developer options</b> → enable <b>USB debugging</b> (some models call it ADB debugging).<br>The IP is at the <b>bottom</b> of Settings → Network → connected network.",
+        "<ol><li>Settings → System → About → <b>Model</b>.</li><li>Press <b>Up, Up, Right, Right</b>, then OK.</li><li>Settings → System → <b>Developer options</b> → enable <b>USB debugging</b> (some models call it ADB debugging).</li></ol>",
       brandHisenseName: "Hisense",
       brandHisenseSteps:
-        "Developer options are usually hidden: Settings → Sound, turn Dolby Atmos off; Sound → Professional audio → <b>Sound balance</b>, alternate <b>OK</b> and <b>Menu</b> until a green M appears. Menu → Options, change <b>To Fac</b> from U to M, then reboot. In the native settings, tap <b>Build number</b>, then System → Developer options → enable <b>USB debugging</b> and <b>Wireless debugging</b>. <b>Change only To Fac.</b><br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → Sound, turn Dolby Atmos off.</li><li>Sound → Professional audio → <b>Sound balance</b>, alternate <b>OK</b> and <b>Menu</b> until a green M appears.</li><li>Menu → Options, change <b>To Fac</b> from U to M, then reboot. <b>Change only To Fac.</b></li><li>In the native settings, tap <b>Build number</b>.</li><li>System → Developer options → enable <b>USB debugging</b> and <b>Wireless debugging</b>, then Allow.</li></ol>",
       brandSkyworthName: "Skyworth",
       brandSkyworthSteps:
-        "Coocaa TVs: Settings → About → <b>Device info</b>, quickly press <b>Up, Down, Left, Right</b>, then turn on <b>ADB</b> under More. Skyworth boxes: Settings → About → tap <b>Build</b>, then enable <b>Network debugging</b>. On some China Mobile boxes with no switch, press Menu 10 times, then Down, until “open” appears.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Coocaa TVs: Settings → About → <b>Device info</b>, quickly press <b>Up, Down, Left, Right</b>, then turn on <b>ADB</b> under More.</li><li>Skyworth boxes: Settings → About → tap <b>Build</b>, then enable <b>Network debugging</b>.</li><li>On some China Mobile boxes with no switch: press Menu 10 times, then Down, until “open” appears.</li></ol>",
       brandChanghongName: "Changhong",
       brandChanghongSteps:
-        "Settings → About → tap <b>Build</b> (or software version) 7 times, then enable <b>USB debugging</b> and <b>Network debugging</b>. If Developer options says this user cannot use them: open Settings → <b>Add accessory</b>, turn Bluetooth on, then return and enable debugging.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → About → tap <b>Build</b> (or software version) 7 times.</li><li>Enable <b>USB debugging</b> and <b>Network debugging</b>.</li><li>If Developer options says this user cannot use them: open Settings → <b>Add accessory</b>, turn Bluetooth on, then return and enable debugging.</li></ol>",
       brandKonkaName: "Konka",
       brandKonkaSteps:
-        "Newer KKTV / Konka Android: Settings → About → tap <b>Build</b> 7 times, then enable <b>USB debugging</b>. <b>Older Konka</b> sets (no Build number in Settings) cannot enable ADB.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Newer KKTV / Konka Android: Settings → About → tap <b>Build</b> 7 times.</li><li>Enable <b>USB debugging</b>.</li><li><b>Older Konka</b> sets (no Build number in Settings) cannot enable ADB.</li></ol>",
       brandSonyName: "Sony",
       brandSonySteps:
-        "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable <b>USB debugging</b>. BRAVIA on Android 14 often has only <b>Wireless debugging</b>: open Pair device with pairing code, run <code>adb pair TV_IP:pairing-port</code>, enter the 6-digit code, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → Device preferences → About → tap <b>Build</b> 7 times.</li><li>Enable <b>USB debugging</b>.</li><li>BRAVIA on Android 14 often has only <b>Wireless debugging</b>: open Pair device with pairing code, run <code>adb pair TV_IP:pairing-port</code>, enter the 6-digit code, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.</li></ol>",
       brandGoogleName: "Google TV",
       brandGoogleSteps:
-        "Settings → System → About → tap <b>Android TV OS build</b> 7 times, then System → Developer options → <b>USB debugging</b>. Chromecast with Google TV and newer Google TVs often have only <b>Wireless debugging</b>: pair with <code>adb pair TV_IP:pairing-port</code>, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.<br>The IP is also shown on the wireless debugging screen.",
+        "<ol><li>Settings → System → About → tap <b>Android TV OS build</b> 7 times.</li><li>System → Developer options → <b>USB debugging</b>.</li><li>Chromecast with Google TV and newer Google TVs often have only <b>Wireless debugging</b>: pair with <code>adb pair TV_IP:pairing-port</code>, then <code>adb connect TV_IP:wireless-port</code>. The two ports differ.</li></ol>",
       brandShieldName: "Shield",
       brandShieldSteps:
-        "Settings → Device preferences → About → tap <b>Build</b> 7 times, then enable both <b>USB debugging</b> and <b>Network debugging</b>. Connect directly with <code>adb connect TV_IP:5555</code>; no pairing step.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → Device preferences → About → tap <b>Build</b> 7 times.</li><li>Enable both <b>USB debugging</b> and <b>Network debugging</b>.</li><li>Connect directly with <code>adb connect TV_IP:5555</code>; no pairing step.</li></ol>",
       brandOtherName: "Other",
       brandOtherSteps:
-        "Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times, then enable <b>USB debugging</b> in Developer options. Older Letv, Honor Vision, and older Konka sets with no Build number cannot enable ADB.<br>The IP is under Settings → Network → connected network.",
+        "<ol><li>Settings → Device preferences → About → tap <b>Build</b> (not Android version) 7 times.</li><li>Enable <b>USB debugging</b> in Developer options.</li><li>Older Letv, Honor Vision, and older Konka sets with no Build number cannot enable ADB.</li></ol>",
       step1: "Enter IP & copy",
       step1Detail:
         "Type the IP, then Copy full prompt—it embeds IP, release tag, and curl/adb install commands.",
-      step2: "Paste into AI & install",
+      step2: "Paste into AI: install and launch",
       step2Detail:
-        "Send the whole prompt as the first message; the assistant should adb connect, download the APK, and install -r.",
-      step3: "Author & push content",
+        "Send the whole prompt as the first message; the assistant should adb connect, install the APK, and launch the app itself.",
+      step3: "The assistant asks about extra questions",
       step3Detail:
-        "After install, say what to teach; after push, force-stop and reopen the app.",
+        "Once the app is running, it asks whether to add questions and gives examples. JSON is generated only if you say yes.",
       exampleMsg:
-        "Follow the prompt to install first. Then add five age-3 counting-sheep questions as a new level card titled Spring counting.",
+        "After the assistant installs and launches the app, it will ask whether to add questions. You can say: add five age-3 counting-sheep questions as a new level card titled Spring counting.",
       installTitle: "Developer scripts",
       installInstall: "./scripts/install_debug_apk.sh",
       installPush: "./scripts/push_content_dir.sh",

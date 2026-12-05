@@ -902,13 +902,33 @@ section[id] {
 }
 
 .brand-panel {
-  padding: 0.9rem 1rem;
+  padding: 0.9rem 1rem 0.9rem 0.7rem;
   font-size: 0.92rem;
   line-height: 1.65;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(228, 214, 187, 0.9);
   border-radius: var(--radius);
+}
+
+.brand-panel ol {
+  margin: 0;
+  padding-left: 1.45rem;
+}
+
+.brand-panel li + li {
+  margin-top: 0.4rem;
+}
+
+.tv-brands-ip {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: rgba(232, 247, 235, 0.75);
+  border: 1px solid rgba(61, 154, 110, 0.28);
+  border-radius: var(--radius-sm);
 }
 
 .steps {

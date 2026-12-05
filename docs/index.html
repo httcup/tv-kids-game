@@ -259,24 +259,6 @@
           <h3 id="tv-setup-title" data-i18n="tvSetupTitle">Connect your TV</h3>
           <p class="tv-setup-hint" data-i18n="tvSetupHint"></p>
           <p class="tv-adb-callout" data-i18n="tvAdbCallout"></p>
-          <label class="tv-ip-label" for="tv-ip" data-i18n="tvIpLabel">TV IP address</label>
-          <div class="tv-ip-row">
-            <input
-              type="text"
-              id="tv-ip"
-              name="tv-ip"
-              inputmode="decimal"
-              autocomplete="off"
-              spellcheck="false"
-              data-i18n-placeholder="tvIpPlaceholder"
-              placeholder="192.168.1.50"
-            />
-            <span class="release-pill" id="release-badge" data-i18n="releaseBadge">Release {{TAG}}</span>
-          </div>
-          <p class="tv-setup-note">
-            <span data-i18n="tvSetupNote"></span>
-            <a data-github="releases" href="#" data-i18n="tvReleaseLink">Latest APK</a>
-          </p>
         </div>
 
         <section class="tv-brands" aria-labelledby="tv-brands-title">
@@ -297,7 +279,26 @@
             <button type="button" class="brand-tab" role="tab" data-brand-steps="brandOtherSteps" data-i18n="brandOtherName">其他</button>
           </div>
           <div class="brand-panel" id="brand-panel" data-i18n="brandHisenseSteps"></div>
+          <p class="tv-brands-ip" data-i18n="tvBrandsIp"></p>
           <p class="tv-brands-footnote" data-i18n="tvBrandsFootnote"></p>
+          <label class="tv-ip-label" for="tv-ip" data-i18n="tvIpLabel">TV IP address</label>
+          <div class="tv-ip-row">
+            <input
+              type="text"
+              id="tv-ip"
+              name="tv-ip"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-placeholder="tvIpPlaceholder"
+              placeholder="192.168.1.50"
+            />
+            <span class="release-pill" id="release-badge" data-i18n="releaseBadge">Release {{TAG}}</span>
+          </div>
+          <p class="tv-setup-note">
+            <span data-i18n="tvSetupNote"></span>
+            <a data-github="releases" href="#" data-i18n="tvReleaseLink">Latest APK</a>
+          </p>
         </section>
 
         <ol class="steps">

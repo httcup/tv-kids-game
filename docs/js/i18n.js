@@ -115,8 +115,11 @@
       if (key === "brandName" && value.includes("|")) {
         const parts = value.split("|");
         el.innerHTML = parts[0] + "<span>" + parts[1] + "</span>";
-      } else if (key.startsWith("brand") && key.endsWith("Steps")) {
-        el.innerHTML = value.replace(/\n/g, "<br />");
+      } else if (
+        key === "tvBrandsIp" ||
+        (key.startsWith("brand") && key.endsWith("Steps"))
+      ) {
+        el.innerHTML = value;
       } else {
         el.textContent = value;
       }
