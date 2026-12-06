@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_5",
+  "chapters": [
+    {
+      "title": {
+        "zh": "认识数字 5",
+        "zh_tw": "認識數字 5",
+        "en": "Meet Number 5",
+        "ja": "かずの 5",
+        "ko": "숫자 5",
+        "es": "Número 5",
+        "fr": "Nombre 5",
+        "vi": "Số 5",
+        "pt": "Número 5"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 5,
+          "options": [
+            5
+          ],
+          "promptText": {
+            "zh": "5 只小羊",
+            "zh_tw": "5 隻小羊",
+            "en": "5 Sheep",
+            "ja": "5ひき",
+            "ko": "5마리",
+            "es": "5 ovejas",
+            "fr": "5 moutons",
+            "vi": "5 chú cừu",
+            "pt": "5 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "今天认识数字 5！跟着数：1、2、3、4、5，一共 5 只小羊。",
+            "zh_tw": "今天認識數字 5！跟著數：1、2、3、4、5。",
+            "en": "Today let's meet 5! Count 1, 2, 3, 4, 5 sheep.",
+            "ja": "きょうは 5 ！ 1、2、3、4、5。",
+            "ko": "오늘은 숫자 5! 1, 2, 3, 4, 5마리.",
+            "es": "¡Hoy el 5! Cuenta 1, 2, 3, 4, 5.",
+            "fr": "Aujourd'hui, le 5 ! Compte 1, 2, 3, 4, 5.",
+            "vi": "Hôm nay học số 5! Đếm 1, 2, 3, 4, 5.",
+            "pt": "Hoje o 5! Conte 1, 2, 3, 4, 5."
+          }
+        },
+        {
+          "id": 2,
+          "mode": "intro",
+          "sheepCount": 5,
+          "options": [
+            5
+          ],
+          "promptText": {
+            "zh": "5 只小羊",
+            "zh_tw": "5 隻小羊",
+            "en": "5 Sheep",
+            "ja": "5ひき",
+            "ko": "5마리",
+            "es": "5 ovejas",
+            "fr": "5 moutons",
+            "vi": "5 chú cừu",
+            "pt": "5 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "再数一遍：1、2、3、4、5，还是 5 只小羊。",
+            "zh_tw": "再数一遍：1、2、3、4、5，还是 5 只小羊。",
+            "en": "Count again: 1, 2, 3, 4, 5. Still 5 sheep.",
+            "ja": "もういちど：1、2、3、4、5。",
+            "ko": "다시 세어보요. 여전히 5마리.",
+            "es": "Otra vez: 1, 2, 3, 4, 5.",
+            "fr": "Encore : 1, 2, 3, 4, 5.",
+            "vi": "Đếm lại: 1, 2, 3, 4, 5.",
+            "pt": "Conte de novo: 1, 2, 3, 4, 5."
+          }
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 5,
+          "options": [
+            5,
+            4
+          ],
+          "promptText": {
+            "zh": "选 5",
+            "zh_tw": "選 5",
+            "en": "Pick 5",
+            "ja": "5 をえらぼう",
+            "ko": "5 고르기",
+            "es": "Elige 5",
+            "fr": "Choisis 5",
+            "vi": "Chọn 5",
+            "pt": "Escolha 5"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小箭头，选数字 5！",
+            "zh_tw": "跟着小箭头，选数字 5！",
+            "en": "Follow the arrow and pick 5!",
+            "ja": "やじるしの 5 をえらぼう！",
+            "ko": "화살표를 따라 숫자 5를 골라요!",
+            "es": "¡Sigue la flecha y elige el 5!",
+            "fr": "Suis la flèche et choisis le 5 !",
+            "vi": "Theo mũi tên chọn số 5 nhé!",
+            "pt": "Siga a setinha e escolha o 5!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "practice",
+          "sheepCount": 5,
+          "options": [
+            4,
+            5
+          ],
+          "promptText": {
+            "zh": "选 5",
+            "zh_tw": "選 5",
+            "en": "Pick 5",
+            "ja": "5 をえらぼう",
+            "ko": "5 고르기",
+            "es": "Elige 5",
+            "fr": "Choisis 5",
+            "vi": "Chọn 5",
+            "pt": "Escolha 5"
+          },
+          "spokenPrompt": {
+            "zh": "数字 5 跑到右边啦！按右键，再按确认键。",
+            "zh_tw": "数字 5 跑到右边啦！按右键，再按确认键。",
+            "en": "Number 5 moved right! Press Right, then OK.",
+            "ja": "みぎをおして 5 をえらぼう！",
+            "ko": "오른쪽을 눌러 숫자 5를 골라요!",
+            "es": "¡El 5 está a la derecha! Ve a la derecha y pulsa OK.",
+            "fr": "Le 5 est à droite ! Va à droite puis OK.",
+            "vi": "Số 5 sang phải rồi! Bấm sang phải rồi OK.",
+            "pt": "O 5 foi para a direita! Aperte para a direita e OK."
+          }
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 5,
+          "options": [
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "id": 6,
+          "mode": "quiz",
+          "sheepCount": 5,
+          "options": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

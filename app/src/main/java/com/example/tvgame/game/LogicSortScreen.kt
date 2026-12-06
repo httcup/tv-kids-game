@@ -85,6 +85,7 @@ fun LogicSortScreen(
     onLevelCompleted: (stars: Int) -> Unit,
     onBackToHome: () -> Unit,
     contentManifest: String = GameContentIds.LOGIC_BEAR_SORT,
+    roundRange: IntRange? = null,
     levelTitle: LocalizedText = LocalizedText(
         "逻辑岛 · 大中小排排队",
         "Logic Island · Sort by Size",
@@ -98,7 +99,11 @@ fun LogicSortScreen(
     val loaded = remember(contentManifest) {
         GameContentJsonLoader.loadLogicSort(context, contentManifest)
     }
-    val logicRounds = loaded.first
+    val logicRounds = remember(loaded, roundRange) {
+        val rounds = loaded.first
+        val range = roundRange ?: rounds.indices
+        rounds.slice(range.intersect(rounds.indices))
+    }
     val logicChapterTitles = loaded.second
     val strings = AppStringsProvider.get(language)
     var roundIndex by remember { mutableIntStateOf(0) }

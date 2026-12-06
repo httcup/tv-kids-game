@@ -2,6 +2,25 @@
 
 **[English](LEVELS_BY_CHAPTER.md)**
 
+## 课程（每天一课，按顺序解锁）
+
+课表在 [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt)。首页主入口是「今日一课」。后面的课不锁，选中后再按一次确认就能学。
+
+| 课 | 单元 | 目标 | 题库 |
+|----|------|------|------|
+| 1–2 | 颜色 | 红、黄 | `color_daily_red` · `color_daily_yellow` |
+| 3 | 颜色 | 红黄复习 | `color_review_red_yellow` |
+| 4–6 | 颜色 | 蓝、绿、橙 | `color_daily_blue` · `green` · `orange` |
+| 7 | 颜色 | 红+黄=橙 | 颜料魔法锅 |
+| 8 | 颜色 | 五色复习 | 果子侦探 |
+| 9–11 | 数量 | 1、2、3 | `number_daily_1` · `_2` · `_3` |
+| 12 | 数量 | 1–3 复习 | `number_review_1_3` |
+| 13–14 | 数量 | 4、5 | `number_daily_4` · `_5` |
+| 15 | 数量 | 谁更多 | 比多少 |
+| 16–18 | 大小 | 大 / 中小 / 排队 | 小熊排序第 1–2、3–4、5–6 轮 |
+
+---
+
 ## 颜色岛（JSON 按章拆分）
 
 公共物品词典：[`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)

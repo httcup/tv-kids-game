@@ -12,34 +12,72 @@ data class TodayLessonPlan(
 )
 
 /**
- * 「每天一个认知 · 先认 → 再跟 → 再测」课程序列与按自然日推进调度：
- * - 每天主推 1 个单一认知目标（如第 1 天：红色的苹果 → 第 2 天：黄色的香蕉 → 第 3 天：蓝色的蓝莓…）
- * - 当天学完后，今日卡片标记「今日已学 ★」并预告明天的认知目标，同一天内不强行塞入新概念（可随时重温）
- * - 次日自然日切换（todayDate 变化）后，自动推进到下一个未学认知目标
+ * One new idea per day, in a fixed order. A finished lesson stays today's lesson until the next
+ * calendar day, then the path advances. Later lessons stay playable; the hub asks before starting one.
  */
 object DailyCurriculum {
     const val COLOR_DAY_1_RED = "color_day1_red_apple"
     const val COLOR_DAY_2_YELLOW = "color_day2_yellow_banana"
+    const val COLOR_REVIEW_RED_YELLOW = "color_review_red_yellow"
     const val COLOR_DAY_3_BLUE = "color_day3_blue_berry"
     const val COLOR_DAY_4_GREEN = "color_day4_green_pear"
     const val COLOR_DAY_5_ORANGE = "color_day5_orange_fruit"
+    const val COLOR_APPLY_MIX = "color_mix_cauldron"
+    const val COLOR_APPLY_DETECTIVE = "color_fruit_detective"
 
-    const val NUMBER_DAY_1_TWO = "number_day1_two"
-    const val NUMBER_DAY_2_THREE = "number_day2_three"
-    const val NUMBER_DAY_3_FOUR = "number_day3_four"
+    const val NUMBER_DAY_1_ONE = "number_day1_one"
+    const val NUMBER_DAY_2_TWO = "number_day2_two"
+    const val NUMBER_DAY_3_THREE = "number_day3_three"
+    const val NUMBER_REVIEW_1_3 = "number_review_1_3"
+    const val NUMBER_DAY_4_FOUR = "number_day4_four"
+    const val NUMBER_DAY_5_FIVE = "number_day5_five"
+    const val NUMBER_APPLY_COMPARE = "number_compare_more"
 
-    val ORDERED_DAILY_PLUGINS: List<String> = listOf(
+    const val LOGIC_BIG = "logic_sort_big"
+    const val LOGIC_MEDIUM_SMALL = "logic_sort_medium_small"
+    const val LOGIC_LINEUP = "logic_sort_lineup"
+
+    /** Old ids from the first daily path, so a child who already learned them stays on that lesson. */
+    private val LEGACY_IDS = mapOf(
+        "number_day1_two" to NUMBER_DAY_2_TWO,
+        "number_day2_three" to NUMBER_DAY_3_THREE,
+        "number_day3_four" to NUMBER_DAY_4_FOUR
+    )
+
+    val ORDERED_LESSONS: List<String> = listOf(
         COLOR_DAY_1_RED,
         COLOR_DAY_2_YELLOW,
+        COLOR_REVIEW_RED_YELLOW,
         COLOR_DAY_3_BLUE,
         COLOR_DAY_4_GREEN,
         COLOR_DAY_5_ORANGE,
-        NUMBER_DAY_1_TWO,
-        NUMBER_DAY_2_THREE,
-        NUMBER_DAY_3_FOUR
+        COLOR_APPLY_MIX,
+        COLOR_APPLY_DETECTIVE,
+        NUMBER_DAY_1_ONE,
+        NUMBER_DAY_2_TWO,
+        NUMBER_DAY_3_THREE,
+        NUMBER_REVIEW_1_3,
+        NUMBER_DAY_4_FOUR,
+        NUMBER_DAY_5_FIVE,
+        NUMBER_APPLY_COMPARE,
+        LOGIC_BIG,
+        LOGIC_MEDIUM_SMALL,
+        LOGIC_LINEUP
     )
 
-    fun isDailyPlugin(pluginId: String): Boolean = pluginId in ORDERED_DAILY_PLUGINS
+    fun canonicalId(pluginId: String): String = LEGACY_IDS[pluginId] ?: pluginId
+
+    fun isDailyPlugin(pluginId: String): Boolean = canonicalId(pluginId) in ORDERED_LESSONS
+
+    /** True when this lesson comes after the next one the child has not finished. */
+    fun isAhead(pluginId: String, completedPlugins: Set<String>): Boolean {
+        val id = canonicalId(pluginId)
+        val index = ORDERED_LESSONS.indexOf(id)
+        if (index < 0) return false
+        val done = completedPlugins.map { canonicalId(it) }.toSet()
+        val firstOpen = ORDERED_LESSONS.indexOfFirst { it !in done }
+        return firstOpen >= 0 && index > firstOpen
+    }
 
     fun currentDateKey(nowMillis: Long = System.currentTimeMillis()): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(nowMillis))
@@ -50,20 +88,22 @@ object DailyCurriculum {
         lastDailyPluginId: String?,
         todayDate: String = currentDateKey()
     ): TodayLessonPlan {
-        val list = ORDERED_DAILY_PLUGINS
-        if (lastDailyDate == todayDate && lastDailyPluginId != null && lastDailyPluginId in list) {
-            val idx = list.indexOf(lastDailyPluginId)
-            val nextTomorrow = list.firstOrNull { it !in completedPlugins && it != lastDailyPluginId }
+        val list = ORDERED_LESSONS
+        val done = completedPlugins.map { canonicalId(it) }.toSet()
+        val lastId = lastDailyPluginId?.let { canonicalId(it) }
+        if (lastDailyDate == todayDate && lastId != null && lastId in list) {
+            val idx = list.indexOf(lastId)
+            val nextTomorrow = list.firstOrNull { it !in done && it != lastId }
                 ?: list[(idx + 1) % list.size]
             return TodayLessonPlan(
                 dayNumber = idx + 1,
-                todayPluginId = lastDailyPluginId,
-                completedToday = true,
+                todayPluginId = lastId,
+                completedToday = lastId in done,
                 tomorrowPluginId = nextTomorrow
             )
         }
 
-        val firstUnfinishedIdx = list.indexOfFirst { it !in completedPlugins }
+        val firstUnfinishedIdx = list.indexOfFirst { it !in done }
         val targetIdx = if (firstUnfinishedIdx >= 0) {
             firstUnfinishedIdx
         } else {
@@ -71,7 +111,7 @@ object DailyCurriculum {
             daySeed % list.size
         }
         val todayId = list[targetIdx]
-        val remainingAfterToday = list.drop(targetIdx + 1).firstOrNull { it !in completedPlugins }
+        val remainingAfterToday = list.drop(targetIdx + 1).firstOrNull { it !in done }
             ?: list[(targetIdx + 1) % list.size]
         return TodayLessonPlan(
             dayNumber = targetIdx + 1,

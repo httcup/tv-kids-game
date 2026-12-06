@@ -179,7 +179,7 @@ object GamePluginRegistry {
             GameCategory(
                 id = "color",
                 title = LocalizedText("颜色岛", "Color Island", "いろの島", "색깔 섬", "Isla Color", "Île Couleurs"),
-                subtitle = LocalizedText("每日一色 · 认跟测", "1 Color a Day", "1にち1いろ", "하루 한 색깔", "1 color al día", "1 couleur par jour"),
+                subtitle = LocalizedText("颜色课", "Color lessons", "いろのかす", "색 수업", "Lecciones de color", "Leçons de couleur"),
                 voicePrompt = LocalizedText(
                     "颜色岛，每天认识一种颜色和果子",
                     "Color Island. Learn one color fruit each day!",
@@ -205,7 +205,7 @@ object GamePluginRegistry {
             GameCategory(
                 id = "number",
                 title = LocalizedText("数字岛", "Number Island", "かずの島", "숫자 섬", "Isla Números", "Île Nombres"),
-                subtitle = LocalizedText("每日一数 · 认跟测", "1 Number a Day", "1にち1つのかず", "하루 한 숫자", "1 número al día", "1 nombre par jour"),
+                subtitle = LocalizedText("数量课", "Number lessons", "かずのかす", "수 수업", "Lecciones de números", "Leçons de nombres"),
                 voicePrompt = LocalizedText(
                     "数字岛，先认识几只小羊，再跟着数和测一测",
                     "Number Island. Meet, follow, and count the sheep!",
@@ -225,7 +225,7 @@ object GamePluginRegistry {
             GameCategory(
                 id = "logic",
                 title = LocalizedText("逻辑岛", "Logic Island", "パズルの島", "논리 섬", "Isla Lógica", "Île Logique"),
-                subtitle = LocalizedText("大中小排队", "Sort by Size", "おおきさならべ", "크기 순서", "Ordenar tamaños", "Trier par taille"),
+                subtitle = LocalizedText("大小课", "Size lessons", "おおきさのかす", "크기 수업", "Lecciones de tamaño", "Leçons de taille"),
                 voicePrompt = LocalizedText(
                     "逻辑岛，帮小熊按大中小排排队",
                     "Logic Island. Sort the bears from big to small.",
@@ -246,12 +246,16 @@ object GamePluginRegistry {
             )
         )
 
-        // 颜色岛：每天一个单一认知（先认识 -> 再跟 -> 再测），后接魔法混色锅与综合侦探
+        val lesson = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz")
+        val review = LocalizedText("小复习", "Review", "おさらい", "다시", "Repaso", "Révision", "小複習", "Ôn lại", "Revisão")
+        val apply = LocalizedText("用一用", "Use it", "つかってみよう", "써 봐요", "Úsalo", "À toi de jouer", "用一用", "Dùng thử", "Use")
+
+        // Course order: one new idea a day, then a review, then an application lesson.
         registerPlugin(
             DailyColorLessonPlugin(
                 id = DailyCurriculum.COLOR_DAY_1_RED,
                 title = LocalizedText("红色的苹果", "Red Apple", "あかいりんご", "빨간 사과", "Manzana Roja", "Pomme Rouge", "紅色的蘋果", "Táo Đỏ", "Maçã Vermelha"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 fruitType = FruitType.APPLE,
                 fruitColor = Color(0xFFEF5B5B),
                 manifestFile = GameContentIds.COLOR_DAILY_RED,
@@ -262,7 +266,7 @@ object GamePluginRegistry {
             DailyColorLessonPlugin(
                 id = DailyCurriculum.COLOR_DAY_2_YELLOW,
                 title = LocalizedText("黄色的香蕉", "Yellow Banana", "きいろいバナナ", "노란 바나나", "Plátano Amarillo", "Banane Jaune", "黃色的香蕉", "Chuối Vàng", "Banana Amarela"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 fruitType = FruitType.BANANA,
                 fruitColor = Color(0xFFF6C65B),
                 manifestFile = GameContentIds.COLOR_DAILY_YELLOW,
@@ -271,9 +275,20 @@ object GamePluginRegistry {
         )
         registerPlugin(
             DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_REVIEW_RED_YELLOW,
+                title = LocalizedText("红黄小复习", "Red & Yellow Review", "あかときいろ", "빨강과 노랑", "Rojo y amarillo", "Rouge et jaune", "紅黃小複習", "Ôn đỏ và vàng", "Vermelho e amarelo"),
+                subtitle = review,
+                fruitType = FruitType.APPLE,
+                fruitColor = Color(0xFFEF5B5B),
+                manifestFile = GameContentIds.COLOR_REVIEW_RED_YELLOW,
+                ageRange = 2..4
+            )
+        )
+        registerPlugin(
+            DailyColorLessonPlugin(
                 id = DailyCurriculum.COLOR_DAY_3_BLUE,
                 title = LocalizedText("蓝色的蓝莓", "Blue Blueberry", "あおいブルーベリー", "파란 블루베리", "Arándano Azul", "Myrtille Bleue", "藍色的藍莓", "Việt Quất Xanh", "Mirtilo Azul"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 fruitType = FruitType.BLUEBERRY,
                 fruitColor = Color(0xFF3CAED8),
                 manifestFile = GameContentIds.COLOR_DAILY_BLUE,
@@ -284,7 +299,7 @@ object GamePluginRegistry {
             DailyColorLessonPlugin(
                 id = DailyCurriculum.COLOR_DAY_4_GREEN,
                 title = LocalizedText("绿色的小梨", "Green Pear", "みどりのなし", "초록 배", "Pera Verde", "Poire Verte", "綠色的小梨子", "Lê Xanh Lá", "Pera Verde"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 fruitType = FruitType.PEAR,
                 fruitColor = Color(0xFF6AB04C),
                 manifestFile = GameContentIds.COLOR_DAILY_GREEN,
@@ -295,7 +310,7 @@ object GamePluginRegistry {
             DailyColorLessonPlugin(
                 id = DailyCurriculum.COLOR_DAY_5_ORANGE,
                 title = LocalizedText("橙色的橘子", "Orange", "オレンジのみかん", "주황 귤", "Naranja", "Orange", "橘色的橘子", "Quả Cam", "Laranja"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 fruitType = FruitType.ORANGE,
                 fruitColor = Color(0xFFFF8C42),
                 manifestFile = GameContentIds.COLOR_DAILY_ORANGE,
@@ -305,38 +320,65 @@ object GamePluginRegistry {
         registerPlugin(ColorMixCauldronPlugin)
         registerPlugin(ColorFruitDetectivePlugin)
 
-        // 数字岛：每天认识一个数量（认 → 跟 → 测），后接数量比较
         registerPlugin(
             DailyNumberLessonPlugin(
-                id = DailyCurriculum.NUMBER_DAY_1_TWO,
+                id = DailyCurriculum.NUMBER_DAY_1_ONE,
+                title = LocalizedText("1 只小羊", "1 Sheep", "1ぴきのひつじ", "양 1마리", "1 Oveja", "1 Mouton", "1 隻小羊", "1 Chú Cừu", "1 Ovelha"),
+                subtitle = lesson,
+                manifestFile = GameContentIds.NUMBER_DAILY_1,
+                ageRange = 2..4
+            )
+        )
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_2_TWO,
                 title = LocalizedText("2 只小羊", "2 Sheep", "2ひきのひつじ", "양 2마리", "2 Ovejas", "2 Moutons", "2 隻小羊", "2 Chú Cừu", "2 Ovelhas"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 manifestFile = GameContentIds.NUMBER_DAILY_2,
                 ageRange = 2..4
             )
         )
         registerPlugin(
             DailyNumberLessonPlugin(
-                id = DailyCurriculum.NUMBER_DAY_2_THREE,
+                id = DailyCurriculum.NUMBER_DAY_3_THREE,
                 title = LocalizedText("3 只小羊", "3 Sheep", "3びきのひつじ", "양 3마리", "3 Ovejas", "3 Moutons", "3 隻小羊", "3 Chú Cừu", "3 Ovelhas"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 manifestFile = GameContentIds.NUMBER_DAILY_3,
                 ageRange = 3..5
             )
         )
         registerPlugin(
             DailyNumberLessonPlugin(
-                id = DailyCurriculum.NUMBER_DAY_3_FOUR,
+                id = DailyCurriculum.NUMBER_REVIEW_1_3,
+                title = LocalizedText("1到3 小复习", "Review 1–3", "1〜3 おさらい", "1~3 다시", "Repaso 1–3", "Révision 1–3", "1到3 小複習", "Ôn 1–3", "Revisão 1–3"),
+                subtitle = review,
+                manifestFile = GameContentIds.NUMBER_REVIEW_1_3,
+                ageRange = 2..5
+            )
+        )
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_4_FOUR,
                 title = LocalizedText("4 只小羊", "4 Sheep", "4ひきのひつじ", "양 4마리", "4 Ovejas", "4 Moutons", "4 隻小羊", "4 Chú Cừu", "4 Ovelhas"),
-                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                subtitle = lesson,
                 manifestFile = GameContentIds.NUMBER_DAILY_4,
+                ageRange = 3..5
+            )
+        )
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_5_FIVE,
+                title = LocalizedText("5 只小羊", "5 Sheep", "5ひきのひつじ", "양 5마리", "5 Ovejas", "5 Moutons", "5 隻小羊", "5 Chú Cừu", "5 Ovelhas"),
+                subtitle = lesson,
+                manifestFile = GameContentIds.NUMBER_DAILY_5,
                 ageRange = 3..5
             )
         )
         registerPlugin(NumberCompareMorePlugin)
 
-        // 逻辑岛
-        registerPlugin(LogicBearSortPlugin)
+        registerPlugin(LogicLessonPlugin(DailyCurriculum.LOGIC_BIG, 0..1, LocalizedText("认识大", "Meet Big", "おおきい", "큰 것", "Grande", "Grand", "認識大", "Chú lớn", "Grande"), lesson))
+        registerPlugin(LogicLessonPlugin(DailyCurriculum.LOGIC_MEDIUM_SMALL, 2..3, LocalizedText("中和小", "Medium & Small", "ちゅうとちいさい", "중간과 작은", "Mediano y pequeño", "Moyen et petit", "中和小", "Vừa và nhỏ", "Médio e pequeno"), lesson))
+        registerPlugin(LogicLessonPlugin(DailyCurriculum.LOGIC_LINEUP, 4..5, LocalizedText("大中小排队", "Line Them Up", "ならべよう", "줄 세우기", "A ponerlos en fila", "On les aligne", "大中小排隊", "Xếp hàng", "Na fila"), apply))
     }
 
     fun registerExternalContentPacks(context: Context) {
@@ -464,14 +506,7 @@ private object ColorFruitDetectivePlugin : MiniGamePlugin {
         "Detective de frutas",
         "Détective des fruits"
     )
-    override val subtitle = LocalizedText(
-        "综合复习挑战",
-        "Review Challenge",
-        "まとめクイズ",
-        "종합 퀴즈",
-        "Reto final",
-        "Défi révision"
-    )
+    override val subtitle = LocalizedText("五色复习", "Color Review", "いろのおさらい", "색 복습", "Repaso de colores", "Révision des couleurs")
     override val ageRange = 4..6
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.RAINBOW_BASKET
@@ -503,7 +538,7 @@ private object ColorMixCauldronPlugin : MiniGamePlugin {
     override val id = "color_mix_cauldron"
     override val categoryId = "color"
     override val title = LocalizedText("颜料魔法锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique")
-    override val subtitle = LocalizedText("神奇混色", "Mix Colors", "いろをまぜよう", "색 섞기", "Mezcla colores", "Mélange couleurs")
+    override val subtitle = LocalizedText("用一用", "Use it", "つかってみよう", "써 봐요", "Úsalo", "À toi de jouer")
     override val ageRange = 4..5
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.MAGIC_CAULDRON
@@ -540,14 +575,7 @@ private object NumberCompareMorePlugin : MiniGamePlugin {
         "¿Cuál tiene más?",
         "Lequel en a plus ?"
     )
-    override val subtitle = LocalizedText(
-        "左右比多少",
-        "Compare Groups",
-        "かずくらべ",
-        "수 비교",
-        "Comparar",
-        "Comparer"
-    )
+    override val subtitle = LocalizedText("用一用", "Use it", "つかってみよう", "써 봐요", "Úsalo", "À toi de jouer")
     override val ageRange = 4..6
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.FLUFFY_SHEEP
@@ -573,11 +601,13 @@ private object NumberCompareMorePlugin : MiniGamePlugin {
     }
 }
 
-private object LogicBearSortPlugin : MiniGamePlugin {
-    override val id = "logic_bear_sort"
+private class LogicLessonPlugin(
+    override val id: String,
+    private val roundRange: IntRange,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText
+) : MiniGamePlugin {
     override val categoryId = "logic"
-    override val title = LocalizedText("大中小排排队", "Sort by Size", "おおきさならべ", "크기 순서대로", "Ordenar tamaños", "Trier par taille")
-    override val subtitle = LocalizedText("按大小摆放", "Big to Small", "もってならべよう", "집어서 놓기", "Grande a pequeño", "Grand au petit")
     override val ageRange = 3..5
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.BEAR_TRIO
@@ -598,7 +628,9 @@ private object LogicBearSortPlugin : MiniGamePlugin {
             language = language,
             audioManager = audioManager,
             onLevelCompleted = onLevelCompleted,
-            onBackToHome = onExitToParent
+            onBackToHome = onExitToParent,
+            roundRange = roundRange,
+            levelTitle = title
         )
     }
 }

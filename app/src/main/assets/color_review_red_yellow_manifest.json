@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_review_red_yellow",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "红黄小复习",
+        "zh_tw": "紅黃小複習",
+        "en": "Red & Yellow Review",
+        "ja": "あかときいろ",
+        "ko": "빨강과 노랑",
+        "es": "Rojo y amarillo",
+        "fr": "Rouge et jaune",
+        "vi": "Ôn đỏ và vàng",
+        "pt": "Vermelho e amarelo"
+      },
+      "questionsAsset": "color_match/course/red_yellow_review.json"
+    }
+  ]
+}

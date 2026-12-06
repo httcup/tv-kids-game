@@ -2,6 +2,21 @@
 
 **[简体中文](LEVELS_BY_CHAPTER.zh-CN.md)**
 
+The course in [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt) is one lesson a day. Home leads with today's lesson. Later lessons stay playable; opening one asks for a second OK.
+
+| Lesson | Unit | Goal | Pack |
+|--------|------|------|------|
+| 1–2 | Color | Red, yellow | `color_daily_red` · `color_daily_yellow` |
+| 3 | Color | Red & yellow review | `color_review_red_yellow` |
+| 4–6 | Color | Blue, green, orange | `color_daily_blue` · `green` · `orange` |
+| 7 | Color | Red + yellow = orange | Magic color pot |
+| 8 | Color | Five-color review | Fruit detective |
+| 9–11 | Number | 1, 2, 3 | `number_daily_1` · `_2` · `_3` |
+| 12 | Number | Review 1–3 | `number_review_1_3` |
+| 13–14 | Number | 4, 5 | `number_daily_4` · `_5` |
+| 15 | Number | More or less | Compare |
+| 16–18 | Size | Big / medium-small / line up | Bear sort rounds 1–2, 3–4, 5–6 |
+
 ## Color island (JSON by chapter)
 
 Shared item dictionary: [`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)

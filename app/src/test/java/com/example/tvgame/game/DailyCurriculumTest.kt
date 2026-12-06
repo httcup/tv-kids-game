@@ -30,6 +30,23 @@ class DailyCurriculumTest {
     }
 
     @Test
+    fun laterLessonsAreAheadButNotBlocked() {
+        val fresh = emptySet<String>()
+        assertFalse(DailyCurriculum.isAhead(DailyCurriculum.COLOR_DAY_1_RED, fresh))
+        assertTrue(DailyCurriculum.isAhead(DailyCurriculum.COLOR_DAY_2_YELLOW, fresh))
+        assertTrue(DailyCurriculum.isAhead(DailyCurriculum.COLOR_APPLY_MIX, fresh))
+
+        val afterRed = setOf(DailyCurriculum.COLOR_DAY_1_RED)
+        assertFalse(DailyCurriculum.isAhead(DailyCurriculum.COLOR_DAY_2_YELLOW, afterRed))
+        assertTrue(DailyCurriculum.isAhead(DailyCurriculum.COLOR_REVIEW_RED_YELLOW, afterRed))
+    }
+
+    @Test
+    fun legacyNumberIdsStillCountAsTheSameLesson() {
+        assertEquals(DailyCurriculum.NUMBER_DAY_2_TWO, DailyCurriculum.canonicalId("number_day1_two"))
+    }
+
+    @Test
     fun dailyProgression_todayRedApple_tomorrowYellowBanana() {
         val store = KidsProgressStore(context)
 
@@ -55,7 +72,7 @@ class DailyCurriculumTest {
         val day2Morning = store.progress.value.todayLessonPlan("2026-12-07")
         assertEquals(DailyCurriculum.COLOR_DAY_2_YELLOW, day2Morning.todayPluginId)
         assertFalse(day2Morning.completedToday)
-        assertEquals(DailyCurriculum.COLOR_DAY_3_BLUE, day2Morning.tomorrowPluginId)
+        assertEquals(DailyCurriculum.COLOR_REVIEW_RED_YELLOW, day2Morning.tomorrowPluginId)
     }
 
     @Test
@@ -97,9 +114,11 @@ class DailyCurriculumTest {
     @Test
     fun allDailyNumberPacks_followMeetFollowQuiz() {
         val manifests = listOf(
+            GameContentIds.NUMBER_DAILY_1,
             GameContentIds.NUMBER_DAILY_2,
             GameContentIds.NUMBER_DAILY_3,
-            GameContentIds.NUMBER_DAILY_4
+            GameContentIds.NUMBER_DAILY_4,
+            GameContentIds.NUMBER_DAILY_5
         )
         for (manifest in manifests) {
             val pack = NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, manifest))

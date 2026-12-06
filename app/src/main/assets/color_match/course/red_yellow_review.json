@@ -1,0 +1,133 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "红色",
+        "zh_tw": "紅色",
+        "en": "Red",
+        "ja": "あか",
+        "ko": "빨강",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Màu đỏ",
+        "pt": "Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "先回想红色！红彤彤的大苹果。",
+        "zh_tw": "先回想紅色！紅彤彤的大蘋果。",
+        "en": "Remember red! A bright red apple.",
+        "ja": "あかをもういちど。あかいりんご。",
+        "ko": "빨강을 다시 보요. 빨간 사과!",
+        "es": "Recuerda el rojo. Una manzana roja.",
+        "fr": "Rappelle-toi le rouge. Une pomme rouge.",
+        "vi": "Nhớ màu đỏ nhé. Quả táo đỏ.",
+        "pt": "Lembre o vermelho. Uma maçã vermelha."
+      }
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "黄色",
+        "zh_tw": "黃色",
+        "en": "Yellow",
+        "ja": "きいろ",
+        "ko": "노랑",
+        "es": "Amarillo",
+        "fr": "Jaune",
+        "vi": "Màu vàng",
+        "pt": "Amarelo"
+      },
+      "spokenPrompt": {
+        "zh": "再回想黄色！黄澄澄的弯香蕉。",
+        "zh_tw": "再回想黃色！黃澄澄的彎香蕉。",
+        "en": "Remember yellow! A curved yellow banana.",
+        "ja": "きいろをもういちど。きいろいバナナ。",
+        "ko": "노랑을 다시 보요. 노란 바나나!",
+        "es": "Recuerda el amarillo. Un plátano amarillo.",
+        "fr": "Rappelle-toi le jaune. Une banane jaune.",
+        "vi": "Nhớ màu vàng nhé. Quả chuối vàng.",
+        "pt": "Lembre o amarelo. Uma banana amarela."
+      }
+    },
+    {
+      "id": 3,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "yellow_banana",
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "小复习！哪一个是红色的苹果？",
+        "zh_tw": "小複習！哪一個是紅色的蘋果？",
+        "en": "Review! Which one is the red apple?",
+        "ja": "もういちど！あかいりんごはどれ？",
+        "ko": "다시 봐요! 빨간 사과는 어느 것?",
+        "es": "¡Repaso! ¿Cuál es la manzana roja?",
+        "fr": "Révision ! Quelle pomme est rouge ?",
+        "vi": "Ôn lại nhé! Quả nào là táo đỏ?",
+        "pt": "Revisão! Qual é a maçã vermelha?"
+      }
+    },
+    {
+      "id": 4,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "red_apple",
+        "green_pear",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找黄香蕉",
+        "zh_tw": "找黃香蕉",
+        "en": "Find Yellow",
+        "ja": "きいろをさがそう",
+        "ko": "노랑 찾기",
+        "es": "Busca Amarillo",
+        "fr": "Trouve Jaune",
+        "vi": "Tìm màu vàng",
+        "pt": "Ache Amarelo"
+      },
+      "spokenPrompt": {
+        "zh": "再找黄色！哪一个是黄香蕉？",
+        "zh_tw": "再找黃色！哪一個是黃香蕉？",
+        "en": "Now yellow! Which one is the yellow banana?",
+        "ja": "つぎはきいろ！きいろいバナナはどれ？",
+        "ko": "이제 노랑! 노란 바나나는 어느 것?",
+        "es": "¡Ahora el amarillo! ¿Cuál es el plátano?",
+        "fr": "Maintenant le jaune ! Quelle banane est jaune ?",
+        "vi": "Đến màu vàng! Quả nào là chuối vàng?",
+        "pt": "Agora o amarelo! Qual é a banana amarela?"
+      }
+    }
+  ]
+}

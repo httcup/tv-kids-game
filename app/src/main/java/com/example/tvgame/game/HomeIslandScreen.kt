@@ -311,7 +311,7 @@ fun HomeIslandScreen(
                 GamePluginRegistry.getPlugin(todayPlan.tomorrowPluginId)
             }
 
-            // 中部卡片列表：首张为「今日认知（一课一物：认 → 跟 → 测）」，后接各主题小岛
+            // Home leads with today's lesson. Islands stay for review of lessons already reached.
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(horizontal = 36.dp, vertical = 24.dp),
@@ -323,12 +323,12 @@ fun HomeIslandScreen(
                         val todayBadge = if (todayPlan.completedToday) {
                             LocalizedText("✓ 今日已学", "✓ Done Today", "✓ きょう完了", "✓ 오늘 완료", "✓ Hecho hoy", "✓ Fait", "✓ 今日已學", "✓ Đã học", "✓ Feito hoje").get(lang)
                         } else {
-                            LocalizedText("★ 今日认知", "★ Today", "★ きょう", "★ 오늘의 배움", "★ Hoy", "★ Aujourd'hui", "★ 今日認知", "★ Hôm nay", "★ Hoje").get(lang)
+                            LocalizedText("第 ${todayPlan.dayNumber} 课", "Lesson ${todayPlan.dayNumber}", "${todayPlan.dayNumber}かめ", "${todayPlan.dayNumber}번째", "Lección ${todayPlan.dayNumber}", "Leçon ${todayPlan.dayNumber}", "第 ${todayPlan.dayNumber} 課", "Bài ${todayPlan.dayNumber}", "Lição ${todayPlan.dayNumber}").get(lang)
                         }
                         val todaySub = if (todayPlan.completedToday && tomorrowPlugin != null) {
                             LocalizedText(
                                 "明天：${tomorrowPlugin.title.get(lang)}",
-                                "Next: ${tomorrowPlugin.title.get(lang)}",
+                                "Tomorrow: ${tomorrowPlugin.title.get(lang)}",
                                 "あした：${tomorrowPlugin.title.get(lang)}",
                                 "내일: ${tomorrowPlugin.title.get(lang)}",
                                 "Mañana: ${tomorrowPlugin.title.get(lang)}",
@@ -341,15 +341,15 @@ fun HomeIslandScreen(
                             todayPlugin.subtitle.get(lang)
                         }
                         val todayVoice = LocalizedText(
-                            "今日认知：${todayPlugin.title.get(lang)}，先认识，再跟着选，再测一测！",
-                            "Today's lesson: ${todayPlugin.title.get(lang)}. First meet it, then follow, then quiz!",
-                            "きょうは${todayPlugin.title.get(lang)}をおぼえよう！",
-                            "오늘의 배움: ${todayPlugin.title.get(lang)}!",
-                            "Hoy aprendemos: ${todayPlugin.title.get(lang)}.",
-                            "Aujourd'hui : ${todayPlugin.title.get(lang)}.",
-                            "今日認知：${todayPlugin.title.get(lang)}，先認識，再跟著選，再測一測！",
-                            "Bài học hôm nay: ${todayPlugin.title.get(lang)}!",
-                            "Lição de hoje: ${todayPlugin.title.get(lang)}!"
+                            "今天第 ${todayPlan.dayNumber} 课：${todayPlugin.title.get(lang)}。",
+                            "Today is lesson ${todayPlan.dayNumber}: ${todayPlugin.title.get(lang)}.",
+                            "きょうは ${todayPlan.dayNumber}かめ。${todayPlugin.title.get(lang)}。",
+                            "오늘은 ${todayPlan.dayNumber}번째 수업: ${todayPlugin.title.get(lang)}.",
+                            "Hoy, lección ${todayPlan.dayNumber}: ${todayPlugin.title.get(lang)}.",
+                            "Aujourd'hui, leçon ${todayPlan.dayNumber} : ${todayPlugin.title.get(lang)}.",
+                            "今天第 ${todayPlan.dayNumber} 課：${todayPlugin.title.get(lang)}。",
+                            "Hôm nay bài ${todayPlan.dayNumber}: ${todayPlugin.title.get(lang)}.",
+                            "Hoje, lição ${todayPlan.dayNumber}: ${todayPlugin.title.get(lang)}."
                         ).get(lang)
                         IslandPosterCard(
                             title = todayPlugin.title.get(lang),

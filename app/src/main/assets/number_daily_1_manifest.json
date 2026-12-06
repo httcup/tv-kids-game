@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_1",
+  "chapters": [
+    {
+      "title": {
+        "zh": "认识数字 1",
+        "zh_tw": "認識數字 1",
+        "en": "Meet Number 1",
+        "ja": "かずの 1",
+        "ko": "숫자 1",
+        "es": "Número 1",
+        "fr": "Nombre 1",
+        "vi": "Số 1",
+        "pt": "Número 1"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 1,
+          "options": [
+            1
+          ],
+          "promptText": {
+            "zh": "1 只小羊",
+            "zh_tw": "1 隻小羊",
+            "en": "1 Sheep",
+            "ja": "1ぴき",
+            "ko": "1마리",
+            "es": "1 oveja",
+            "fr": "1 mouton",
+            "vi": "1 chú cừu",
+            "pt": "1 ovelha"
+          },
+          "spokenPrompt": {
+            "zh": "今天认识数字 1！草地上有 1 只小羊。",
+            "zh_tw": "今天認識數字 1！草地上有 1 隻小羊。",
+            "en": "Today let's meet 1! One little sheep.",
+            "ja": "きょうは 1 をおぼえよう！ひつじが 1ぴき。",
+            "ko": "오늘은 숫자 1! 양이 1마리 있어요.",
+            "es": "¡Hoy conocemos el 1! Una ovejita.",
+            "fr": "Aujourd'hui, le 1 ! Un petit mouton.",
+            "vi": "Hôm nay học số 1! Một chú cừu.",
+            "pt": "Hoje vamos conhecer o 1! Uma ovelhinha."
+          }
+        },
+        {
+          "id": 2,
+          "mode": "intro",
+          "sheepCount": 1,
+          "options": [
+            1
+          ],
+          "promptText": {
+            "zh": "1 只小羊",
+            "zh_tw": "1 隻小羊",
+            "en": "1 Sheep",
+            "ja": "1ぴき",
+            "ko": "1마리",
+            "es": "1 oveja",
+            "fr": "1 mouton",
+            "vi": "1 chú cừu",
+            "pt": "1 ovelha"
+          },
+          "spokenPrompt": {
+            "zh": "再看一次：1 只小羊，就是数字 1。",
+            "zh_tw": "再看一次：1 隻小羊，就是數字 1。",
+            "en": "Look again: 1 sheep is the number 1.",
+            "ja": "もういちど：ひつじ 1ぴきはかずの 1。",
+            "ko": "다시 보요. 양 1마리가 숫자 1이에요.",
+            "es": "Otra vez: 1 oveja es el número 1.",
+            "fr": "Encore : 1 mouton, c'est le 1.",
+            "vi": "Xem lại: 1 chú cừu là số 1.",
+            "pt": "De novo: 1 ovelha é o número 1."
+          }
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 1,
+          "options": [
+            1,
+            2
+          ],
+          "promptText": {
+            "zh": "选 1",
+            "zh_tw": "選 1",
+            "en": "Pick 1",
+            "ja": "1 をえらぼう",
+            "ko": "1 고르기",
+            "es": "Elige 1",
+            "fr": "Choisis 1",
+            "vi": "Chọn 1",
+            "pt": "Escolha 1"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小箭头，选数字 1！",
+            "zh_tw": "跟着小箭头，选数字 1！",
+            "en": "Follow the arrow and pick 1!",
+            "ja": "やじるしの 1 をえらぼう！",
+            "ko": "화살표를 따라 숫자 1을 골라요!",
+            "es": "¡Sigue la flecha y elige el 1!",
+            "fr": "Suis la flèche et choisis le 1 !",
+            "vi": "Theo mũi tên chọn số 1 nhé!",
+            "pt": "Siga a setinha e escolha o 1!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "practice",
+          "sheepCount": 1,
+          "options": [
+            2,
+            1
+          ],
+          "promptText": {
+            "zh": "选 1",
+            "zh_tw": "選 1",
+            "en": "Pick 1",
+            "ja": "1 をえらぼう",
+            "ko": "1 고르기",
+            "es": "Elige 1",
+            "fr": "Choisis 1",
+            "vi": "Chọn 1",
+            "pt": "Escolha 1"
+          },
+          "spokenPrompt": {
+            "zh": "数字 1 跑到右边啦！按右键，再按确认键。",
+            "zh_tw": "数字 1 跑到右边啦！按右键，再按确认键。",
+            "en": "Number 1 moved right! Press Right, then OK.",
+            "ja": "みぎをおして 1 をえらぼう！",
+            "ko": "오른쪽을 눌러 숫자 1을 골라요!",
+            "es": "¡El 1 está a la derecha! Ve a la derecha y pulsa OK.",
+            "fr": "Le 1 est à droite ! Va à droite puis OK.",
+            "vi": "Số 1 sang phải rồi! Bấm sang phải rồi OK.",
+            "pt": "O 1 foi para a direita! Aperte para a direita e OK."
+          }
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 1,
+          "options": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "id": 6,
+          "mode": "quiz",
+          "sheepCount": 1,
+          "options": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

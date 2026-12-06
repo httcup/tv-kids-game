@@ -13,11 +13,15 @@ object GameContentIds {
     const val COLOR_DAILY_BLUE = "color_daily_blue_manifest.json"
     const val COLOR_DAILY_GREEN = "color_daily_green_manifest.json"
     const val COLOR_DAILY_ORANGE = "color_daily_orange_manifest.json"
+    const val COLOR_REVIEW_RED_YELLOW = "color_review_red_yellow_manifest.json"
 
     const val NUMBER_COUNT = "number_sheep_count_manifest.json"
+    const val NUMBER_DAILY_1 = "number_daily_1_manifest.json"
     const val NUMBER_DAILY_2 = "number_daily_2_manifest.json"
     const val NUMBER_DAILY_3 = "number_daily_3_manifest.json"
+    const val NUMBER_REVIEW_1_3 = "number_review_1_3_manifest.json"
     const val NUMBER_DAILY_4 = "number_daily_4_manifest.json"
+    const val NUMBER_DAILY_5 = "number_daily_5_manifest.json"
 
     const val NUMBER_COMPARE = "number_compare_more_manifest.json"
     const val LOGIC_BEAR_SORT = "logic_bear_sort_manifest.json"
@@ -33,10 +37,14 @@ object GameContentIds {
         COLOR_DAILY_BLUE,
         COLOR_DAILY_GREEN,
         COLOR_DAILY_ORANGE,
+        COLOR_REVIEW_RED_YELLOW,
         NUMBER_COUNT,
+        NUMBER_DAILY_1,
         NUMBER_DAILY_2,
         NUMBER_DAILY_3,
+        NUMBER_REVIEW_1_3,
         NUMBER_DAILY_4,
+        NUMBER_DAILY_5,
         NUMBER_COMPARE,
         LOGIC_BEAR_SORT,
         COLOR_MIX,

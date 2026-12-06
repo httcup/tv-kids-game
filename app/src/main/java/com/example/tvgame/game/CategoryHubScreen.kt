@@ -23,7 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,6 +58,7 @@ import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyFocusCard
+import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.StarGold
@@ -81,10 +85,15 @@ fun CategoryHubScreen(
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialFocusIdx)
     val targetFocus = remember(category.id, initialFocusIdx) { FocusRequester() }
+    var pendingLesson by remember { mutableStateOf<MiniGamePlugin?>(null) }
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
-        onBackToHome()
+        if (pendingLesson != null) {
+            pendingLesson = null
+        } else {
+            audioManager.speak(strings.backToHomeVoice)
+            onBackToHome()
+        }
     }
 
     LaunchedEffect(category.id, lang) {
@@ -155,10 +164,10 @@ fun CategoryHubScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 itemsIndexed(plugins, key = { _, p -> p.id }) { idx, plugin ->
-                    val completed = plugin.id in progress.completedPlugins
+                    val completed = DailyCurriculum.canonicalId(plugin.id) in progress.completedPlugins.map { DailyCurriculum.canonicalId(it) }
                     val isToday = plugin.id == todayPlan.todayPluginId
-                    val isTomorrow = !isToday && plugin.id == todayPlan.tomorrowPluginId
-                    val dailyOrder = DailyCurriculum.ORDERED_DAILY_PLUGINS.indexOf(plugin.id)
+                    val ahead = DailyCurriculum.isAhead(plugin.id, progress.completedPlugins)
+                    val dailyOrder = DailyCurriculum.ORDERED_LESSONS.indexOf(plugin.id)
                     val childAge = progress.activeProfile.age
                     val ageFit = isChildAgeInRange(childAge, plugin.ageRange)
                     val languageHint = formatLanguageUnsupportedHint(plugin, lang)
@@ -167,8 +176,8 @@ fun CategoryHubScreen(
                     val topTag = when {
                         isToday && todayPlan.completedToday -> LocalizedText("✓ 今日已学", "✓ Today", "✓ きょう", "✓ 오늘", "✓ Hoy", "✓ Fait", "✓ 今日已學", "✓ Đã học", "✓ Hoje").get(lang)
                         isToday -> LocalizedText("★ 今日", "★ Today", "★ きょう", "★ 오늘", "★ Hoy", "★ Aujourd'hui", "★ 今日", "★ Hôm nay", "★ Hoje").get(lang)
-                        isTomorrow -> LocalizedText("明天", "Tomorrow", "あした", "내일", "Mañana", "Demain", "明天", "Ngày mai", "Amanhã").get(lang)
-                        dailyOrder >= 0 -> "Day ${dailyOrder + 1}"
+                        ahead -> LocalizedText("后面的课", "Later", "あとで", "나중", "Luego", "Plus tard", "後面的課", "Bài sau", "Depois").get(lang)
+                        dailyOrder >= 0 -> LocalizedText("第 ${dailyOrder + 1} 课", "Lesson ${dailyOrder + 1}", "${dailyOrder + 1}かめ", "${dailyOrder + 1}번째", "Lección ${dailyOrder + 1}", "Leçon ${dailyOrder + 1}", "第 ${dailyOrder + 1} 課", "Bài ${dailyOrder + 1}", "Lição ${dailyOrder + 1}").get(lang)
                         else -> formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
                     }
 
@@ -187,14 +196,16 @@ fun CategoryHubScreen(
                             audioManager.speak(voice)
                         },
                         onSelected = {
-                            if (!supportsLang) {
-                                languageHint?.let { audioManager.speak(it) }
-                            } else {
-                                onSelectPlugin(plugin)
+                            when {
+                                !supportsLang -> languageHint?.let { audioManager.speak(it) }
+                                ahead -> pendingLesson = plugin
+                                else -> onSelectPlugin(plugin)
                             }
                         }
                     ) { isFocused ->
-                        val contentAlpha = hubCardContentAlpha(
+                        val contentAlpha = if (ahead) {
+                            if (isFocused) 0.9f else 0.72f
+                        } else hubCardContentAlpha(
                             childAge = childAge,
                             ageRange = plugin.ageRange,
                             supportsCurrentLanguage = supportsLang,
@@ -317,6 +328,103 @@ fun CategoryHubScreen(
             }
 
             RemoteGuideBar(hints = strings.guidePlayCompact)
+        }
+
+        pendingLesson?.let { lesson ->
+            AheadLessonConfirm(
+                lessonTitle = lesson.title.get(lang),
+                language = lang,
+                accentColor = category.accentColor,
+                onConfirm = {
+                    pendingLesson = null
+                    onSelectPlugin(lesson)
+                },
+                onCancel = { pendingLesson = null }
+            )
+        }
+    }
+}
+
+@Composable
+private fun AheadLessonConfirm(
+    lessonTitle: String,
+    language: AppLanguage,
+    accentColor: Color,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit
+) {
+    val confirmFocus = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        delay(60L)
+        runCatching { confirmFocus.requestFocus() }
+    }
+    val title = LocalizedText(
+        "这是后面的课",
+        "This lesson comes later",
+        "これはあとのかだよ",
+        "이건 나중 수업이에요",
+        "Esta lección viene después",
+        "Cette leçon vient plus tard",
+        "這是後面的課",
+        "Đây là bài sau",
+        "Esta lição vem depois"
+    ).get(language)
+    val body = LocalizedText(
+        "还没学到「$lessonTitle」。再按一次确认就继续。",
+        "You haven't reached “$lessonTitle” yet. Press OK again to start anyway.",
+        "「$lessonTitle」はまだ。もういちど OK でつづけるよ。",
+        "「$lessonTitle」는 아직이에요. OK를 한 번 더 누르면 시작해요.",
+        "Todavía no llegas a «$lessonTitle». Pulsa OK otra vez para empezar.",
+        "Tu n'es pas encore à « $lessonTitle ». Appuie encore sur OK pour commencer.",
+        "還沒學到「$lessonTitle」。再按一次確認就繼續。",
+        "Chưa tới「$lessonTitle」. Bấm OK lần nữa để học tiếp.",
+        "Ainda não chegou em “$lessonTitle”. Aperte OK de novo para começar."
+    ).get(language)
+    val go = LocalizedText("继续学", "Start anyway", "つづける", "시작하기", "Empezar", "Commencer", "繼續學", "Học tiếp", "Começar").get(language)
+    val back = LocalizedText("先不学", "Not now", "やめる", "나중에", "Ahora no", "Pas maintenant", "先不學", "Để sau", "Agora não").get(language)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.38f)),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier
+                .width(560.dp)
+                .clip(RoundedCornerShape(32.dp))
+                .background(CreamCard)
+                .border(4.dp, accentColor, RoundedCornerShape(32.dp))
+                .padding(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(text = title, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = TextWarmDark)
+            Text(text = body, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextWarmMuted)
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                ToyFocusCard(
+                    modifier = Modifier.focusRequester(confirmFocus).width(200.dp).height(72.dp),
+                    baseColor = accentColor,
+                    depthColor = accentColor,
+                    cornerRadius = 22.dp,
+                    onSelected = onConfirm
+                ) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(go, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                    }
+                }
+                ToyFocusCard(
+                    modifier = Modifier.width(200.dp).height(72.dp),
+                    baseColor = CreamCard,
+                    depthColor = accentColor,
+                    cornerRadius = 22.dp,
+                    onSelected = onCancel
+                ) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(back, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = TextWarmDark)
+                    }
+                }
+            }
         }
     }
 }
