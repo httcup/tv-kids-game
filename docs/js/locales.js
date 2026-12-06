@@ -54,7 +54,7 @@ window.TVGAME_LOCALES = {
       featuresTitle: "岛上有什么",
       f1Title: "四座主题岛",
       f1Body:
-        "找同色果子、数小羊、比多少、小熊排队、颜料魔法锅、听音辨乐器。选关按年龄与语言过滤。",
+        "认颜色先看再跟再测，还有数小羊、比多少、小熊排队、颜料魔法锅、听音辨乐器。选关按年龄与语言过滤。",
       f2Title: "插件化扩展",
       f2Body:
         "新玩法通过 MiniGamePlugin 注册；外置 manifest 可新增选关或覆盖内置题目。",
@@ -166,7 +166,7 @@ window.TVGAME_LOCALES = {
       islandsIntro:
         "颜色、数字、逻辑、音乐四座主题岛，用遥控器玩。贴纸在家园里收集，不是一座岛。",
       islandColor: "颜色岛",
-      islandColorDesc: "找同色果子、颜料魔法锅",
+      islandColorDesc: "先看颜色，再跟一跟，然后小测验；还有颜料魔法锅",
       islandNumber: "数字岛",
       islandNumberDesc: "数数小羊、比一比谁更多",
       islandLogic: "逻辑岛",
@@ -194,7 +194,7 @@ window.TVGAME_LOCALES = {
       featuresTitle: "What lives on the islands",
       f1Title: "Four themed islands",
       f1Body:
-        "Color matching, counting sheep, more-or-less, bear sizes, color mixing, and instrument listening—with age and language filters.",
+        "Color lessons look, then follow, then a short quiz — plus counting sheep, more-or-less, bear sizes, paint mixing, and instrument listening, with age and language filters.",
       f2Title: "Plugin architecture",
       f2Body:
         "Register mini-games via MiniGamePlugin; external manifests can add cards or override built-in levels.",
@@ -310,7 +310,7 @@ window.TVGAME_LOCALES = {
       islandsIntro:
         "Color, numbers, logic, and music. Stickers are collected at home — that is not an island.",
       islandColor: "Color Island",
-      islandColorDesc: "Match fruit colors and mix paint",
+      islandColorDesc: "Look, follow, then a short quiz — plus a paint pot",
       islandNumber: "Number Island",
       islandNumberDesc: "Count sheep and compare quantities",
       islandLogic: "Logic Island",
@@ -342,7 +342,7 @@ const extra = {
     ctaDocs: "外付け問題ガイド",
     featuresTitle: "島のあそび",
     f1Title: "テーマ島",
-    f1Body: "色、数、論理、音楽のミニゲーム。年齢・言語で選べます。",
+    f1Body: "色は見て、まねして、クイズ。数・論理・音楽も。年齢と言語で選べます。",
     f2Title: "プラグイン",
     f2Body: "外付け manifest でカード追加や差し替え。",
     f3Title: "音声 + TTS",
@@ -387,7 +387,7 @@ const extra = {
     ctaDocs: "외부 문제 가이드",
     featuresTitle: "섬에서 하는 일",
     f1Title: "테마 섬",
-    f1Body: "색, 숫자, 논리, 음악 미니게임.",
+    f1Body: "색은 보고, 따라 하고, 퀴즈. 숫자·논리·음악도.",
     f2Title: "플러그인",
     f2Body: "외부 manifest로 카드 추가·교체.",
     f3Title: "음성 + TTS",
@@ -431,7 +431,7 @@ const extra = {
     ctaDocs: "Guía de contenido externo",
     featuresTitle: "Qué hay en las islas",
     f1Title: "Islas temáticas",
-    f1Body: "Colores, números, lógica y música.",
+    f1Body: "Los colores se miran, se imitan y se ponen a prueba. También números, lógica y música.",
     f2Title: "Plugins",
     f2Body: "Manifests externos: nuevas tarjetas o reemplazo.",
     f3Title: "Voz + TTS",
@@ -476,7 +476,7 @@ const extra = {
     ctaDocs: "Guide contenu externe",
     featuresTitle: "Sur les îles",
     f1Title: "Îles thématiques",
-    f1Body: "Couleurs, nombres, logique et musique.",
+    f1Body: "Les couleurs : regarder, suivre, puis un quiz. Aussi nombres, logique et musique.",
     f2Title: "Plugins",
     f2Body: "Manifests externes : cartes ou remplacement.",
     f3Title: "Voix + TTS",
@@ -529,7 +529,7 @@ const additions = {
     islandsIntro:
       "色・かず・論理・音楽の四つの島。シールは家で集めるもので、島ではありません。",
     islandColor: "色の島",
-    islandColorDesc: "色の果物探しと絵の具の魔法鍋",
+    islandColorDesc: "見て、まねして、クイズ。絵の具の魔法鍋も",
     islandNumber: "数字の島",
     islandNumberDesc: "ひつじを数えて多い方を比べる",
     islandLogic: "論理の島",
@@ -560,7 +560,7 @@ const additions = {
     islandsIntro:
       "색, 숫자, 논리, 음악 네 섬. 스티커는 집에서 모으며, 섬이 아닙니다.",
     islandColor: "색 섬",
-    islandColorDesc: "같은 색 과일 찾기, 물감 마법 냄비",
+    islandColorDesc: "보고, 따라 하고, 퀴즈. 물감 마법 냄비도",
     islandNumber: "숫자 섬",
     islandNumberDesc: "양 세기, 많고 적음 비교",
     islandLogic: "논리 섬",
@@ -591,7 +591,7 @@ const additions = {
     islandsIntro:
       "Color, números, lógica y música. Las pegatinas se guardan en casa, no son una isla.",
     islandColor: "Isla de color",
-    islandColorDesc: "Busca frutas del mismo color y mezcla pintura",
+    islandColorDesc: "Mira, imita y un quiz corto; también mezcla pintura",
     islandNumber: "Isla de números",
     islandNumberDesc: "Cuenta ovejas y compara cantidades",
     islandLogic: "Isla de lógica",
@@ -622,7 +622,7 @@ const additions = {
     islandsIntro:
       "Couleurs, nombres, logique et musique. Les stickers se collectionnent à la maison, ce n’est pas une île.",
     islandColor: "Île des couleurs",
-    islandColorDesc: "Trouve les fruits de même couleur et mélange la peinture",
+    islandColorDesc: "Regarde, suis, puis un petit quiz — et le chaudron",
     islandNumber: "Île des nombres",
     islandNumberDesc: "Compte les moutons et compare les quantités",
     islandLogic: "Île de logique",

@@ -8,15 +8,25 @@ Shared item dictionary: [`app/src/main/assets/color_match/items_fruits.json`](ap
 
 | Level plugin | Manifest | Chapter files (`questions` only) |
 |--------------|----------|-----------------------------------|
-| Level 1 | `color_match_level1_manifest.json` | `level1/ch01.json` (Q1–2) · `ch02` (3–5) · `ch03` (6–8) |
+| Level 1 | `color_match_level1_manifest.json` | `level1/ch01.json` (meet red: watch×2 + follow×2) · `ch02` (meet yellow: watch×2 + follow×2) · `ch03` (red/yellow quiz×2) |
 | Level 2 | `color_match_level2_manifest.json` | `level2/ch01` (1–3) · `ch02` (4–6) · `ch03` (7–8) |
-| Fruit detective | `color_match_detective_manifest.json` | `detective/ch01` (1–3) · `ch02` (4–6) |
+| Fruit detective | `color_match_detective_manifest.json` | `detective/ch01` (1–3) · `detective/ch02` (4–6) |
 
-In play, the top bar shows **level name · chapter name**; entering a new chapter plays a short chapter title.
+In play, the top bar shows **level name · chapter name** alongside a visual **Watch › Follow › Quiz** stage indicator on tutorial packs; entering a new chapter plays a short chapter title.
 
 Legacy full-pack files (e.g. `color_match_level1.json`) remain as fallback; prefer editing chapter files + manifest.
 
-Loader: [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
+Loader & scaffolding: [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
+
+Level 1 follows a Montessori-inspired **Watch → Follow → Quiz** progression with progressive scaffolding fading. Optional `mode` on each question:
+
+| `mode` | Early-childhood stage & screen behavior | Star |
+|--------|-----------------------------------------|------|
+| `intro` | **Watch**: Beat 1 isolates stimulus (pure clay color disc → full-size hero fruit, zero distractors); Beat 2 contrasts a dimmed non-target (`✕`) beside the full-size spotlighted target (`✓`). Includes `🔊 Watch again` + `Next ▶` | no |
+| `practice` | **Follow (2-step fading)**: Beat 1 full guide (distractor dimmed + bouncing `▼ Try Me` pointer & color ring); Beat 2 fading guide (equal brightness + target moved to right with soft color-dot tag to practice D-pad movement) | yes |
+| `quiz` (default) | **Quiz (independent recall + rescue)**: 3 unguided choices; wrong picks name the chosen fruit's color first, dim tried wrong cards, and reveal a rescue pointer after 2 misses | yes |
+
+Replay (or a later visit after finishing the level) skips `intro` beats.
 
 ### Add a chapter
 
@@ -26,15 +36,17 @@ Loader: [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/Co
 
 ---
 
-## Number island · counting
+## Number island · counting (`number_sheep_count_manifest.json` Watch → Follow → Quiz)
 
-[`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt) — `numberChapters`:
+Manifest: [`app/src/main/assets/number_sheep_count_manifest.json`](app/src/main/assets/number_sheep_count_manifest.json) · Scaffolding: [`NumberCountTeach.kt`](app/src/main/java/com/example/tvgame/game/NumberCountTeach.kt) · [`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt)
 
-| Chapter | Questions | Content |
-|---------|-----------|---------|
-| 1 | 1–3 | Count 2, 3, 4 sheep |
-| 2 | 4–6 | 5, 1, 5 sheep (options up to 6) |
-| 3 | 7–10 | Reinforce 3, 4, 2, 5 |
+Supports optional `mode` (`intro` / `practice` / `quiz`, defaulting to `quiz`):
+
+| Chapter | Questions | Stage & content |
+|---------|-----------|-----------------|
+| Ch.1 Watch & Count 1–3 | 1–4 | `intro`×2 (one-to-one animated sheep hops `1..N` → cardinality number + dot card, un-scored) · `practice`×2 (Beat 1 2-choice full guide with sheep badges; Beat 2 equal brightness with target on right to train D-pad movement) |
+| Ch.2 Count 1–3 Quiz | 5–7 | `quiz`×3 (1, 2, 3 sheep across 3 unguided choices) |
+| Ch.3 Count 4–5 | 8–10 | `quiz`×3 (4, 5, 4 sheep; magnitude-aware gentle retry hints + automatic sheep numbering & rescue pointer after 2 misses) |
 
 ## Number island · compare more
 
