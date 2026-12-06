@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -354,6 +355,7 @@ fun ToyFocusCard(
     selectedRingColor: Color? = null,
     focusBorderColor: Color = FocusRingWarmWhite,
     focusShadowColor: Color = FocusShadowWarm,
+    onFocusStateChanged: (Boolean) -> Unit = {},
     onFocused: () -> Unit = {},
     onSelected: () -> Unit,
     content: @Composable BoxScope.(isFocused: Boolean) -> Unit
@@ -421,7 +423,10 @@ fun ToyFocusCard(
             }
             .onFocusChanged { state ->
                 val newlyFocused = state.isFocused && !isFocused
-                isFocused = state.isFocused
+                if (isFocused != state.isFocused) {
+                    isFocused = state.isFocused
+                    onFocusStateChanged(state.isFocused)
+                }
                 if (newlyFocused) onFocused()
             }
             .onPreviewKeyEvent { keyEvent ->
@@ -622,7 +627,8 @@ fun KidsLevelTopBar(
     islandTitle: String,
     accentColor: Color,
     earnedStars: Int,
-    totalStars: Int
+    totalStars: Int,
+    centerContent: (@Composable () -> Unit)? = null
 ) {
     val perf = LocalTvPerformanceProfile.current
     Row(
@@ -633,24 +639,25 @@ fun KidsLevelTopBar(
         Surface(
             color = CreamCard,
             shape = RoundedCornerShape(28.dp),
-            shadowElevation = if (perf.enableRichShadows) 5.dp else 1.dp
+            shadowElevation = if (perf.enableRichShadows) 5.dp else 1.dp,
+            modifier = Modifier.weight(1f, fill = false)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .border(3.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(28.dp))
-                    .padding(horizontal = 22.dp, vertical = 10.dp)
+                    .padding(horizontal = 20.dp, vertical = 9.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(16.dp)
+                        .size(15.dp)
                         .clip(CircleShape)
                         .background(accentColor)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = islandTitle,
-                    fontSize = 22.sp,
+                    fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = TextWarmDark,
                     maxLines = 1,
@@ -659,45 +666,65 @@ fun KidsLevelTopBar(
             }
         }
 
-        Surface(
-            color = CreamCard.copy(alpha = 0.94f),
-            shape = RoundedCornerShape(28.dp),
-            shadowElevation = if (perf.enableRichShadows) 4.dp else 1.dp
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
+        if (centerContent != null) {
+            Spacer(modifier = Modifier.width(12.dp))
+            centerContent()
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+        LevelStarBadge(
+            earnedStars = earnedStars,
+            totalStars = totalStars,
+            lowPower = perf.isLowPowerDevice
+        )
+    }
+}
+
+/**
+ * Star counter that stays inside the top bar.
+ * 1–6 gold dots sit cleanly on a single row; 7–10 split into 2 balanced centered rows; >10 collapse to ★ n.
+ */
+@Composable
+fun LevelStarBadge(
+    earnedStars: Int,
+    totalStars: Int,
+    lowPower: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val total = totalStars.coerceAtLeast(0)
+    val earned = earnedStars.coerceIn(0, total)
+    Surface(
+        color = CreamCard.copy(alpha = 0.94f),
+        shape = RoundedCornerShape(28.dp),
+        shadowElevation = if (lowPower) 1.dp else 4.dp,
+        modifier = modifier
+    ) {
+        if (total == 0 || total > 10) {
+            Text(
+                text = "★ $earned",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = StarGold,
                 modifier = Modifier
                     .border(2.dp, CreamBorder, RoundedCornerShape(28.dp))
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 18.dp, vertical = 10.dp)
+            )
+        } else {
+            val dot = if (total <= 5) 32.dp else 28.dp
+            val gap = if (total <= 5) 7.dp else 6.dp
+            val perRow = if (total <= 6) total else (total + 1) / 2
+            Column(
+                verticalArrangement = Arrangement.spacedBy(gap),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .border(2.dp, CreamBorder, RoundedCornerShape(28.dp))
+                    .padding(horizontal = 12.dp, vertical = 7.dp)
             ) {
-                repeat(totalStars) { idx ->
-                    val filled = idx < earnedStars
-                    val starScale by animateFloatAsState(
-                        targetValue = if (filled) 1.16f else 1f,
-                        animationSpec = if (perf.isLowPowerDevice) {
-                            tween(150)
-                        } else {
-                            spring(dampingRatio = Spring.DampingRatioLowBouncy)
-                        },
-                        label = "star_pop"
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .graphicsLayer {
-                                scaleX = starScale
-                                scaleY = starScale
-                            }
-                            .clip(CircleShape)
-                            .background(if (filled) StarGold else StarEmpty),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "★",
-                            fontSize = 23.sp,
-                            color = if (filled) Color.White else Color(0xFFB5AA98)
-                        )
+                for (rowStart in 0 until total step perRow) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                        for (idx in rowStart until minOf(rowStart + perRow, total)) {
+                            StarDot(filled = idx < earned, size = dot, lowPower = lowPower)
+                        }
                     }
                 }
             }
@@ -706,13 +733,40 @@ fun KidsLevelTopBar(
 }
 
 @Composable
+private fun StarDot(filled: Boolean, size: Dp, lowPower: Boolean) {
+    val scale by animateFloatAsState(
+        targetValue = if (filled) 1.12f else 1f,
+        animationSpec = if (lowPower) tween(150) else spring(dampingRatio = Spring.DampingRatioLowBouncy),
+        label = "star_pop"
+    )
+    Box(
+        modifier = Modifier
+            .size(size)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(CircleShape)
+            .background(if (filled) StarGold else StarEmpty),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "★",
+            fontSize = (size.value * 0.55f).sp,
+            color = if (filled) Color.White else Color(0xFFB5AA98)
+        )
+    }
+}
+
+@Composable
 fun MascotPromptBubble(
     title: String,
-    subtitle: String,
+    subtitle: String? = null,
     accentColor: Color,
     leadingContent: (@Composable () -> Unit)? = null
 ) {
     val perf = LocalTvPerformanceProfile.current
+    val hasSubtitle = !subtitle.isNullOrBlank()
     Surface(
         shape = RoundedCornerShape(36.dp),
         color = CreamCard,
@@ -720,15 +774,15 @@ fun MascotPromptBubble(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
                 .border(4.dp, accentColor.copy(alpha = 0.85f), RoundedCornerShape(36.dp))
-                .padding(horizontal = 28.dp, vertical = 14.dp)
+                .padding(horizontal = 24.dp, vertical = if (hasSubtitle) 12.dp else 10.dp)
         ) {
             if (leadingContent != null) {
                 leadingContent()
             } else {
-                LittleBearAvatar(modifier = Modifier.size(64.dp))
+                LittleBearAvatar(modifier = Modifier.size(56.dp))
             }
 
             Column {
@@ -736,15 +790,21 @@ fun MascotPromptBubble(
                     text = title,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = TextWarmDark
+                    color = TextWarmDark,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                Spacer(modifier = Modifier.height(3.dp))
-                Text(
-                    text = subtitle,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = TextWarmMuted
-                )
+                if (hasSubtitle && subtitle != null) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = subtitle,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextWarmMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
@@ -819,24 +879,282 @@ fun LittleBearAvatar(modifier: Modifier = Modifier, cheer: Boolean = false) {
     }
 }
 
+enum class TeachStageStep {
+    WATCH,
+    FOLLOW,
+    QUIZ
+}
+
+/**
+ * 适合不识字低龄幼儿的「看 → 跟 → 测」三阶纯图标绘本进度条：
+ * 去除幼儿看不懂的文字标签，直接用放大版矢量眼睛 / 引导箭头 / 星星图标传递阶段。
+ */
+@Composable
+fun TeachStageStrip(
+    current: TeachStageStep,
+    watchLabel: String = "",
+    followLabel: String = "",
+    quizLabel: String = "",
+    accentColor: Color,
+    showWatchStep: Boolean = true
+) {
+    val steps = buildList {
+        if (showWatchStep) add(TeachStageStep.WATCH)
+        add(TeachStageStep.FOLLOW)
+        add(TeachStageStep.QUIZ)
+    }
+    Surface(
+        color = CreamCard.copy(alpha = 0.95f),
+        shape = RoundedCornerShape(24.dp),
+        shadowElevation = 2.dp
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .border(2.dp, CreamBorder, RoundedCornerShape(24.dp))
+                .padding(horizontal = 10.dp, vertical = 5.dp)
+        ) {
+            steps.forEachIndexed { idx, step ->
+                val isActive = step == current
+                val isDone = step.ordinal < current.ordinal
+                val pillBg = when {
+                    isActive -> accentColor
+                    isDone -> accentColor.copy(alpha = 0.20f)
+                    else -> Color.Transparent
+                }
+                val fgColor = when {
+                    isActive -> Color.White
+                    isDone -> accentColor
+                    else -> TextWarmMuted.copy(alpha = 0.52f)
+                }
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(pillBg)
+                        .padding(horizontal = 12.dp, vertical = 5.dp)
+                ) {
+                    TeachStageVectorIcon(
+                        step = step,
+                        tint = fgColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                if (idx < steps.lastIndex) {
+                    Box(
+                        modifier = Modifier
+                            .size(5.dp)
+                            .clip(CircleShape)
+                            .background(TextWarmMuted.copy(alpha = 0.35f))
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeachStageVectorIcon(
+    step: TeachStageStep,
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        when (step) {
+            TeachStageStep.WATCH -> {
+                drawOval(
+                    color = tint,
+                    topLeft = Offset(w * 0.08f, h * 0.22f),
+                    size = Size(w * 0.84f, h * 0.56f),
+                    style = Stroke(width = 2.6f)
+                )
+                drawCircle(
+                    color = tint,
+                    radius = w * 0.18f,
+                    center = Offset(w * 0.5f, h * 0.5f)
+                )
+            }
+            TeachStageStep.FOLLOW -> {
+                val arrow = Path().apply {
+                    moveTo(w * 0.5f, h * 0.86f)
+                    lineTo(w * 0.16f, h * 0.36f)
+                    lineTo(w * 0.84f, h * 0.36f)
+                    close()
+                }
+                drawPath(arrow, color = tint)
+                drawCircle(color = tint, radius = w * 0.13f, center = Offset(w * 0.5f, h * 0.17f))
+            }
+            TeachStageStep.QUIZ -> {
+                val star = Path().apply {
+                    val cx = w * 0.5f
+                    val cy = h * 0.5f
+                    val outer = w * 0.46f
+                    val inner = w * 0.20f
+                    for (i in 0 until 10) {
+                        val r = if (i % 2 == 0) outer else inner
+                        val a = (-90.0 + i * 36.0) * PI / 180.0
+                        val x = cx + (r * cos(a)).toFloat()
+                        val y = cy + (r * sin(a)).toFloat()
+                        if (i == 0) moveTo(x, y) else lineTo(x, y)
+                    }
+                    close()
+                }
+                drawPath(star, color = tint)
+            }
+        }
+    }
+}
+
+enum class GuidedPointerMode {
+    NONE,
+    SOFT_DOT,
+    FULL_BOUNCE,
+    CELEBRATE
+}
+
+/**
+ * 纯图形防遮挡卡片顶部指引（零文字）：
+ * - 拥有独立 zIndex(3f) 高于聚焦放大的 ToyFocusCard (zIndex=1f)，彻底杜绝被放大卡片遮挡
+ * - 当下方卡片聚焦放大时自动同步向上抬升 -15dp，始终清爽悬浮在卡片上沿之外
+ */
+@Composable
+fun GuidedCardPointer(
+    mode: GuidedPointerMode,
+    accentColor: Color,
+    isCardFocused: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val perf = LocalTvPerformanceProfile.current
+    val density = LocalDensity.current
+
+    val focusLiftPx by animateFloatAsState(
+        targetValue = with(density) { (if (isCardFocused) (-15).dp else (-3).dp).toPx() },
+        animationSpec = if (perf.isLowPowerDevice) {
+            tween(120, easing = FastOutSlowInEasing)
+        } else {
+            spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow)
+        },
+        label = "pointer_focus_lift"
+    )
+
+    val bouncePx = if (mode == GuidedPointerMode.FULL_BOUNCE && perf.enableAmbientAnimations) {
+        val infinite = rememberInfiniteTransition(label = "pointer_bounce")
+        val yDp by infinite.animateFloat(
+            initialValue = 0f,
+            targetValue = -7f,
+            animationSpec = infiniteRepeatable(tween(480, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "pointer_y"
+        )
+        with(density) { yDp.dp.toPx() }
+    } else {
+        0f
+    }
+
+    Box(
+        modifier = modifier
+            .height(36.dp)
+            .zIndex(3f),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        when (mode) {
+            GuidedPointerMode.NONE -> Unit
+            GuidedPointerMode.FULL_BOUNCE -> {
+                Canvas(
+                    modifier = Modifier
+                        .size(width = 36.dp, height = 30.dp)
+                        .graphicsLayer { translationY = focusLiftPx + bouncePx }
+                ) {
+                    val w = size.width
+                    val h = size.height
+                    val tri = Path().apply {
+                        moveTo(w * 0.50f, h * 0.88f)
+                        lineTo(w * 0.14f, h * 0.20f)
+                        lineTo(w * 0.86f, h * 0.20f)
+                        close()
+                    }
+                    drawPath(
+                        path = tri,
+                        color = Color(0xFFFFFDF8),
+                        style = Stroke(width = 9f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    )
+                    drawPath(path = tri, color = accentColor)
+                    drawPath(
+                        path = tri,
+                        color = accentColor,
+                        style = Stroke(width = 3.5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    )
+                    drawCircle(
+                        color = Color.White.copy(alpha = 0.65f),
+                        radius = w * 0.08f,
+                        center = Offset(w * 0.40f, h * 0.34f)
+                    )
+                }
+            }
+            GuidedPointerMode.SOFT_DOT -> {
+                Canvas(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .graphicsLayer { translationY = focusLiftPx }
+                ) {
+                    val c = Offset(size.width / 2f, size.height / 2f)
+                    val r = size.minDimension * 0.36f
+                    drawCircle(color = Color(0xFFFFFDF8), radius = r + 3.5f, center = c)
+                    drawCircle(color = accentColor, radius = r, center = c)
+                }
+            }
+            GuidedPointerMode.CELEBRATE -> {
+                Canvas(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .graphicsLayer { translationY = focusLiftPx }
+                ) {
+                    val cx = size.width * 0.5f
+                    val cy = size.height * 0.5f
+                    val outer = size.minDimension * 0.44f
+                    val inner = size.minDimension * 0.20f
+                    val star = Path().apply {
+                        for (i in 0 until 10) {
+                            val r = if (i % 2 == 0) outer else inner
+                            val a = (-90.0 + i * 36.0) * PI / 180.0
+                            val x = cx + (r * cos(a)).toFloat()
+                            val y = cy + (r * sin(a)).toFloat()
+                            if (i == 0) moveTo(x, y) else lineTo(x, y)
+                        }
+                        close()
+                    }
+                    drawPath(
+                        path = star,
+                        color = Color(0xFFFFFDF8),
+                        style = Stroke(width = 7f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                    )
+                    drawPath(path = star, color = StarGold)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun RemoteGuideBar(hints: List<String>) {
     Surface(
-        color = CreamCard.copy(alpha = 0.90f),
-        shape = RoundedCornerShape(24.dp),
+        color = CreamCard.copy(alpha = 0.88f),
+        shape = RoundedCornerShape(22.dp),
         shadowElevation = 1.dp
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(22.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .border(1.5.dp, CreamBorder, RoundedCornerShape(24.dp))
-                .padding(horizontal = 24.dp, vertical = 8.dp)
+                .border(1.5.dp, CreamBorder, RoundedCornerShape(22.dp))
+                .padding(horizontal = 20.dp, vertical = 6.dp)
         ) {
             hints.forEach { hint ->
                 Text(
                     text = hint,
-                    fontSize = 15.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextWarmMuted
                 )
