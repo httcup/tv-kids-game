@@ -77,7 +77,12 @@ fun CategoryHubScreen(
 ) {
     val lang = progress.language
     val strings = AppStringsProvider.get(lang)
-    val todayPlan = remember(progress.completedPlugins, progress.lastDailyDate, progress.lastDailyPluginId) {
+    val todayPlan = remember(
+        progress.completedPlugins,
+        progress.lastDailyDate,
+        progress.lastDailyPluginId,
+        progress.lastDailyStepsDone
+    ) {
         progress.todayLessonPlan()
     }
     val initialFocusIdx = remember(plugins, todayPlan.todayPluginId) {

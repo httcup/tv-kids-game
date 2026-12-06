@@ -34,7 +34,8 @@
 
 # 上传到 GitHub Release (tag: tts-packs-v1)，再把同一份 zip 同步到阿里云 OSS
 gh release upload tts-packs-v1 /tmp/tts_en_v1.zip --clobber
-OSS_TTS_BUCKET=oss://your-bucket/tts OSS_TTS_PUBLIC_BASE=https://your-bucket.oss-cn-hangzhou.aliyuncs.com/tts ./scripts/sync_tts_oss.sh
+./scripts/sync_tts_oss.sh
+# 默认：oss://sliiu-open/tv-kids-game/piper/models（公网 sliiu-open.oss-cn-shanghai.aliyuncs.com）
 ```
 
 电视会同时请求 OSS 和 GitHub 的前 32KB，谁先返回就用谁，结果记住 7 天。代理地址只作兜底，不参与竞速。把 OSS 地址放进 `downloadUrl`，GitHub 地址留在 `downloadUrls`。改了清单仍要发一版新 APK。
@@ -44,7 +45,7 @@ OSS_TTS_BUCKET=oss://your-bucket/tts OSS_TTS_PUBLIC_BASE=https://your-bucket.oss
 1. 用 Piper **medium** 模型（中文：`zh_CN-huayan-medium`；英文：`en_US-lessac-medium`）。  
 2. zip 根目录直接是 `model.onnx`、`tokens.txt`、`espeak-ng-data/`（**保留子目录**，不要拍平）。  
 3. 上传到 GitHub Release（与游戏 APK 分开的 tag：`tts-packs-v1`）。  
-4. 在 `voice_packs.json` 填 `downloadUrl`（**国内可访问的加速站 / CDN 优先**）、`downloadUrls`（GitHub 源站作备选）、`sizeBytes`、`sha256`、`dataDir: espeak-ng-data`。镜像文件必须同 SHA-256。需要时 **version +1**。  
+4. 在 `voice_packs.json` 填 `downloadUrl`（**OSS 直链优先**：`https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/…`）、`downloadUrls`（GitHub 源站 + gh-proxy 兜底）、`sizeBytes`、`sha256`、`dataDir: espeak-ng-data`。镜像文件必须同 SHA-256。需要时 **version +1**。  
 5. 仅改 zip 地址时不必重发游戏包；**改了 catalog** 需要新发一版 APK。
 
 详细步骤见 [TTS_VOICE_PACKS.md](TTS_VOICE_PACKS.md)。
@@ -53,7 +54,7 @@ OSS_TTS_BUCKET=oss://your-bucket/tts OSS_TTS_PUBLIC_BASE=https://your-bucket.oss
 
 - 有 **`res/raw`** → 固定句继续用 MP3（不依赖下载）。  
 - 需要读 **动态文案** 且已下载语音包 → `KidsAudioManager` 用 **sherpa-onnx Piper**（`PiperSherpaSpeaker`）合成，连续快速切遥控器焦点会自动取消未合成完的旧请求；没下载则回退系统 TTS。  
-- 优先尝试 `gh-proxy.com` 加速站，失败再试 EdgeOne 镜像和 GitHub 源站；SHA-256 必须一致。电视仍连不上时，可用电脑 `adb push` 解压后的文件到 `files/tts/<lang>/v1/`（写入 `.installed` 内容为 `1`）。
+- 电视会竞速 OSS（`sliiu-open.oss-cn-shanghai.aliyuncs.com`）与 GitHub 源站的前 32KB，谁先返回就用谁；`gh-proxy` 只作兜底。SHA-256 必须一致。电视仍连不上时，可用电脑 `adb push` 解压后的文件到 `files/tts/<lang>/v1/`（写入 `.installed` 内容为 `1`）。
 
 ## 权限
 

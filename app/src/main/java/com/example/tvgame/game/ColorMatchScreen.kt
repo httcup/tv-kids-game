@@ -73,6 +73,7 @@ import com.example.tvgame.ui.components.GuidedCardPointer
 import com.example.tvgame.ui.components.GuidedPointerMode
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.LittleBearAvatar
+import com.example.tvgame.ui.components.LocalDailySessionContext
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
@@ -116,12 +117,13 @@ fun ColorMatchScreen(
         "Île Couleurs · Niv. 1"
     )
 ) {
+    val dailyCtx = LocalDailySessionContext.current
     val context = LocalContext.current
     val strings = AppStringsProvider.get(language)
     val pack = remember(context, assetFileName) {
         ColorMatchJsonLoader.loadPack(context, assetFileName)
     }
-    var skipIntro by remember { mutableStateOf(false) }
+    var skipIntro by remember(dailyCtx?.quickReview) { mutableStateOf(dailyCtx?.quickReview == true) }
     val questions = remember(pack, skipIntro) { pack.playableQuestions(skipIntro) }
     val totalStars = remember(pack) { pack.scoredQuestionCount.coerceAtLeast(1) }
     var currentIndex by remember { mutableIntStateOf(0) }

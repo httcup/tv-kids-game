@@ -57,6 +57,7 @@ import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
+import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.plugin.music.CuteDrumIllustration
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
@@ -64,17 +65,22 @@ import com.example.tvgame.ui.theme.IslandHomeMain
 import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
+import com.example.tvgame.ui.theme.TextWarmMuted
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
+private val StepBridgeOrange = Color(0xFFFF8C42)
+private val StepBridgeGreen = Color(0xFF52B788)
+
 /**
- * 统一的关卡完成「立体模切贴纸诞生秀」奖励舞台：
- * 1. 进入完成页即刻落库保存星星与贴纸（防止幼儿按返回键丢失通关奖励）
- * 2. 无需额外点击盲盒，自动上演：双层旋转光环 + 16 瓣立体模切白边贴纸 Q 弹破壳弹出 + 左右欢跳摇摆 + 斜向闪卡流光扫过 + 环绕闪烁四角星芒 + 双波次全屏礼花
- * 3. 支持点击「🔊 听贴纸说话」再次触发贴纸欢舞与礼花，或一键「回小岛首页 / 再玩一次」
+ * 统一的关卡完成舞台：
+ * - 若处于「每日 3 小节连播包」的第 1 或第 2 节（`dailyCtx.stepNumber < dailyCtx.totalSteps`）：
+ *   自动切换为轻快连贯的 **「过关驿站 · 下一节预告舞台」**，即刻落库本节奖励并展示下一节大图标，按 OK 直接进下一节；
+ * - 若处于连播包最后 1 节或自由选岛单关：
+ *   上演盛大 **「立体模切贴纸诞生秀」**（双层旋转光环 + 16 瓣模切白边贴纸 Q 弹破壳 + 斜向闪膜流光 + 双波次全屏礼花）。
  */
 @Composable
 fun StickerRewardStage(
@@ -87,6 +93,20 @@ fun StickerRewardStage(
     onBackToHome: () -> Unit,
     onReplay: () -> Unit
 ) {
+    val dailyCtx = LocalDailySessionContext.current
+    if (dailyCtx != null && dailyCtx.stepNumber < dailyCtx.totalSteps) {
+        DailyStepBridgeStage(
+            language = language,
+            audioManager = audioManager,
+            dailyCtx = dailyCtx,
+            accentColor = accentColor,
+            onGrantReward = onGrantReward,
+            onContinueNextStep = onBackToHome
+        )
+        return
+    }
+
+    val effectiveSticker = dailyCtx?.primaryRewardSticker ?: sticker
     val strings = AppStringsProvider.get(language)
     val perf = LocalTvPerformanceProfile.current
     val scope = rememberCoroutineScope()
@@ -103,7 +123,7 @@ fun StickerRewardStage(
         fireworkBurstKey += 1
         audioManager.playSuccessChime()
         if (replayVoice) {
-            audioManager.speak(sticker.voiceLine(language))
+            audioManager.speak(effectiveSticker.voiceLine(language))
         }
         shimmerProgress.snapTo(0f)
         if (perf.isLowPowerDevice) {
@@ -166,8 +186,24 @@ fun StickerRewardStage(
         sparklePulse = 0.88f
     }
 
-    val rewardBannerTitle = remember(language, sticker) {
-        "★ ${sticker.title(language)}"
+    val rewardBannerTitle = remember(language, effectiveSticker) {
+        "★ ${effectiveSticker.title(language)}"
+    }
+
+    val finishBtnText = if (dailyCtx != null) {
+        LocalizedText(
+            "✓ 完成今日课程",
+            "✓ All Done!",
+            "✓ きょう完了！",
+            "✓ 오늘 수업 완료!",
+            "✓ ¡Listo por hoy!",
+            "✓ Terminé !",
+            "✓ 完成今日課程",
+            "✓ Hoàn thành!",
+            "✓ Concluído!"
+        ).get(language)
+    } else {
+        strings.btnBackHome
     }
 
     Box(
@@ -179,12 +215,19 @@ fun StickerRewardStage(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // 1. 顶部星星勋章 + 金色丝带标题
+            // 1. 顶部连播满贯进度条（或单关星星勋章）+ 金色丝带标题
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.graphicsLayer { alpha = bannerAlpha.value }
             ) {
-                if (earnedStars > 0) {
+                if (dailyCtx != null) {
+                    DailyStepTrainStrip(
+                        completedCount = dailyCtx.totalSteps,
+                        activeNextStep = null,
+                        totalSteps = dailyCtx.totalSteps
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                } else if (earnedStars > 0) {
                     LevelStarBadge(
                         earnedStars = earnedStars,
                         totalStars = earnedStars,
@@ -220,7 +263,6 @@ fun StickerRewardStage(
                     val c = Offset(size.width / 2f, size.height / 2f)
                     val maxR = size.minDimension * 0.50f
 
-                    // 柔和暖金放射底光
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
@@ -235,7 +277,6 @@ fun StickerRewardStage(
                         center = c
                     )
 
-                    // 外圈暖金旋转光芒 + 内圈主题色反向光芒
                     rotate(degrees = ambientSpin, pivot = c) {
                         drawSunburstRays(c, maxR * 0.96f, 12, StarGold.copy(alpha = 0.38f))
                     }
@@ -243,7 +284,6 @@ fun StickerRewardStage(
                         drawSunburstRays(c, maxR * 0.80f, 8, accentColor.copy(alpha = 0.24f))
                     }
 
-                    // 环绕闪烁四角星芒
                     val sparkleAngles = listOf(-150f, -120f, -55f, -22f, 24f, 58f, 125f, 156f)
                     sparkleAngles.forEachIndexed { idx, deg ->
                         val rad = (deg * PI / 180.0).toFloat()
@@ -259,7 +299,6 @@ fun StickerRewardStage(
                     }
                 }
 
-                // 立体模切贴纸奖章主体
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -270,12 +309,10 @@ fun StickerRewardStage(
                             rotationZ = medalRotation.value
                         }
                 ) {
-                    // 16 瓣模切白边花朵贴纸底座 + 贴地柔影
                     Canvas(modifier = Modifier.fillMaxSize()) {
                         drawScallopedStickerSeal(accentColor = accentColor)
                     }
 
-                    // 内层绘本柔和渐变圆盘 + 贴纸插画 + 闪卡流光扫光
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
@@ -293,11 +330,10 @@ fun StickerRewardStage(
                             .border(4.dp, accentColor.copy(alpha = 0.78f), CircleShape)
                     ) {
                         StickerRewardArtwork(
-                            sticker = sticker,
+                            sticker = effectiveSticker,
                             modifier = Modifier.size(116.dp)
                         )
 
-                        // 斜向珍珠闪膜扫光
                         val s = shimmerProgress.value
                         if (s in 0.02f..0.98f) {
                             Canvas(modifier = Modifier.fillMaxSize()) {
@@ -318,7 +354,6 @@ fun StickerRewardStage(
                     }
                 }
 
-                // 右下角欢呼小熊陪宝宝一起庆祝
                 LittleBearAvatar(
                     cheer = true,
                     modifier = Modifier
@@ -329,7 +364,7 @@ fun StickerRewardStage(
                 )
             }
 
-            // 3. 底部清爽遥控器操作栏（去除幼儿看不懂的冗长说明文字）
+            // 3. 底部清爽遥控器操作栏
             Row(
                 horizontalArrangement = Arrangement.spacedBy(18.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -351,7 +386,7 @@ fun StickerRewardStage(
                         .width(108.dp)
                 )
                 ToyActionButton(
-                    text = strings.btnBackHome,
+                    text = finishBtnText,
                     containerColor = IslandHomeMain,
                     fontSize = 20.sp,
                     onFocused = { audioManager.playFocusTick() },
@@ -359,26 +394,295 @@ fun StickerRewardStage(
                     modifier = Modifier
                         .focusRequester(primaryFocus)
                         .height(60.dp)
-                        .width(210.dp)
+                        .width(228.dp)
                 )
-                ToyActionButton(
-                    text = strings.btnReplay,
-                    containerColor = accentColor,
-                    fontSize = 20.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = onReplay,
-                    modifier = Modifier
-                        .height(60.dp)
-                        .width(188.dp)
-                )
+                if (dailyCtx == null) {
+                    ToyActionButton(
+                        text = strings.btnReplay,
+                        containerColor = accentColor,
+                        fontSize = 20.sp,
+                        onFocused = { audioManager.playFocusTick() },
+                        onClick = onReplay,
+                        modifier = Modifier
+                            .height(60.dp)
+                            .width(188.dp)
+                    )
+                }
             }
         }
 
-        // 顶层双礼炮盛大星星彩带礼花（不拦截焦点）
         CelebrationConfettiOverlay(
             burstKey = fireworkBurstKey,
             grandCelebration = true
         )
+    }
+}
+
+/**
+ * 每日 3 小节连播包专用的「中场过关驿站」（第 1 节 → 第 2 节、第 2 节 → 第 3 节）：
+ * - 自动点亮已完成小节打 ✓，大尺寸预告下一节插画，按一次 OK 立即无缝开玩下一节！
+ */
+@Composable
+private fun DailyStepBridgeStage(
+    language: AppLanguage,
+    audioManager: KidsAudioManager,
+    dailyCtx: DailySessionUiContext,
+    accentColor: Color,
+    onGrantReward: () -> Unit,
+    onContinueNextStep: () -> Unit
+) {
+    val perf = LocalTvPerformanceProfile.current
+    val nextBtnFocus = remember { FocusRequester() }
+    var rewardGranted by remember { mutableStateOf(false) }
+    var burstKey by remember { mutableIntStateOf(0) }
+    val popScale = remember { Animatable(0.35f) }
+
+    val nextTitle = dailyCtx.nextStepTitle?.get(language) ?: ""
+    val bridgeVoice = remember(language, dailyCtx.stepNumber, nextTitle) {
+        LocalizedText(
+            "太棒啦！第 ${dailyCtx.stepNumber} 节完成！按确认键玩下一节：$nextTitle！",
+            "Awesome! Part ${dailyCtx.stepNumber} done! Press OK for next: $nextTitle!",
+            "やったね！つぎは「$nextTitle」！OK をおしてね！",
+            "참 잘했어요! 다음은 $nextTitle! 확인 버튼을 눌러요!",
+            "¡Genial! Pulsa OK para seguir con $nextTitle.",
+            "Super ! Appuie sur OK pour la suite : $nextTitle !",
+            "太棒啦！第 ${dailyCtx.stepNumber} 節完成！按確認鍵玩下一節：$nextTitle！",
+            "Giỏi quá! Bấm OK sang phần tiếp: $nextTitle!",
+            "Muito bem! Aperte OK para o próximo: $nextTitle!"
+        ).get(language)
+    }
+
+    val nextBtnLabel = remember(language) {
+        LocalizedText(
+            "下一节 ▶",
+            "Next ▶",
+            "つぎへ ▶",
+            "다음 ▶",
+            "Siguiente ▶",
+            "Suivant ▶",
+            "下一節 ▶",
+            "Tiếp ▶",
+            "Próximo ▶"
+        ).get(language)
+    }
+
+    LaunchedEffect(Unit) {
+        if (!rewardGranted) {
+            rewardGranted = true
+            onGrantReward()
+        }
+        burstKey += 1
+        audioManager.playSuccessChime()
+        audioManager.speak(bridgeVoice)
+        delay(80L)
+        runCatching { nextBtnFocus.requestFocus() }
+        popScale.animateTo(
+            targetValue = 1f,
+            animationSpec = if (perf.isLowPowerDevice) {
+                tween(220, easing = FastOutSlowInEasing)
+            } else {
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow)
+            }
+        )
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            // 顶部：三节连播小火车进度条（① ✓ ── ② 发光 ── ③）
+            DailyStepTrainStrip(
+                completedCount = dailyCtx.stepNumber,
+                activeNextStep = dailyCtx.stepNumber + 1,
+                totalSteps = dailyCtx.totalSteps
+            )
+
+            // 中央：下一节大图标欢乐登场预告卡
+            Surface(
+                color = CreamCard,
+                shape = RoundedCornerShape(36.dp),
+                shadowElevation = if (perf.enableRichShadows) 8.dp else 2.dp,
+                modifier = Modifier
+                    .width(490.dp)
+                    .height(252.dp)
+                    .graphicsLayer {
+                        scaleX = popScale.value
+                        scaleY = popScale.value
+                    }
+                    .border(4.dp, StepBridgeOrange, RoundedCornerShape(36.dp))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(Color(0xFFFFF4DA), CreamCard)
+                            )
+                        )
+                        .padding(horizontal = 28.dp, vertical = 18.dp)
+                ) {
+                    RotatingSunburst(
+                        color = StarGold,
+                        modifier = Modifier
+                            .size(182.dp)
+                            .align(Alignment.Center)
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        LittleBearAvatar(
+                            cheer = true,
+                            modifier = Modifier.size(84.dp)
+                        )
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            FloatingJoyBox(
+                                active = true,
+                                modifier = Modifier.size(124.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    val iconSlot = dailyCtx.nextStepIcon
+                                    if (iconSlot != null) {
+                                        iconSlot(Modifier.fillMaxSize(0.92f))
+                                    } else {
+                                        StickerRewardArtwork(
+                                            sticker = dailyCtx.primaryRewardSticker,
+                                            modifier = Modifier.size(108.dp)
+                                        )
+                                    }
+                                }
+                            }
+                            if (nextTitle.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = nextTitle,
+                                    fontSize = 22.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = TextWarmDark,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 底部：默认聚焦的「下一节 ▶」大按钮 + 重听语音键
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                ToyActionButton(
+                    text = "🔊",
+                    containerColor = CreamCard,
+                    contentColor = TextWarmDark,
+                    fontSize = 22.sp,
+                    onFocused = { audioManager.playFocusTick() },
+                    onClick = { audioManager.speak(bridgeVoice) },
+                    modifier = Modifier
+                        .height(58.dp)
+                        .width(104.dp)
+                )
+                ToyActionButton(
+                    text = nextBtnLabel,
+                    containerColor = StepBridgeOrange,
+                    fontSize = 22.sp,
+                    onFocused = { audioManager.playFocusTick() },
+                    onClick = onContinueNextStep,
+                    modifier = Modifier
+                        .focusRequester(nextBtnFocus)
+                        .height(64.dp)
+                        .width(248.dp)
+                )
+            }
+        }
+
+        CelebrationConfettiOverlay(
+            burstKey = burstKey,
+            grandCelebration = false
+        )
+    }
+}
+
+/**
+ * 直观零阅读门槛的「每日 3 节进度条」（① ✓ ── ② ── ③）
+ */
+@Composable
+fun DailyStepTrainStrip(
+    completedCount: Int,
+    activeNextStep: Int?,
+    totalSteps: Int,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        color = CreamCard,
+        shape = RoundedCornerShape(28.dp),
+        shadowElevation = 3.dp,
+        modifier = modifier
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .border(2.5.dp, CreamBorder, RoundedCornerShape(28.dp))
+                .padding(horizontal = 18.dp, vertical = 8.dp)
+        ) {
+            for (step in 1..totalSteps) {
+                val isDone = step <= completedCount
+                val isNext = step == activeNextStep
+                val circleBg = when {
+                    isDone -> StepBridgeGreen
+                    isNext -> StepBridgeOrange
+                    else -> Color(0xFFEAE2D3)
+                }
+                val fg = if (isDone || isNext) Color.White else TextWarmMuted
+
+                Box(
+                    modifier = Modifier
+                        .size(if (isNext) 38.dp else 34.dp)
+                        .clip(CircleShape)
+                        .background(circleBg)
+                        .border(
+                            width = if (isNext) 2.5.dp else 1.5.dp,
+                            color = if (isNext) StarGold else Color.White,
+                            shape = CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (isDone) "✓" else "$step",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = fg
+                    )
+                }
+
+                if (step < totalSteps) {
+                    Box(
+                        modifier = Modifier
+                            .width(24.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(if (step < completedCount) StepBridgeGreen else CreamBorder)
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -411,7 +715,6 @@ private fun DrawScope.drawScallopedStickerSeal(accentColor: Color) {
     val lobeR = size.minDimension * 0.088f
     val count = 16
 
-    // 底部柔和立体贴纸阴影
     drawCircle(
         color = Color(0xFF3A2A1E).copy(alpha = 0.18f),
         radius = baseR + lobeR * 0.55f,
@@ -428,7 +731,6 @@ private fun DrawScope.drawScallopedStickerSeal(accentColor: Color) {
         )
     }
 
-    // 纯净暖白模切花边层
     val dieCutWhite = Color(0xFFFFFEFA)
     drawCircle(color = dieCutWhite, radius = baseR + lobeR * 0.35f, center = Offset(cx, cy))
     for (i in 0 until count) {
@@ -438,7 +740,6 @@ private fun DrawScope.drawScallopedStickerSeal(accentColor: Color) {
         drawCircle(color = dieCutWhite, radius = lobeR, center = Offset(lx, ly))
     }
 
-    // 微弱金色内衬环，突显奖章感
     drawCircle(
         color = lerp(accentColor, StarGold, 0.5f).copy(alpha = 0.35f),
         radius = baseR * 0.96f,

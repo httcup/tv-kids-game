@@ -122,6 +122,7 @@ data class KidsProgress(
     val completedPlugins: Set<String> = emptySet(),
     val lastDailyDate: String? = null,
     val lastDailyPluginId: String? = null,
+    val lastDailyStepsDone: Int = 0,
     val language: AppLanguage = AppLanguage.fromCode(null)
 ) {
     fun todayLessonPlan(todayDate: String = DailyCurriculum.currentDateKey()): TodayLessonPlan =
@@ -129,12 +130,13 @@ data class KidsProgress(
             completedPlugins = completedPlugins,
             lastDailyDate = lastDailyDate,
             lastDailyPluginId = lastDailyPluginId,
+            lastDailyStepsDone = lastDailyStepsDone,
             todayDate = todayDate
         )
 }
 
 /**
- * 家庭多孩子档案 + 独立星星/贴纸进度 + 每日一认知按自然日推进存储
+ * 家庭多孩子档案 + 独立星星/贴纸进度 + 每日 3 小节连播进度存储
  */
 class KidsProgressStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -161,6 +163,7 @@ class KidsProgressStore(context: Context) {
         val completed = prefs.getStringSet("${prefix}plugins", emptySet()).orEmpty()
         val lastDailyDate = prefs.getString("${prefix}daily_date", null)
         val lastDailyPlugin = prefs.getString("${prefix}daily_plugin", null)
+        val lastDailySteps = prefs.getInt("${prefix}daily_steps", 0)
         return KidsProgress(
             profiles = profiles,
             activeProfile = active,
@@ -169,6 +172,7 @@ class KidsProgressStore(context: Context) {
             completedPlugins = completed,
             lastDailyDate = lastDailyDate,
             lastDailyPluginId = lastDailyPlugin,
+            lastDailyStepsDone = lastDailySteps,
             language = language
         )
     }
@@ -248,6 +252,7 @@ class KidsProgressStore(context: Context) {
             .remove("${prefix}stars")
             .remove("${prefix}daily_date")
             .remove("${prefix}daily_plugin")
+            .remove("${prefix}daily_steps")
             .apply()
 
         saveProfiles(updatedList)
@@ -290,6 +295,58 @@ class KidsProgressStore(context: Context) {
         _progress.value = _progress.value.copy(language = language)
     }
 
+    /**
+     * 记录「每日 3 小节连播包」中的某一小节完成：
+     * - 绑定当日 `daily_date` 与 `primaryPluginId`，并将当日已完成节数推进到 `max(existing, completedStepsCount)`；
+     * - 同时累计星星、贴纸与小节关卡完成集合，中途退出回首页也可随时断点续学。
+     */
+    fun recordDailyStepComplete(
+        primaryPluginId: String,
+        completedStepsCount: Int,
+        stepPluginId: String,
+        stickersToUnlock: Set<StickerId>,
+        starsEarned: Int,
+        todayDate: String = DailyCurriculum.currentDateKey()
+    ) {
+        val current = _progress.value
+        val prefix = "p_${current.activeProfile.id}_"
+        val newStickers = current.unlockedStickers + stickersToUnlock
+        val newCompleted = if (DailyCurriculum.recordsAsCompletedLesson(stepPluginId, primaryPluginId)) {
+            current.completedPlugins + stepPluginId
+        } else {
+            current.completedPlugins
+        }
+        val newTotalStars = current.totalStars + starsEarned
+
+        val prevStepsForToday = if (current.lastDailyDate == todayDate && current.lastDailyPluginId == primaryPluginId) {
+            current.lastDailyStepsDone
+        } else {
+            0
+        }
+        val updatedSteps = maxOf(prevStepsForToday, completedStepsCount)
+
+        prefs.edit()
+            .putStringSet("${prefix}stickers", newStickers.map { it.name }.toSet())
+            .putStringSet("${prefix}plugins", newCompleted)
+            .putInt("${prefix}stars", newTotalStars)
+            .putString("${prefix}daily_date", todayDate)
+            .putString("${prefix}daily_plugin", primaryPluginId)
+            .putInt("${prefix}daily_steps", updatedSteps)
+            .apply()
+
+        _progress.value = current.copy(
+            unlockedStickers = newStickers,
+            totalStars = newTotalStars,
+            completedPlugins = newCompleted,
+            lastDailyDate = todayDate,
+            lastDailyPluginId = primaryPluginId,
+            lastDailyStepsDone = updatedSteps
+        )
+    }
+
+    /**
+     * 自由选岛单关完成记录（若恰好在分岛完成了今日主课的第 1 节，也自动记入当日进度 1/3）
+     */
     fun recordPluginComplete(
         pluginId: String,
         sticker: StickerId,
@@ -297,21 +354,26 @@ class KidsProgressStore(context: Context) {
         todayDate: String = DailyCurriculum.currentDateKey()
     ) {
         val current = _progress.value
+        val planBefore = current.todayLessonPlan(todayDate)
         val prefix = "p_${current.activeProfile.id}_"
         val newStickers = current.unlockedStickers + sticker
         val newCompleted = current.completedPlugins + pluginId
         val newTotalStars = current.totalStars + starsEarned
 
-        val isDaily = DailyCurriculum.isDailyPlugin(pluginId)
-        val updatedDailyDate = if (isDaily && current.lastDailyDate != todayDate) {
-            todayDate
+        val matchesTodayPrimary = DailyCurriculum.canonicalId(pluginId) == DailyCurriculum.canonicalId(planBefore.todayPluginId)
+        val updatedDailyDate: String?
+        val updatedDailyPlugin: String?
+        val updatedDailySteps: Int
+
+        if (matchesTodayPrimary) {
+            updatedDailyDate = todayDate
+            updatedDailyPlugin = planBefore.todayPluginId
+            val prev = if (current.lastDailyDate == todayDate) current.lastDailyStepsDone else 0
+            updatedDailySteps = maxOf(prev, 1)
         } else {
-            current.lastDailyDate
-        }
-        val updatedDailyPlugin = if (isDaily && current.lastDailyDate != todayDate) {
-            pluginId
-        } else {
-            current.lastDailyPluginId
+            updatedDailyDate = current.lastDailyDate
+            updatedDailyPlugin = current.lastDailyPluginId
+            updatedDailySteps = current.lastDailyStepsDone
         }
 
         val editor = prefs.edit()
@@ -321,6 +383,7 @@ class KidsProgressStore(context: Context) {
         if (updatedDailyDate != null && updatedDailyPlugin != null) {
             editor.putString("${prefix}daily_date", updatedDailyDate)
             editor.putString("${prefix}daily_plugin", updatedDailyPlugin)
+            editor.putInt("${prefix}daily_steps", updatedDailySteps)
         }
         editor.apply()
 
@@ -329,7 +392,8 @@ class KidsProgressStore(context: Context) {
             totalStars = newTotalStars,
             completedPlugins = newCompleted,
             lastDailyDate = updatedDailyDate,
-            lastDailyPluginId = updatedDailyPlugin
+            lastDailyPluginId = updatedDailyPlugin,
+            lastDailyStepsDone = updatedDailySteps
         )
     }
 

@@ -70,6 +70,7 @@ import com.example.tvgame.ui.components.GuidedCardPointer
 import com.example.tvgame.ui.components.GuidedPointerMode
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.LittleBearAvatar
+import com.example.tvgame.ui.components.LocalDailySessionContext
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
@@ -113,11 +114,12 @@ fun NumberCountScreen(
         "Contar"
     )
 ) {
+    val dailyCtx = LocalDailySessionContext.current
     val context = LocalContext.current
     val pack = remember(context, contentManifest) {
         NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, contentManifest))
     }
-    var skipIntro by remember { mutableStateOf(false) }
+    var skipIntro by remember(dailyCtx?.quickReview) { mutableStateOf(dailyCtx?.quickReview == true) }
     val questions = remember(pack, skipIntro) { pack.playableQuestions(skipIntro) }
     val totalStars = remember(pack) { pack.scoredQuestionCount.coerceAtLeast(1) }
 

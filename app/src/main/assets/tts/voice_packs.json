@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notes": "Main APK does not include Piper models. Chinese (zh) and English (en) packs prefer China-reachable GitHub accelerators, then GitHub Release tts-packs-v1.",
+  "notes": "Main APK does not include Piper models. Chinese (zh) and English (en) packs race Aliyun OSS (sliiu-open, Shanghai) against GitHub Release tts-packs-v1; gh-proxy stays as fallback.",
   "packs": [
     {
       "languageCode": "zh",
@@ -8,10 +8,11 @@
       "version": 1,
       "sizeBytes": 67411677,
       "sha256": "8b8fec50dd8f7dc43c9734dce760c85041bfaa1c6a026e8ec1bb292015ac0db7",
-      "downloadUrl": "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
+      "downloadUrl": "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/tts_zh_v1.zip",
       "downloadUrls": [
-        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
-        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
+        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
+        "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
       ],
       "entryFiles": [
         "model.onnx",
@@ -29,7 +30,7 @@
       "version": 1,
       "sizeBytes": 67389259,
       "sha256": "fa76d7d359da9a02bbad8aceaa1f0ff2b9bdff06bf270b298f0a1019a67f32dd",
-      "downloadUrl": "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
+      "downloadUrl": "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/tts_en_v1.zip",
       "entryFiles": [
         "model.onnx",
         "tokens.txt"
@@ -40,8 +41,9 @@
       "dataDir": "espeak-ng-data",
       "lengthScale": 1.08,
       "downloadUrls": [
-        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
-        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip"
+        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
+        "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip"
       ]
     },
     {

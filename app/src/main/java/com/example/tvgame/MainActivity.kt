@@ -6,10 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,6 +23,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.data.DailySessionStep
 import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.game.CategoryHubScreen
 import com.example.tvgame.game.EyeCareRestScreen
@@ -30,6 +33,8 @@ import com.example.tvgame.game.ProfilePickerScreen
 import com.example.tvgame.game.StickerHomeScreen
 import com.example.tvgame.plugin.GamePluginRegistry
 import com.example.tvgame.plugin.music.MusicIslandRegistrar
+import com.example.tvgame.ui.components.DailySessionUiContext
+import com.example.tvgame.ui.components.LocalDailySessionContext
 import com.example.tvgame.ui.splash.AppLaunchSplash
 import com.example.tvgame.ui.theme.TvKidsEduTheme
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +46,12 @@ private sealed interface NavRoute {
     data object ProfilePicker : NavRoute
     data class CategoryHub(val categoryId: String) : NavRoute
     data class PlayPlugin(val pluginId: String, val returnCategoryId: String?) : NavRoute
+    data class DailyPlaylist(
+        val dayNumber: Int,
+        val primaryPluginId: String,
+        val steps: List<DailySessionStep>,
+        val stepIndex: Int
+    ) : NavRoute
     data object StickerHome : NavRoute
     data object EyeCareRest : NavRoute
 }
@@ -102,131 +113,206 @@ class MainActivity : ComponentActivity() {
             }
 
             Box(modifier = Modifier.fillMaxSize()) {
-            TvKidsEduTheme {
-                if (showOnboarding) {
-                    FirstLaunchOnboardingScreen(
-                        audioManager = audioManager,
-                        onFinished = { language, age ->
-                            progressStore.completeFirstLaunch(language, age)
-                            audioManager.setLanguage(language)
-                            showOnboarding = false
-                        }
-                    )
-                } else when (val route = currentRoute) {
-                    NavRoute.Home -> HomeIslandScreen(
-                        categories = categories,
-                        progress = progress,
-                        audioManager = audioManager,
-                        onStartTodayLesson = { pluginId ->
-                            currentRoute = NavRoute.PlayPlugin(pluginId, returnCategoryId = null)
-                        },
-                        onSelectCategory = { category ->
-                            val plugins = GamePluginRegistry.getPluginsByCategory(
-                                categoryId = category.id,
-                                language = progress.language
-                            )
-                            currentRoute = if (plugins.size == 1) {
-                                NavRoute.PlayPlugin(plugins.first().id, returnCategoryId = null)
-                            } else {
-                                NavRoute.CategoryHub(category.id)
+                TvKidsEduTheme {
+                    if (showOnboarding) {
+                        FirstLaunchOnboardingScreen(
+                            audioManager = audioManager,
+                            onFinished = { language, age ->
+                                progressStore.completeFirstLaunch(language, age)
+                                audioManager.setLanguage(language)
+                                showOnboarding = false
                             }
-                        },
-                        onOpenStickerHome = { currentRoute = NavRoute.StickerHome },
-                        onOpenProfilePicker = { currentRoute = NavRoute.ProfilePicker },
-                        onSwitchLanguage = { newLang -> progressStore.setLanguage(newLang) },
-                        onExitApp = { finish() }
-                    )
+                        )
+                    } else when (val route = currentRoute) {
+                        NavRoute.Home -> HomeIslandScreen(
+                            categories = categories,
+                            progress = progress,
+                            audioManager = audioManager,
+                            onStartTodayLesson = {
+                                val plan = progress.todayLessonPlan()
+                                if (plan.steps.isNotEmpty()) {
+                                    currentRoute = NavRoute.DailyPlaylist(
+                                        dayNumber = plan.dayNumber,
+                                        primaryPluginId = plan.todayPluginId,
+                                        steps = plan.steps,
+                                        stepIndex = plan.nextStepIndex
+                                    )
+                                }
+                            },
+                            onSelectCategory = { category ->
+                                val plugins = GamePluginRegistry.getPluginsByCategory(
+                                    categoryId = category.id,
+                                    language = progress.language
+                                )
+                                currentRoute = if (plugins.size == 1) {
+                                    NavRoute.PlayPlugin(plugins.first().id, returnCategoryId = null)
+                                } else {
+                                    NavRoute.CategoryHub(category.id)
+                                }
+                            },
+                            onOpenStickerHome = { currentRoute = NavRoute.StickerHome },
+                            onOpenProfilePicker = { currentRoute = NavRoute.ProfilePicker },
+                            onSwitchLanguage = { newLang -> progressStore.setLanguage(newLang) },
+                            onExitApp = { finish() }
+                        )
 
-                    NavRoute.ProfilePicker -> ProfilePickerScreen(
-                        progress = progress,
-                        audioManager = audioManager,
-                        onSelectProfile = { profile ->
-                            progressStore.selectProfile(profile.id)
-                            sessionCompletedLevels = 0
-                            currentRoute = NavRoute.Home
-                        },
-                        onAddProfile = { avatar, age ->
-                            progressStore.addProfile(avatar, age)
-                            sessionCompletedLevels = 0
-                            currentRoute = NavRoute.Home
-                        },
-                        onUpdateProfileAge = { profileId, newAge ->
-                            progressStore.updateProfileAge(profileId, newAge)
-                        },
-                        onDeleteProfile = { profileId ->
-                            progressStore.deleteProfile(profileId)
-                            sessionCompletedLevels = 0
-                        },
-                        onBack = { currentRoute = NavRoute.Home }
-                    )
+                        NavRoute.ProfilePicker -> ProfilePickerScreen(
+                            progress = progress,
+                            audioManager = audioManager,
+                            onSelectProfile = { profile ->
+                                progressStore.selectProfile(profile.id)
+                                sessionCompletedLevels = 0
+                                currentRoute = NavRoute.Home
+                            },
+                            onAddProfile = { avatar, age ->
+                                progressStore.addProfile(avatar, age)
+                                sessionCompletedLevels = 0
+                                currentRoute = NavRoute.Home
+                            },
+                            onUpdateProfileAge = { profileId, newAge ->
+                                progressStore.updateProfileAge(profileId, newAge)
+                            },
+                            onDeleteProfile = { profileId ->
+                                progressStore.deleteProfile(profileId)
+                                sessionCompletedLevels = 0
+                            },
+                            onBack = { currentRoute = NavRoute.Home }
+                        )
 
-                    is NavRoute.CategoryHub -> {
-                        val category = GamePluginRegistry.getCategory(route.categoryId)
-                        val plugins = remember(route.categoryId, progress.language, contentPackRevision) {
-                            GamePluginRegistry.getPluginsByCategory(
-                                categoryId = route.categoryId
-                            )
+                        is NavRoute.CategoryHub -> {
+                            val category = GamePluginRegistry.getCategory(route.categoryId)
+                            val plugins = remember(route.categoryId, progress.language, contentPackRevision) {
+                                GamePluginRegistry.getPluginsByCategory(
+                                    categoryId = route.categoryId
+                                )
+                            }
+                            if (category != null) {
+                                CategoryHubScreen(
+                                    category = category,
+                                    plugins = plugins,
+                                    progress = progress,
+                                    audioManager = audioManager,
+                                    onSelectPlugin = { plugin ->
+                                        currentRoute = NavRoute.PlayPlugin(plugin.id, returnCategoryId = category.id)
+                                    },
+                                    onBackToHome = { currentRoute = NavRoute.Home }
+                                )
+                            } else {
+                                currentRoute = NavRoute.Home
+                            }
                         }
-                        if (category != null) {
-                            CategoryHubScreen(
-                                category = category,
-                                plugins = plugins,
-                                progress = progress,
-                                audioManager = audioManager,
-                                onSelectPlugin = { plugin ->
-                                    currentRoute = NavRoute.PlayPlugin(plugin.id, returnCategoryId = category.id)
-                                },
-                                onBackToHome = { currentRoute = NavRoute.Home }
-                            )
-                        } else {
-                            currentRoute = NavRoute.Home
-                        }
-                    }
 
-                    is NavRoute.PlayPlugin -> {
-                        val plugin = GamePluginRegistry.getPlugin(route.pluginId)
-                        if (plugin != null) {
-                            plugin.Content(
-                                language = progress.language,
-                                audioManager = audioManager,
-                                onLevelCompleted = { stars ->
-                                    progressStore.recordPluginComplete(plugin.id, plugin.rewardSticker, stars)
-                                    sessionCompletedLevels += 1
-                                    if (sessionCompletedLevels >= LEVELS_BEFORE_EYE_CARE) {
-                                        needsEyeCareBreak = true
-                                    }
-                                },
-                                onExitToParent = {
-                                    currentRoute = when {
-                                        needsEyeCareBreak -> NavRoute.EyeCareRest
-                                        route.returnCategoryId != null -> NavRoute.CategoryHub(route.returnCategoryId)
-                                        else -> NavRoute.Home
+                        is NavRoute.DailyPlaylist -> {
+                            val step = route.steps.getOrNull(route.stepIndex)
+                            val plugin = step?.let { GamePluginRegistry.getPlugin(it.pluginId) }
+                            val primaryPlugin = GamePluginRegistry.getPlugin(route.primaryPluginId)
+                            val nextStep = route.steps.getOrNull(route.stepIndex + 1)
+                            val nextPlugin = nextStep?.let { GamePluginRegistry.getPlugin(it.pluginId) }
+
+                            if (step != null && plugin != null) {
+                                key(route.stepIndex, step.pluginId) {
+                                    var stepCompleted by remember { mutableStateOf(false) }
+                                    val uiCtx = DailySessionUiContext(
+                                        dayNumber = route.dayNumber,
+                                        stepNumber = route.stepIndex + 1,
+                                        totalSteps = route.steps.size,
+                                        role = step.role,
+                                        quickReview = step.quickReview,
+                                        primaryRewardSticker = primaryPlugin?.rewardSticker ?: plugin.rewardSticker,
+                                        nextStepRole = nextStep?.role,
+                                        nextStepTitle = nextPlugin?.title,
+                                        nextStepIcon = if (nextPlugin != null) {
+                                            { mod -> nextPlugin.Icon(modifier = mod) }
+                                        } else {
+                                            null
+                                        }
+                                    )
+                                    CompositionLocalProvider(LocalDailySessionContext provides uiCtx) {
+                                        plugin.Content(
+                                            language = progress.language,
+                                            audioManager = audioManager,
+                                            onLevelCompleted = { stars ->
+                                                stepCompleted = true
+                                                val isLastStep = route.stepIndex == route.steps.lastIndex
+                                                val stickers = buildSet {
+                                                    add(plugin.rewardSticker)
+                                                    if (isLastStep && primaryPlugin != null) {
+                                                        add(primaryPlugin.rewardSticker)
+                                                    }
+                                                }
+                                                progressStore.recordDailyStepComplete(
+                                                    primaryPluginId = route.primaryPluginId,
+                                                    completedStepsCount = route.stepIndex + 1,
+                                                    stepPluginId = plugin.id,
+                                                    stickersToUnlock = stickers,
+                                                    starsEarned = stars
+                                                )
+                                                sessionCompletedLevels += 1
+                                                if (isLastStep || sessionCompletedLevels >= LEVELS_BEFORE_EYE_CARE) {
+                                                    needsEyeCareBreak = true
+                                                }
+                                            },
+                                            onExitToParent = {
+                                                currentRoute = when {
+                                                    stepCompleted && route.stepIndex + 1 < route.steps.size -> {
+                                                        route.copy(stepIndex = route.stepIndex + 1)
+                                                    }
+                                                    stepCompleted && needsEyeCareBreak -> NavRoute.EyeCareRest
+                                                    else -> NavRoute.Home
+                                                }
+                                            }
+                                        )
                                     }
                                 }
-                            )
-                        } else {
-                            currentRoute = NavRoute.Home
+                            } else {
+                                currentRoute = NavRoute.Home
+                            }
                         }
+
+                        is NavRoute.PlayPlugin -> {
+                            val plugin = GamePluginRegistry.getPlugin(route.pluginId)
+                            if (plugin != null) {
+                                plugin.Content(
+                                    language = progress.language,
+                                    audioManager = audioManager,
+                                    onLevelCompleted = { stars ->
+                                        progressStore.recordPluginComplete(plugin.id, plugin.rewardSticker, stars)
+                                        sessionCompletedLevels += 1
+                                        if (sessionCompletedLevels >= LEVELS_BEFORE_EYE_CARE) {
+                                            needsEyeCareBreak = true
+                                        }
+                                    },
+                                    onExitToParent = {
+                                        currentRoute = when {
+                                            needsEyeCareBreak -> NavRoute.EyeCareRest
+                                            route.returnCategoryId != null -> NavRoute.CategoryHub(route.returnCategoryId)
+                                            else -> NavRoute.Home
+                                        }
+                                    }
+                                )
+                            } else {
+                                currentRoute = NavRoute.Home
+                            }
+                        }
+
+                        NavRoute.StickerHome -> StickerHomeScreen(
+                            progress = progress,
+                            audioManager = audioManager,
+                            onBackToHome = { currentRoute = NavRoute.Home }
+                        )
+
+                        NavRoute.EyeCareRest -> EyeCareRestScreen(
+                            language = progress.language,
+                            audioManager = audioManager,
+                            onUnlocked = {
+                                sessionCompletedLevels = 0
+                                needsEyeCareBreak = false
+                                currentRoute = NavRoute.Home
+                            }
+                        )
                     }
-
-                    NavRoute.StickerHome -> StickerHomeScreen(
-                        progress = progress,
-                        audioManager = audioManager,
-                        onBackToHome = { currentRoute = NavRoute.Home }
-                    )
-
-                    NavRoute.EyeCareRest -> EyeCareRestScreen(
-                        language = progress.language,
-                        audioManager = audioManager,
-                        onUnlocked = {
-                            sessionCompletedLevels = 0
-                            needsEyeCareBreak = false
-                            currentRoute = NavRoute.Home
-                        }
-                    )
                 }
-            }
-            AppLaunchSplash(visible = showLaunchSplash)
+                AppLaunchSplash(visible = showLaunchSplash)
             }
         }
     }

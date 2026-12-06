@@ -77,11 +77,15 @@ class TtsVoicePackCatalogTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val catalog = TtsVoicePackCatalog.load(context)
 
+        val ossBase = "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models"
+        val githubBase = "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1"
+
         val zh = catalog.entryFor(AppLanguage.ZH)
         assertNotNull(zh)
         assertEquals("vits", zh!!.modelType)
         assertEquals("espeak-ng-data", zh.dataDir)
-        assertTrue(zh.hasPublishedUrl())
+        assertEquals("$ossBase/tts_zh_v1.zip", zh.downloadUrl)
+        assertTrue(zh.publishedUrls().contains("$githubBase/tts_zh_v1.zip"))
 
         val en = catalog.entryFor(AppLanguage.EN)
         assertNotNull(en)
@@ -91,5 +95,7 @@ class TtsVoicePackCatalogTest {
         assertEquals("tokens.txt", en.tokensFile)
         assertEquals("espeak-ng-data", en.dataDir)
         assertEquals(listOf("model.onnx", "tokens.txt"), en.entryFiles)
+        assertEquals("$ossBase/tts_en_v1.zip", en.downloadUrl)
+        assertTrue(en.publishedUrls().contains("$githubBase/tts_en_v1.zip"))
     }
 }

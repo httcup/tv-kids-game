@@ -34,7 +34,8 @@ Code: `TtsVoicePackStorage`, `TtsVoicePackDownloader`, `PiperSherpaSpeaker`.
 
 # Upload to GitHub Release tag tts-packs-v1, then mirror the same zip to Aliyun OSS
 gh release upload tts-packs-v1 /tmp/tts_en_v1.zip --clobber
-OSS_TTS_BUCKET=oss://your-bucket/tts OSS_TTS_PUBLIC_BASE=https://your-bucket.oss-cn-hangzhou.aliyuncs.com/tts ./scripts/sync_tts_oss.sh
+./scripts/sync_tts_oss.sh
+# Default: oss://sliiu-open/tv-kids-game/piper/models (public host sliiu-open.oss-cn-shanghai.aliyuncs.com)
 ```
 
 The TV races the OSS URL against the GitHub URL with a 32KB ranged read and remembers the winner for 7 days. Proxy URLs stay as fallbacks and are not raced. Put the OSS URL in `downloadUrl` and keep the GitHub URL in `downloadUrls`. A catalog change still needs a new APK.
@@ -50,8 +51,8 @@ The TV races the OSS URL against the GitHub URL with a 32KB ranged read and reme
 3. Compute SHA-256 of the zip (`pack_en_tts.sh` automates this and updates `voice_packs.json`).
 4. Upload to **GitHub Release** (separate from the game APK), e.g. tag `tts-packs-v1` with asset `tts_en_v1.zip`.
 5. Edit `voice_packs.json` for that `languageCode`:
-   - `downloadUrl` — first HTTPS URL the TV tries (**China-reachable CDN / accelerator first**)
-   - `downloadUrls` — extra mirrors (GitHub origin last). Same zip; SHA-256 still checked.
+   - `downloadUrl` — first HTTPS URL the TV tries (**OSS first**: `https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/…`)
+   - `downloadUrls` — GitHub origin (raced against OSS) then `gh-proxy` fallbacks. Same zip; SHA-256 still checked.
    - `sizeBytes` — file size (for progress UI)
    - `sha256` — lowercase hex (required for CDN mirrors)
    - bump `version` when you replace the zip (old dirs ignored)

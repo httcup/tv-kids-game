@@ -16,7 +16,7 @@ import java.util.Locale
 class TtsRouteSelectorTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val oss = "https://tv-kids.oss-cn-hangzhou.aliyuncs.com/tts/tts_zh_v1.zip"
+    private val oss = "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/tts_zh_v1.zip"
     private val github = "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
     private val proxy = "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
 

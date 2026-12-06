@@ -23,6 +23,7 @@ import com.example.tvgame.ui.components.CuteBearIslandIcon
 import com.example.tvgame.ui.components.CuteFruitIllustration
 import com.example.tvgame.ui.components.CuteSheepIllustration
 import com.example.tvgame.ui.components.MagicCauldronIllustration
+import com.example.tvgame.ui.components.RainbowBasketIllustration
 import com.example.tvgame.ui.theme.IslandColorDepth
 import com.example.tvgame.ui.theme.IslandColorMain
 import com.example.tvgame.ui.theme.IslandLogicDepth
@@ -192,9 +193,7 @@ object GamePluginRegistry {
                 accentColor = IslandColorMain,
                 depthColor = IslandColorDepth,
                 icon = {
-                    CuteFruitIllustration(
-                        fruitType = FruitType.APPLE,
-                        color = Color(0xFFEF5B5B),
+                    RainbowBasketIllustration(
                         modifier = Modifier.size(100.dp)
                     )
                 }
