@@ -5,13 +5,26 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.i18n.LocalizedText
-import com.example.tvgame.plugin.music.InstrumentType
+
+enum class NumberQuestionMode {
+    /** One-to-one animated counting + cardinality card. Does not award a star. */
+    INTRO,
+    /** Guided number selection with progressive scaffolding fading. Awards a star. */
+    PRACTICE,
+    /** Independent counting & recall quiz (with dynamic rescue after repeated misses). Awards a star. */
+    QUIZ
+}
 
 data class NumberQuestion(
     val id: Int,
     val sheepCount: Int,
-    val options: List<Int>
-)
+    val options: List<Int>,
+    val mode: NumberQuestionMode = NumberQuestionMode.QUIZ,
+    val promptText: LocalizedText? = null,
+    val spokenPrompt: LocalizedText? = null
+) {
+    val awardsStar: Boolean get() = mode != NumberQuestionMode.INTRO
+}
 
 data class NumberCountChapter(
     val title: LocalizedText,

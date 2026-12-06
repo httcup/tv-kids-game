@@ -1,117 +1,230 @@
 {
-  "version": 1,
+  "version": 2,
   "gameType": "number_count",
   "packId": "number_sheep_count",
   "chapters": [
     {
       "title": {
-        "zh": "第一章 数一数 1~3",
-        "en": "Ch.1 Count 1–3"
+        "zh": "点数 1~3",
+        "zh_tw": "點數 1~3",
+        "en": "1–3",
+        "ja": "1〜3",
+        "ko": "1~3",
+        "es": "1–3",
+        "fr": "1–3",
+        "vi": "1–3",
+        "pt": "1–3"
       },
       "questions": [
         {
           "id": 1,
+          "mode": "intro",
           "sheepCount": 2,
           "options": [
-            1,
-            2,
-            3
-          ]
+            2
+          ],
+          "promptText": {
+            "zh": "2 只小羊",
+            "zh_tw": "2 隻小羊",
+            "en": "2 Sheep",
+            "ja": "2ひき",
+            "ko": "2마리",
+            "es": "2 ovejas",
+            "fr": "2 moutons",
+            "vi": "2 chú cừu",
+            "pt": "2 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小熊一起数：1、2！草地上一共有 2 只小羊。",
+            "zh_tw": "跟著小熊一起數：1、2！草地上一共有 2 隻小羊。",
+            "en": "Count with Bear: 1, 2! There are 2 sheep altogether.",
+            "ja": "いっしょにかぞえよう。1、2！ぜんぶで 2ひきだね。",
+            "ko": "함께 세어봐요. 1, 2! 모두 2마리예요.",
+            "es": "Cuenta conmigo: ¡1, 2! Hay 2 ovejas en total.",
+            "fr": "Compte avec moi : 1, 2 ! Il y a 2 moutons en tout.",
+            "vi": "Đếm cùng Gấu nhé: 1, 2! Tất cả có 2 chú cừu.",
+            "pt": "Conte comigo: 1, 2! São 2 ovelhas ao todo."
+          }
         },
         {
           "id": 2,
+          "mode": "intro",
           "sheepCount": 3,
           "options": [
-            2,
-            3,
-            4
-          ]
+            3
+          ],
+          "promptText": {
+            "zh": "3 只小羊",
+            "zh_tw": "3 隻小羊",
+            "en": "3 Sheep",
+            "ja": "3びき",
+            "ko": "3마리",
+            "es": "3 ovejas",
+            "fr": "3 moutons",
+            "vi": "3 chú cừu",
+            "pt": "3 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "再数一次：1、2、3！数到 3，一共就是 3 只小羊！",
+            "zh_tw": "再數一次：1、2、3！數到 3，一共就是 3 隻小羊！",
+            "en": "Let's count again: 1, 2, 3! That makes 3 sheep altogether!",
+            "ja": "もういちど。1、2、3！ぜんぶで 3びきいるよ！",
+            "ko": "한 번 더! 1, 2, 3! 모두 3마리예요!",
+            "es": "Otra vez: ¡1, 2, 3! ¡Son 3 ovejas en total!",
+            "fr": "Encore : 1, 2, 3 ! Ça fait 3 moutons en tout !",
+            "vi": "Đếm thêm lần nữa: 1, 2, 3! Tất cả là 3 chú cừu!",
+            "pt": "Mais uma vez: 1, 2, 3! São 3 ovelhas ao todo!"
+          }
         },
         {
           "id": 3,
-          "sheepCount": 4,
+          "mode": "practice",
+          "sheepCount": 2,
           "options": [
-            3,
-            4,
-            5
-          ]
+            2,
+            1
+          ],
+          "promptText": {
+            "zh": "选 2",
+            "zh_tw": "選 2",
+            "en": "Pick 2",
+            "ja": "2 をえらぼう",
+            "ko": "숫자 2",
+            "es": "Elige 2",
+            "fr": "Choisis 2",
+            "vi": "Chọn 2",
+            "pt": "Escolha 2"
+          },
+          "spokenPrompt": {
+            "zh": "1、2，有 2 只小羊！跟着小箭头，按确认键选数字 2 吧！",
+            "zh_tw": "1、2，有 2 隻小羊！跟著小箭頭，按確認鍵選數字 2 吧！",
+            "en": "1, 2 — two sheep! Follow the arrow and press OK on number 2!",
+            "ja": "2ひきいるね！やじるしの 2 で OK をおそう！",
+            "ko": "2마리가 있어요! 화살표가 가리키는 2 에서 OK 를 눌러요!",
+            "es": "¡Hay 2 ovejas! Sigue la flecha y pulsa OK en el 2.",
+            "fr": "Il y a 2 moutons ! Suis la flèche et appuie sur OK sur le 2.",
+            "vi": "Có 2 chú cừu! Theo mũi tên nhỏ rồi bấm OK vào số 2 nhé!",
+            "pt": "Tem 2 ovelhas! Siga a setinha e aperte OK no número 2!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "practice",
+          "sheepCount": 3,
+          "options": [
+            2,
+            3
+          ],
+          "promptText": {
+            "zh": "几只小羊？",
+            "zh_tw": "幾隻小羊？",
+            "en": "How many?",
+            "ja": "なんびき？",
+            "ko": "몇 마리?",
+            "es": "¿Cuántas?",
+            "fr": "Combien ?",
+            "vi": "Mấy chú cừu?",
+            "pt": "Quantas?"
+          },
+          "spokenPrompt": {
+            "zh": "数一数有 3 只小羊！按右键移到数字 3，再按确认键吧！",
+            "zh_tw": "數一數有 3 隻小羊！按右鍵移到數字 3，再按確認鍵吧！",
+            "en": "Count the 3 sheep! Press Right to move to 3, then press OK!",
+            "ja": "3びきいるよ！みぎをおして 3 をえらぼう！",
+            "ko": "3마리예요! 오른쪽 버튼을 눌러 숫자 3 을 골라봐요!",
+            "es": "¡Hay 3 ovejas! Pulsa derecha hacia el 3 y luego OK.",
+            "fr": "Il y a 3 moutons ! Va à droite sur le 3 puis appuie sur OK.",
+            "vi": "Có 3 chú cừu! Bấm sang phải đến số 3 rồi nhấn OK nhé!",
+            "pt": "São 3 ovelhas! Aperte para a direita até o 3 e depois OK!"
+          }
         }
       ]
     },
     {
       "title": {
-        "zh": "第二章 数一数 4~5",
-        "en": "Ch.2 Count 4–5"
+        "zh": "数一数 1~3",
+        "zh_tw": "數一數 1~3",
+        "en": "Count 1–3",
+        "ja": "1〜3クイズ",
+        "ko": "1~3 퀴즈",
+        "es": "Quiz 1–3",
+        "fr": "Quiz 1–3",
+        "vi": "Đếm 1–3",
+        "pt": "1–3"
       },
       "questions": [
         {
-          "id": 4,
-          "sheepCount": 5,
-          "options": [
-            3,
-            4,
-            5
-          ]
-        },
-        {
           "id": 5,
+          "mode": "quiz",
           "sheepCount": 1,
           "options": [
+            3,
             1,
-            2,
-            3
+            2
           ]
         },
         {
           "id": 6,
-          "sheepCount": 5,
+          "mode": "quiz",
+          "sheepCount": 2,
           "options": [
-            4,
-            5,
-            6
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "id": 7,
+          "mode": "quiz",
+          "sheepCount": 3,
+          "options": [
+            2,
+            3,
+            1
           ]
         }
       ]
     },
     {
       "title": {
-        "zh": "第三章 巩固",
-        "en": "Ch.3 Practice"
+        "zh": "挑战 4~5",
+        "zh_tw": "挑戰 4~5",
+        "en": "Count 4–5",
+        "ja": "4〜5",
+        "ko": "4~5",
+        "es": "4–5",
+        "fr": "4–5",
+        "vi": "4–5",
+        "pt": "4–5"
       },
       "questions": [
         {
-          "id": 7,
-          "sheepCount": 3,
-          "options": [
-            2,
-            3,
-            4
-          ]
-        },
-        {
           "id": 8,
+          "mode": "quiz",
           "sheepCount": 4,
           "options": [
-            3,
+            2,
             4,
             5
           ]
         },
         {
           "id": 9,
-          "sheepCount": 2,
+          "mode": "quiz",
+          "sheepCount": 5,
           "options": [
-            1,
-            2,
-            3
+            3,
+            5,
+            4
           ]
         },
         {
           "id": 10,
-          "sheepCount": 5,
+          "mode": "quiz",
+          "sheepCount": 4,
           "options": [
+            3,
             4,
-            5,
             6
           ]
         }

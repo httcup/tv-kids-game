@@ -5,38 +5,81 @@ import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.plugin.music.InstrumentOption
 import com.example.tvgame.plugin.music.InstrumentType
-import com.example.tvgame.game.BearSize
-import com.example.tvgame.game.ColorMixRound
-import com.example.tvgame.game.NumberCompareRound
-import com.example.tvgame.game.NumberCountChapter
-import com.example.tvgame.game.NumberQuestion
-import com.example.tvgame.game.PaintChoice
-import com.example.tvgame.game.SortRound
 
 internal fun defaultNumberChapters(): List<NumberCountChapter> = listOf(
     NumberCountChapter(
-        LocalizedText("第一章 数一数 1~3", "Ch.1 Count 1–3", "1章 1〜3", "1장 1~3", "Cap.1 1–3", "Ch.1 1–3"),
+        LocalizedText(
+            "第一章 跟着点数 1~3",
+            "Ch.1 Watch & Count 1–3",
+            "1章 いっしょにかぞえよう",
+            "1장 함께 세어봐요",
+            "Cap.1 Mira y cuenta",
+            "Ch.1 Regarde et compte",
+            "第一章 跟著點數 1~3",
+            "Chương 1 Cùng đếm 1–3",
+            "Cap.1 Olhe e conte 1–3"
+        ),
         listOf(
-            NumberQuestion(1, 2, listOf(1, 2, 3)),
-            NumberQuestion(2, 3, listOf(2, 3, 4)),
-            NumberQuestion(3, 4, listOf(3, 4, 5))
+            NumberQuestion(
+                id = 1,
+                sheepCount = 2,
+                options = listOf(2),
+                mode = NumberQuestionMode.INTRO
+            ),
+            NumberQuestion(
+                id = 2,
+                sheepCount = 3,
+                options = listOf(3),
+                mode = NumberQuestionMode.INTRO
+            ),
+            NumberQuestion(
+                id = 3,
+                sheepCount = 2,
+                options = listOf(2, 1),
+                mode = NumberQuestionMode.PRACTICE
+            ),
+            NumberQuestion(
+                id = 4,
+                sheepCount = 3,
+                options = listOf(2, 3),
+                mode = NumberQuestionMode.PRACTICE
+            )
         )
     ),
     NumberCountChapter(
-        LocalizedText("第二章 数一数 4~5", "Ch.2 Count 4–5", "2章", "2장", "Cap.2", "Ch.2"),
+        LocalizedText(
+            "第二章 自己数 1~3",
+            "Ch.2 Count 1–3 Quiz",
+            "2章 1〜3クイズ",
+            "2장 1~3 퀴즈",
+            "Cap.2 Quiz 1–3",
+            "Ch.2 Quiz 1–3",
+            "第二章 自己數 1~3",
+            "Chương 2 Tự đếm 1–3",
+            "Cap.2 Desafio 1–3"
+        ),
         listOf(
-            NumberQuestion(4, 5, listOf(3, 4, 5)),
-            NumberQuestion(5, 1, listOf(1, 2, 3)),
-            NumberQuestion(6, 5, listOf(4, 5, 6))
+            NumberQuestion(5, 1, listOf(3, 1, 2), mode = NumberQuestionMode.QUIZ),
+            NumberQuestion(6, 2, listOf(1, 3, 2), mode = NumberQuestionMode.QUIZ),
+            NumberQuestion(7, 3, listOf(2, 3, 1), mode = NumberQuestionMode.QUIZ)
         )
     ),
     NumberCountChapter(
-        LocalizedText("第三章 巩固", "Ch.3 Practice", "3章", "3장", "Cap.3", "Ch.3"),
+        LocalizedText(
+            "第三章 挑战 4~5",
+            "Ch.3 Count 4–5",
+            "3章 4〜5チャレンジ",
+            "3장 4~5 도전",
+            "Cap.3 Cuenta 4–5",
+            "Ch.3 Compte 4–5",
+            "第三章 挑戰 4~5",
+            "Chương 3 Thử thách 4–5",
+            "Cap.3 Conte 4–5"
+        ),
         listOf(
-            NumberQuestion(7, 3, listOf(2, 3, 4)),
-            NumberQuestion(8, 4, listOf(3, 4, 5)),
-            NumberQuestion(9, 2, listOf(1, 2, 3)),
-            NumberQuestion(10, 5, listOf(4, 5, 6))
+            NumberQuestion(8, 4, listOf(2, 4, 5), mode = NumberQuestionMode.QUIZ),
+            NumberQuestion(9, 5, listOf(3, 5, 4), mode = NumberQuestionMode.QUIZ),
+            NumberQuestion(10, 4, listOf(3, 4, 6), mode = NumberQuestionMode.QUIZ)
         )
     )
 )

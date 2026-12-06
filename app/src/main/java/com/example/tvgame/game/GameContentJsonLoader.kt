@@ -25,14 +25,29 @@ object GameContentJsonLoader {
                     val questions = buildList {
                         for (j in 0 until qs.length()) {
                             val q = qs.getJSONObject(j)
-                            val opts = q.getJSONArray("options")
+                            val sheepCount = q.getInt("sheepCount")
+                            val mode = parseNumberQuestionMode(q.optString("mode"))
+                            val optsArr = q.optJSONArray("options")
+                            val parsedOptions = if (optsArr != null && optsArr.length() > 0) {
+                                buildList {
+                                    for (k in 0 until optsArr.length()) add(optsArr.getInt(k))
+                                }
+                            } else {
+                                listOf(sheepCount)
+                            }
+                            if (mode != NumberQuestionMode.INTRO && sheepCount !in parsedOptions) continue
+                            val promptText = q.optJSONObject("promptText")
+                                ?.let { ColorMatchJsonLoader.parseLocalizedText(it) }
+                            val spokenPrompt = q.optJSONObject("spokenPrompt")
+                                ?.let { ColorMatchJsonLoader.parseLocalizedText(it) }
                             add(
                                 NumberQuestion(
                                     id = q.optInt("id", j + 1),
-                                    sheepCount = q.getInt("sheepCount"),
-                                    options = buildList {
-                                        for (k in 0 until opts.length()) add(opts.getInt(k))
-                                    }
+                                    sheepCount = sheepCount,
+                                    options = parsedOptions,
+                                    mode = mode,
+                                    promptText = promptText,
+                                    spokenPrompt = spokenPrompt
                                 )
                             )
                         }
