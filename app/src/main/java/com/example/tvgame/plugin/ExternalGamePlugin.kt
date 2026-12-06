@@ -34,9 +34,10 @@ class ExternalGamePlugin(
     override val supportedLanguages: Set<AppLanguage> = AppLanguage.entries.toSet()
     override val rewardSticker: StickerId = when (meta.gameType) {
         ExternalGameType.COLOR_MIX -> StickerId.MAGIC_CAULDRON
+        ExternalGameType.NUMBER_COUNT, ExternalGameType.NUMBER_COMPARE -> StickerId.FLUFFY_SHEEP
         ExternalGameType.LOGIC_BEAR_SORT -> StickerId.BEAR_TRIO
         ExternalGameType.MUSIC_LISTEN -> StickerId.MUSIC_DRUM
-        else -> StickerId.RAINBOW_BASKET
+        ExternalGameType.COLOR_MATCH -> StickerId.RAINBOW_BASKET
     }
 
     @Composable
