@@ -899,9 +899,9 @@ fun TeachStageStrip(
     showWatchStep: Boolean = true
 ) {
     val steps = buildList {
-        if (showWatchStep) add(TeachStageStep.WATCH)
-        add(TeachStageStep.FOLLOW)
-        add(TeachStageStep.QUIZ)
+        if (showWatchStep) add(TeachStageStep.WATCH to watchLabel)
+        add(TeachStageStep.FOLLOW to followLabel)
+        add(TeachStageStep.QUIZ to quizLabel)
     }
     Surface(
         color = CreamCard.copy(alpha = 0.95f),
@@ -915,7 +915,7 @@ fun TeachStageStrip(
                 .border(2.dp, CreamBorder, RoundedCornerShape(24.dp))
                 .padding(horizontal = 10.dp, vertical = 5.dp)
         ) {
-            steps.forEachIndexed { idx, step ->
+            steps.forEachIndexed { idx, (step, label) ->
                 val isActive = step == current
                 val isDone = step.ordinal < current.ordinal
                 val pillBg = when {
@@ -928,18 +928,28 @@ fun TeachStageStrip(
                     isDone -> accentColor
                     else -> TextWarmMuted.copy(alpha = 0.52f)
                 }
-                Box(
-                    contentAlignment = Alignment.Center,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
                         .background(pillBg)
-                        .padding(horizontal = 12.dp, vertical = 5.dp)
+                        .padding(horizontal = 11.dp, vertical = 5.dp)
                 ) {
                     TeachStageVectorIcon(
                         step = step,
                         tint = fgColor,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(19.dp)
                     )
+                    if (label.isNotBlank()) {
+                        Text(
+                            text = label,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = fgColor,
+                            maxLines = 1
+                        )
+                    }
                 }
                 if (idx < steps.lastIndex) {
                     Box(

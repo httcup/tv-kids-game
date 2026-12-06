@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
-import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
@@ -156,6 +155,9 @@ fun ColorMatchScreen(
                     ColorQuestionMode.QUIZ -> TeachStageStep.QUIZ
                 },
                 accentColor = currentQuestion.targetColor,
+                watchLabel = LocalizedText("认", "Meet", "みる", "보기", "Ver", "Voir", "認", "Xem", "Ver").get(language),
+                followLabel = LocalizedText("跟", "Try", "まね", "따라", "Seguir", "Suivre", "跟", "Theo", "Seguir").get(language),
+                quizLabel = LocalizedText("测", "Quiz", "テスト", "퀴즈", "Quiz", "Quiz", "測", "Đố", "Quiz").get(language),
                 showWatchStep = !skipIntro
             )
         }
