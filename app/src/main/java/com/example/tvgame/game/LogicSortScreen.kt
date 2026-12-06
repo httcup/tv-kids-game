@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,29 +37,27 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
-import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.i18n.LocalizedText
+import com.example.tvgame.ui.components.CelebrationConfettiOverlay
 import com.example.tvgame.ui.components.CuteBearDollIllustration
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
-import com.example.tvgame.ui.components.RotatingSunburst
+import com.example.tvgame.ui.components.StickerRewardStage
 import com.example.tvgame.ui.components.StorybookTvScaffold
-import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
-import com.example.tvgame.ui.theme.IslandHomeMain
 import com.example.tvgame.ui.theme.IslandLogicMain
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
@@ -107,7 +104,6 @@ fun LogicSortScreen(
     var roundIndex by remember { mutableIntStateOf(0) }
     var earnedStars by remember { mutableIntStateOf(0) }
     var isLevelComplete by remember { mutableStateOf(false) }
-    var stickerOpened by remember { mutableStateOf(false) }
 
     var currentStep by remember { mutableStateOf(SortStep.PICK_DOLL) }
     var heldBear by remember { mutableStateOf<BearSize?>(null) }
@@ -124,13 +120,13 @@ fun LogicSortScreen(
     )
 
     val scope = rememberCoroutineScope()
-    val currentRound = logicRounds[roundIndex]
+    val currentRound = logicRounds[roundIndex.coerceIn(0, logicRounds.lastIndex.coerceAtLeast(0))]
 
     val dollRequesters = remember(roundIndex) { BearSize.entries.associateWith { FocusRequester() } }
     val slotRequesters = remember(roundIndex) { BearSize.entries.associateWith { FocusRequester() } }
 
     BackHandler {
-        if (currentStep == SortStep.PLACE_SLOT && heldBear != null) {
+        if (!isLevelComplete && currentStep == SortStep.PLACE_SLOT && heldBear != null) {
             heldBear = null
             currentStep = SortStep.PICK_DOLL
             feedbackText = null
@@ -141,10 +137,7 @@ fun LogicSortScreen(
     }
 
     LaunchedEffect(roundIndex, currentStep, placedBears, isLevelComplete) {
-        if (isLevelComplete) {
-            audioManager.speak(strings.btnOpenBox)
-            return@LaunchedEffect
-        }
+        if (isLevelComplete) return@LaunchedEffect
         delay(110L)
         if (currentStep == SortStep.PICK_DOLL) {
             currentRound.initialOrder.firstOrNull { it !in placedBears }?.let {
@@ -160,29 +153,24 @@ fun LogicSortScreen(
     LaunchedEffect(roundIndex, isLevelComplete, language) {
         if (!isLevelComplete) {
             feedbackText = null
-            val intro = sortIntroPrompt.get(language)
-            audioManager.speak(intro)
+            audioManager.speak(sortIntroPrompt.get(language))
         }
     }
 
     StorybookTvScaffold {
         if (isLevelComplete) {
-            LogicIslandRewardView(
+            StickerRewardStage(
                 language = language,
                 audioManager = audioManager,
-                stickerOpened = stickerOpened,
-                onOpenSticker = {
-                    stickerOpened = true
-                    onLevelCompleted(logicRounds.size)
-                    audioManager.playSuccessChime()
-                    audioManager.speak(StickerId.BEAR_TRIO.voiceLine(language))
-                },
+                sticker = StickerId.BEAR_TRIO,
+                earnedStars = logicRounds.size,
+                accentColor = IslandLogicMain,
+                onGrantReward = { onLevelCompleted(logicRounds.size) },
                 onBackToHome = onBackToHome,
                 onReplay = {
                     roundIndex = 0
                     earnedStars = 0
                     isLevelComplete = false
-                    stickerOpened = false
                     placedBears = emptySet()
                     heldBear = null
                     currentStep = SortStep.PICK_DOLL
@@ -217,7 +205,7 @@ fun LogicSortScreen(
 
                 MascotPromptBubble(
                     title = stepTitle,
-                    subtitle = feedbackText ?: "Big → Medium → Small",
+                    subtitle = null,
                     accentColor = IslandLogicMain
                 )
 
@@ -406,105 +394,10 @@ fun LogicSortScreen(
                     }
                 }
 
-                RemoteGuideBar(hints = strings.guideMix)
+                RemoteGuideBar(hints = strings.guidePlayCompact)
             }
-        }
 
-        com.example.tvgame.ui.components.CelebrationConfettiOverlay(
-            burstKey = earnedStars + if (stickerOpened) 100 else 0
-        )
-    }
-}
-
-@Composable
-private fun LogicIslandRewardView(
-    language: AppLanguage,
-    audioManager: KidsAudioManager,
-    stickerOpened: Boolean,
-    onOpenSticker: () -> Unit,
-    onBackToHome: () -> Unit,
-    onReplay: () -> Unit
-) {
-    val strings = AppStringsProvider.get(language)
-    val primaryFocus = remember { FocusRequester() }
-    LaunchedEffect(stickerOpened) {
-        delay(100L)
-        runCatching { primaryFocus.requestFocus() }
-    }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = if (stickerOpened) "★ ${StickerId.BEAR_TRIO.title(language)}" else "★ ★ ★",
-            fontSize = 36.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = TextWarmDark
-        )
-        Spacer(modifier = Modifier.height(18.dp))
-
-        Box(contentAlignment = Alignment.Center) {
-            if (stickerOpened) { RotatingSunburst(modifier = Modifier.size(230.dp)) }
-            Box(
-                modifier = Modifier
-                    .size(174.dp)
-                    .clip(CircleShape)
-                    .background(if (stickerOpened) Color(0xFFEDE4FF) else Color(0xFFFFE082))
-                    .border(6.dp, FocusRingGold, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (stickerOpened) {
-                    CuteBearDollIllustration(
-                        bodyColor = Color(0xFF8C6FD1),
-                        bellyColor = Color(0xFFF0E9FF),
-                        modifier = Modifier.size(126.dp)
-                    )
-                } else {
-                    Text(text = "🎁", fontSize = 68.sp)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        if (!stickerOpened) {
-            ToyActionButton(
-                text = strings.btnOpenBox,
-                containerColor = IslandLogicMain,
-                fontSize = 22.sp,
-                onFocused = { audioManager.playFocusTick() },
-                onClick = onOpenSticker,
-                modifier = Modifier
-                    .focusRequester(primaryFocus)
-                    .height(66.dp)
-                    .width(290.dp)
-            )
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                ToyActionButton(
-                    text = strings.btnBackHome,
-                    containerColor = IslandHomeMain,
-                    fontSize = 21.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = onBackToHome,
-                    modifier = Modifier
-                        .focusRequester(primaryFocus)
-                        .height(64.dp)
-                        .width(230.dp)
-                )
-                ToyActionButton(
-                    text = strings.btnReplay,
-                    containerColor = IslandLogicMain,
-                    fontSize = 21.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = onReplay,
-                    modifier = Modifier
-                        .height(64.dp)
-                        .width(210.dp)
-                )
-            }
+            CelebrationConfettiOverlay(burstKey = earnedStars)
         }
     }
 }

@@ -28,58 +28,83 @@ enum class StickerId(
     private val voiceLineText: LocalizedText
 ) {
     RAINBOW_BASKET(
-        titleText = LocalizedText("彩虹小果篮", "Rainbow Basket", "にじのバスケット", "무지개 과일바구니", "Cesta Arcoíris", "Panier Arc-en-ciel"),
-        islandNameText = LocalizedText("颜色岛", "Color Island", "いろの島", "색깔 섬", "Isla Color", "Île Couleurs"),
-        unlockHintText = LocalizedText("通关颜色岛第 1 关解锁", "Finish Color Level 1", "いろの島レベル1で解放", "색깔 섬 1단계 완료", "Completa Nivel 1", "Finis Niveau 1"),
+        titleText = LocalizedText("彩虹小果篮", "Rainbow Basket", "にじのバスケット", "무지개 과일바구니", "Cesta Arcoíris", "Panier Arc-en-ciel", "彩虹小果籃", "Giỏ Quả Cầu Vồng", "Cesta Arco-Íris"),
+        islandNameText = LocalizedText("颜色岛", "Color Island", "いろの島", "색깔 섬", "Isla Color", "Île Couleurs", "顏色島", "Đảo Màu Sắc", "Ilha das Cores"),
+        unlockHintText = LocalizedText("通关颜色岛解锁", "Finish Color Island", "いろの島で解放", "색깔 섬 완료", "Completa Isla Color", "Finis Île Couleurs", "通關顏色島解鎖", "Hoàn thành Đảo Màu Sắc", "Complete a Ilha das Cores"),
         voiceLineText = LocalizedText(
-            "我是彩虹小果篮！红黄蓝绿紫，水果真香甜！",
-            "I am the Rainbow Basket! Red, yellow, blue, and green fruits are yummy!",
-            "にじのバスケットだよ！くだものはおいしいね！",
-            "무지개 과일바구니예요! 알록달록 과일이 정말 맛있어요!"
+            "哇！获得彩虹小果篮贴纸啦！红黄蓝绿紫，水果真香甜！",
+            "Yay! You got the Rainbow Basket sticker! Colorful fruits are so yummy!",
+            "やったね！にじのバスケットシールだよ！くだものはおいしいね！",
+            "와! 무지개 과일바구니 스티커예요! 알록달록 과일이 정말 맛있어요!",
+            "¡Bien! ¡Ganaste la pegatina Cesta Arcoíris!",
+            "Super ! Tu as gagné l'autocollant Panier Arc-en-ciel !",
+            "哇！獲得彩虹小果籃貼紙啦！紅黃藍綠紫，水果真香甜！",
+            "Hoan hô! Bé nhận được nhãn dán Giỏ Quả Cầu Vồng rồi!",
+            "Eba! Você ganhou a figurinha Cesta Arco-Íris!"
         )
     ),
     MAGIC_CAULDRON(
-        titleText = LocalizedText("魔法颜料锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique"),
-        islandNameText = LocalizedText("颜料魔法锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique"),
-        unlockHintText = LocalizedText("通关颜料魔法锅解锁", "Finish Magic Color Pot", "まほうのなべで解放", "마법 물감 솥 완료", "Completa Caldero", "Finis le Chaudron"),
+        titleText = LocalizedText("魔法颜料锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique", "魔法顏料鍋", "Nồi Pha Màu", "Caldeirão Mágico"),
+        islandNameText = LocalizedText("颜料魔法锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique", "顏料魔法鍋", "Nồi Pha Màu", "Caldeirão Mágico"),
+        unlockHintText = LocalizedText("通关颜料魔法锅解锁", "Finish Magic Color Pot", "まほうのなべで解放", "마법 물감 솥 완료", "Completa Caldero", "Finis le Chaudron", "通關顏料魔法鍋解鎖", "Hoàn thành Nồi Pha Màu", "Complete o Caldeirão"),
         voiceLineText = LocalizedText(
-            "咕嘟咕嘟！红黄变橙，蓝黄变绿，红蓝变紫，好神奇！",
-            "Bubble bubble! Mix two colors and watch the magic happen!",
-            "ぐつぐつ！いろをまぜるとふしぎだね！",
-            "보글보글! 두 가지 색을 섞으면 마법이 일어나요!"
+            "咕嘟咕嘟！获得魔法颜料锅贴纸啦！混色魔法真神奇！",
+            "Bubble bubble! You unlocked the Magic Color Pot sticker!",
+            "ぐつぐつ！まほうのなべシールをゲットしたよ！",
+            "보글보글! 마법 물감 솥 스티커를 받았어요!",
+            "¡Glup glup! ¡Ganaste la pegatina Caldero Mágico!",
+            "Glouglou ! Tu as gagné l'autocollant Chaudron Magique !",
+            "咕嘟咕嘟！獲得魔法顏料鍋貼紙啦！混色魔法真神奇！",
+            "Ùng ục! Bé nhận được nhãn dán Nồi Pha Màu kỳ diệu rồi!",
+            "Borbulhando! Você ganhou a figurinha Caldeirão Mágico!"
         )
     ),
     FLUFFY_SHEEP(
-        titleText = LocalizedText("咩咩小绵羊", "Fluffy Sheep", "ふわふわひつじ", "복슬복슬 양", "Oveja Esponjosa", "Mouton Doux"),
-        islandNameText = LocalizedText("数字岛", "Number Island", "かずの島", "숫자 섬", "Isla Números", "Île Nombres"),
-        unlockHintText = LocalizedText("通关数字岛解锁", "Finish Number Island", "かずの島で解放", "숫자 섬 완료", "Completa Números", "Finis Île Nombres"),
+        titleText = LocalizedText("咩咩小绵羊", "Fluffy Sheep", "ふわふわひつじ", "복슬복슬 양", "Oveja Esponjosa", "Mouton Doux", "咩咩小綿羊", "Cừu Bông Xù", "Ovelhinha Fofa"),
+        islandNameText = LocalizedText("数字岛", "Number Island", "かずの島", "숫자 섬", "Isla Números", "Île Nombres", "數字島", "Đảo Số Đếm", "Ilha dos Números"),
+        unlockHintText = LocalizedText("通关数字岛解锁", "Finish Number Island", "かずの島で解放", "숫자 섬 완료", "Completa Números", "Finis Île Nombres", "通關數字島解鎖", "Hoàn thành Đảo Số Đếm", "Complete a Ilha dos Números"),
         voiceLineText = LocalizedText(
-            "咩咩咩！一二三四五，我们一起数数真开心！",
-            "Baa baa! One, two, three, four, five! Counting is so much fun!",
-            "メェメェ！いーち、にーい、さーん、かぞえるのたのしいね！",
-            "메에! 하나, 둘, 셋, 넷, 다섯! 숫자 세기는 정말 재밌어요!"
+            "咩咩咩！获得小绵羊贴纸啦！一二三四五，数数真开心！",
+            "Baa baa! You got the Fluffy Sheep sticker! Counting is so much fun!",
+            "メェメェ！ふわふわひつじシールだよ！かぞえるのたのしいね！",
+            "메에! 복슬복슬 양 스티커를 받았어요! 숫자 세기 정말 재밌어요!",
+            "¡Beee! ¡Ganaste la pegatina Oveja Esponjosa!",
+            "Bêê ! Tu as gagné l'autocollant Mouton Doux !",
+            "咩咩咩！獲得小綿羊貼紙啦！一二三四五，數數真開心！",
+            "Be be! Bé nhận được nhãn dán Cừu Bông Xù đáng yêu rồi!",
+            "Méé! Você ganhou a figurinha Ovelhinha Fofa!"
         )
     ),
     BEAR_TRIO(
-        titleText = LocalizedText("套娃熊宝宝", "Bear Trio", "くまさんトリオ", "곰돌이 삼형제", "Trío de Osos", "Trio d'Ours"),
-        islandNameText = LocalizedText("逻辑岛", "Logic Island", "パズルの島", "논리 섬", "Isla Lógica", "Île Logique"),
-        unlockHintText = LocalizedText("通关逻辑岛解锁", "Finish Logic Island", "パズルの島で解放", "논리 섬 완료", "Completa Lógica", "Finis Île Logique"),
+        titleText = LocalizedText("套娃熊宝宝", "Bear Trio", "くまさんトリオ", "곰돌이 삼형제", "Trío de Osos", "Trio d'Ours", "套娃熊寶寶", "Ba Anh Em Gấu", "Trio de Ursinhos"),
+        islandNameText = LocalizedText("逻辑岛", "Logic Island", "パズルの島", "논리 섬", "Isla Lógica", "Île Logique", "邏輯島", "Đảo Tư Duy", "Ilha da Lógica"),
+        unlockHintText = LocalizedText("通关逻辑岛解锁", "Finish Logic Island", "パズルの島で解放", "논리 섬 완료", "Completa Lógica", "Finis Île Logique", "通關邏輯島解鎖", "Hoàn thành Đảo Tư Duy", "Complete a Ilha da Lógica"),
         voiceLineText = LocalizedText(
-            "大熊、中熊、小熊排好队，你真聪明！",
-            "Big bear, medium bear, small bear! You sorted us so neatly!",
-            "おおきいくま、ちゅうくらいのくま、ちいさいくま、じょうずにならんだね！",
-            "큰 곰, 중간 곰, 작은 곰이 예쁘게 줄 섰어요!"
+            "哇！获得套娃熊宝宝贴纸啦！大中小排好队，你真聪明！",
+            "Hooray! You got the Bear Trio sticker! Big, medium, and small!",
+            "やった！くまさんトリオのシールだよ！じょうずにならんだね！",
+            "우와! 곰돌이 삼형제 스티커예요! 크기대로 정말 잘 줄 세웠어요!",
+            "¡Genial! ¡Ganaste la pegatina Trío de Osos!",
+            "Bravo ! Tu as gagné l'autocollant Trio d'Ours !",
+            "哇！獲得套娃熊寶寶貼紙啦！大中小排好隊，你真聰明！",
+            "Tuyệt quá! Bé nhận được nhãn dán Ba Anh Em Gấu rồi!",
+            "Viva! Você ganhou a figurinha Trio de Ursinhos!"
         )
     ),
     MUSIC_DRUM(
-        titleText = LocalizedText("叮咚小鼓手", "Happy Drum", "たのしい太鼓", "신나는 북", "Tambor Feliz", "Tambour Joyeux"),
-        islandNameText = LocalizedText("音乐岛", "Music Island", "おんがくの島", "음악 섬", "Isla Música", "Île Musique"),
-        unlockHintText = LocalizedText("通关音乐岛解锁", "Finish Music Island", "おんがくの島で解放", "음악 섬 완료", "Completa Música", "Finis Île Musique"),
+        titleText = LocalizedText("叮咚小鼓手", "Happy Drum", "たのしい太鼓", "신나는 북", "Tambor Feliz", "Tambour Joyeux", "叮咚小鼓手", "Trống Nhỏ Vui Nhộn", "Tambor Feliz"),
+        islandNameText = LocalizedText("音乐岛", "Music Island", "おんがくの島", "음악 섬", "Isla Música", "Île Musique", "音樂島", "Đảo Âm Nhạc", "Ilha da Música"),
+        unlockHintText = LocalizedText("通关音乐岛解锁", "Finish Music Island", "おんがくの島で解放", "음악 섬 완료", "Completa Música", "Finis Île Musique", "通關音樂島解鎖", "Hoàn thành Đảo Âm Nhạc", "Complete a Ilha da Música"),
         voiceLineText = LocalizedText(
-            "咚咚咚！叮叮咚！我们一起开森林音乐会吧！",
-            "Boom boom! Plink plonk! Let's play music together in the forest!",
-            "ドンドンドン！もりのおんがくかいをはじめよう！",
-            "둥둥둥! 숲속 음악회를 함께 열어요!"
+            "咚咚咚！获得叮咚小鼓手贴纸啦！你的小耳朵真灵敏！",
+            "Boom boom! You unlocked the Happy Drum sticker! Great listening!",
+            "ドンドンドン！たのしい太鼓シールだよ！よくきけたね！",
+            "둥둥둥! 신나는 북 스티커를 받았어요! 귀가 정말 밝아요!",
+            "¡Pom pom! ¡Ganaste la pegatina Tambor Feliz!",
+            "Boum boum ! Tu as gagné l'autocollant Tambour Joyeux !",
+            "咚咚咚！獲得叮咚小鼓手貼紙啦！你的小耳朵真靈敏！",
+            "Tùng tùng! Bé nhận được nhãn dán Trống Nhỏ Vui Nhộn rồi!",
+            "Tum tum! Você ganhou a figurinha Tambor Feliz!"
         )
     );
 
@@ -249,23 +274,46 @@ class KidsProgressStore(context: Context) {
         _progress.value = _progress.value.copy(language = language)
     }
 
-    fun recordPluginComplete(pluginId: String, sticker: StickerId, starsEarned: Int) {
+    fun recordPluginComplete(
+        pluginId: String,
+        sticker: StickerId,
+        starsEarned: Int,
+        todayDate: String = DailyCurriculum.currentDateKey()
+    ) {
         val current = _progress.value
         val prefix = "p_${current.activeProfile.id}_"
         val newStickers = current.unlockedStickers + sticker
         val newCompleted = current.completedPlugins + pluginId
         val newTotalStars = current.totalStars + starsEarned
 
-        prefs.edit()
+        val isDaily = DailyCurriculum.isDailyPlugin(pluginId)
+        val updatedDailyDate = if (isDaily && current.lastDailyDate != todayDate) {
+            todayDate
+        } else {
+            current.lastDailyDate
+        }
+        val updatedDailyPlugin = if (isDaily && current.lastDailyDate != todayDate) {
+            pluginId
+        } else {
+            current.lastDailyPluginId
+        }
+
+        val editor = prefs.edit()
             .putStringSet("${prefix}stickers", newStickers.map { it.name }.toSet())
             .putStringSet("${prefix}plugins", newCompleted)
             .putInt("${prefix}stars", newTotalStars)
-            .apply()
+        if (updatedDailyDate != null && updatedDailyPlugin != null) {
+            editor.putString("${prefix}daily_date", updatedDailyDate)
+            editor.putString("${prefix}daily_plugin", updatedDailyPlugin)
+        }
+        editor.apply()
 
         _progress.value = current.copy(
             unlockedStickers = newStickers,
             totalStars = newTotalStars,
-            completedPlugins = newCompleted
+            completedPlugins = newCompleted,
+            lastDailyDate = updatedDailyDate,
+            lastDailyPluginId = updatedDailyPlugin
         )
     }
 

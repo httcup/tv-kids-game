@@ -6,18 +6,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,29 +26,29 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.i18n.LocalizedText
+import com.example.tvgame.ui.components.CelebrationConfettiOverlay
 import com.example.tvgame.ui.components.CuteSheepIllustration
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
+import com.example.tvgame.ui.components.StickerRewardStage
 import com.example.tvgame.ui.components.StorybookTvScaffold
-import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
-import com.example.tvgame.ui.theme.IslandHomeMain
 import com.example.tvgame.ui.theme.IslandNumberMain
 import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.delay
@@ -60,7 +56,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * 数字岛 · 哪边更多：左右两群小羊比较数量（平局选任意一边即可）。
+ * 数字岛 · 哪边更多：左右两群小羊比较数量（平局选任意一边即可），通关立即揭晓咩咩小绵羊贴纸奖励特效。
  */
 @Composable
 fun NumberCompareScreen(
@@ -91,7 +87,7 @@ fun NumberCompareScreen(
     var wrongShakeSide by remember { mutableStateOf<MoreSide?>(null) }
 
     val scope = rememberCoroutineScope()
-    val currentRound = compareRounds[roundIndex]
+    val currentRound = compareRounds[roundIndex.coerceIn(0, compareRounds.lastIndex.coerceAtLeast(0))]
     val promptTitle = LocalizedText(
         "哪一边的小羊更多呀？",
         "Which side has MORE sheep?",
@@ -111,54 +107,28 @@ fun NumberCompareScreen(
             feedbackText = null
             wrongShakeSide = null
             audioManager.speak(promptTitle)
-        } else {
-            audioManager.speak(
-                LocalizedText(
-                    "全部答对啦！获得一颗小星星。",
-                    "You compared them all! One bonus star for you.",
-                    "ぜんぶせいかい！",
-                    "다 맞혔어요! 보너스 별을 드릴게요.",
-                    "¡Lo lograste!",
-                    "Bravo pour toutes les comparaisons !"
-                ).get(language)
-            )
         }
     }
 
     StorybookTvScaffold {
         if (isComplete) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = "★ x ${compareRounds.size}",
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = TextWarmDark
-                )
-                Spacer(modifier = Modifier.height(20.dp))
-                val focus = remember { FocusRequester() }
-                LaunchedEffect(Unit) {
-                    delay(80L)
-                    runCatching { focus.requestFocus() }
+            StickerRewardStage(
+                language = language,
+                audioManager = audioManager,
+                sticker = StickerId.FLUFFY_SHEEP,
+                earnedStars = compareRounds.size,
+                accentColor = IslandNumberMain,
+                onGrantReward = onStageCompleted,
+                onBackToHome = onBackToHub,
+                onReplay = {
+                    roundIndex = 0
+                    earnedStars = 0
+                    isComplete = false
+                    isTransitioning = false
+                    feedbackText = null
+                    wrongShakeSide = null
                 }
-                ToyActionButton(
-                    text = strings.btnBackHome,
-                    containerColor = IslandNumberMain,
-                    fontSize = 21.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = {
-                        onStageCompleted()
-                        onBackToHub()
-                    },
-                    modifier = Modifier
-                        .focusRequester(focus)
-                        .height(64.dp)
-                        .width(268.dp)
-                )
-            }
+            )
         } else {
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -185,7 +155,7 @@ fun NumberCompareScreen(
                     } else {
                         promptTitle
                     },
-                    subtitle = feedbackText ?: strings.categoryPickSub,
+                    subtitle = null,
                     accentColor = IslandNumberMain
                 )
 
@@ -257,8 +227,10 @@ fun NumberCompareScreen(
                     )
                 }
 
-                RemoteGuideBar(hints = strings.guideMix)
+                RemoteGuideBar(hints = strings.guidePlayCompact)
             }
+
+            CelebrationConfettiOverlay(burstKey = earnedStars)
         }
     }
 }

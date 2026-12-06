@@ -24,7 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,30 +42,25 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import com.example.tvgame.audio.KidsAudioManager
-import com.example.tvgame.audio.VoiceCue
+import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
+import com.example.tvgame.ui.components.CelebrationConfettiOverlay
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MagicCauldronIllustration
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.PaintBottleIllustration
 import com.example.tvgame.ui.components.RemoteGuideBar
-import com.example.tvgame.ui.components.RotatingSunburst
+import com.example.tvgame.ui.components.StickerRewardStage
 import com.example.tvgame.ui.components.StorybookTvScaffold
-import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
-import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
-import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.IslandColorMain
-import com.example.tvgame.ui.theme.IslandHomeMain
+import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -88,14 +85,13 @@ fun ColorMixCauldronScreen(
     var roundIndex by remember { mutableIntStateOf(0) }
     var earnedStars by remember { mutableIntStateOf(0) }
     var isComplete by remember { mutableStateOf(false) }
-    var stickerOpened by remember { mutableStateOf(false) }
     var isMixedSuccess by remember { mutableStateOf(false) }
     var isTransitioning by remember { mutableStateOf(false) }
     var wrongShakeId by remember { mutableStateOf<String?>(null) }
     var feedbackText by remember { mutableStateOf<String?>(null) }
 
     val scope = rememberCoroutineScope()
-    val currentRound = colorMixRounds[roundIndex]
+    val currentRound = colorMixRounds[roundIndex.coerceIn(0, colorMixRounds.lastIndex.coerceAtLeast(0))]
     val firstFocus = remember(currentRound.id) { FocusRequester() }
 
     val enableAmbient = LocalTvPerformanceProfile.current.enableAmbientAnimations
@@ -137,29 +133,23 @@ fun ColorMixCauldronScreen(
             )
             delay(120L)
             runCatching { firstFocus.requestFocus() }
-        } else {
-            audioManager.speak(strings.mixRewardVoice)
         }
     }
 
     StorybookTvScaffold {
         if (isComplete) {
-            ColorMixRewardView(
+            StickerRewardStage(
                 language = language,
                 audioManager = audioManager,
-                stickerOpened = stickerOpened,
-                onOpenSticker = {
-                    stickerOpened = true
-                    onLevelCompleted(colorMixRounds.size)
-                    audioManager.playSuccessChime()
-                    audioManager.speak(strings.mixStickerOpenedVoice)
-                },
+                sticker = StickerId.MAGIC_CAULDRON,
+                earnedStars = colorMixRounds.size,
+                accentColor = Color(0xFFFF8C42),
+                onGrantReward = { onLevelCompleted(colorMixRounds.size) },
                 onBackToHome = onBack,
                 onReplay = {
                     roundIndex = 0
                     earnedStars = 0
                     isComplete = false
-                    stickerOpened = false
                     isMixedSuccess = false
                     isTransitioning = false
                 }
@@ -182,7 +172,7 @@ fun ColorMixCauldronScreen(
                         currentRound.leftName(language),
                         currentRound.rightName(language)
                     ),
-                    subtitle = feedbackText ?: strings.mixSubDefault,
+                    subtitle = null,
                     accentColor = IslandColorMain
                 )
 
@@ -311,13 +301,11 @@ fun ColorMixCauldronScreen(
                     }
                 }
 
-                RemoteGuideBar(hints = strings.guideMix)
+                RemoteGuideBar(hints = strings.guidePlayCompact)
             }
-        }
 
-        com.example.tvgame.ui.components.CelebrationConfettiOverlay(
-            burstKey = earnedStars + if (stickerOpened) 100 else 0
-        )
+            CelebrationConfettiOverlay(burstKey = earnedStars)
+        }
     }
 }
 
@@ -338,98 +326,5 @@ private fun ColorDropletBadge(color: Color, label: String) {
             fontWeight = FontWeight.ExtraBold,
             color = TextWarmDark
         )
-    }
-}
-
-@Composable
-private fun ColorMixRewardView(
-    language: AppLanguage,
-    audioManager: KidsAudioManager,
-    stickerOpened: Boolean,
-    onOpenSticker: () -> Unit,
-    onBackToHome: () -> Unit,
-    onReplay: () -> Unit
-) {
-    val strings = AppStringsProvider.get(language)
-    val primaryFocus = remember { FocusRequester() }
-    LaunchedEffect(stickerOpened) {
-        delay(100L)
-        runCatching { primaryFocus.requestFocus() }
-    }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = if (stickerOpened) strings.mixRewardTitleOpened else strings.mixRewardTitleLocked,
-            fontSize = 36.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = TextWarmDark
-        )
-        Spacer(modifier = Modifier.height(18.dp))
-
-        Box(contentAlignment = Alignment.Center) {
-            if (stickerOpened) { RotatingSunburst(modifier = Modifier.size(230.dp)) }
-            Box(
-                modifier = Modifier
-                    .size(176.dp)
-                    .clip(CircleShape)
-                    .background(if (stickerOpened) Color(0xFFFFF1C1) else Color(0xFFFFE082))
-                    .border(6.dp, FocusRingGold, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (stickerOpened) {
-                    MagicCauldronIllustration(
-                        liquidColor = Color(0xFFFF8C42),
-                        bubbleLift = 8f,
-                        modifier = Modifier.size(130.dp)
-                    )
-                } else {
-                    Text(text = "🎁", fontSize = 68.sp)
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        if (!stickerOpened) {
-            ToyActionButton(
-                text = strings.btnOpenBox,
-                containerColor = IslandColorMain,
-                fontSize = 22.sp,
-                onFocused = { audioManager.playFocusTick() },
-                onClick = onOpenSticker,
-                modifier = Modifier
-                    .focusRequester(primaryFocus)
-                    .height(66.dp)
-                    .width(290.dp)
-            )
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                ToyActionButton(
-                    text = strings.btnBackHome,
-                    containerColor = IslandHomeMain,
-                    fontSize = 21.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = onBackToHome,
-                    modifier = Modifier
-                        .focusRequester(primaryFocus)
-                        .height(64.dp)
-                        .width(230.dp)
-                )
-                ToyActionButton(
-                    text = strings.btnReplay,
-                    containerColor = IslandColorMain,
-                    fontSize = 21.sp,
-                    onFocused = { audioManager.playFocusTick() },
-                    onClick = onReplay,
-                    modifier = Modifier
-                        .height(64.dp)
-                        .width(210.dp)
-                )
-            }
-        }
     }
 }
