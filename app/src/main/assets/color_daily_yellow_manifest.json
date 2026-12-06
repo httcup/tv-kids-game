@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_daily_yellow",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "黄色的香蕉",
+        "zh_tw": "黃色的香蕉",
+        "en": "Yellow Banana",
+        "ja": "きいろいバナナ",
+        "ko": "노란 바나나",
+        "es": "Plátano Amarillo",
+        "fr": "Banane Jaune",
+        "vi": "Chuối Vàng",
+        "pt": "Banana Amarela"
+      },
+      "questionsAsset": "color_match/daily/yellow_banana.json"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "红色",
+        "zh_tw": "紅色",
+        "en": "Red",
+        "ja": "あか",
+        "ko": "빨강",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Màu đỏ",
+        "pt": "Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "今天认识红色！看，这是红色，红彤彤的大苹果！",
+        "zh_tw": "今天認識紅色！看，這是紅色，紅彤彤的大蘋果！",
+        "en": "Today let's meet Red! Look, a bright red apple!",
+        "ja": "きょうは「あか」をおぼえよう！まんまるのあかいりんごだよ！",
+        "ko": "오늘은 빨강을 배워요! 동그랗고 빨간 사과예요!",
+        "es": "¡Hoy conocemos el rojo! Mira, una manzana roja.",
+        "fr": "Aujourd'hui, découvrons le rouge ! Une belle pomme rouge.",
+        "vi": "Hôm nay mình làm quen màu đỏ nhé! Quả táo chín đỏ!",
+        "pt": "Hoje vamos conhecer o vermelho! Uma maçã vermelhinha!"
+      }
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "谁是红色？",
+        "zh_tw": "誰是紅色？",
+        "en": "Red?",
+        "ja": "あかは？",
+        "ko": "빨강은?",
+        "es": "¿Rojo?",
+        "fr": "Rouge ?",
+        "vi": "Màu đỏ?",
+        "pt": "Vermelho?"
+      },
+      "spokenPrompt": {
+        "zh": "比一比：绿小梨不是红色；圆圆的红苹果，才是红色！",
+        "zh_tw": "比一比：綠小梨不是紅色；圓圓的紅蘋果，才是紅色！",
+        "en": "Compare: the green pear is not red — the red apple is red!",
+        "ja": "くらべてみよう。みどりのなしはちがうよ。あかいりんごがあかだね！",
+        "ko": "비교해봐요. 초록 배는 아니에요. 빨간 사과가 빨강이에요!",
+        "es": "La pera verde no es roja; ¡la manzana sí es roja!",
+        "fr": "La poire verte n'est pas rouge ; c'est la pomme qui est rouge !",
+        "vi": "Lê xanh không phải màu đỏ; táo tròn mới là màu đỏ!",
+        "pt": "A pera verde não é vermelha; a maçã é que é vermelha!"
+      }
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，选红色的苹果吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，選紅色的蘋果吧！",
+        "en": "Follow the bouncing arrow! Press OK to pick the red apple!",
+        "ja": "やじるしのあかいりんごで OK をおしてね！",
+        "ko": "화살표가 가리키는 빨간 사과에서 OK 를 눌러요!",
+        "es": "¡Sigue la flecha y pulsa OK en la manzana roja!",
+        "fr": "Suis la flèche et appuie sur OK sur la pomme rouge !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK chọn táo đỏ nhé!",
+        "pt": "Siga a setinha e aperte OK na maçã vermelha!"
+      },
+      "promptAudioKey": "q_color_red"
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "green_pear",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "红苹果跑到右边啦！按右键移过去，再按确认键！",
+        "zh_tw": "紅蘋果跑到右邊啦！按右鍵移過去，再按確認鍵！",
+        "en": "The red apple moved right! Press Right, then press OK!",
+        "ja": "みぎにうごいたよ！みぎをおして、あかいりんごをえらぼう！",
+        "ko": "오른쪽으로 갔어요! 오른쪽 버튼을 눌러 빨간 사과를 골라요!",
+        "es": "¡Se movió a la derecha! Ve a la derecha y pulsa OK.",
+        "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
+        "vi": "Táo đỏ sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "Foi para a direita! Aperte para a direita e depois OK!"
+      }
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "yellow_banana",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "轮到宝宝自己找啦！哪一个是红色的苹果？",
+        "zh_tw": "輪到寶寶自己找啦！哪一個是紅色的蘋果？",
+        "en": "Your turn! Which one is the red apple?",
+        "ja": "こんどはひとりで！あかいりんごはどっちかな？",
+        "ko": "이제 혼자 찾아볼까요? 빨간 사과는 어느 것일까요?",
+        "es": "¡Tu turno! ¿Cuál es la manzana roja?",
+        "fr": "À toi ! Laquelle est la pomme rouge ?",
+        "vi": "Đến lượt bé rồi! Quả nào là táo đỏ nhỉ?",
+        "pt": "Sua vez! Qual é a maçã vermelha?"
+      }
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "yellow_banana",
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！三个果子里，把红色的苹果找出来吧！",
+        "zh_tw": "最後一題！三個果子裡，把紅色的蘋果找出來吧！",
+        "en": "Last one! Out of the three fruits, find the red apple!",
+        "ja": "さいごだよ！3つのなかから、あかいりんごをみつけよう！",
+        "ko": "마지막 문제! 세 과일 중에서 빨간 사과를 찾아보세요!",
+        "es": "¡Última! Entre las tres frutas, busca la manzana roja.",
+        "fr": "Dernière question ! Trouve la pomme rouge parmi les trois.",
+        "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả táo đỏ!",
+        "pt": "Última! Entre as três frutas, ache a maçã vermelha!"
+      }
+    }
+  ]
+}

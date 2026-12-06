@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_daily_green",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "绿色的小梨",
+        "zh_tw": "綠色的小梨子",
+        "en": "Green Pear",
+        "ja": "みどりのなし",
+        "ko": "초록 배",
+        "es": "Pera Verde",
+        "fr": "Poire Verte",
+        "vi": "Lê Xanh Lá",
+        "pt": "Pera Verde"
+      },
+      "questionsAsset": "color_match/daily/green_pear.json"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_4",
+  "chapters": [
+    {
+      "title": {
+        "zh": "认识数字 4",
+        "zh_tw": "認識數字 4",
+        "en": "Meet Number 4",
+        "ja": "かずの 4",
+        "ko": "숫자 4",
+        "es": "Número 4",
+        "fr": "Nombre 4",
+        "vi": "Số 4",
+        "pt": "Número 4"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 4,
+          "options": [
+            4
+          ],
+          "promptText": {
+            "zh": "4 只小羊",
+            "zh_tw": "4 隻小羊",
+            "en": "4 Sheep",
+            "ja": "4ひき",
+            "ko": "4마리",
+            "es": "4 ovejas",
+            "fr": "4 moutons",
+            "vi": "4 chú cừu",
+            "pt": "4 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "今天认识数字 4！跟着数：1、2、3、4，一共有 4 只小羊！",
+            "zh_tw": "今天認識數字 4！跟著數：1、2、3、4，一共有 4 隻小羊！",
+            "en": "Today let's meet 4! Count: 1, 2, 3, 4 — four sheep!",
+            "ja": "きょうは 4 をおぼえよう！1、2、3、4、ぜんぶで 4ひき！",
+            "ko": "오늘은 숫자 4 를 배워요! 1, 2, 3, 4, 모두 4마리예요!",
+            "es": "¡Hoy conocemos el 4! 1, 2, 3, 4 ovejas.",
+            "fr": "Aujourd'hui, le 4 ! 1, 2, 3, 4 moutons.",
+            "vi": "Hôm nay học số 4 nhé! 1, 2, 3, 4 chú cừu!",
+            "pt": "Hoje vamos conhecer o 4! 1, 2, 3, 4 ovelhas!"
+          }
+        },
+        {
+          "id": 2,
+          "mode": "practice",
+          "sheepCount": 4,
+          "options": [
+            4,
+            2
+          ],
+          "promptText": {
+            "zh": "选 4",
+            "zh_tw": "選 4",
+            "en": "Pick 4",
+            "ja": "4 をえらぼう",
+            "ko": "숫자 4",
+            "es": "Elige 4",
+            "fr": "Choisis 4",
+            "vi": "Chọn 4",
+            "pt": "Escolha 4"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小箭头试一试！按确认键选数字 4 吧！",
+            "zh_tw": "跟著小箭頭試一試！按確認鍵選數字 4 吧！",
+            "en": "Follow the arrow and press OK on number 4!",
+            "ja": "やじるしの 4 で OK をおしてね！",
+            "ko": "화살표가 가리키는 4 에서 OK 를 눌러요!",
+            "es": "¡Sigue la flecha y pulsa OK en el 4!",
+            "fr": "Suis la flèche et appuie sur OK sur le 4 !",
+            "vi": "Theo mũi tên bấm OK vào số 4 nhé!",
+            "pt": "Siga a setinha e aperte OK no 4!"
+          }
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 4,
+          "options": [
+            3,
+            4
+          ],
+          "promptText": {
+            "zh": "选 4",
+            "zh_tw": "選 4",
+            "en": "Pick 4",
+            "ja": "4 をえらぼう",
+            "ko": "숫자 4",
+            "es": "Elige 4",
+            "fr": "Choisis 4",
+            "vi": "Chọn 4",
+            "pt": "Escolha 4"
+          },
+          "spokenPrompt": {
+            "zh": "数字 4 跑到右边啦！按右键移过去，再按确认键！",
+            "zh_tw": "數字 4 跑到右邊啦！按右鍵移過去，再按確認鍵！",
+            "en": "Number 4 moved right! Press Right, then OK!",
+            "ja": "みぎをおして 4 をえらぼう！",
+            "ko": "오른쪽을 눌러 4 를 골라요!",
+            "es": "¡El 4 está a la derecha! Ve a la derecha y pulsa OK.",
+            "fr": "Le 4 est à droite ! Va à droite puis OK.",
+            "vi": "Số 4 sang phải rồi! Bấm sang phải rồi nhấn OK!",
+            "pt": "O 4 foi para a direita! Aperte para a direita e OK!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "quiz",
+          "sheepCount": 4,
+          "options": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 3,
+          "options": [
+            4,
+            3,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

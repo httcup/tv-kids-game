@@ -117,6 +117,9 @@ class MainActivity : ComponentActivity() {
                         categories = categories,
                         progress = progress,
                         audioManager = audioManager,
+                        onStartTodayLesson = { pluginId ->
+                            currentRoute = NavRoute.PlayPlugin(pluginId, returnCategoryId = null)
+                        },
                         onSelectCategory = { category ->
                             val plugins = GamePluginRegistry.getPluginsByCategory(
                                 categoryId = category.id,

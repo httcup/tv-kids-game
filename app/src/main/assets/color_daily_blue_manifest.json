@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_daily_blue",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "蓝色的蓝莓",
+        "zh_tw": "藍色的藍莓",
+        "en": "Blue Blueberry",
+        "ja": "あおいブルーベリー",
+        "ko": "파란 블루베리",
+        "es": "Arándano Azul",
+        "fr": "Myrtille Bleue",
+        "vi": "Việt Quất Xanh",
+        "pt": "Mirtilo Azul"
+      },
+      "questionsAsset": "color_match/daily/blue_berry.json"
+    }
+  ]
+}

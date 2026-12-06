@@ -7,7 +7,18 @@ object GameContentIds {
     const val COLOR_MATCH_L1 = "color_match_level1_manifest.json"
     const val COLOR_MATCH_L2 = "color_match_level2_manifest.json"
     const val COLOR_DETECTIVE = "color_match_detective_manifest.json"
+
+    const val COLOR_DAILY_RED = "color_daily_red_manifest.json"
+    const val COLOR_DAILY_YELLOW = "color_daily_yellow_manifest.json"
+    const val COLOR_DAILY_BLUE = "color_daily_blue_manifest.json"
+    const val COLOR_DAILY_GREEN = "color_daily_green_manifest.json"
+    const val COLOR_DAILY_ORANGE = "color_daily_orange_manifest.json"
+
     const val NUMBER_COUNT = "number_sheep_count_manifest.json"
+    const val NUMBER_DAILY_2 = "number_daily_2_manifest.json"
+    const val NUMBER_DAILY_3 = "number_daily_3_manifest.json"
+    const val NUMBER_DAILY_4 = "number_daily_4_manifest.json"
+
     const val NUMBER_COMPARE = "number_compare_more_manifest.json"
     const val LOGIC_BEAR_SORT = "logic_bear_sort_manifest.json"
     const val COLOR_MIX = "color_mix_cauldron_manifest.json"
@@ -17,7 +28,15 @@ object GameContentIds {
         COLOR_MATCH_L1,
         COLOR_MATCH_L2,
         COLOR_DETECTIVE,
+        COLOR_DAILY_RED,
+        COLOR_DAILY_YELLOW,
+        COLOR_DAILY_BLUE,
+        COLOR_DAILY_GREEN,
+        COLOR_DAILY_ORANGE,
         NUMBER_COUNT,
+        NUMBER_DAILY_2,
+        NUMBER_DAILY_3,
+        NUMBER_DAILY_4,
         NUMBER_COMPARE,
         LOGIC_BEAR_SORT,
         COLOR_MIX,

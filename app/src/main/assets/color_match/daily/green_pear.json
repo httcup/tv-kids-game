@@ -1,0 +1,197 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "green_pear"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "绿色",
+        "zh_tw": "綠色",
+        "en": "Green",
+        "ja": "みどり",
+        "ko": "초록",
+        "es": "Verde",
+        "fr": "Vert",
+        "vi": "Xanh lá",
+        "pt": "Verde"
+      },
+      "spokenPrompt": {
+        "zh": "今天认识绿色！看，像小草一样的绿色小梨！",
+        "zh_tw": "今天認識綠色！看，像小草一樣的綠色小梨子！",
+        "en": "Today let's meet Green! Look, a fresh green pear!",
+        "ja": "きょうは「みどり」をおぼえよう！みどりのなしだよ！",
+        "ko": "오늘은 초록을 배워요! 싱그러운 초록 배예요!",
+        "es": "¡Hoy conocemos el verde! Mira, una pera verde.",
+        "fr": "Aujourd'hui, découvrons le vert ! Une poire verte.",
+        "vi": "Hôm nay mình làm quen màu xanh lá nhé! Quả lê xanh!",
+        "pt": "Hoje vamos conhecer o verde! Uma pera verdinha!"
+      }
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "green_pear",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "谁是绿色？",
+        "zh_tw": "誰是綠色？",
+        "en": "Green?",
+        "ja": "みどりは？",
+        "ko": "초록은?",
+        "es": "¿Verde?",
+        "fr": "Vert ?",
+        "vi": "Xanh lá?",
+        "pt": "Verde?"
+      },
+      "spokenPrompt": {
+        "zh": "比一比：红苹果不是绿色；可爱的小梨，才是绿色！",
+        "zh_tw": "比一比：紅蘋果不是綠色；可愛的小梨子，才是綠色！",
+        "en": "Compare: the red apple is not green — the pear is green!",
+        "ja": "くらべてみよう。りんごはちがうよ。なしがみどりだね！",
+        "ko": "비교해봐요. 빨간 사과는 아니에요. 초록 배가 초록이에요!",
+        "es": "La manzana no es verde; ¡la pera sí es verde!",
+        "fr": "La pomme n'est pas verte ; c'est la poire qui est verte !",
+        "vi": "Táo đỏ không phải xanh lá; quả lê mới là xanh lá!",
+        "pt": "A maçã não é verde; a pera é que é verde!"
+      }
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "green_pear",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找绿小梨",
+        "zh_tw": "找綠小梨",
+        "en": "Find Green",
+        "ja": "みどりをさがそう",
+        "ko": "초록 찾기",
+        "es": "Busca Verde",
+        "fr": "Trouve Vert",
+        "vi": "Tìm xanh lá",
+        "pt": "Ache Verde"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，选绿色的小梨吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，選綠色的小梨子吧！",
+        "en": "Follow the arrow! Press OK to pick the green pear!",
+        "ja": "やじるしのみどりのなしで OK をおしてね！",
+        "ko": "화살표가 가리키는 초록 배에서 OK 를 눌러요!",
+        "es": "¡Sigue la flecha y pulsa OK en la pera verde!",
+        "fr": "Suis la flèche et appuie sur OK sur la poire verte !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK chọn lê xanh nhé!",
+        "pt": "Siga a setinha e aperte OK na pera verde!"
+      }
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找绿小梨",
+        "zh_tw": "找綠小梨",
+        "en": "Find Green",
+        "ja": "みどりをさがそう",
+        "ko": "초록 찾기",
+        "es": "Busca Verde",
+        "fr": "Trouve Vert",
+        "vi": "Tìm xanh lá",
+        "pt": "Ache Verde"
+      },
+      "spokenPrompt": {
+        "zh": "绿小梨跑到右边啦！按右键移过去，再按确认键！",
+        "zh_tw": "綠小梨跑到右邊啦！按右鍵移過去，再按確認鍵！",
+        "en": "The green pear moved right! Press Right, then press OK!",
+        "ja": "みぎにうごいたよ！みぎをおして、みどりのなしをえらぼう！",
+        "ko": "오른쪽으로 갔어요! 오른쪽 버튼을 눌러 초록 배를 골라요!",
+        "es": "¡Se movió a la derecha! Ve a la derecha y pulsa OK.",
+        "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
+        "vi": "Lê xanh sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "Foi para a direita! Aperte para a direita e depois OK!"
+      }
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "yellow_banana",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿小梨",
+        "zh_tw": "找綠小梨",
+        "en": "Find Green",
+        "ja": "みどりをさがそう",
+        "ko": "초록 찾기",
+        "es": "Busca Verde",
+        "fr": "Trouve Vert",
+        "vi": "Tìm xanh lá",
+        "pt": "Ache Verde"
+      },
+      "spokenPrompt": {
+        "zh": "轮到宝宝自己找啦！哪一个是绿色的小梨？",
+        "zh_tw": "輪到寶寶自己找啦！哪一個是綠色的小梨子？",
+        "en": "Your turn! Which one is the green pear?",
+        "ja": "こんどはひとりで！みどりのなしはどっちかな？",
+        "ko": "이제 혼자 찾아볼까요? 초록 배는 어느 것일까요?",
+        "es": "¡Tu turno! ¿Cuál es la pera verde?",
+        "fr": "À toi ! Laquelle est la poire verte ?",
+        "vi": "Đến lượt bé rồi! Quả nào là lê xanh lá nhỉ?",
+        "pt": "Sua vez! Qual é a pera verde?"
+      }
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "green_pear",
+        "red_apple",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿小梨",
+        "zh_tw": "找綠小梨",
+        "en": "Find Green",
+        "ja": "みどりをさがそう",
+        "ko": "초록 찾기",
+        "es": "Busca Verde",
+        "fr": "Trouve Vert",
+        "vi": "Tìm xanh lá",
+        "pt": "Ache Verde"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！三个果子里，把绿色的小梨找出来吧！",
+        "zh_tw": "最後一題！三個果子裡，把綠色的小梨子找出來吧！",
+        "en": "Last one! Out of the three fruits, find the green pear!",
+        "ja": "さいごだよ！3つのなかから、みどりのなしをみつけよう！",
+        "ko": "마지막 문제! 세 과일 중에서 초록 배를 찾아보세요!",
+        "es": "¡Última! Entre las tres frutas, busca la pera verde.",
+        "fr": "Dernière question ! Trouve la poire verte parmi les trois.",
+        "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả lê xanh!",
+        "pt": "Última! Entre as três frutas, ache a pera verde!"
+      }
+    }
+  ]
+}

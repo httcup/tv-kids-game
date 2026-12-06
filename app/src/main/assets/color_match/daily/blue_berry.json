@@ -1,0 +1,197 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "蓝色",
+        "zh_tw": "藍色",
+        "en": "Blue",
+        "ja": "あお",
+        "ko": "파랑",
+        "es": "Azul",
+        "fr": "Bleu",
+        "vi": "Xanh dương",
+        "pt": "Azul"
+      },
+      "spokenPrompt": {
+        "zh": "今天认识蓝色！看，像天空一样的蓝色小蓝莓！",
+        "zh_tw": "今天認識藍色！看，像天空一樣的藍色小藍莓！",
+        "en": "Today let's meet Blue! Look, sweet blue blueberries!",
+        "ja": "きょうは「あお」をおぼえよう！あおいブルーベリーだよ！",
+        "ko": "오늘은 파랑을 배워요! 동글동글 파란 블루베리예요!",
+        "es": "¡Hoy conocemos el azul! Mira, un arándano azul.",
+        "fr": "Aujourd'hui, découvrons le bleu ! Une myrtille bleue.",
+        "vi": "Hôm nay mình làm quen màu xanh dương nhé! Quả việt quất xanh!",
+        "pt": "Hoje vamos conhecer o azul! Um mirtilo azulzinho!"
+      }
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "谁是蓝色？",
+        "zh_tw": "誰是藍色？",
+        "en": "Blue?",
+        "ja": "あおは？",
+        "ko": "파랑은?",
+        "es": "¿Azul?",
+        "fr": "Bleu ?",
+        "vi": "Xanh dương?",
+        "pt": "Azul?"
+      },
+      "spokenPrompt": {
+        "zh": "比一比：黄香蕉不是蓝色；圆圆的小蓝莓，才是蓝色！",
+        "zh_tw": "比一比：黃香蕉不是藍色；圓圓的小藍莓，才是藍色！",
+        "en": "Compare: the yellow banana is not blue — the blueberry is blue!",
+        "ja": "くらべてみよう。バナナはちがうよ。ブルーベリーがあおだね！",
+        "ko": "비교해봐요. 바나나는 아니에요. 파란 블루베리가 파랑이에요!",
+        "es": "El plátano no es azul; ¡el arándano sí es azul!",
+        "fr": "La banane n'est pas bleue ; c'est la myrtille qui est bleue !",
+        "vi": "Chuối vàng không phải xanh dương; việt quất mới là xanh dương!",
+        "pt": "A banana não é azul; o mirtilo é que é azul!"
+      }
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找蓝莓",
+        "zh_tw": "找藍莓",
+        "en": "Find Blue",
+        "ja": "あおをさがそう",
+        "ko": "파랑 찾기",
+        "es": "Busca Azul",
+        "fr": "Trouve Bleu",
+        "vi": "Tìm màu xanh",
+        "pt": "Ache Azul"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，选蓝色的蓝莓吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，選藍色的藍莓吧！",
+        "en": "Follow the arrow! Press OK to pick the blue blueberry!",
+        "ja": "やじるしのブルーベリーで OK をおしてね！",
+        "ko": "화살표가 가리키는 파란 블루베리에서 OK 를 눌러요!",
+        "es": "¡Sigue la flecha y pulsa OK en el arándano azul!",
+        "fr": "Suis la flèche et appuie sur OK sur la myrtille bleue !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK chọn việt quất xanh nhé!",
+        "pt": "Siga a setinha e aperte OK no mirtilo azul!"
+      }
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "yellow_banana",
+        "blue_berry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找蓝莓",
+        "zh_tw": "找藍莓",
+        "en": "Find Blue",
+        "ja": "あおをさがそう",
+        "ko": "파랑 찾기",
+        "es": "Busca Azul",
+        "fr": "Trouve Bleu",
+        "vi": "Tìm màu xanh",
+        "pt": "Ache Azul"
+      },
+      "spokenPrompt": {
+        "zh": "小蓝莓跑到右边啦！按右键移过去，再按确认键！",
+        "zh_tw": "小藍莓跑到右邊啦！按右鍵移過去，再按確認鍵！",
+        "en": "The blueberry moved right! Press Right, then press OK!",
+        "ja": "みぎにうごいたよ！みぎをおして、ブルーベリーをえらぼう！",
+        "ko": "오른쪽으로 갔어요! 오른쪽 버튼을 눌러 블루베리를 골라요!",
+        "es": "¡Se movió a la derecha! Ve a la derecha y pulsa OK.",
+        "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
+        "vi": "Việt quất sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "Foi para a direita! Aperte para a direita e depois OK!"
+      }
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "red_apple",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝莓",
+        "zh_tw": "找藍莓",
+        "en": "Find Blue",
+        "ja": "あおをさがそう",
+        "ko": "파랑 찾기",
+        "es": "Busca Azul",
+        "fr": "Trouve Bleu",
+        "vi": "Tìm màu xanh",
+        "pt": "Ache Azul"
+      },
+      "spokenPrompt": {
+        "zh": "轮到宝宝自己找啦！哪一个是蓝色的蓝莓？",
+        "zh_tw": "輪到寶寶自己找啦！哪一個是藍色的藍莓？",
+        "en": "Your turn! Which one is the blue blueberry?",
+        "ja": "こんどはひとりで！あおいブルーベリーはどっちかな？",
+        "ko": "이제 혼자 찾아볼까요? 파란 블루베리는 어느 것일까요?",
+        "es": "¡Tu turno! ¿Cuál es el arándano azul?",
+        "fr": "À toi ! Laquelle est la myrtille bleue ?",
+        "vi": "Đến lượt bé rồi! Quả nào là việt quất xanh dương?",
+        "pt": "Sua vez! Qual é o mirtilo azul?"
+      }
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "red_apple",
+        "yellow_banana",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝莓",
+        "zh_tw": "找藍莓",
+        "en": "Find Blue",
+        "ja": "あおをさがそう",
+        "ko": "파랑 찾기",
+        "es": "Busca Azul",
+        "fr": "Trouve Bleu",
+        "vi": "Tìm màu xanh",
+        "pt": "Ache Azul"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！三个果子里，把蓝色的蓝莓找出来吧！",
+        "zh_tw": "最後一題！三個果子裡，把藍色的藍莓找出來吧！",
+        "en": "Last one! Out of the three fruits, find the blue blueberry!",
+        "ja": "さいごだよ！3つのなかから、あおいブルーベリーをみつけよう！",
+        "ko": "마지막 문제! 세 과일 중에서 파란 블루베리를 찾아보세요!",
+        "es": "¡Última! Entre las tres frutas, busca el arándano azul.",
+        "fr": "Dernière question ! Trouve la myrtille bleue parmi les trois.",
+        "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm việt quất xanh!",
+        "pt": "Última! Entre as três frutas, ache o mirtilo azul!"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_daily_orange",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "橙色的橘子",
+        "zh_tw": "橘色的橘子",
+        "en": "Orange",
+        "ja": "オレンジのみかん",
+        "ko": "주황 귤",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Quả Cam",
+        "pt": "Laranja"
+      },
+      "questionsAsset": "color_match/daily/orange_fruit.json"
+    }
+  ]
+}

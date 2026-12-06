@@ -75,6 +75,7 @@ fun HomeIslandScreen(
     categories: List<GameCategory>,
     progress: KidsProgress,
     audioManager: KidsAudioManager,
+    onStartTodayLesson: (String) -> Unit = {},
     onSelectCategory: (GameCategory) -> Unit,
     onOpenStickerHome: () -> Unit,
     onOpenProfilePicker: () -> Unit,
@@ -300,20 +301,85 @@ fun HomeIslandScreen(
                 }
             }
 
-            // 中部纯游戏主题小岛卡片列表（严格同心居中舞台 + 柔和呼吸光环）
+            val todayPlan = remember(progress.completedPlugins, progress.lastDailyDate, progress.lastDailyPluginId) {
+                progress.todayLessonPlan()
+            }
+            val todayPlugin = remember(todayPlan.todayPluginId) {
+                GamePluginRegistry.getPlugin(todayPlan.todayPluginId)
+            }
+            val tomorrowPlugin = remember(todayPlan.tomorrowPluginId) {
+                GamePluginRegistry.getPlugin(todayPlan.tomorrowPluginId)
+            }
+
+            // 中部卡片列表：首张为「今日认知（一课一物：认 → 跟 → 测）」，后接各主题小岛
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally),
+                contentPadding = PaddingValues(horizontal = 36.dp, vertical = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                if (todayPlugin != null) {
+                    item(key = "daily_lesson_hero") {
+                        val todayBadge = if (todayPlan.completedToday) {
+                            LocalizedText("✓ 今日已学", "✓ Done Today", "✓ きょう完了", "✓ 오늘 완료", "✓ Hecho hoy", "✓ Fait", "✓ 今日已學", "✓ Đã học", "✓ Feito hoje").get(lang)
+                        } else {
+                            LocalizedText("★ 今日认知", "★ Today", "★ きょう", "★ 오늘의 배움", "★ Hoy", "★ Aujourd'hui", "★ 今日認知", "★ Hôm nay", "★ Hoje").get(lang)
+                        }
+                        val todaySub = if (todayPlan.completedToday && tomorrowPlugin != null) {
+                            LocalizedText(
+                                "明天：${tomorrowPlugin.title.get(lang)}",
+                                "Next: ${tomorrowPlugin.title.get(lang)}",
+                                "あした：${tomorrowPlugin.title.get(lang)}",
+                                "내일: ${tomorrowPlugin.title.get(lang)}",
+                                "Mañana: ${tomorrowPlugin.title.get(lang)}",
+                                "Demain : ${tomorrowPlugin.title.get(lang)}",
+                                "明天：${tomorrowPlugin.title.get(lang)}",
+                                "Ngày mai: ${tomorrowPlugin.title.get(lang)}",
+                                "Amanhã: ${tomorrowPlugin.title.get(lang)}"
+                            ).get(lang)
+                        } else {
+                            todayPlugin.subtitle.get(lang)
+                        }
+                        val todayVoice = LocalizedText(
+                            "今日认知：${todayPlugin.title.get(lang)}，先认识，再跟着选，再测一测！",
+                            "Today's lesson: ${todayPlugin.title.get(lang)}. First meet it, then follow, then quiz!",
+                            "きょうは${todayPlugin.title.get(lang)}をおぼえよう！",
+                            "오늘의 배움: ${todayPlugin.title.get(lang)}!",
+                            "Hoy aprendemos: ${todayPlugin.title.get(lang)}.",
+                            "Aujourd'hui : ${todayPlugin.title.get(lang)}.",
+                            "今日認知：${todayPlugin.title.get(lang)}，先認識，再跟著選，再測一測！",
+                            "Bài học hôm nay: ${todayPlugin.title.get(lang)}!",
+                            "Lição de hoje: ${todayPlugin.title.get(lang)}!"
+                        ).get(lang)
+                        IslandPosterCard(
+                            title = todayPlugin.title.get(lang),
+                            subtitle = todaySub,
+                            ageBadge = todayBadge,
+                            ageRange = null,
+                            childAge = progress.activeProfile.age,
+                            accentColor = Color(0xFFFF8C42),
+                            depthColor = FocusRingGold,
+                            isCompleted = todayPlan.completedToday,
+                            modifier = Modifier.focusRequester(firstFocus),
+                            onFocused = {
+                                audioManager.playFocusTick()
+                                audioManager.speak(todayVoice)
+                            },
+                            onSelected = { onStartTodayLesson(todayPlugin.id) },
+                            illustration = {
+                                todayPlugin.Icon(modifier = Modifier.size(102.dp))
+                            }
+                        )
+                    }
+                }
+
                 itemsIndexed(categories, key = { _, c -> c.id }) { idx, category ->
                     val childAge = progress.activeProfile.age
                     val catPlugins = GamePluginRegistry.getPluginsByCategory(category.id, language = lang)
                     val ageRange = GamePluginRegistry.getCategoryAgeRange(category.id, language = lang)
                     val ageBadge = ageRange?.let { formatAgeBadgeWithHint(childAge, it, lang) }
                     val isCompleted = catPlugins.isNotEmpty() && catPlugins.all {
-                        it.rewardSticker in progress.unlockedStickers
+                        it.id in progress.completedPlugins
                     }
                     IslandPosterCard(
                         title = category.title.get(lang),
@@ -324,7 +390,7 @@ fun HomeIslandScreen(
                         accentColor = category.accentColor,
                         depthColor = category.depthColor,
                         isCompleted = isCompleted,
-                        modifier = if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier,
+                        modifier = if (todayPlugin == null && idx == 0) Modifier.focusRequester(firstFocus) else Modifier,
                         onFocused = {
                             audioManager.playFocusTick()
                             audioManager.speak(category.voicePrompt.get(lang), category.voiceCue)

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -36,15 +37,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.audio.VoiceCue
+import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.data.KidsProgress
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
+import com.example.tvgame.i18n.LocalizedText
+import com.example.tvgame.plugin.GameCategory
+import com.example.tvgame.plugin.MiniGamePlugin
 import com.example.tvgame.plugin.formatAgeBadgeWithHint
 import com.example.tvgame.plugin.formatLanguageUnsupportedHint
 import com.example.tvgame.plugin.hubCardContentAlpha
 import com.example.tvgame.plugin.isChildAgeInRange
-import com.example.tvgame.plugin.GameCategory
-import com.example.tvgame.plugin.MiniGamePlugin
 import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.MascotPromptBubble
@@ -53,14 +56,12 @@ import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamCard
+import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
 import kotlinx.coroutines.delay
 
-/**
- * 通用类别选关页：绘本主题渐变卡片 + 聚焦光环与角色弹跳动效
- */
 @Composable
 fun CategoryHubScreen(
     category: GameCategory,
@@ -72,7 +73,14 @@ fun CategoryHubScreen(
 ) {
     val lang = progress.language
     val strings = AppStringsProvider.get(lang)
-    val firstFocus = remember(category.id) { FocusRequester() }
+    val todayPlan = remember(progress.completedPlugins, progress.lastDailyDate, progress.lastDailyPluginId) {
+        progress.todayLessonPlan()
+    }
+    val initialFocusIdx = remember(plugins, todayPlan.todayPluginId) {
+        plugins.indexOfFirst { it.id == todayPlan.todayPluginId }.takeIf { it >= 0 } ?: 0
+    }
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialFocusIdx)
+    val targetFocus = remember(category.id, initialFocusIdx) { FocusRequester() }
 
     BackHandler {
         audioManager.speak(strings.backToHomeVoice)
@@ -80,25 +88,45 @@ fun CategoryHubScreen(
     }
 
     LaunchedEffect(category.id, lang) {
-        val prompt = when {
-            category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN) ->
-                when (lang) {
-                    AppLanguage.ZH -> "欢迎来到颜色岛！选果子配对，还是玩魔法颜料锅呢？"
-                    else -> "Welcome to Color Island! Match fruits or try the magic cauldron?"
-                }
-            else -> strings.categoryPickPrompt(category.title.get(lang))
+        val todayInThisIsland = plugins.firstOrNull { it.id == todayPlan.todayPluginId }
+        val prompt = if (todayInThisIsland != null) {
+            LocalizedText(
+                "今天一起认识「${todayInThisIsland.title.get(lang)}」吧！",
+                "Today let's learn ${todayInThisIsland.title.get(lang)}!",
+                "きょうは「${todayInThisIsland.title.get(lang)}」であそぼう！",
+                "오늘은 ${todayInThisIsland.title.get(lang)}를 배워봐요!"
+            ).get(lang)
+        } else {
+            strings.categoryPickPrompt(category.title.get(lang))
         }
-        val cue = if (category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN)) {
+        val cue = if (todayInThisIsland == null && category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN)) {
             VoiceCue.COLOR_HUB_WELCOME
         } else {
-            category.voiceCue
+            null
         }
         audioManager.speak(prompt, cue)
         delay(120L)
-        runCatching { firstFocus.requestFocus() }
+        runCatching { listState.scrollToItem(initialFocusIdx) }
+        runCatching { targetFocus.requestFocus() }
     }
 
-    val unlockedCount = plugins.count { it.rewardSticker in progress.unlockedStickers }
+    val completedCount = plugins.count { it.id in progress.completedPlugins }
+    val todayPluginHere = plugins.firstOrNull { it.id == todayPlan.todayPluginId }
+    val bubbleTitle = if (todayPluginHere != null) {
+        LocalizedText(
+            "今日认知：${todayPluginHere.title.get(lang)}",
+            "Today: ${todayPluginHere.title.get(lang)}",
+            "きょう：${todayPluginHere.title.get(lang)}",
+            "오늘: ${todayPluginHere.title.get(lang)}",
+            "Hoy: ${todayPluginHere.title.get(lang)}",
+            "Aujourd'hui : ${todayPluginHere.title.get(lang)}",
+            "今日認知：${todayPluginHere.title.get(lang)}",
+            "Hôm nay: ${todayPluginHere.title.get(lang)}",
+            "Hoje: ${todayPluginHere.title.get(lang)}"
+        ).get(lang)
+    } else {
+        category.title.get(lang)
+    }
 
     StorybookTvScaffold {
         Column(
@@ -109,37 +137,50 @@ fun CategoryHubScreen(
             KidsLevelTopBar(
                 islandTitle = category.title.get(lang),
                 accentColor = category.accentColor,
-                earnedStars = unlockedCount,
+                earnedStars = completedCount,
                 totalStars = plugins.size.coerceAtLeast(1)
             )
 
             MascotPromptBubble(
-                title = strings.categoryPickPrompt(category.title.get(lang)),
-                subtitle = strings.categoryPickSub,
+                title = bubbleTitle,
+                subtitle = null,
                 accentColor = category.accentColor
             )
 
             LazyRow(
+                state = listState,
                 modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
+                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 22.dp),
+                horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 itemsIndexed(plugins, key = { _, p -> p.id }) { idx, plugin ->
-                    val completed = plugin.rewardSticker in progress.unlockedStickers
+                    val completed = plugin.id in progress.completedPlugins
+                    val isToday = plugin.id == todayPlan.todayPluginId
+                    val isTomorrow = !isToday && plugin.id == todayPlan.tomorrowPluginId
+                    val dailyOrder = DailyCurriculum.ORDERED_DAILY_PLUGINS.indexOf(plugin.id)
                     val childAge = progress.activeProfile.age
                     val ageFit = isChildAgeInRange(childAge, plugin.ageRange)
-                    val ageBadgeText = formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
                     val languageHint = formatLanguageUnsupportedHint(plugin, lang)
                     val supportsLang = languageHint == null
+
+                    val topTag = when {
+                        isToday && todayPlan.completedToday -> LocalizedText("✓ 今日已学", "✓ Today", "✓ きょう", "✓ 오늘", "✓ Hoy", "✓ Fait", "✓ 今日已學", "✓ Đã học", "✓ Hoje").get(lang)
+                        isToday -> LocalizedText("★ 今日", "★ Today", "★ きょう", "★ 오늘", "★ Hoy", "★ Aujourd'hui", "★ 今日", "★ Hôm nay", "★ Hoje").get(lang)
+                        isTomorrow -> LocalizedText("明天", "Tomorrow", "あした", "내일", "Mañana", "Demain", "明天", "Ngày mai", "Amanhã").get(lang)
+                        dailyOrder >= 0 -> "Day ${dailyOrder + 1}"
+                        else -> formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
+                    }
+
                     ToyFocusCard(
-                        modifier = (if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                            .width(304.dp)
-                            .height(266.dp),
+                        modifier = (if (idx == initialFocusIdx) Modifier.focusRequester(targetFocus) else Modifier)
+                            .width(262.dp)
+                            .height(256.dp),
                         baseColor = CreamCard,
-                        depthColor = category.depthColor.copy(alpha = 0.55f),
-                        cornerRadius = 36.dp,
+                        depthColor = if (isToday) FocusRingGold else category.depthColor.copy(alpha = 0.55f),
+                        cornerRadius = 34.dp,
                         focusedScale = 1.10f,
+                        selectedRingColor = if (isToday) StarGold else null,
                         onFocused = {
                             audioManager.playFocusTick()
                             val voice = languageHint ?: plugin.title.get(lang)
@@ -163,7 +204,7 @@ fun CategoryHubScreen(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .graphicsLayer { alpha = contentAlpha }
-                                .clip(RoundedCornerShape(36.dp))
+                                .clip(RoundedCornerShape(34.dp))
                                 .background(
                                     Brush.verticalGradient(
                                         colors = listOf(
@@ -173,87 +214,71 @@ fun CategoryHubScreen(
                                     )
                                 )
                         ) {
-                            if (isFocused) {
+                            if (isFocused || isToday) {
                                 RotatingSunburst(
-                                    color = category.accentColor.copy(alpha = 0.4f),
+                                    color = (if (isToday) StarGold else category.accentColor).copy(alpha = 0.38f),
                                     modifier = Modifier
-                                        .size(168.dp)
+                                        .size(156.dp)
                                         .align(Alignment.TopCenter)
-                                        .padding(top = 18.dp)
+                                        .padding(top = 16.dp)
                                 )
                             }
 
                             Row(
                                 modifier = Modifier
                                     .align(Alignment.TopStart)
-                                    .padding(14.dp),
+                                    .padding(12.dp),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
-                                    text = ageBadgeText,
+                                    text = topTag,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = if (ageFit) TextWarmDark else TextWarmMuted,
+                                    color = if (isToday) Color.White else if (ageFit) TextWarmDark else TextWarmMuted,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(
-                                            if (ageFit) CreamCard.copy(alpha = 0.92f)
-                                            else Color(0xFFF0EBE3)
+                                            when {
+                                                isToday -> Color(0xFFFF8C42)
+                                                else -> CreamCard.copy(alpha = 0.92f)
+                                            }
                                         )
                                         .border(
                                             1.5.dp,
-                                            if (ageFit) category.accentColor.copy(alpha = 0.45f)
-                                            else TextWarmMuted.copy(alpha = 0.35f),
+                                            if (isToday) Color.White else category.accentColor.copy(alpha = 0.45f),
                                             RoundedCornerShape(12.dp)
                                         )
                                         .padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
-                                if (languageHint != null) {
-                                    Text(
-                                        text = languageHint,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextWarmMuted,
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(12.dp))
-                                            .background(Color(0xFFF0EBE3))
-                                            .border(
-                                                1.5.dp,
-                                                TextWarmMuted.copy(alpha = 0.4f),
-                                                RoundedCornerShape(12.dp)
-                                            )
-                                            .padding(horizontal = 10.dp, vertical = 4.dp)
-                                    )
-                                }
                             }
 
                             if (completed) {
                                 Box(
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)
-                                        .padding(14.dp)
-                                        .size(32.dp)
+                                        .padding(12.dp)
+                                        .size(30.dp)
                                         .clip(CircleShape)
                                         .background(StarGold)
                                         .border(2.dp, Color.White, CircleShape),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(text = "★", fontSize = 18.sp, color = Color.White)
+                                    Text(text = "★", fontSize = 16.sp, color = Color.White)
                                 }
                             }
 
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(top = 38.dp, bottom = 14.dp, start = 14.dp, end = 14.dp),
+                                    .padding(top = 38.dp, bottom = 12.dp, start = 14.dp, end = 14.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
                                 FloatingJoyBox(
-                                    active = isFocused,
+                                    active = isFocused || isToday,
                                     modifier = Modifier
-                                        .size(116.dp)
-                                        .clip(RoundedCornerShape(28.dp))
+                                        .size(112.dp)
+                                        .clip(RoundedCornerShape(26.dp))
                                 ) {
                                     Box(
                                         modifier = Modifier.fillMaxSize(),
@@ -267,20 +292,21 @@ fun CategoryHubScreen(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(22.dp))
+                                        .clip(RoundedCornerShape(20.dp))
                                         .background(if (isFocused) category.accentColor else category.accentColor.copy(alpha = 0.14f))
-                                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                                        .padding(horizontal = 10.dp, vertical = 8.dp)
                                 ) {
                                     Text(
                                         text = plugin.title.get(lang),
-                                        fontSize = 21.sp,
+                                        fontSize = 20.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = if (isFocused) Color.White else TextWarmDark
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = plugin.subtitle.get(lang),
-                                        fontSize = 14.sp,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
                                         color = if (isFocused) Color.White.copy(alpha = 0.92f) else TextWarmMuted
                                     )
                                 }
@@ -290,7 +316,7 @@ fun CategoryHubScreen(
                 }
             }
 
-            RemoteGuideBar(hints = listOf("◀ ▶ ${strings.categoryPickSub}", "↩ ${strings.btnBackHome}"))
+            RemoteGuideBar(hints = strings.guidePlayCompact)
         }
     }
 }

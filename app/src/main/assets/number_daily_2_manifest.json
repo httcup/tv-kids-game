@@ -1,0 +1,163 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_2",
+  "chapters": [
+    {
+      "title": {
+        "zh": "认识数字 2",
+        "zh_tw": "認識數字 2",
+        "en": "Meet Number 2",
+        "ja": "かずの 2",
+        "ko": "숫자 2",
+        "es": "Número 2",
+        "fr": "Nombre 2",
+        "vi": "Số 2",
+        "pt": "Número 2"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 1,
+          "options": [
+            1
+          ],
+          "promptText": {
+            "zh": "1 只小羊",
+            "zh_tw": "1 隻小羊",
+            "en": "1 Sheep",
+            "ja": "1ぴき",
+            "ko": "1마리",
+            "es": "1 oveja",
+            "fr": "1 mouton",
+            "vi": "1 chú cừu",
+            "pt": "1 ovelha"
+          },
+          "spokenPrompt": {
+            "zh": "先看 1 只小羊！草地上有 1 只小羊。",
+            "zh_tw": "先看 1 隻小羊！草地上有 1 隻小羊。",
+            "en": "First look at 1 sheep! One little sheep.",
+            "ja": "まずは 1ぴき！ひつじが 1ぴきいるよ。",
+            "ko": "먼저 1마리! 풀밭에 양이 1마리 있어요.",
+            "es": "¡Mira, 1 oveja!",
+            "fr": "Regarde, 1 mouton !",
+            "vi": "Nhìn kìa, 1 chú cừu!",
+            "pt": "Olha, 1 ovelha!"
+          }
+        },
+        {
+          "id": 2,
+          "mode": "intro",
+          "sheepCount": 2,
+          "options": [
+            2
+          ],
+          "promptText": {
+            "zh": "2 只小羊",
+            "zh_tw": "2 隻小羊",
+            "en": "2 Sheep",
+            "ja": "2ひき",
+            "ko": "2마리",
+            "es": "2 ovejas",
+            "fr": "2 moutons",
+            "vi": "2 chú cừu",
+            "pt": "2 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "今天认识数字 2！跟着数：1、2，一共有 2 只小羊！",
+            "zh_tw": "今天認識數字 2！跟著數：1、2，一共有 2 隻小羊！",
+            "en": "Today let's meet 2! Count: 1, 2 — two sheep!",
+            "ja": "きょうは 2 をおぼえよう！1、2、ぜんぶで 2ひき！",
+            "ko": "오늘은 숫자 2 를 배워요! 1, 2, 모두 2마리예요!",
+            "es": "¡Hoy conocemos el 2! 1, 2 ovejas.",
+            "fr": "Aujourd'hui, le 2 ! 1, 2 moutons.",
+            "vi": "Hôm nay học số 2 nhé! 1, 2 chú cừu!",
+            "pt": "Hoje vamos conhecer o 2! 1, 2 ovelhas!"
+          }
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 2,
+          "options": [
+            2,
+            1
+          ],
+          "promptText": {
+            "zh": "选 2",
+            "zh_tw": "選 2",
+            "en": "Pick 2",
+            "ja": "2 をえらぼう",
+            "ko": "숫자 2",
+            "es": "Elige 2",
+            "fr": "Choisis 2",
+            "vi": "Chọn 2",
+            "pt": "Escolha 2"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小箭头试一试！1、2，按确认键选数字 2 吧！",
+            "zh_tw": "跟著小箭頭試一試！1、2，按確認鍵選數字 2 吧！",
+            "en": "Follow the arrow! Press OK on number 2!",
+            "ja": "やじるしの 2 で OK をおしてね！",
+            "ko": "화살표가 가리키는 2 에서 OK 를 눌러요!",
+            "es": "¡Sigue la flecha y pulsa OK en el 2!",
+            "fr": "Suis la flèche et appuie sur OK sur le 2 !",
+            "vi": "Theo mũi tên bấm OK vào số 2 nhé!",
+            "pt": "Siga a setinha e aperte OK no 2!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "practice",
+          "sheepCount": 2,
+          "options": [
+            1,
+            2
+          ],
+          "promptText": {
+            "zh": "选 2",
+            "zh_tw": "選 2",
+            "en": "Pick 2",
+            "ja": "2 をえらぼう",
+            "ko": "숫자 2",
+            "es": "Elige 2",
+            "fr": "Choisis 2",
+            "vi": "Chọn 2",
+            "pt": "Escolha 2"
+          },
+          "spokenPrompt": {
+            "zh": "数字 2 跑到右边啦！按右键移过去，再按确认键！",
+            "zh_tw": "數字 2 跑到右邊啦！按右鍵移過去，再按確認鍵！",
+            "en": "Number 2 moved right! Press Right, then OK!",
+            "ja": "みぎにうごいたよ！みぎをおして 2 をえらぼう！",
+            "ko": "오른쪽으로 갔어요! 오른쪽을 눌러 2 를 골라요!",
+            "es": "¡El 2 está a la derecha! Ve a la derecha y pulsa OK.",
+            "fr": "Le 2 est à droite ! Va à droite puis OK.",
+            "vi": "Số 2 sang phải rồi! Bấm sang phải rồi nhấn OK!",
+            "pt": "O 2 foi para a direita! Aperte para a direita e OK!"
+          }
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 2,
+          "options": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": 6,
+          "mode": "quiz",
+          "sheepCount": 1,
+          "options": [
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,18 +1,19 @@
 package com.example.tvgame.plugin
 
-import androidx.compose.foundation.layout.size
 import android.content.Context
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.audio.VoiceCue
+import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.data.StickerId
-import com.example.tvgame.game.ColorMatchJsonLoader
 import com.example.tvgame.game.ColorMatchScreen
 import com.example.tvgame.game.ColorMixCauldronScreen
 import com.example.tvgame.game.FruitType
+import com.example.tvgame.game.GameContentIds
 import com.example.tvgame.game.LogicSortScreen
 import com.example.tvgame.game.NumberCompareScreen
 import com.example.tvgame.game.NumberCountScreen
@@ -43,12 +44,6 @@ data class GameCategory(
     val icon: @Composable () -> Unit
 )
 
-/**
- * 迷你游戏插件接口：
- * 每个插件必须声明：
- * - [ageRange]：适合的儿童年龄段（如 2..4、3..5、4..6）
- * - [supportedLanguages]：该插件支持的语言集合（例如拼音插件可仅声明 setOf(AppLanguage.ZH)）
- */
 interface MiniGamePlugin {
     val id: String
     val categoryId: String
@@ -100,7 +95,6 @@ fun ageFitKind(childAge: Int, range: IntRange): AgeFitKind = when {
 fun isChildAgeInRange(childAge: Int, range: IntRange): Boolean =
     childAge in range
 
-/** Home / hub badge: recommended age + relative difficulty (still playable). */
 fun formatAgeBadgeWithHint(childAge: Int, range: IntRange, language: AppLanguage): String {
     val base = formatAgeRange(range, language)
     return when (ageFitKind(childAge, range)) {
@@ -140,12 +134,10 @@ fun formatAgeBadgeWithHint(childAge: Int, range: IntRange, language: AppLanguage
     }
 }
 
-/** Slight dim alpha for non-matching age (mild — card stays selectable). */
 fun ageMismatchContentAlpha(childAge: Int, range: IntRange, focused: Boolean): Float =
     if (isChildAgeInRange(childAge, range)) 1f
     else if (focused) 0.88f else 0.68f
 
-/** Hub badge only when the current UI language is not supported (no "🌐 N" when OK). */
 fun formatLanguageUnsupportedHint(plugin: MiniGamePlugin, language: AppLanguage): String? {
     if (plugin.supportsLanguage(language)) return null
     return when (language) {
@@ -174,9 +166,6 @@ fun hubCardContentAlpha(
     languageMismatchContentAlpha(supportsCurrentLanguage, focused)
 )
 
-/**
- * 插件与类别注册中心（支持按语言与年龄段查询过滤）
- */
 object GamePluginRegistry {
     private val categories = mutableListOf<GameCategory>()
     private val plugins = mutableListOf<MiniGamePlugin>()
@@ -190,14 +179,14 @@ object GamePluginRegistry {
             GameCategory(
                 id = "color",
                 title = LocalizedText("颜色岛", "Color Island", "いろの島", "색깔 섬", "Isla Color", "Île Couleurs"),
-                subtitle = LocalizedText("找果子 · 进阶 · 魔法锅", "Fruits · More colors · Pot", "くだもの・もっと・なべ", "과일 · 심화 · 솥", "Frutas y más", "Fruits et chaudron"),
+                subtitle = LocalizedText("每日一色 · 认跟测", "1 Color a Day", "1にち1いろ", "하루 한 색깔", "1 color al día", "1 couleur par jour"),
                 voicePrompt = LocalizedText(
-                    "颜色岛，找同色果子和颜料魔法锅",
-                    "Color Island. Match fruits and mix magic colors.",
-                    "いろの島。くだものとまほうのなべであそぼう。",
-                    "색깔 섬이에요. 과일 찾기와 마법 물감 놀이가 있어요.",
-                    "Isla Color. Empareja frutas y mezcla colores.",
-                    "Île Couleurs. Associe les fruits et mélange les couleurs."
+                    "颜色岛，每天认识一种颜色和果子",
+                    "Color Island. Learn one color fruit each day!",
+                    "いろの島。まいにちひとつずついろをおぼえよう。",
+                    "색깔 섬이에요. 매일 하나씩 색깔과 과일을 배워요.",
+                    "Isla Color. Aprende un color cada día.",
+                    "Île Couleurs. Apprends une couleur par jour."
                 ),
                 voiceCue = VoiceCue.ISLAND_COLOR,
                 accentColor = IslandColorMain,
@@ -216,12 +205,12 @@ object GamePluginRegistry {
             GameCategory(
                 id = "number",
                 title = LocalizedText("数字岛", "Number Island", "かずの島", "숫자 섬", "Isla Números", "Île Nombres"),
-                subtitle = LocalizedText("数数 · 比多少", "Count · More or less", "かぞえ・くらべ", "세기 · 비교", "Contar y comparar", "Compter et comparer"),
+                subtitle = LocalizedText("每日一数 · 认跟测", "1 Number a Day", "1にち1つのかず", "하루 한 숫자", "1 número al día", "1 nombre par jour"),
                 voicePrompt = LocalizedText(
-                    "数字岛，数数草地上有几只小羊",
-                    "Number Island. Count how many sheep are on the grass.",
+                    "数字岛，先认识几只小羊，再跟着数和测一测",
+                    "Number Island. Meet, follow, and count the sheep!",
                     "かずの島。ひつじがなんびきいるかかぞえよう。",
-                    "숫자 섬이에요. 풀밭에 양이 몇 마리 있는지 세어봐요.",
+                    "숫자 섬이에요. 양이 몇 마리 있는지 배워봐요.",
                     "Isla Números. Cuenta cuántas ovejas hay.",
                     "Île Nombres. Compte les moutons dans le pré."
                 ),
@@ -257,19 +246,99 @@ object GamePluginRegistry {
             )
         )
 
-        registerPlugin(ColorFruitMatchPlugin)
-        registerPlugin(ColorFruitMatchAdvPlugin)
-        registerPlugin(ColorFruitDetectivePlugin)
+        // 颜色岛：每天一个单一认知（先认识 -> 再跟 -> 再测），后接魔法混色锅与综合侦探
+        registerPlugin(
+            DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_DAY_1_RED,
+                title = LocalizedText("红色的苹果", "Red Apple", "あかいりんご", "빨간 사과", "Manzana Roja", "Pomme Rouge", "紅色的蘋果", "Táo Đỏ", "Maçã Vermelha"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                fruitType = FruitType.APPLE,
+                fruitColor = Color(0xFFEF5B5B),
+                manifestFile = GameContentIds.COLOR_DAILY_RED,
+                ageRange = 2..4
+            )
+        )
+        registerPlugin(
+            DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_DAY_2_YELLOW,
+                title = LocalizedText("黄色的香蕉", "Yellow Banana", "きいろいバナナ", "노란 바나나", "Plátano Amarillo", "Banane Jaune", "黃色的香蕉", "Chuối Vàng", "Banana Amarela"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                fruitType = FruitType.BANANA,
+                fruitColor = Color(0xFFF6C65B),
+                manifestFile = GameContentIds.COLOR_DAILY_YELLOW,
+                ageRange = 2..4
+            )
+        )
+        registerPlugin(
+            DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_DAY_3_BLUE,
+                title = LocalizedText("蓝色的蓝莓", "Blue Blueberry", "あおいブルーベリー", "파란 블루베리", "Arándano Azul", "Myrtille Bleue", "藍色的藍莓", "Việt Quất Xanh", "Mirtilo Azul"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                fruitType = FruitType.BLUEBERRY,
+                fruitColor = Color(0xFF3CAED8),
+                manifestFile = GameContentIds.COLOR_DAILY_BLUE,
+                ageRange = 2..5
+            )
+        )
+        registerPlugin(
+            DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_DAY_4_GREEN,
+                title = LocalizedText("绿色的小梨", "Green Pear", "みどりのなし", "초록 배", "Pera Verde", "Poire Verte", "綠色的小梨子", "Lê Xanh Lá", "Pera Verde"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                fruitType = FruitType.PEAR,
+                fruitColor = Color(0xFF6AB04C),
+                manifestFile = GameContentIds.COLOR_DAILY_GREEN,
+                ageRange = 2..5
+            )
+        )
+        registerPlugin(
+            DailyColorLessonPlugin(
+                id = DailyCurriculum.COLOR_DAY_5_ORANGE,
+                title = LocalizedText("橙色的橘子", "Orange", "オレンジのみかん", "주황 귤", "Naranja", "Orange", "橘色的橘子", "Quả Cam", "Laranja"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                fruitType = FruitType.ORANGE,
+                fruitColor = Color(0xFFFF8C42),
+                manifestFile = GameContentIds.COLOR_DAILY_ORANGE,
+                ageRange = 3..5
+            )
+        )
         registerPlugin(ColorMixCauldronPlugin)
-        registerPlugin(NumberSheepCountPlugin)
+        registerPlugin(ColorFruitDetectivePlugin)
+
+        // 数字岛：每天认识一个数量（认 → 跟 → 测），后接数量比较
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_1_TWO,
+                title = LocalizedText("2 只小羊", "2 Sheep", "2ひきのひつじ", "양 2마리", "2 Ovejas", "2 Moutons", "2 隻小羊", "2 Chú Cừu", "2 Ovelhas"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                manifestFile = GameContentIds.NUMBER_DAILY_2,
+                ageRange = 2..4
+            )
+        )
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_2_THREE,
+                title = LocalizedText("3 只小羊", "3 Sheep", "3びきのひつじ", "양 3마리", "3 Ovejas", "3 Moutons", "3 隻小羊", "3 Chú Cừu", "3 Ovelhas"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                manifestFile = GameContentIds.NUMBER_DAILY_3,
+                ageRange = 3..5
+            )
+        )
+        registerPlugin(
+            DailyNumberLessonPlugin(
+                id = DailyCurriculum.NUMBER_DAY_3_FOUR,
+                title = LocalizedText("4 只小羊", "4 Sheep", "4ひきのひつじ", "양 4마리", "4 Ovejas", "4 Moutons", "4 隻小羊", "4 Chú Cừu", "4 Ovelhas"),
+                subtitle = LocalizedText("认 → 跟 → 测", "Meet · Follow · Quiz", "みる・まね・クイズ", "보기 · 따라 · 퀴즈", "Mira · Sigue · Quiz", "Voir · Suivre · Quiz", "認 → 跟 → 測", "Xem · Theo · Đố", "Ver · Seguir · Quiz"),
+                manifestFile = GameContentIds.NUMBER_DAILY_4,
+                ageRange = 3..5
+            )
+        )
         registerPlugin(NumberCompareMorePlugin)
+
+        // 逻辑岛
         registerPlugin(LogicBearSortPlugin)
     }
 
-    /**
-     * 读取 [ExternalContentStorage] 下的 manifest，注册外置颜色选关（覆盖内置题在加载时自动生效）。
-     * 每次冷启动调用即可。
-     */
     fun registerExternalContentPacks(context: Context) {
         ExternalColorPackRegistrar.registerDiscoveredPacks(context)
     }
@@ -314,18 +383,22 @@ object GamePluginRegistry {
     fun getPlugin(pluginId: String): MiniGamePlugin? = plugins.firstOrNull { it.id == pluginId }
 }
 
-private object ColorFruitMatchPlugin : MiniGamePlugin {
-    override val id = "color_fruit_match"
+private class DailyColorLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val fruitType: FruitType,
+    private val fruitColor: Color,
+    private val manifestFile: String,
+    override val ageRange: IntRange
+) : MiniGamePlugin {
     override val categoryId = "color"
-    override val title = LocalizedText("第 1 关：找同色果子", "Level 1: Match Fruits", "レベル1：くだもの探し", "1단계: 같은 색 과일", "Nivel 1: Frutas", "Niveau 1 : Fruits")
-    override val subtitle = LocalizedText("认识红黄蓝绿紫", "Learn basic colors", "いろをおぼえよう", "기본 색깔 익히기", "Aprende colores", "Apprends les couleurs")
-    override val ageRange = 2..4
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.RAINBOW_BASKET
 
     @Composable
     override fun Icon(modifier: Modifier) {
-        CuteFruitIllustration(fruitType = FruitType.APPLE, color = Color(0xFFEF5B5B), modifier = modifier)
+        CuteFruitIllustration(fruitType = fruitType, color = fruitColor, modifier = modifier)
     }
 
     @Composable
@@ -340,45 +413,26 @@ private object ColorFruitMatchPlugin : MiniGamePlugin {
             audioManager = audioManager,
             onLevelCompleted = onLevelCompleted,
             onBackToHome = onExitToParent,
-            assetFileName = ColorMatchJsonLoader.DEFAULT_ASSET_FILE,
-            levelTitle = LocalizedText(
-                "颜色岛 · 第 1 关",
-                "Color Island · Level 1",
-                "いろの島 · レベル 1",
-                "색깔 섬 · 1단계",
-                "Isla Color · Nivel 1",
-                "Île Couleurs · Niv. 1"
-            )
+            assetFileName = manifestFile,
+            levelTitle = title
         )
     }
 }
 
-private object ColorFruitMatchAdvPlugin : MiniGamePlugin {
-    override val id = "color_fruit_match_adv"
-    override val categoryId = "color"
-    override val title = LocalizedText(
-        "第 2 关：颜色大考验",
-        "Level 2: Color Challenge",
-        "レベル2：いろチャレンジ",
-        "2단계: 색깔 도전",
-        "Nivel 2: Reto de colores",
-        "Niveau 2 : Défi couleurs"
-    )
-    override val subtitle = LocalizedText(
-        "黄橙蓝紫粉",
-        "Yellow, orange & more",
-        "いろをくらべよう",
-        "색 구분하기",
-        "Más colores",
-        "Encore des couleurs"
-    )
-    override val ageRange = 3..5
+private class DailyNumberLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val manifestFile: String,
+    override val ageRange: IntRange
+) : MiniGamePlugin {
+    override val categoryId = "number"
     override val supportedLanguages = AppLanguage.entries.toSet()
-    override val rewardSticker = StickerId.RAINBOW_BASKET
+    override val rewardSticker = StickerId.FLUFFY_SHEEP
 
     @Composable
     override fun Icon(modifier: Modifier) {
-        CuteFruitIllustration(fruitType = FruitType.STRAWBERRY, color = Color(0xFFFF7EB3), modifier = modifier)
+        CuteSheepIllustration(modifier = modifier)
     }
 
     @Composable
@@ -388,20 +442,13 @@ private object ColorFruitMatchAdvPlugin : MiniGamePlugin {
         onLevelCompleted: (stars: Int) -> Unit,
         onExitToParent: () -> Unit
     ) {
-        ColorMatchScreen(
+        NumberCountScreen(
             language = language,
             audioManager = audioManager,
             onLevelCompleted = onLevelCompleted,
             onBackToHome = onExitToParent,
-            assetFileName = "color_match_level2_manifest.json",
-            levelTitle = LocalizedText(
-                "颜色岛 · 第 2 关",
-                "Color Island · Level 2",
-                "いろの島 · レベル 2",
-                "색깔 섬 · 2단계",
-                "Isla Color · Nivel 2",
-                "Île Couleurs · Niv. 2"
-            )
+            contentManifest = manifestFile,
+            levelTitlePrefix = title
         )
     }
 }
@@ -410,7 +457,7 @@ private object ColorFruitDetectivePlugin : MiniGamePlugin {
     override val id = "color_fruit_detective"
     override val categoryId = "color"
     override val title = LocalizedText(
-        "果子侦探",
+        "果子小侦探",
         "Fruit Detective",
         "くだものたんてい",
         "과일 탐정",
@@ -418,12 +465,12 @@ private object ColorFruitDetectivePlugin : MiniGamePlugin {
         "Détective des fruits"
     )
     override val subtitle = LocalizedText(
-        "四选一难关",
-        "Pick 1 of 4",
-        "4つからえらぶ",
-        "4개 중 고르기",
-        "Elige entre 4",
-        "Choisis parmi 4"
+        "综合复习挑战",
+        "Review Challenge",
+        "まとめクイズ",
+        "종합 퀴즈",
+        "Reto final",
+        "Défi révision"
     )
     override val ageRange = 4..6
     override val supportedLanguages = AppLanguage.entries.toSet()
@@ -446,15 +493,8 @@ private object ColorFruitDetectivePlugin : MiniGamePlugin {
             audioManager = audioManager,
             onLevelCompleted = onLevelCompleted,
             onBackToHome = onExitToParent,
-            assetFileName = "color_match_detective_manifest.json",
-            levelTitle = LocalizedText(
-                "颜色岛 · 果子侦探",
-                "Color Island · Fruit Detective",
-                "いろの島 · くだものたんてい",
-                "색깔 섬 · 과일 탐정",
-                "Isla Color · Detective",
-                "Île Couleurs · Détective"
-            )
+            assetFileName = GameContentIds.COLOR_DETECTIVE,
+            levelTitle = title
         )
     }
 }
@@ -462,8 +502,8 @@ private object ColorFruitDetectivePlugin : MiniGamePlugin {
 private object ColorMixCauldronPlugin : MiniGamePlugin {
     override val id = "color_mix_cauldron"
     override val categoryId = "color"
-    override val title = LocalizedText("第 3 关：颜料魔法锅", "Level 3: Magic Color Pot", "レベル3：まほうのなべ", "3단계: 마법 물감 솥", "Nivel 3: Caldero Mágico", "Niveau 3 : Chaudron")
-    override val subtitle = LocalizedText("神奇混色变变变", "Mix two colors", "いろをまぜよう", "두 가지 색 섞기", "Mezcla colores", "Mélange les couleurs")
+    override val title = LocalizedText("颜料魔法锅", "Magic Color Pot", "まほうのなべ", "마법 물감 솥", "Caldero Mágico", "Chaudron Magique")
+    override val subtitle = LocalizedText("神奇混色", "Mix Colors", "いろをまぜよう", "색 섞기", "Mezcla colores", "Mélange couleurs")
     override val ageRange = 4..5
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.MAGIC_CAULDRON
@@ -489,54 +529,24 @@ private object ColorMixCauldronPlugin : MiniGamePlugin {
     }
 }
 
-private object NumberSheepCountPlugin : MiniGamePlugin {
-    override val id = "number_sheep_count"
-    override val categoryId = "number"
-    override val title = LocalizedText("数数有几只", "Count the Sheep", "ひつじをかぞえよう", "양 세기 놀이", "Contar ovejas", "Compter les moutons")
-    override val subtitle = LocalizedText("1–6 数量启蒙", "Numbers 1 to 6", "1から6まで", "1~6 숫자", "Números 1–6", "Nombres 1 à 6")
-    override val ageRange = 3..5
-    override val supportedLanguages = AppLanguage.entries.toSet()
-    override val rewardSticker = StickerId.FLUFFY_SHEEP
-
-    @Composable
-    override fun Icon(modifier: Modifier) {
-        CuteSheepIllustration(modifier = modifier)
-    }
-
-    @Composable
-    override fun Content(
-        language: AppLanguage,
-        audioManager: KidsAudioManager,
-        onLevelCompleted: (stars: Int) -> Unit,
-        onExitToParent: () -> Unit
-    ) {
-        NumberCountScreen(
-            language = language,
-            audioManager = audioManager,
-            onLevelCompleted = onLevelCompleted,
-            onBackToHome = onExitToParent
-        )
-    }
-}
-
 private object NumberCompareMorePlugin : MiniGamePlugin {
     override val id = "number_compare_more"
     override val categoryId = "number"
     override val title = LocalizedText(
         "比一比谁更多",
-        "Which Side Has More?",
+        "More or Less",
         "どちらがおおい？",
         "어느 쪽이 더 많을까?",
-        "¿Qué lado tiene más?",
-        "Quel côté en a plus ?"
+        "¿Cuál tiene más?",
+        "Lequel en a plus ?"
     )
     override val subtitle = LocalizedText(
-        "左右两群比数量",
-        "Compare two groups",
-        "ひだりみぎくらべ",
-        "양쪽 비교",
-        "Comparar grupos",
-        "Comparer les groupes"
+        "左右比多少",
+        "Compare Groups",
+        "かずくらべ",
+        "수 비교",
+        "Comparar",
+        "Comparer"
     )
     override val ageRange = 4..6
     override val supportedLanguages = AppLanguage.entries.toSet()
@@ -567,7 +577,7 @@ private object LogicBearSortPlugin : MiniGamePlugin {
     override val id = "logic_bear_sort"
     override val categoryId = "logic"
     override val title = LocalizedText("大中小排排队", "Sort by Size", "おおきさならべ", "크기 순서대로", "Ordenar tamaños", "Trier par taille")
-    override val subtitle = LocalizedText("两步式拿起放下", "Pick up & place", "もってならべよう", "집어서 놓기", "Recoger y colocar", "Prendre et poser")
+    override val subtitle = LocalizedText("按大小摆放", "Big to Small", "もってならべよう", "집어서 놓기", "Grande a pequeño", "Grand au petit")
     override val ageRange = 3..5
     override val supportedLanguages = AppLanguage.entries.toSet()
     override val rewardSticker = StickerId.BEAR_TRIO

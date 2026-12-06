@@ -120,11 +120,21 @@ data class KidsProgress(
     val unlockedStickers: Set<StickerId> = emptySet(),
     val totalStars: Int = 0,
     val completedPlugins: Set<String> = emptySet(),
+    val lastDailyDate: String? = null,
+    val lastDailyPluginId: String? = null,
     val language: AppLanguage = AppLanguage.fromCode(null)
-)
+) {
+    fun todayLessonPlan(todayDate: String = DailyCurriculum.currentDateKey()): TodayLessonPlan =
+        DailyCurriculum.resolveTodayPlan(
+            completedPlugins = completedPlugins,
+            lastDailyDate = lastDailyDate,
+            lastDailyPluginId = lastDailyPluginId,
+            todayDate = todayDate
+        )
+}
 
 /**
- * 家庭多孩子档案 + 独立星星/贴纸进度 + 语言偏好本地持久化存储
+ * 家庭多孩子档案 + 独立星星/贴纸进度 + 每日一认知按自然日推进存储
  */
 class KidsProgressStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -149,12 +159,16 @@ class KidsProgressStore(context: Context) {
         val stickers = stickerNames.mapNotNull { runCatching { StickerId.valueOf(it) }.getOrNull() }.toSet()
         val totalStars = prefs.getInt("${prefix}stars", 0)
         val completed = prefs.getStringSet("${prefix}plugins", emptySet()).orEmpty()
+        val lastDailyDate = prefs.getString("${prefix}daily_date", null)
+        val lastDailyPlugin = prefs.getString("${prefix}daily_plugin", null)
         return KidsProgress(
             profiles = profiles,
             activeProfile = active,
             unlockedStickers = stickers,
             totalStars = totalStars,
             completedPlugins = completed,
+            lastDailyDate = lastDailyDate,
+            lastDailyPluginId = lastDailyPlugin,
             language = language
         )
     }
@@ -232,6 +246,8 @@ class KidsProgressStore(context: Context) {
             .remove("${prefix}stickers")
             .remove("${prefix}plugins")
             .remove("${prefix}stars")
+            .remove("${prefix}daily_date")
+            .remove("${prefix}daily_plugin")
             .apply()
 
         saveProfiles(updatedList)

@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_3",
+  "chapters": [
+    {
+      "title": {
+        "zh": "认识数字 3",
+        "zh_tw": "認識數字 3",
+        "en": "Meet Number 3",
+        "ja": "かずの 3",
+        "ko": "숫자 3",
+        "es": "Número 3",
+        "fr": "Nombre 3",
+        "vi": "Số 3",
+        "pt": "Número 3"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 3,
+          "options": [
+            3
+          ],
+          "promptText": {
+            "zh": "3 只小羊",
+            "zh_tw": "3 隻小羊",
+            "en": "3 Sheep",
+            "ja": "3びき",
+            "ko": "3마리",
+            "es": "3 ovejas",
+            "fr": "3 moutons",
+            "vi": "3 chú cừu",
+            "pt": "3 ovelhas"
+          },
+          "spokenPrompt": {
+            "zh": "今天认识数字 3！跟着数：1、2、3，一共有 3 只小羊！",
+            "zh_tw": "今天認識數字 3！跟著數：1、2、3，一共有 3 隻小羊！",
+            "en": "Today let's meet 3! Count: 1, 2, 3 — three sheep!",
+            "ja": "きょうは 3 をおぼえよう！1、2、3、ぜんぶで 3びき！",
+            "ko": "오늘은 숫자 3 을 배워요! 1, 2, 3, 모두 3마리예요!",
+            "es": "¡Hoy conocemos el 3! 1, 2, 3 ovejas.",
+            "fr": "Aujourd'hui, le 3 ! 1, 2, 3 moutons.",
+            "vi": "Hôm nay học số 3 nhé! 1, 2, 3 chú cừu!",
+            "pt": "Hoje vamos conhecer o 3! 1, 2, 3 ovelhas!"
+          }
+        },
+        {
+          "id": 2,
+          "mode": "practice",
+          "sheepCount": 3,
+          "options": [
+            3,
+            2
+          ],
+          "promptText": {
+            "zh": "选 3",
+            "zh_tw": "選 3",
+            "en": "Pick 3",
+            "ja": "3 をえらぼう",
+            "ko": "숫자 3",
+            "es": "Elige 3",
+            "fr": "Choisis 3",
+            "vi": "Chọn 3",
+            "pt": "Escolha 3"
+          },
+          "spokenPrompt": {
+            "zh": "跟着小箭头试一试！按确认键选数字 3 吧！",
+            "zh_tw": "跟著小箭頭試一試！按確認鍵選數字 3 吧！",
+            "en": "Follow the arrow and press OK on number 3!",
+            "ja": "やじるしの 3 で OK をおしてね！",
+            "ko": "화살표가 가리키는 3 에서 OK 를 눌러요!",
+            "es": "¡Sigue la flecha y pulsa OK en el 3!",
+            "fr": "Suis la flèche et appuie sur OK sur le 3 !",
+            "vi": "Theo mũi tên bấm OK vào số 3 nhé!",
+            "pt": "Siga a setinha e aperte OK no 3!"
+          }
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 3,
+          "options": [
+            2,
+            3
+          ],
+          "promptText": {
+            "zh": "选 3",
+            "zh_tw": "選 3",
+            "en": "Pick 3",
+            "ja": "3 をえらぼう",
+            "ko": "숫자 3",
+            "es": "Elige 3",
+            "fr": "Choisis 3",
+            "vi": "Chọn 3",
+            "pt": "Escolha 3"
+          },
+          "spokenPrompt": {
+            "zh": "数字 3 跑到右边啦！按右键移过去，再按确认键！",
+            "zh_tw": "數字 3 跑到右邊啦！按右鍵移過去，再按確認鍵！",
+            "en": "Number 3 moved right! Press Right, then OK!",
+            "ja": "みぎをおして 3 をえらぼう！",
+            "ko": "오른쪽을 눌러 3 을 골라요!",
+            "es": "¡El 3 está a la derecha! Ve a la derecha y pulsa OK.",
+            "fr": "Le 3 est à droite ! Va à droite puis OK.",
+            "vi": "Số 3 sang phải rồi! Bấm sang phải rồi nhấn OK!",
+            "pt": "O 3 foi para a direita! Aperte para a direita e OK!"
+          }
+        },
+        {
+          "id": 4,
+          "mode": "quiz",
+          "sheepCount": 3,
+          "options": [
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 2,
+          "options": [
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

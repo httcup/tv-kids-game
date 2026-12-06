@@ -1,0 +1,197 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "orange_fruit"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "橙色",
+        "zh_tw": "橘色",
+        "en": "Orange",
+        "ja": "オレンジ",
+        "ko": "주황",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Màu cam",
+        "pt": "Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "今天认识橙色！看，酸酸甜甜的橙色大橘子！",
+        "zh_tw": "今天認識橘色！看，酸酸甜甜的橘色大橘子！",
+        "en": "Today let's meet Orange! Look, a juicy round orange!",
+        "ja": "きょうは「オレンジ」をおぼえよう！まるいみかんだよ！",
+        "ko": "오늘은 주황을 배워요! 새콤달콤 주황 귤이에요!",
+        "es": "¡Hoy conocemos el naranja! Mira, una naranja jugosa.",
+        "fr": "Aujourd'hui, découvrons l'orange ! Une belle orange.",
+        "vi": "Hôm nay mình làm quen màu cam nhé! Quả cam tròn mọng!",
+        "pt": "Hoje vamos conhecer o laranja! Uma laranja bem docinha!"
+      }
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "orange_fruit",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "谁是橙色？",
+        "zh_tw": "誰是橘色？",
+        "en": "Orange?",
+        "ja": "オレンジは？",
+        "ko": "주황은?",
+        "es": "¿Naranja?",
+        "fr": "Orange ?",
+        "vi": "Màu cam?",
+        "pt": "Laranja?"
+      },
+      "spokenPrompt": {
+        "zh": "比一比：弯香蕉是黄色；圆圆的大橘子，才是橙色！",
+        "zh_tw": "比一比：彎香蕉是黃色；圓圓的大橘子，才是橘色！",
+        "en": "Compare: the banana is yellow — the round orange is orange!",
+        "ja": "くらべてみよう。バナナはきいろ。まるいみかんがオレンジだね！",
+        "ko": "비교해봐요. 바나나는 노랑이고, 동그란 귤이 주황이에요!",
+        "es": "El plátano es amarillo; ¡la naranja redonda es naranja!",
+        "fr": "La banane est jaune ; c'est l'orange ronde qui est orange !",
+        "vi": "Chuối màu vàng; quả cam tròn mới là màu cam!",
+        "pt": "A banana é amarela; a laranja redonda é que é laranja!"
+      }
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "orange_fruit",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找橙橘子",
+        "zh_tw": "找橘子",
+        "en": "Find Orange",
+        "ja": "みかんをさがそう",
+        "ko": "주황 찾기",
+        "es": "Busca Naranja",
+        "fr": "Trouve Orange",
+        "vi": "Tìm quả cam",
+        "pt": "Ache Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，选橙色的橘子吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，選橘色的橘子吧！",
+        "en": "Follow the arrow! Press OK to pick the orange!",
+        "ja": "やじるしのみかんで OK をおしてね！",
+        "ko": "화살표가 가리키는 주황 귤에서 OK 를 눌러요!",
+        "es": "¡Sigue la flecha y pulsa OK en la naranja!",
+        "fr": "Suis la flèche et appuie sur OK sur l'orange !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK chọn quả cam nhé!",
+        "pt": "Siga a setinha e aperte OK na laranja!"
+      }
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "yellow_banana",
+        "orange_fruit"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找橙橘子",
+        "zh_tw": "找橘子",
+        "en": "Find Orange",
+        "ja": "みかんをさがそう",
+        "ko": "주황 찾기",
+        "es": "Busca Naranja",
+        "fr": "Trouve Orange",
+        "vi": "Tìm quả cam",
+        "pt": "Ache Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "大橘子跑到右边啦！按右键移过去，再按确认键！",
+        "zh_tw": "大橘子跑到右邊啦！按右鍵移過去，再按確認鍵！",
+        "en": "The orange moved right! Press Right, then press OK!",
+        "ja": "みぎにうごいたよ！みぎをおして、みかんをえらぼう！",
+        "ko": "오른쪽으로 갔어요! 오른쪽 버튼을 눌러 주황 귤을 골라요!",
+        "es": "¡Se movió a la derecha! Ve a la derecha y pulsa OK.",
+        "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
+        "vi": "Quả cam sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "Foi para a direita! Aperte para a direita e depois OK!"
+      }
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "blue_berry",
+        "orange_fruit"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找橙橘子",
+        "zh_tw": "找橘子",
+        "en": "Find Orange",
+        "ja": "みかんをさがそう",
+        "ko": "주황 찾기",
+        "es": "Busca Naranja",
+        "fr": "Trouve Orange",
+        "vi": "Tìm quả cam",
+        "pt": "Ache Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "轮到宝宝自己找啦！哪一个是橙色的橘子？",
+        "zh_tw": "輪到寶寶自己找啦！哪一個是橘色的橘子？",
+        "en": "Your turn! Which one is the orange?",
+        "ja": "こんどはひとりで！オレンジのみかんはどっちかな？",
+        "ko": "이제 혼자 찾아볼까요? 주황 귤은 어느 것일까요?",
+        "es": "¡Tu turno! ¿Cuál es la naranja?",
+        "fr": "À toi ! Laquelle est l'orange ?",
+        "vi": "Đến lượt bé rồi! Quả nào là quả cam nhỉ?",
+        "pt": "Sua vez! Qual é a laranja?"
+      }
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "yellow_banana",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找橙橘子",
+        "zh_tw": "找橘子",
+        "en": "Find Orange",
+        "ja": "みかんをさがそう",
+        "ko": "주황 찾기",
+        "es": "Busca Naranja",
+        "fr": "Trouve Orange",
+        "vi": "Tìm quả cam",
+        "pt": "Ache Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！三个果子里，把橙色的橘子找出来吧！",
+        "zh_tw": "最後一題！三個果子裡，把橘色的橘子找出來吧！",
+        "en": "Last one! Out of the three fruits, find the orange!",
+        "ja": "さいごだよ！3つのなかから、みかんをみつけよう！",
+        "ko": "마지막 문제! 세 과일 중에서 주황 귤을 찾아보세요!",
+        "es": "¡Última! Entre las tres frutas, busca la naranja.",
+        "fr": "Dernière question ! Trouve l'orange parmi les trois.",
+        "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả cam!",
+        "pt": "Última! Entre as três frutas, ache a laranja!"
+      }
+    }
+  ]
+}

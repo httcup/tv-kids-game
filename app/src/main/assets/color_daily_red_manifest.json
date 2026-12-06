@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "color_daily_red",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "红色的苹果",
+        "zh_tw": "紅色的蘋果",
+        "en": "Red Apple",
+        "ja": "あかいりんご",
+        "ko": "빨간 사과",
+        "es": "Manzana Roja",
+        "fr": "Pomme Rouge",
+        "vi": "Táo Đỏ",
+        "pt": "Maçã Vermelha"
+      },
+      "questionsAsset": "color_match/daily/red_apple.json"
+    }
+  ]
+}
