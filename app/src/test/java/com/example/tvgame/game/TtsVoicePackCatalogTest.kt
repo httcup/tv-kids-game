@@ -1,7 +1,11 @@
 package com.example.tvgame.game
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import com.example.tvgame.audio.tts.TtsVoicePackCatalog
+import com.example.tvgame.i18n.AppLanguage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,5 +70,26 @@ class TtsVoicePackCatalogTest {
             ),
             zh.publishedUrls()
         )
+    }
+
+    @Test
+    fun bundledAssetCatalog_configuresZhAndEnPiperG2pParameters() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val catalog = TtsVoicePackCatalog.load(context)
+
+        val zh = catalog.entryFor(AppLanguage.ZH)
+        assertNotNull(zh)
+        assertEquals("vits", zh!!.modelType)
+        assertEquals("espeak-ng-data", zh.dataDir)
+        assertTrue(zh.hasPublishedUrl())
+
+        val en = catalog.entryFor(AppLanguage.EN)
+        assertNotNull(en)
+        assertEquals("en_US-lessac-medium", en!!.packId)
+        assertEquals("vits", en.modelType)
+        assertEquals("model.onnx", en.modelFile)
+        assertEquals("tokens.txt", en.tokensFile)
+        assertEquals("espeak-ng-data", en.dataDir)
+        assertEquals(listOf("model.onnx", "tokens.txt"), en.entryFiles)
     }
 }

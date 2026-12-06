@@ -14,6 +14,7 @@ import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Offline Piper (and Kokoro) via [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
@@ -30,6 +31,7 @@ class PiperSherpaSpeaker(
         Thread(r, "piper-tts").apply { isDaemon = true }
     }
 
+    private val requestSeq = AtomicLong(0L)
     private var loadedLanguage: AppLanguage? = null
     private var engine: OfflineTts? = null
     private var activeTrack: AudioTrack? = null
@@ -39,17 +41,28 @@ class PiperSherpaSpeaker(
 
     override fun speak(text: String, language: AppLanguage): Boolean {
         if (text.isBlank() || !isReady(language)) return false
+        val seq = requestSeq.incrementAndGet()
+        stopActiveTrack()
         executor.execute {
+            if (seq != requestSeq.get()) return@execute
             runCatching {
                 val tts = engineFor(language) ?: return@runCatching
-                val audio = tts.generate(text, 0, 0.92f)
-                playPcm(audio.samples, audio.sampleRate)
+                if (seq != requestSeq.get()) return@runCatching
+                val speed = if (language == AppLanguage.EN) 0.90f else 0.92f
+                val audio = tts.generate(text, 0, speed)
+                if (seq != requestSeq.get()) return@runCatching
+                playPcm(audio.samples, audio.sampleRate, seq)
             }
         }
         return true
     }
 
     override fun stop() {
+        requestSeq.incrementAndGet()
+        stopActiveTrack()
+    }
+
+    private fun stopActiveTrack() {
         runCatching {
             val track = activeTrack
             activeTrack = null
@@ -124,9 +137,9 @@ class PiperSherpaSpeaker(
         return OfflineTts(null, config)
     }
 
-    private fun playPcm(samples: FloatArray, sampleRate: Int) {
-        if (samples.isEmpty() || sampleRate <= 0) return
-        stop()
+    private fun playPcm(samples: FloatArray, sampleRate: Int, seq: Long) {
+        if (samples.isEmpty() || sampleRate <= 0 || seq != requestSeq.get()) return
+        stopActiveTrack()
         val shorts = ShortArray(samples.size) { i ->
             (samples[i].coerceIn(-1f, 1f) * Short.MAX_VALUE).toInt().toShort()
         }
@@ -158,6 +171,10 @@ class PiperSherpaSpeaker(
             )
         }
         if (track.state != AudioTrack.STATE_INITIALIZED) {
+            track.release()
+            return
+        }
+        if (seq != requestSeq.get()) {
             track.release()
             return
         }

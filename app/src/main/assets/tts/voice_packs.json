@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notes": "Main APK does not include Piper models. Chinese pack prefers a China-reachable GitHub accelerator, then GitHub Release tts-packs-v1. Other languages still unpublished.",
+  "notes": "Main APK does not include Piper models. Chinese (zh) and English (en) packs prefer China-reachable GitHub accelerators, then GitHub Release tts-packs-v1.",
   "packs": [
     {
       "languageCode": "zh",
@@ -13,7 +13,10 @@
         "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip",
         "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_zh_v1.zip"
       ],
-      "entryFiles": ["model.onnx", "tokens.txt"],
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
       "modelType": "vits",
       "modelFile": "model.onnx",
       "tokensFile": "tokens.txt",
@@ -24,10 +27,22 @@
       "languageCode": "en",
       "packId": "en_US-lessac-medium",
       "version": 1,
-      "sizeBytes": 0,
-      "sha256": "",
-      "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "sizeBytes": 67389259,
+      "sha256": "fa76d7d359da9a02bbad8aceaa1f0ff2b9bdff06bf270b298f0a1019a67f32dd",
+      "downloadUrl": "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.08,
+      "downloadUrls": [
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip",
+        "https://github.com/sliiu/tv-kids-game/releases/download/tts-packs-v1/tts_en_v1.zip"
+      ]
     },
     {
       "languageCode": "zh_tw",
@@ -36,7 +51,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "ja",
@@ -45,7 +68,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "ko",
@@ -54,7 +85,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "es",
@@ -63,7 +102,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "fr",
@@ -72,7 +119,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "vi",
@@ -81,7 +136,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     },
     {
       "languageCode": "pt",
@@ -90,7 +153,15 @@
       "sizeBytes": 0,
       "sha256": "",
       "downloadUrl": "",
-      "entryFiles": ["model.onnx", "tokens.txt"]
+      "entryFiles": [
+        "model.onnx",
+        "tokens.txt"
+      ],
+      "modelType": "vits",
+      "modelFile": "model.onnx",
+      "tokensFile": "tokens.txt",
+      "dataDir": "espeak-ng-data",
+      "lengthScale": 1.05
     }
   ]
 }
