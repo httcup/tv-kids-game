@@ -2,101 +2,130 @@
   "chapterId": "ch02",
   "questions": [
     {
-      "id": 3,
-      "targetItemId": "green_pear",
-      "optionIds": [
-        "red_apple",
-        "orange_fruit",
-        "green_pear"
-      ],
-      "showGuideHint": false,
-      "promptText": {
-        "zh": "帮小熊找绿色的果子",
-        "zh_tw": "幫小熊找綠色的果子",
-        "en": "Find the GREEN fruit for Bear",
-        "ja": "みどりのくだものをさがそう",
-        "ko": "초록색 과일을 찾아줘요",
-        "es": "Busca la fruta VERDE",
-        "fr": "Trouve le fruit VERT",
-        "vi": "Giúp Gấu tìm quả màu XANH LÁ nhé",
-        "pt": "Encontre a fruta VERDE para o Urso"
-      },
-      "spokenPrompt": {
-        "zh": "小熊想要绿色的果子，快帮它找出来吧！",
-        "zh_tw": "小熊想要綠色的果子，快幫牠找出來吧！",
-        "en": "Little Bear wants the green fruit! Can you find it?",
-        "ja": "くまさんにみどりのくだものをあげよう！",
-        "ko": "곰돌이가 초록색 과일을 찾고 있어요!",
-        "es": "El osito quiere la fruta verde.",
-        "fr": "L'ourson veut le fruit vert.",
-        "vi": "Bạn Gấu muốn quả màu xanh lá, bé tìm giúp bạn ấy nhé!",
-        "pt": "O ursinho quer a fruta verde! Você consegue achar?"
-      }
-    },
-    {
-      "id": 4,
-      "targetItemId": "purple_grape",
-      "optionIds": [
-        "yellow_banana",
-        "blue_berry",
-        "purple_grape",
-        "orange_fruit"
-      ],
-      "showGuideHint": false,
-      "promptText": {
-        "zh": "找找紫色的果子吧！",
-        "zh_tw": "找找紫色的果子吧！",
-        "en": "Find the PURPLE fruit!",
-        "ja": "むらさきのくだものはどれ？",
-        "ko": "보라색 과일을 찾아보세요!",
-        "es": "Busca la fruta MORADA",
-        "fr": "Trouve le fruit VIOLET !",
-        "vi": "Tìm quả màu TÍM nào!",
-        "pt": "Encontre a fruta ROXA!"
-      },
-      "spokenPrompt": {
-        "zh": "哪个是紫色的果子呢？",
-        "zh_tw": "哪個是紫色的果子呢？",
-        "en": "Which fruit is purple?",
-        "ja": "むらさきのくだものはどれかな？",
-        "ko": "보라색 과일은 무엇일까요?",
-        "es": "¿Cuál es la fruta morada?",
-        "fr": "Quel fruit est violet ?",
-        "vi": "Quả nào có màu tím nhỉ?",
-        "pt": "Qual fruta é roxa?"
-      }
-    },
-    {
       "id": 5,
-      "targetItemId": "orange_fruit",
+      "mode": "intro",
+      "targetItemId": "yellow_banana",
       "optionIds": [
-        "red_apple",
-        "orange_fruit",
-        "yellow_banana",
-        "green_pear"
+        "yellow_banana"
       ],
-      "showGuideHint": false,
+      "showGuideHint": true,
       "promptText": {
-        "zh": "加餐挑战：找到橙色的果子！",
-        "zh_tw": "加碼挑戰：找到橘色的果子！",
-        "en": "Bonus Round: Find the ORANGE fruit!",
-        "ja": "ボーナス：オレンジのくだものは？",
-        "ko": "보너스! 주황색 과일을 찾아요!",
-        "es": "¡Extra! Busca la fruta NARANJA",
-        "fr": "Bonus : trouve le fruit ORANGE !",
-        "vi": "Thử thách thêm: Tìm quả màu CAM!",
-        "pt": "Fase Bônus: Ache a fruta LARANJA!"
+        "zh": "黄色",
+        "zh_tw": "黃色",
+        "en": "Yellow",
+        "ja": "きいろ",
+        "ko": "노랑",
+        "es": "Amarillo",
+        "fr": "Jaune",
+        "vi": "Màu vàng",
+        "pt": "Amarelo"
       },
       "spokenPrompt": {
-        "zh": "最后一题啦！快帮小熊找到橙色的橘子吧！",
-        "zh_tw": "最後一題啦！快幫小熊找到橘色的橘子吧！",
-        "en": "Bonus round! Can you find the orange fruit?",
-        "ja": "さいごだよ！オレンジのみかんをみつけてね！",
-        "ko": "마지막 문제예요! 주황색 귤을 찾아보세요!",
-        "es": "Busca la naranja de color naranja.",
-        "fr": "Trouve l'orange !",
-        "vi": "Câu cuối rồi! Bé tìm quả cam màu cam nhé!",
-        "pt": "Última rodada! Encontre a laranja!"
+        "zh": "看，这是黄色！黄澄澄的弯香蕉。",
+        "zh_tw": "看，這是黃色！黃澄澄的彎香蕉。",
+        "en": "Look, this is yellow! A bright curved yellow banana.",
+        "ja": "見てね、きいろだよ！にっこりまがったきいろいバナナ。",
+        "ko": "봐요, 노랑이에요! 길쭉하고 노란 바나나예요.",
+        "es": "¡Mira, es el color amarillo! Un plátano amarillo.",
+        "fr": "Regarde, c'est le jaune ! Une belle banane jaune.",
+        "vi": "Nhìn kìa, màu vàng đấy! Quả chuối vàng cong cong.",
+        "pt": "Olha, é o amarelo! Uma banana bem amarelinha."
+      }
+    },
+    {
+      "id": 6,
+      "mode": "intro",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "yellow_banana",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "谁是黄色？",
+        "zh_tw": "誰是黃色？",
+        "en": "Yellow?",
+        "ja": "きいろは？",
+        "ko": "노랑은?",
+        "es": "¿Amarillo?",
+        "fr": "Jaune ?",
+        "vi": "Màu vàng?",
+        "pt": "Amarelo?"
+      },
+      "spokenPrompt": {
+        "zh": "比一比：红苹果不是黄色；弯弯的黄香蕉，才是黄色！",
+        "zh_tw": "比一比：紅蘋果不是黃色；彎彎的黃香蕉，才是黃色！",
+        "en": "Let's compare: the red apple is not yellow — the curved banana is yellow!",
+        "ja": "くらべてみよう。あかいりんごはちがうよ。きいろいバナナがきいろだね！",
+        "ko": "비교해봐요. 빨간 사과는 아니에요. 길쭉한 노란 바나나가 노랑이에요!",
+        "es": "Compara: la manzana roja no es amarilla; ¡el plátano sí es amarillo!",
+        "fr": "Compare : la pomme rouge n'est pas jaune ; c'est la banane qui est jaune !",
+        "vi": "So sánh nhé: táo đỏ không phải màu vàng; chuối cong mới là màu vàng!",
+        "pt": "Compare: a maçã vermelha não é amarela; a banana é que é amarela!"
+      }
+    },
+    {
+      "id": 7,
+      "mode": "practice",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "yellow_banana",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找黄色",
+        "zh_tw": "找黃色",
+        "en": "Find Yellow",
+        "ja": "きいろ",
+        "ko": "노랑 찾기",
+        "es": "Amarillo",
+        "fr": "Jaune",
+        "vi": "Tìm vàng",
+        "pt": "Amarelo"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，把黄色的香蕉放进果篮吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，把黃色的香蕉放進果籃吧！",
+        "en": "Follow the little arrow! Press OK to put the yellow banana in the basket!",
+        "ja": "やじるしのバナナで OK をおして、かごに入れよう！",
+        "ko": "화살표가 가리키는 노란 바나나에서 OK 를 눌러 바구니에 넣어요!",
+        "es": "¡Sigue la flecha y pulsa OK para poner el plátano amarillo en la cesta!",
+        "fr": "Suis la petite flèche et appuie sur OK pour mettre la banane jaune dans le panier !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK để bỏ chuối vàng vào giỏ nhé!",
+        "pt": "Siga a setinha e aperte OK para colocar a banana amarela na cesta!"
+      }
+    },
+    {
+      "id": 8,
+      "mode": "practice",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "red_apple",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找黄色",
+        "zh_tw": "找黃色",
+        "en": "Find Yellow",
+        "ja": "きいろ",
+        "ko": "노랑 찾기",
+        "es": "Amarillo",
+        "fr": "Jaune",
+        "vi": "Tìm vàng",
+        "pt": "Amarelo"
+      },
+      "spokenPrompt": {
+        "zh": "黄香蕉换到右边啦！按右键移过去，把它放进果篮吧！",
+        "zh_tw": "黃香蕉換到右邊啦！按右鍵移過去，把它放進果籃吧！",
+        "en": "The yellow banana moved to the right! Press Right to find it, then press OK!",
+        "ja": "こんどはみぎにあるよ！みぎをおして、きいろいバナナをえらぼう！",
+        "ko": "노란 바나나가 오른쪽으로 갔어요! 오른쪽 버튼을 눌러 골라봐요!",
+        "es": "¡El plátano está a la derecha! Pulsa derecha y luego OK.",
+        "fr": "La banane est à droite ! Va à droite puis appuie sur OK.",
+        "vi": "Chuối vàng sang bên phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "A banana foi para a direita! Aperte para a direita e depois OK!"
       }
     }
   ]

@@ -6,36 +6,45 @@
     {
       "id": "ch01",
       "title": {
-        "zh": "入门：红与黄",
-        "en": "Red & Yellow",
-        "ja": "入门：红与黄",
-        "ko": "入门：红与黄",
-        "es": "Red & Yellow",
-        "fr": "Red & Yellow"
+        "zh": "认识红色",
+        "zh_tw": "認識紅色",
+        "en": "Meet Red",
+        "ja": "あかをみよう",
+        "ko": "빨강을 알아요",
+        "es": "Conoce el rojo",
+        "fr": "Découvre le rouge",
+        "vi": "Làm quen màu đỏ",
+        "pt": "Conheça o vermelho"
       },
       "questionsAsset": "color_match/level1/ch01.json"
     },
     {
       "id": "ch02",
       "title": {
-        "zh": "探索：蓝绿橙紫",
-        "en": "Blue, Green, Orange & Purple",
-        "ja": "探索：蓝绿橙紫",
-        "ko": "探索：蓝绿橙紫",
-        "es": "Blue, Green, Orange & Purple",
-        "fr": "Blue, Green, Orange & Purple"
+        "zh": "认识黄色",
+        "zh_tw": "認識黃色",
+        "en": "Meet Yellow",
+        "ja": "きいろをみよう",
+        "ko": "노랑을 알아요",
+        "es": "Conoce el amarillo",
+        "fr": "Découvre le jaune",
+        "vi": "Làm quen màu vàng",
+        "pt": "Conheça o amarelo"
       },
       "questionsAsset": "color_match/level1/ch02.json"
     },
     {
       "id": "ch03",
       "title": {
-        "zh": "加餐：橙粉紫红",
-        "en": "Bonus: Orange, Pink & Review",
-        "ja": "加餐：橙粉紫红",
-        "ko": "加餐：橙粉紫红",
-        "es": "Bonus: Orange, Pink & Review",
-        "fr": "Bonus: Orange, Pink & Review"
+        "zh": "红黄小测验",
+        "zh_tw": "紅黃小測驗",
+        "en": "Red & Yellow Quiz",
+        "ja": "あかときいろクイズ",
+        "ko": "빨강 노랑 퀴즈",
+        "es": "Quiz rojo y amarillo",
+        "fr": "Quiz rouge et jaune",
+        "vi": "Kiểm tra đỏ và vàng",
+        "pt": "Quiz vermelho e amarelo"
       },
       "questionsAsset": "color_match/level1/ch03.json"
     }

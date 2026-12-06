@@ -30,6 +30,15 @@ data class ColorOption(
     }
 }
 
+enum class ColorQuestionMode {
+    /** Look & perceive: pure color + hero fruit, then contrastive discrimination. Does not award a star. */
+    INTRO,
+    /** Guided follow-along with progressive scaffolding fading. Awards a star. */
+    PRACTICE,
+    /** Unguided recall & discrimination quiz (with dynamic rescue after repeated misses). Awards a star. */
+    QUIZ
+}
+
 data class ColorQuestion(
     val id: Int,
     val targetColorName: LocalizedText,
@@ -39,96 +48,113 @@ data class ColorQuestion(
     val correctOptionId: String,
     val options: List<ColorOption>,
     val showGuideHint: Boolean = false,
-    val promptAudioKey: String? = null
-)
+    val promptAudioKey: String? = null,
+    val mode: ColorQuestionMode = ColorQuestionMode.QUIZ
+) {
+    val awardsStar: Boolean get() = mode != ColorQuestionMode.INTRO
+}
 
 object ColorMatchRepository {
     private val redApple = ColorOption(
         id = "red_apple",
-        colorName = LocalizedText("红色", "Red", "あか", "빨간", "Rojo", "Rouge"),
-        itemName = LocalizedText("苹果", "Apple", "りんご", "사과", "Manzana", "Pomme"),
-        spokenLabel = LocalizedText("红色的苹果", "Red Apple", "あかいりんご", "빨간 사과", "Manzana roja", "Pomme rouge"),
+        colorName = LocalizedText("红色", "Red", "あか", "빨간", "Rojo", "Rouge", "紅色", "Đỏ", "Vermelho"),
+        itemName = LocalizedText("苹果", "Apple", "りんご", "사과", "Manzana", "Pomme", "蘋果", "Táo", "Maçã"),
+        spokenLabel = LocalizedText("红色的苹果", "Red Apple", "あかいりんご", "빨간 사과", "Manzana roja", "Pomme rouge", "紅色的蘋果", "Quả táo màu đỏ", "Maçã vermelha"),
         color = Color(0xFFEF5B5B),
         fruitType = FruitType.APPLE
     )
     private val yellowBanana = ColorOption(
         id = "yellow_banana",
-        colorName = LocalizedText("黄色", "Yellow", "きいろ", "노란", "Amarillo", "Jaune"),
-        itemName = LocalizedText("香蕉", "Banana", "バナナ", "바나나", "Plátano", "Banane"),
-        spokenLabel = LocalizedText("黄色的香蕉", "Yellow Banana", "きいろいバナナ", "노란 바나나", "Plátano amarillo", "Banane jaune"),
+        colorName = LocalizedText("黄色", "Yellow", "きいろ", "노란", "Amarillo", "Jaune", "黃色", "Vàng", "Amarelo"),
+        itemName = LocalizedText("香蕉", "Banana", "バナナ", "바나나", "Plátano", "Banane", "香蕉", "Chuối", "Banana"),
+        spokenLabel = LocalizedText("黄色的香蕉", "Yellow Banana", "きいろいバナナ", "노란 바나나", "Plátano amarillo", "Banane jaune", "黃色的香蕉", "Quả chuối màu vàng", "Banana amarela"),
         color = Color(0xFFF6C65B),
         fruitType = FruitType.BANANA
     )
-    private val blueBerry = ColorOption(
-        id = "blue_berry",
-        colorName = LocalizedText("蓝色", "Blue", "あお", "파란", "Azul", "Bleu"),
-        itemName = LocalizedText("蓝莓", "Blueberry", "ブルーベリー", "블루베리", "Arándano", "Myrtille"),
-        spokenLabel = LocalizedText("蓝色的蓝莓", "Blue Blueberry", "あおいブルーベリー", "파란 블루베리", "Arándano azul", "Myrtille bleue"),
-        color = Color(0xFF3CAED8),
-        fruitType = FruitType.BLUEBERRY
-    )
     private val greenPear = ColorOption(
         id = "green_pear",
-        colorName = LocalizedText("绿色", "Green", "みどり", "초록", "Verde", "Vert"),
-        itemName = LocalizedText("小梨", "Pear", "なし", "배", "Pera", "Poire"),
-        spokenLabel = LocalizedText("绿色的小梨", "Green Pear", "みどりのなし", "초록 배", "Pera verde", "Poire verte"),
+        colorName = LocalizedText("绿色", "Green", "みどり", "초록", "Verde", "Vert", "綠色", "Xanh lá", "Verde"),
+        itemName = LocalizedText("小梨", "Pear", "なし", "배", "Pera", "Poire", "小梨子", "Lê", "Pera"),
+        spokenLabel = LocalizedText("绿色的小梨", "Green Pear", "みどりのなし", "초록 배", "Pera verde", "Poire verte", "綠色的小梨子", "Quả lê xanh lá", "Pera verde"),
         color = Color(0xFF6AB04C),
         fruitType = FruitType.PEAR
     )
-    private val orangeFruit = ColorOption(
-        id = "orange_fruit",
-        colorName = LocalizedText("橙色", "Orange", "オレンジ", "주황", "Naranja", "Orange"),
-        itemName = LocalizedText("橘子", "Orange", "みかん", "귤", "Naranja", "Orange"),
-        spokenLabel = LocalizedText("橙色的橘子", "Orange", "オレンジのみかん", "주황 귤", "Naranja", "Orange"),
-        color = Color(0xFFFF8C42),
-        fruitType = FruitType.ORANGE
-    )
-    private val purpleGrape = ColorOption(
-        id = "purple_grape",
-        colorName = LocalizedText("紫色", "Purple", "むらさき", "보라", "Morado", "Violet"),
-        itemName = LocalizedText("葡萄", "Grape", "ぶどう", "포도", "Uva", "Raisin"),
-        spokenLabel = LocalizedText("紫色的葡萄", "Purple Grape", "むらさきのぶどう", "보라 포도", "Uva morada", "Raisin violet"),
-        color = Color(0xFF8C6FD1),
-        fruitType = FruitType.GRAPE
-    )
 
     fun getLevelOneQuestions(): List<ColorQuestion> = listOf(
-        ColorQuestion(
+        levelOneQuestion(
             id = 1,
-            targetColorName = redApple.colorName,
-            targetColor = redApple.color,
-            promptText = LocalizedText("把红色的果子放进篮子吧", "Put the RED fruit in the basket", "あかいくだものを入れよう", "빨간 과일을 바구니에 넣어요", "Pon la fruta ROJA en la cesta", "Mets le fruit ROUGE dans le panier"),
-            spokenPrompt = LocalizedText("请用左右键选一选，把红色的果子放进篮子吧！", "Use left and right buttons to put the red fruit in the basket!", "あかいくだものをえらんでね！", "빨간 과일을 골라 바구니에 넣어보세요!", "Pon la fruta roja en la cesta.", "Mets le fruit rouge dans le panier."),
-            correctOptionId = redApple.id,
-            options = listOf(redApple, yellowBanana),
-            showGuideHint = true
+            target = redApple,
+            promptText = LocalizedText("红色", "Red", "あか", "빨강", "Rojo", "Rouge"),
+            spokenPrompt = LocalizedText("看，这是红色！红彤彤的大苹果。", "Look, this is red! A bright red apple.", "あかだよ。あかいりんごをみてね。", "빨강이에요! 빨간 사과를 봐요.", "Mira, es rojo. Una manzana roja.", "Regarde, c'est rouge ! Une pomme rouge."),
+            options = listOf(redApple),
+            mode = ColorQuestionMode.INTRO
         ),
-        ColorQuestion(
+        levelOneQuestion(
             id = 2,
-            targetColorName = blueBerry.colorName,
-            targetColor = blueBerry.color,
-            promptText = LocalizedText("哪个是蓝色的果子呢？", "Which fruit is BLUE?", "あおいくだものはどれかな？", "파란색 과일은 어느 것일까요?", "¿Cuál es la fruta AZUL?", "Quel fruit est BLEU ?"),
-            spokenPrompt = LocalizedText("找一找，哪个是蓝色的果子呢？", "Find the blue fruit!", "あおいくだものをみつけてね！", "파란색 과일을 찾아보세요!", "Busca la fruta azul.", "Trouve le fruit bleu."),
-            correctOptionId = blueBerry.id,
-            options = listOf(yellowBanana, blueBerry, greenPear)
+            target = redApple,
+            promptText = LocalizedText("谁是红色？", "Red?", "あかは？", "빨강은?", "¿Rojo?", "Rouge ?"),
+            spokenPrompt = LocalizedText("比一比：绿小梨不是红色；圆圆的红苹果，才是红色！", "Compare: the green pear is not red — the round red apple is red!", "くらべてみよう。まるくてあかいりんごがあかだよ。", "초록 배는 아니에요. 동그랗고 빨간 사과가 빨강이에요!", "La pera verde no es roja; ¡la manzana es roja!", "La poire verte n'est pas rouge ; la pomme est rouge !"),
+            options = listOf(redApple, greenPear),
+            mode = ColorQuestionMode.INTRO
         ),
-        ColorQuestion(
+        levelOneQuestion(
             id = 3,
-            targetColorName = greenPear.colorName,
-            targetColor = greenPear.color,
-            promptText = LocalizedText("帮小熊找绿色的果子", "Find the GREEN fruit for Bear", "みどりのくだものをさがそう", "초록색 과일을 찾아줘요", "Busca la fruta VERDE", "Trouve le fruit VERT"),
-            spokenPrompt = LocalizedText("小熊想要绿色的果子，快帮它找出来吧！", "Little Bear wants the green fruit! Can you find it?", "くまさんにみどりのくだものをあげよう！", "곰돌이가 초록색 과일을 찾고 있어요!", "El osito quiere la fruta verde.", "L'ourson veut le fruit vert."),
-            correctOptionId = greenPear.id,
-            options = listOf(redApple, orangeFruit, greenPear)
+            target = redApple,
+            promptText = LocalizedText("找红色", "Find Red", "あか", "빨강 찾기", "Rojo", "Rouge"),
+            spokenPrompt = LocalizedText("跟着小箭头试一试！按确认键，把红色的苹果放进果篮吧！", "Follow the arrow! Press OK to put the red apple in the basket!", "やじるしをみて OK をおしてね！", "화살표를 보고 OK 를 눌러 빨간 사과를 넣어봐요!", "Sigue la flecha y pulsa OK.", "Suis la flèche et appuie sur OK."),
+            options = listOf(redApple, greenPear),
+            mode = ColorQuestionMode.PRACTICE
         ),
-        ColorQuestion(
+        levelOneQuestion(
             id = 4,
-            targetColorName = purpleGrape.colorName,
-            targetColor = purpleGrape.color,
-            promptText = LocalizedText("最后一题：找紫色的果子！", "Last one: Find the PURPLE fruit!", "さいご：むらさきのくだものは？", "마지막! 보라색 과일을 찾아요!", "¡Última! Busca la fruta MORADA", "Dernier : trouve le fruit VIOLET !"),
-            spokenPrompt = LocalizedText("最后一题啦！哪个是紫色的果子呢？", "Last question! Which fruit is purple?", "さいごだよ！むらさきのくだものはどれかな？", "마지막 문제예요! 보라색 과일은 무엇일까요?", "¿Cuál es la fruta morada?", "Quel fruit est violet ?"),
-            correctOptionId = purpleGrape.id,
-            options = listOf(yellowBanana, blueBerry, purpleGrape, orangeFruit)
+            target = redApple,
+            promptText = LocalizedText("找红色", "Find Red", "あか", "빨강 찾기", "Rojo", "Rouge"),
+            spokenPrompt = LocalizedText("按右键移过去，把红色的苹果放进果篮吧！", "Press Right to find the red apple, then press OK!", "みぎへうごかして、あかいりんごをえらぼう！", "오른쪽으로 움직여 빨간 사과를 골라봐요!", "Mueve a la derecha y elige la manzana roja.", "Va à droite et choisis la pomme rouge."),
+            options = listOf(greenPear, redApple),
+            mode = ColorQuestionMode.PRACTICE
+        ),
+        levelOneQuestion(
+            id = 5,
+            target = yellowBanana,
+            promptText = LocalizedText("黄色", "Yellow", "きいろ", "노랑", "Amarillo", "Jaune"),
+            spokenPrompt = LocalizedText("看，这是黄色！黄澄澄的弯香蕉。", "Look, this is yellow! A curved yellow banana.", "きいろだよ。きいろいバナナをみてね。", "노랑이에요! 노란 바나나를 봐요.", "Mira, es amarillo. Un plátano amarillo.", "Regarde, c'est jaune ! Une banane jaune."),
+            options = listOf(yellowBanana),
+            mode = ColorQuestionMode.INTRO
+        ),
+        levelOneQuestion(
+            id = 6,
+            target = yellowBanana,
+            promptText = LocalizedText("找黄色", "Find Yellow", "きいろ", "노랑 찾기", "Amarillo", "Jaune"),
+            spokenPrompt = LocalizedText("跟着小箭头，把黄色的香蕉放进果篮吧！", "Follow the arrow and put the yellow banana in the basket!", "きいろいバナナをいれてね！", "노란 바나나를 바구니에 넣어보세요!", "Pon el plátano amarillo en la cesta.", "Mets la banane jaune dans le panier."),
+            options = listOf(yellowBanana, redApple),
+            mode = ColorQuestionMode.PRACTICE
+        ),
+        levelOneQuestion(
+            id = 7,
+            target = redApple,
+            promptText = LocalizedText("找红色", "Find Red", "あかは？", "빨강은?", "¿Rojo?", "Rouge ?"),
+            spokenPrompt = LocalizedText("小测验来啦！哪一个是红色的苹果？", "Quiz time! Which one is the red apple?", "クイズだよ！あかいりんごはどれかな？", "퀴즈 시간! 빨간 사과는 어느 것일까요?", "¿Cuál es la manzana roja?", "Quelle pomme est rouge ?"),
+            options = listOf(yellowBanana, redApple, greenPear),
+            mode = ColorQuestionMode.QUIZ
         )
+    )
+
+    private fun levelOneQuestion(
+        id: Int,
+        target: ColorOption,
+        promptText: LocalizedText,
+        spokenPrompt: LocalizedText,
+        options: List<ColorOption>,
+        mode: ColorQuestionMode = ColorQuestionMode.QUIZ
+    ): ColorQuestion = ColorQuestion(
+        id = id,
+        targetColorName = target.colorName,
+        targetColor = target.color,
+        promptText = promptText,
+        spokenPrompt = spokenPrompt,
+        correctOptionId = target.id,
+        options = options,
+        showGuideHint = mode != ColorQuestionMode.QUIZ,
+        mode = mode
     )
 }

@@ -2,89 +2,69 @@
   "chapterId": "ch03",
   "questions": [
     {
-      "id": 6,
-      "promptAudioKey": "q_color_pink",
-      "targetItemId": "pink_strawberry",
+      "id": 9,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
       "optionIds": [
-        "pink_strawberry",
+        "yellow_banana",
         "red_apple",
-        "purple_grape",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红色",
+        "zh_tw": "找紅色",
+        "en": "Find Red",
+        "ja": "あかは？",
+        "ko": "빨강은?",
+        "es": "¿Rojo?",
+        "fr": "Rouge ?",
+        "vi": "Tìm đỏ",
+        "pt": "Vermelho?"
+      },
+      "spokenPrompt": {
+        "zh": "轮到你自己找啦！三个果子里，哪一个是红色的？",
+        "zh_tw": "輪到你自己找啦！三個果子裡，哪一個是紅色的？",
+        "en": "Now it's your turn! Out of the three fruits, which one is red?",
+        "ja": "こんどはひとりでやってみよう！あかいくだものはどれかな？",
+        "ko": "이제 혼자 찾아볼까요? 세 과일 중 어느 것이 빨간색일까요?",
+        "es": "¡Ahora te toca a ti! ¿Cuál de las tres frutas es roja?",
+        "fr": "À toi de jouer tout seul ! Lequel des trois fruits est rouge ?",
+        "vi": "Giờ bé tự tìm nhé! Trong ba quả này, quả nào màu đỏ?",
+        "pt": "Agora é sua vez! Qual das três frutas é vermelha?"
+      }
+    },
+    {
+      "id": 10,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "red_apple",
+        "blue_berry",
         "yellow_banana"
       ],
       "showGuideHint": false,
       "promptText": {
-        "zh": "藏起来了！找找粉色的小草莓",
-        "zh_tw": "藏起來了！找找粉色的小草莓",
-        "en": "Bonus! Find the PINK strawberry!",
-        "ja": "ピンクのいちごをさがそう！",
-        "ko": "보너스! 분홍 딸기를 찾아요!",
-        "es": "¡Extra! Busca la fresa ROSA",
-        "fr": "Bonus : trouve la fraise ROSE !",
-        "vi": "Tìm quả dâu tây màu HỒNG nhé!",
-        "pt": "Ache o morango ROSA!"
+        "zh": "找黄色",
+        "zh_tw": "找黃色",
+        "en": "Find Yellow",
+        "ja": "きいろは？",
+        "ko": "노랑은?",
+        "es": "¿Amarillo?",
+        "fr": "Jaune ?",
+        "vi": "Tìm vàng",
+        "pt": "Amarelo?"
       },
       "spokenPrompt": {
-        "zh": "最后一关小游戏！小熊最爱粉色草莓，你能找到吗？",
-        "zh_tw": "最後一關小遊戲！小熊最愛粉色草莓，你能找到嗎？",
-        "en": "Little Bear loves pink strawberries! Can you find one?",
-        "ja": "くまさんが大好きなピンクのいちご、みつけられるかな？",
-        "ko": "곰돌이가 좋아하는 분홍 딸기를 찾아보세요!",
-        "es": "¡Al oso le encantan las fresas rosas! ¿Las encuentras?",
-        "fr": "L'ourson adore les fraises roses ! Tu les vois ?",
-        "vi": "Bạn Gấu thích dâu tây hồng lắm! Bé tìm giúp nhé!",
-        "pt": "O ursinho adora morango rosa! Você acha?"
-      }
-    },
-    {
-      "id": 7,
-      "targetItemId": "purple_grape",
-      "optionIds": [
-        "purple_grape",
-        "blue_berry",
-        "pink_strawberry",
-        "red_apple"
-      ],
-      "promptText": {
-        "zh": "加题：紫色的葡萄在哪？",
-        "en": "Extra: find the PURPLE grapes!",
-        "ja": "むらさきのぶどうは？",
-        "ko": "보라 포도를 찾아요!",
-        "es": "¿Uvas MORADAS?",
-        "fr": "Les raisins VIOLETS ?"
-      },
-      "spokenPrompt": {
-        "zh": "葡萄是一小串紫色的，别和蓝莓搞混哦！",
-        "en": "Grapes are purple—don't pick the blueberry!",
-        "ja": "ぶどうはむらさきだよ！",
-        "ko": "포도는 보라색이에요!",
-        "es": "Las uvas son moradas.",
-        "fr": "Le raisin est violet !"
-      }
-    },
-    {
-      "id": 8,
-      "targetItemId": "red_apple",
-      "optionIds": [
-        "green_pear",
-        "red_apple",
-        "orange_fruit",
-        "yellow_banana"
-      ],
-      "promptText": {
-        "zh": "复习一下：红色的苹果",
-        "en": "Review: the RED apple",
-        "ja": "おぼえよう：あかいりんご",
-        "ko": "복습: 빨간 사과",
-        "es": "Repaso: manzana ROJA",
-        "fr": "Révision : pomme ROUGE"
-      },
-      "spokenPrompt": {
-        "zh": "圆圆的、红红的苹果，最后一个选对啦！",
-        "en": "Round and red—that's the apple! Last pick!",
-        "ja": "まるいあかいりんごだよ！",
-        "ko": "동그란 빨간 사과예요!",
-        "es": "¡Manzana roja y redonda!",
-        "fr": "Une pomme bien rouge !"
+        "zh": "最后一题！仔细看一看，哪一个是黄色的果子？",
+        "zh_tw": "最後一題！仔細看一看，哪一個是黃色的果子？",
+        "en": "Last question! Look closely — which fruit is yellow?",
+        "ja": "さいごのもんだい！きいろいくだものはどれかな？",
+        "ko": "마지막 문제예요! 노란색 과일은 어느 것일까요?",
+        "es": "¡Última pregunta! Mira bien, ¿cuál es la fruta amarilla?",
+        "fr": "Dernière question ! Regarde bien, quel fruit est jaune ?",
+        "vi": "Câu cuối cùng! Bé nhìn kỹ xem quả nào màu vàng nhé?",
+        "pt": "Última pergunta! Olhe bem, qual fruta é amarela?"
       }
     }
   ]

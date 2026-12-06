@@ -166,7 +166,8 @@ object ColorMatchJsonLoader {
                     correctOptionId = targetId,
                     options = options,
                     showGuideHint = qObj.optBoolean("showGuideHint", false),
-                    promptAudioKey = qObj.optString("promptAudioKey").ifBlank { null }
+                    promptAudioKey = qObj.optString("promptAudioKey").ifBlank { null },
+                    mode = parseQuestionMode(qObj.optString("mode"))
                 )
             )
         }
@@ -188,6 +189,12 @@ object ColorMatchJsonLoader {
             vi = obj.optString("vi").ifBlank { en },
             pt = obj.optString("pt").ifBlank { en }
         )
+    }
+
+    internal fun parseQuestionMode(raw: String?): ColorQuestionMode = when (raw?.trim()?.lowercase()) {
+        "intro", "look" -> ColorQuestionMode.INTRO
+        "practice", "follow", "guide" -> ColorQuestionMode.PRACTICE
+        else -> ColorQuestionMode.QUIZ
     }
 
     private fun parseHexColor(hex: String): Color {

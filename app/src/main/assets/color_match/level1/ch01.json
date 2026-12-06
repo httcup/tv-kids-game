@@ -3,66 +3,130 @@
   "questions": [
     {
       "id": 1,
-      "promptAudioKey": "q_color_red",
+      "mode": "intro",
       "targetItemId": "red_apple",
       "optionIds": [
-        "red_apple",
-        "yellow_banana"
+        "red_apple"
       ],
       "showGuideHint": true,
       "promptText": {
-        "zh": "把红色的果子放进篮子吧",
-        "zh_tw": "把紅色的果子放進籃子吧",
-        "en": "Put the RED fruit in the basket",
-        "ja": "あかいくだものを入れよう",
-        "ko": "빨간 과일을 바구니에 넣어요",
-        "es": "Pon la fruta ROJA en la cesta",
-        "fr": "Mets le fruit ROUGE dans le panier",
-        "vi": "Hãy bỏ quả màu ĐỎ vào giỏ nhé",
-        "pt": "Coloque a fruta VERMELHA na cesta"
+        "zh": "红色",
+        "zh_tw": "紅色",
+        "en": "Red",
+        "ja": "あか",
+        "ko": "빨강",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Màu đỏ",
+        "pt": "Vermelho"
       },
       "spokenPrompt": {
-        "zh": "请用左右键选一选，把红色的果子放进篮子吧！",
-        "zh_tw": "請用左右鍵選一選，把紅色的果子放進籃子吧！",
-        "en": "Use left and right buttons to put the red fruit in the basket!",
-        "ja": "あかいくだものをえらんでね！",
-        "ko": "빨간 과일을 골라 바구니에 넣어보세요!",
-        "es": "Pon la fruta roja en la cesta.",
-        "fr": "Mets le fruit rouge dans le panier.",
-        "vi": "Bé hãy chọn quả màu đỏ bỏ vào giỏ nhé!",
-        "pt": "Use o controle para colocar a fruta vermelha na cesta!"
+        "zh": "看，这是红色！红彤彤的大苹果。",
+        "zh_tw": "看，這是紅色！紅彤彤的大蘋果。",
+        "en": "Look, this is red! A bright red apple.",
+        "ja": "見てね、あかだよ！まんまるのあかいりんご。",
+        "ko": "봐요, 빨강이에요! 동그랗고 빨간 사과예요.",
+        "es": "¡Mira, es el color rojo! Una manzana roja.",
+        "fr": "Regarde, c'est le rouge ! Une belle pomme rouge.",
+        "vi": "Nhìn kìa, màu đỏ đấy! Quả táo chín đỏ tròn xoe.",
+        "pt": "Olha, é o vermelho! Uma maçã bem vermelhinha."
       }
     },
     {
       "id": 2,
-      "targetItemId": "blue_berry",
+      "mode": "intro",
+      "targetItemId": "red_apple",
       "optionIds": [
-        "yellow_banana",
-        "blue_berry",
+        "red_apple",
         "green_pear"
       ],
-      "showGuideHint": false,
+      "showGuideHint": true,
       "promptText": {
-        "zh": "哪个是蓝色的果子呢？",
-        "zh_tw": "哪個是藍色的果子呢？",
-        "en": "Which fruit is BLUE?",
-        "ja": "あおいくだものはどれかな？",
-        "ko": "파란색 과일은 어느 것일까요?",
-        "es": "¿Cuál es la fruta AZUL?",
-        "fr": "Quel fruit est BLEU ?",
-        "vi": "Quả nào màu XANH DƯƠNG nhỉ?",
-        "pt": "Qual fruta é AZUL?"
+        "zh": "谁是红色？",
+        "zh_tw": "誰是紅色？",
+        "en": "Red?",
+        "ja": "あかは？",
+        "ko": "빨강은?",
+        "es": "¿Rojo?",
+        "fr": "Rouge ?",
+        "vi": "Màu đỏ?",
+        "pt": "Vermelho?"
       },
       "spokenPrompt": {
-        "zh": "找一找，哪个是蓝色的果子呢？",
-        "zh_tw": "找一找，哪個是藍色的果子呢？",
-        "en": "Find the blue fruit!",
-        "ja": "あおいくだものをみつけてね！",
-        "ko": "파란색 과일을 찾아보세요!",
-        "es": "Busca la fruta azul.",
-        "fr": "Trouve le fruit bleu.",
-        "vi": "Tìm quả màu xanh dương nào!",
-        "pt": "Encontre a fruta azul!"
+        "zh": "比一比：绿小梨不是红色；圆溜溜的红苹果，才是红色！",
+        "zh_tw": "比一比：綠小梨不是紅色；圓溜溜的紅蘋果，才是紅色！",
+        "en": "Let's compare: the green pear is not red — the round red apple is red!",
+        "ja": "くらべてみよう。みどりのなしはちがうよ。あかいりんごがあかだね！",
+        "ko": "비교해봐요. 초록 배는 아니에요. 동그란 빨간 사과가 빨강이에요!",
+        "es": "Compara: la pera verde no es roja; ¡la manzana redonda sí es roja!",
+        "fr": "Compare : la poire verte n'est pas rouge ; c'est la pomme qui est rouge !",
+        "vi": "So sánh nhé: quả lê xanh không phải màu đỏ; quả táo tròn mới là màu đỏ!",
+        "pt": "Compare: a pera verde não é vermelha; a maçã redonda é que é vermelha!"
+      }
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": true,
+      "promptAudioKey": "q_color_red",
+      "promptText": {
+        "zh": "找红色",
+        "zh_tw": "找紅色",
+        "en": "Find Red",
+        "ja": "あか",
+        "ko": "빨강 찾기",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Tìm đỏ",
+        "pt": "Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头试一试！按确认键，把红色的苹果放进果篮吧！",
+        "zh_tw": "跟著小箭頭試一試！按確認鍵，把紅色的蘋果放進果籃吧！",
+        "en": "Follow the little arrow! Press OK to put the red apple in the basket!",
+        "ja": "やじるしのりんごで OK をおして、かごに入れよう！",
+        "ko": "화살표가 가리키는 빨간 사과에서 OK 를 눌러 바구니에 넣어요!",
+        "es": "¡Sigue la flecha y pulsa OK para poner la manzana roja en la cesta!",
+        "fr": "Suis la petite flèche et appuie sur OK pour mettre la pomme rouge dans le panier !",
+        "vi": "Theo mũi tên nhỏ rồi bấm OK để bỏ táo đỏ vào giỏ nhé!",
+        "pt": "Siga a setinha e aperte OK para colocar a maçã vermelha na cesta!"
+      }
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "green_pear",
+        "red_apple"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "找红色",
+        "zh_tw": "找紅色",
+        "en": "Find Red",
+        "ja": "あか",
+        "ko": "빨강 찾기",
+        "es": "Rojo",
+        "fr": "Rouge",
+        "vi": "Tìm đỏ",
+        "pt": "Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "这次红苹果跑到右边啦！按右键移过去，再按确认键吧！",
+        "zh_tw": "這次紅蘋果跑到右邊啦！按右鍵移過去，再按確認鍵吧！",
+        "en": "Now the red apple moved to the right! Press Right to find it, then press OK!",
+        "ja": "こんどはみぎにあるよ！みぎをおして、あかいりんごをえらぼう！",
+        "ko": "이번엔 오른쪽에 있어요! 오른쪽 버튼을 눌러 빨간 사과를 골라봐요!",
+        "es": "¡Ahora está a la derecha! Pulsa derecha y luego OK en la manzana roja.",
+        "fr": "Elle est à droite maintenant ! Va à droite puis appuie sur OK.",
+        "vi": "Táo đỏ sang bên phải rồi! Bấm sang phải rồi nhấn OK nhé!",
+        "pt": "Agora a maçã foi para a direita! Aperte para a direita e depois OK!"
       }
     }
   ]
