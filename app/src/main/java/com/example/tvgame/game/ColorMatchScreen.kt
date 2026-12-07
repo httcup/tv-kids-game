@@ -270,7 +270,20 @@ fun ColorMatchScreen(
             }
 
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { ev ->
+                        if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp && !isTransitioning) {
+                            audioManager.playFocusTick()
+                            audioManager.speakByKey(
+                                fallbackText = currentQuestion.spokenPrompt.get(language),
+                                rawKey = currentQuestion.promptAudioKey
+                            )
+                            true
+                        } else {
+                            false
+                        }
+                    },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {

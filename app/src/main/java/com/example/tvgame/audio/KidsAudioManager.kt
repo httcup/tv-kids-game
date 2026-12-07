@@ -8,8 +8,9 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.MediaPlayer
-import android.media.ToneGenerator
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import com.example.tvgame.audio.tts.EmbeddedPiperSpeaker
@@ -17,6 +18,7 @@ import com.example.tvgame.audio.tts.PiperSherpaSpeaker
 import com.example.tvgame.i18n.AppLanguage
 import java.util.Locale
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
@@ -53,8 +55,8 @@ enum class VoiceCue(val rawKey: String) {
 /**
  * 双轨音频管理器：
  * 1. 单实例复用 MediaPlayer 直读 res/raw 预生成语音（openRawResourceFd），无 SoundPool 1MB/5.5秒截断限制与缓存池溢出问题，自动打断上一条语音（防打架）。
- * 2. 缺失预置音频时，若该语言已下载离线语音包，用 sherpa-onnx 合成。
- * 3. 再回退系统 TTS（QUEUE_FLUSH）。低版本 Android TV 做异常兜底，支持后台即时静音。
+ * 2. 预缓存温暖木琴/钢片琴绘本交互音效（移焦木积木轻叩音、答对三和弦星光钟琴音、答错柔和双木琴提示音），彻底告别刺耳的单频电话蜂鸣音。
+ * 3. 缺失预置音频时，若该语言已下载离线语音包，用 sherpa-onnx 合成；再回退系统 TTS（QUEUE_FLUSH）。
  */
 class KidsAudioManager(
     context: Context,
@@ -75,6 +77,13 @@ class KidsAudioManager(
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
 
+    private val sfxAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_GAME)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+        .build()
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
     private val focusRequest: AudioFocusRequest? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
@@ -88,15 +97,15 @@ class KidsAudioManager(
 
     private val playerLock = Any()
     private var voicePlayer: MediaPlayer? = null
+    @Volatile
+    private var lastRawDurationMs: Long = 0L
+
+    fun currentVoiceDurationMs(): Long = lastRawDurationMs
 
     private val piper: EmbeddedPiperSpeaker = piperSpeaker ?: PiperSherpaSpeaker(
         context = appContext,
         voiceAttributes = voiceAttributes
     )
-
-    private val toneGenerator = runCatching {
-        ToneGenerator(AudioManager.STREAM_MUSIC, 62)
-    }.getOrNull()
 
     init {
         tts = runCatching { createTextToSpeech() }.getOrNull()
@@ -236,11 +245,15 @@ class KidsAudioManager(
                         )
                         mp.setVolume(1f, 1f)
                         mp.prepare()
+                        lastRawDurationMs = runCatching { mp.duration.toLong() }
+                            .getOrDefault(0L)
+                            .coerceAtLeast(0L)
                         mp.start()
                     }
                     true
                 }.getOrElse { err ->
                     Log.w(TAG, "playRawResource attempt=${attempt + 1} failed for $resName", err)
+                    lastRawDurationMs = 0L
                     runCatching { voicePlayer?.release() }
                     voicePlayer = null
                     false
@@ -252,6 +265,7 @@ class KidsAudioManager(
     }
 
     private fun speakDynamicFallback(fallbackText: String) {
+        lastRawDurationMs = 0L
         when (
             SpeechRouteSelector.afterRawAttempt(
                 rawPlayed = false,
@@ -322,6 +336,7 @@ class KidsAudioManager(
     }
 
     private fun stopCurrentVoice() {
+        lastRawDurationMs = 0L
         synchronized(playerLock) {
             voicePlayer?.let { mp ->
                 runCatching {
@@ -343,44 +358,26 @@ class KidsAudioManager(
         stopCurrentVoice()
     }
 
+    /** 温暖木积木轻叩移焦音（柔和圆润不刺耳） */
     fun playFocusTick() {
-        playUiBeep(durationMs = 42, frequencyHz = 920.0)
+        playCachedPcmSfx(WarmUiSfx.focusTickPcm)
     }
 
+    /** 绘本风三和弦上升星光钟琴鼓励音效（C5 → E5 → G5+C6） */
     fun playSuccessChime() {
-        playUiBeep(durationMs = 190, frequencyHz = 784.0, decay = 6.0)
+        playCachedPcmSfx(WarmUiSfx.successChimePcm)
     }
 
+    /** 温柔圆润的双木琴提示音（E4 → C4，零挫败感） */
     fun playGentleRetry() {
-        playUiBeep(durationMs = 130, frequencyHz = 340.0, decay = 8.5)
+        playCachedPcmSfx(WarmUiSfx.gentleRetryPcm)
     }
 
-    /**
-     * ToneGenerator often fails on TV (muting STREAM_MUSIC only). Try it first, then PCM on STREAM_MUSIC.
-     */
-    private fun playUiBeep(durationMs: Int, frequencyHz: Double, decay: Double = 12.0) {
-        requestVoiceFocus()
-        val toneStarted = runCatching {
-            toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, durationMs) == true
-        }.getOrDefault(false)
-        if (!toneStarted) {
-            playPcmBeep(durationMs, frequencyHz, decay)
-        }
-    }
-
-    private fun playPcmBeep(durationMs: Int, frequencyHz: Double, decay: Double) {
-        val sampleRate = 22050
-        val sampleCount = (sampleRate * durationMs / 1000.0).toInt().coerceAtLeast(1)
-        val samples = ShortArray(sampleCount)
-        for (i in 0 until sampleCount) {
-            val t = i.toDouble() / sampleRate
-            val env = exp(-decay * t)
-            samples[i] = (sin(2 * PI * frequencyHz * t) * env * Short.MAX_VALUE * 0.35)
-                .toInt()
-                .toShort()
-        }
+    private fun playCachedPcmSfx(samples: ShortArray) {
+        if (samples.isEmpty()) return
         runCatching {
-            val durationMsLong = durationMs.toLong() + 80L
+            val sampleRate = WarmUiSfx.SAMPLE_RATE
+            val durationMsLong = (samples.size * 1000L) / sampleRate + 70L
             val minBuf = AudioTrack.getMinBufferSize(
                 sampleRate,
                 AudioFormat.CHANNEL_OUT_MONO,
@@ -393,7 +390,7 @@ class KidsAudioManager(
                 .build()
             val track = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 AudioTrack.Builder()
-                    .setAudioAttributes(voiceAttributes)
+                    .setAudioAttributes(sfxAttributes)
                     .setAudioFormat(format)
                     .setBufferSizeInBytes(minBuf)
                     .setTransferMode(AudioTrack.MODE_STATIC)
@@ -401,7 +398,7 @@ class KidsAudioManager(
             } else {
                 @Suppress("DEPRECATION")
                 AudioTrack(
-                    voiceAttributes,
+                    sfxAttributes,
                     format,
                     minBuf,
                     AudioTrack.MODE_STATIC,
@@ -414,13 +411,12 @@ class KidsAudioManager(
             }
             track.write(samples, 0, samples.size)
             track.play()
-            android.os.Handler(android.os.Looper.getMainLooper())
-                .postDelayed({
-                    runCatching {
-                        if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                        track.release()
-                    }
-                }, durationMsLong)
+            mainHandler.postDelayed({
+                runCatching {
+                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                    track.release()
+                }
+            }, durationMsLong)
         }
     }
 
@@ -450,7 +446,7 @@ class KidsAudioManager(
     }
 
     /**
-     * 答错：简短安抚 + 间隔后自动重读题目（预置配音或 TTS），连续答错会自动取消上次未执行的重读。
+     * 答错：简短安抚 + 完整播完后自动重读题目（预置配音按 MediaPlayer 真实时长等待，绝不半句截断）。
      */
     fun speakWrongThenReplayQuestion(
         scope: CoroutineScope,
@@ -458,17 +454,33 @@ class KidsAudioManager(
         questionFallback: String,
         questionRawKey: String? = null,
         extraGentleHint: String? = null,
+        extraGentleHintRawKey: String? = null,
         replayAction: (() -> Unit)? = null
     ) {
         playGentleRetry()
-        val gentle = extraGentleHint ?: KidsVoicePhrases.gentleWrongHint(language)
-        speak(gentle, VoiceCue.FEEDBACK_RETRY)
+        val matchedCustomKey = extraGentleHintRawKey?.takeIf { it.isNotBlank() }
+            ?: extraGentleHint?.takeIf { it.isNotBlank() }?.let {
+                VoiceRawResources.rawKeyForText(currentLanguage.code, it)
+            }
+        val spokenHintText = if (matchedCustomKey != null && !extraGentleHint.isNullOrBlank()) {
+            speakByKey(extraGentleHint, matchedCustomKey)
+            extraGentleHint
+        } else {
+            val defaultGentle = KidsVoicePhrases.gentleWrongHint(language)
+            speak(defaultGentle, VoiceCue.FEEDBACK_RETRY)
+            defaultGentle
+        }
+        val pauseMs = if (lastRawDurationMs > 0L) {
+            (lastRawDurationMs + 280L).coerceIn(1500L, 6500L)
+        } else {
+            estimatePauseAfterSpeech(spokenHintText)
+        }
         pendingReplayJob?.cancel()
         pendingReplayJob = scope.launch {
-            delay(estimatePauseAfterSpeech(gentle))
+            delay(pauseMs)
             if (replayAction != null) {
                 replayAction()
-            } else {
+            } else if (questionFallback.isNotBlank() || !questionRawKey.isNullOrBlank()) {
                 speakByKey(fallbackText = questionFallback, rawKey = questionRawKey)
             }
         }
@@ -476,8 +488,8 @@ class KidsAudioManager(
 
     private fun estimatePauseAfterSpeech(text: String): Long {
         val cjkHeavy = text.any { it.code in 0x4E00..0x9FFF || it.code in 0x3040..0x30FF || it.code in 0xAC00..0xD7AF }
-        val perUnit = if (cjkHeavy) 165L else 95L
-        return (text.length * perUnit).coerceIn(1400L, 3800L)
+        val perUnit = if (cjkHeavy) 185L else 100L
+        return (text.length * perUnit).coerceIn(1800L, 4600L)
     }
 
     fun release() {
@@ -489,10 +501,89 @@ class KidsAudioManager(
         piper.release()
         runCatching { tts?.shutdown() }
         tts = null
-        runCatching { toneGenerator?.release() }
     }
 
     companion object {
         private const val TAG = "KidsAudio"
+    }
+}
+
+private object WarmUiSfx {
+    const val SAMPLE_RATE = 22050
+
+    /** 28ms 温暖木积木轻叩音（马林巴木条基频 + 偶次柔泛音，无高频毛刺） */
+    val focusTickPcm: ShortArray by lazy {
+        val len = (SAMPLE_RATE * 0.028).toInt()
+        val buf = DoubleArray(len)
+        for (i in 0 until len) {
+            val t = i.toDouble() / SAMPLE_RATE
+            val att = (t / 0.0022).coerceAtMost(1.0)
+            val env = att * exp(-95.0 * t)
+            val wood = sin(2.0 * PI * 640.0 * t) * 0.78 +
+                sin(2.0 * PI * 1280.0 * t) * 0.22 * exp(-140.0 * t)
+            buf[i] = wood * env
+        }
+        toPcm(buf, peakTarget = 0.24)
+    }
+
+    /** 290ms 星光钟琴上升三和弦（C5 → E5 → G5+C6 晶莹欢快音效） */
+    val successChimePcm: ShortArray by lazy {
+        val len = (SAMPLE_RATE * 0.29).toInt()
+        val buf = DoubleArray(len)
+        val notes = listOf(
+            Triple(0.00, 523.25, 0.75),
+            Triple(0.06, 659.25, 0.82),
+            Triple(0.12, 783.99, 0.90),
+            Triple(0.12, 1046.50, 0.62)
+        )
+        for ((onset, freq, vel) in notes) {
+            val start = (onset * SAMPLE_RATE).toInt()
+            for (i in start until len) {
+                val t = (i - start).toDouble() / SAMPLE_RATE
+                val att = (t / 0.003).coerceAtMost(1.0)
+                val rel = (((len - i).toDouble() / SAMPLE_RATE) / 0.035).coerceAtMost(1.0)
+                val env = att * rel * exp(-8.5 * t)
+                val bell = sin(2.0 * PI * freq * t) * 0.76 +
+                    sin(2.0 * PI * freq * 2.0 * t) * 0.20 * exp(-14.0 * t) +
+                    sin(2.0 * PI * freq * 3.0 * t) * 0.06 * exp(-22.0 * t)
+                buf[i] += vel * bell * env
+            }
+        }
+        toPcm(buf, peakTarget = 0.42)
+    }
+
+    /** 220ms 柔和圆润双木琴下行提示音（E4 → C4，温暖不吓到低龄幼儿） */
+    val gentleRetryPcm: ShortArray by lazy {
+        val len = (SAMPLE_RATE * 0.22).toInt()
+        val buf = DoubleArray(len)
+        val notes = listOf(
+            Triple(0.00, 329.63, 0.85),
+            Triple(0.085, 261.63, 0.90)
+        )
+        for ((onset, freq, vel) in notes) {
+            val start = (onset * SAMPLE_RATE).toInt()
+            for (i in start until len) {
+                val t = (i - start).toDouble() / SAMPLE_RATE
+                val att = (t / 0.004).coerceAtMost(1.0)
+                val rel = (((len - i).toDouble() / SAMPLE_RATE) / 0.03).coerceAtMost(1.0)
+                val env = att * rel * exp(-13.0 * t)
+                val marimba = sin(2.0 * PI * freq * t) * 0.84 +
+                    sin(2.0 * PI * freq * 2.0 * t) * 0.16 * exp(-24.0 * t)
+                buf[i] += vel * marimba * env
+            }
+        }
+        toPcm(buf, peakTarget = 0.32)
+    }
+
+    private fun toPcm(buf: DoubleArray, peakTarget: Double): ShortArray {
+        var maxAbs = 0.0
+        for (v in buf) {
+            val a = abs(v)
+            if (a > maxAbs) maxAbs = a
+        }
+        val gain = if (maxAbs > 1e-6) peakTarget / maxAbs else 1.0
+        return ShortArray(buf.size) { i ->
+            (buf[i] * gain * Short.MAX_VALUE).toInt().coerceIn(-32767, 32767).toShort()
+        }
     }
 }

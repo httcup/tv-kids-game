@@ -282,7 +282,17 @@ fun NumberCountScreen(
                 celebratingNumber != null
 
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { ev ->
+                        if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp && !isTransitioning) {
+                            audioManager.playFocusTick()
+                            audioManager.speakByKey(activeSpokenPrompt, activePromptRawKey)
+                            true
+                        } else {
+                            false
+                        }
+                    },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -429,7 +439,12 @@ private fun InteractiveBarnSheepIntroStage(
         audioManager.speakByKey(inviteKnockVoice, "number_barn_knock_invite")
     }
 
-    val sheepDrawSize = if (sheepCount <= 3) 94.dp else 80.dp
+    val isTwoRows = sheepCount > 5
+    val sheepDrawSize = when {
+        isTwoRows -> 54.dp
+        sheepCount <= 3 -> 94.dp
+        else -> 78.dp
+    }
 
     Column(
         modifier = Modifier
@@ -536,67 +551,74 @@ private fun InteractiveBarnSheepIntroStage(
                             }
                     )
 
-                    // 2. 中央草地：按 1 次跑出 1 只小羊，头顶亮出点数圆章
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                        verticalAlignment = Alignment.CenterVertically,
+                    // 2. 中央草地：按 1 次跑出 1 只小羊，大于 5 只自动切换双排五格阵（上5+下N-5）
+                    val rows = if (isTwoRows) listOf(1..5, 6..sheepCount) else listOf(1..sheepCount)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
                         modifier = Modifier.weight(1f)
                     ) {
-                        for (idx in 1..sheepCount) {
-                            val appeared = idx <= calledCount
-                            val sheepPop by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0f,
-                                animationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
-                                ),
-                                label = "called_sheep_$idx"
-                            )
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier.width(sheepDrawSize + 6.dp)
+                        rows.forEach { range ->
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(if (isTwoRows) 10.dp else 12.dp, Alignment.CenterHorizontally),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (!appeared) {
-                                    // 草地上的浅色小脚印/圆圈占位，暗示还有几只没叫出来
-                                    Box(
-                                        modifier = Modifier
-                                            .size(42.dp)
-                                            .clip(CircleShape)
-                                            .background(Color.White.copy(alpha = 0.45f))
-                                            .border(2.dp, Color.White, CircleShape)
+                                for (idx in range) {
+                                    val appeared = idx <= calledCount
+                                    val sheepPop by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0f,
+                                        animationSpec = spring(
+                                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                                            stiffness = Spring.StiffnessMediumLow
+                                        ),
+                                        label = "called_sheep_$idx"
                                     )
-                                } else {
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        modifier = Modifier.graphicsLayer {
-                                            scaleX = sheepPop
-                                            scaleY = sheepPop
-                                            translationY = groupHop.value
-                                        }
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.width(sheepDrawSize + 6.dp)
                                     ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(28.dp)
-                                                .clip(CircleShape)
-                                                .background(IslandNumberMain)
-                                                .border(2.dp, Color.White, CircleShape),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = "$idx",
-                                                fontSize = 16.sp,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = Color.White
+                                        if (!appeared) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(if (isTwoRows) 32.dp else 42.dp)
+                                                    .clip(CircleShape)
+                                                    .background(Color.White.copy(alpha = 0.45f))
+                                                    .border(2.dp, Color.White, CircleShape)
                                             )
+                                        } else {
+                                            Column(
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                                modifier = Modifier.graphicsLayer {
+                                                    scaleX = sheepPop
+                                                    scaleY = sheepPop
+                                                    translationY = groupHop.value
+                                                }
+                                            ) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(if (isTwoRows) 20.dp else 28.dp)
+                                                        .clip(CircleShape)
+                                                        .background(IslandNumberMain)
+                                                        .border(1.5.dp, Color.White, CircleShape),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    Text(
+                                                        text = "$idx",
+                                                        fontSize = if (isTwoRows) 11.sp else 16.sp,
+                                                        fontWeight = FontWeight.ExtraBold,
+                                                        color = Color.White
+                                                    )
+                                                }
+                                                CuteSheepIllustration(modifier = Modifier.size(sheepDrawSize))
+                                            }
                                         }
-                                        CuteSheepIllustration(modifier = Modifier.size(sheepDrawSize))
                                     }
                                 }
                             }
                         }
                     }
 
-                    // 3. 右侧总数积木勋章（全部小羊叫出来后砰然绽放）
+                    // 3. 右侧总数积木勋章（全部小羊叫出来后砰然绽放，6..10 支持双排五点阵）
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier.size(152.dp)
@@ -629,20 +651,39 @@ private fun InteractiveBarnSheepIntroStage(
                             ) {
                                 Text(
                                     text = if (calledCount >= sheepCount) "$sheepCount" else "?",
-                                    fontSize = 54.sp,
+                                    fontSize = if (sheepCount >= 10) 46.sp else 52.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = IslandNumberMain
                                 )
                                 if (calledCount >= sheepCount) {
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        repeat(sheepCount) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(12.dp)
-                                                    .clip(CircleShape)
-                                                    .background(IslandNumberMain)
-                                            )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    val topDots = sheepCount.coerceAtMost(5)
+                                    val botDots = (sheepCount - 5).coerceAtLeast(0)
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                            repeat(topDots) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(10.dp)
+                                                        .clip(CircleShape)
+                                                        .background(IslandNumberMain)
+                                                )
+                                            }
+                                        }
+                                        if (botDots > 0) {
+                                            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                                repeat(botDots) {
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .size(10.dp)
+                                                            .clip(CircleShape)
+                                                            .background(IslandNumberMain)
+                                                    )
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -722,10 +763,12 @@ private fun SheepMeadowStage(
     showNumberBadges: Boolean,
     celebrating: Boolean
 ) {
+    val isTwoRows = sheepCount > 5
     val sheepSize: Dp = when {
+        isTwoRows -> 48.dp
         sheepCount <= 3 -> 96.dp
         sheepCount == 4 -> 88.dp
-        else -> 82.dp
+        else -> 80.dp
     }
     val hop = remember { Animatable(0f) }
     LaunchedEffect(celebrating) {
@@ -737,41 +780,50 @@ private fun SheepMeadowStage(
         }
     }
 
+    val rows = if (isTwoRows) listOf(1..5, 6..sheepCount) else listOf(1..sheepCount)
+
     Box(
         modifier = Modifier
             .fillMaxWidth(0.86f)
-            .height(134.dp)
+            .height(if (isTwoRows) 146.dp else 134.dp)
             .clip(RoundedCornerShape(34.dp))
             .background(Color(0xFFCDEAC0))
             .border(4.dp, Color(0xFF8CC084), RoundedCornerShape(34.dp)),
         contentAlignment = Alignment.Center
     ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
         ) {
-            for (idx in 1..sheepCount) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.graphicsLayer { translationY = hop.value }
+            rows.forEach { range ->
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(if (isTwoRows) 16.dp else 18.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (showNumberBadges) {
-                        Box(
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clip(CircleShape)
-                                .background(if (celebrating) StarGold else IslandNumberMain),
-                            contentAlignment = Alignment.Center
+                    for (idx in range) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.graphicsLayer { translationY = hop.value }
                         ) {
-                            Text(
-                                text = "$idx",
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = Color.White
-                            )
+                            if (showNumberBadges) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(if (isTwoRows) 18.dp else 24.dp)
+                                        .clip(CircleShape)
+                                        .background(if (celebrating) StarGold else IslandNumberMain),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "$idx",
+                                        fontSize = if (isTwoRows) 10.sp else 14.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = Color.White
+                                    )
+                                }
+                            }
+                            CuteSheepIllustration(modifier = Modifier.size(sheepSize))
                         }
                     }
-                    CuteSheepIllustration(modifier = Modifier.size(sheepSize))
                 }
             }
         }
@@ -901,19 +953,38 @@ private fun NumberOptionRow(
                     ) {
                         Text(
                             text = "$num",
-                            fontSize = 52.sp,
+                            fontSize = if (num > 5) 46.sp else 52.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = cardAccent
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            repeat(num) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(11.dp)
-                                        .clip(CircleShape)
-                                        .background(cardAccent.copy(alpha = 0.85f))
-                                )
+                        Spacer(modifier = Modifier.height(3.dp))
+                        val topDots = num.coerceAtMost(5)
+                        val botDots = (num - 5).coerceAtLeast(0)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                repeat(topDots) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(if (num > 5) 9.dp else 11.dp)
+                                            .clip(CircleShape)
+                                            .background(cardAccent.copy(alpha = 0.85f))
+                                    )
+                                }
+                            }
+                            if (botDots > 0) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    repeat(botDots) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(9.dp)
+                                                .clip(CircleShape)
+                                                .background(cardAccent.copy(alpha = 0.85f))
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -932,7 +1003,11 @@ internal fun enrichNumberQuizQuestions(
     seed: Int
 ): List<NumberQuestion> {
     val rng = Random(seed xor 0x51E7B3)
-    val fullRange = (1..6).toList()
+    val maxDomain = maxOf(
+        6,
+        baseQuestions.maxOfOrNull { q -> maxOf(q.sheepCount, q.options.maxOrNull() ?: 0) } ?: 6
+    ).coerceAtMost(10)
+    val fullRange = (1..maxDomain).toList()
 
     return baseQuestions.map { q ->
         when {

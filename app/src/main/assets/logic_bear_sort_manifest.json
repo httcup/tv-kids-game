@@ -76,6 +76,36 @@
         "MEDIUM",
         "LARGE"
       ]
+    },
+    {
+      "id": 7,
+      "bodyColor": "#EC709A",
+      "bellyColor": "#FFF0F5",
+      "initialOrder": [
+        "MEDIUM",
+        "LARGE",
+        "SMALL"
+      ]
+    },
+    {
+      "id": 8,
+      "bodyColor": "#43AA8B",
+      "bellyColor": "#E8FBF5",
+      "initialOrder": [
+        "LARGE",
+        "SMALL",
+        "MEDIUM"
+      ]
+    },
+    {
+      "id": 9,
+      "bodyColor": "#D97724",
+      "bellyColor": "#FFF4E6",
+      "initialOrder": [
+        "SMALL",
+        "LARGE",
+        "MEDIUM"
+      ]
     }
   ]
 }

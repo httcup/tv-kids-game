@@ -98,7 +98,9 @@ enum class PatternTrainTheme {
     /** D9：小种子发芽记（三幕时间因果排序：种子发芽、小鸡破壳、蝴蝶破茧） */
     STORY_SEED_ORDER,
     /** D12：彩虹列车长毕业秀（ABC 三元素规律 + 故事排序综合） */
-    RAINBOW_CAPTAIN
+    RAINBOW_CAPTAIN,
+    /** D15：生命成长三部曲（种子开花 + 小鸡破壳 + 蝴蝶破茧 5 轮故事推理） */
+    LIFE_CYCLE_STORIES
 }
 
 enum class TrainToken(
@@ -500,6 +502,9 @@ private fun PatternTrainIntroTheater(
             PatternTrainTheme.STORY_SEED_ORDER -> listOf(
                 TrainToken.STORY_SEED_1, TrainToken.STORY_SEED_2, TrainToken.STORY_SEED_3
             )
+            PatternTrainTheme.LIFE_CYCLE_STORIES -> listOf(
+                TrainToken.STORY_CATERPILLAR_1, TrainToken.STORY_CATERPILLAR_2, TrainToken.STORY_CATERPILLAR_3
+            )
             PatternTrainTheme.RAINBOW_CAPTAIN -> listOf(
                 TrainToken.CAR_RED, TrainToken.CAR_YELLOW, TrainToken.CAR_BLUE, TrainToken.CAR_RED, TrainToken.CAR_YELLOW, TrainToken.CAR_BLUE
             )
@@ -508,7 +513,7 @@ private fun PatternTrainIntroTheater(
 
     val inviteVoice = remember(theme, language) {
         when (theme) {
-            PatternTrainTheme.STORY_SEED_ORDER -> LocalizedText(
+            PatternTrainTheme.STORY_SEED_ORDER, PatternTrainTheme.LIFE_CYCLE_STORIES -> LocalizedText(
                 "小种子是怎么长成太阳花的呢？按一下确认键，看它一步步长大吧！",
                 "How does a little seed grow into a sunflower? Press OK to watch!"
             )
@@ -529,7 +534,7 @@ private fun PatternTrainIntroTheater(
                 "红、红、黄、黄！两个红再接两个黄，真整齐！再按确认键试试吧！",
                 "Red, Red, Yellow, Yellow! Two by two! Press OK to play!"
             )
-            PatternTrainTheme.STORY_SEED_ORDER -> LocalizedText(
+            PatternTrainTheme.STORY_SEED_ORDER, PatternTrainTheme.LIFE_CYCLE_STORIES -> LocalizedText(
                 "先播下小种子，再长出小绿芽，最后开出大太阳花！再按确认键开始排故事吧！",
                 "First plant the seed, then sprout leaves, then bloom a flower! Press OK!"
             )
@@ -541,10 +546,18 @@ private fun PatternTrainIntroTheater(
     }
 
     val inviteRawKey = remember(theme) {
-        if (theme == PatternTrainTheme.STORY_SEED_ORDER) "train_story_intro" else "train_pattern_intro"
+        if (theme == PatternTrainTheme.STORY_SEED_ORDER || theme == PatternTrainTheme.LIFE_CYCLE_STORIES) {
+            "train_story_intro"
+        } else {
+            "train_pattern_intro"
+        }
     }
     val revealRawKey = remember(theme) {
-        "train_reveal_${theme.name.lowercase()}"
+        if (theme == PatternTrainTheme.LIFE_CYCLE_STORIES) {
+            "train_reveal_story_seed_order"
+        } else {
+            "train_reveal_${theme.name.lowercase()}"
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -637,7 +650,8 @@ private fun PatternTrainIntroTheater(
                         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (theme != PatternTrainTheme.STORY_SEED_ORDER) {
+                        val isStoryIntro = theme == PatternTrainTheme.STORY_SEED_ORDER || theme == PatternTrainTheme.LIFE_CYCLE_STORIES
+                        if (!isStoryIntro) {
                             LocomotiveHeadCanvas(modifier = Modifier.size(92.dp))
                         }
                         demoTokens.forEachIndexed { i, tok ->
@@ -647,7 +661,7 @@ private fun PatternTrainIntroTheater(
                                 color = CreamCard,
                                 shape = RoundedCornerShape(22.dp),
                                 modifier = Modifier
-                                    .size(if (theme == PatternTrainTheme.STORY_SEED_ORDER) 136.dp else 94.dp)
+                                    .size(if (isStoryIntro) 136.dp else 94.dp)
                                     .border(
                                         width = if (activeGlow) 4.dp else 2.5.dp,
                                         color = if (activeGlow) StarGold else CreamBorder,
@@ -1153,8 +1167,66 @@ internal fun buildPatternRounds(
             )
             g to qPool
         }
+
+        PatternTrainTheme.LIFE_CYCLE_STORIES -> {
+            val seedTrio = listOf(TrainToken.STORY_SEED_1, TrainToken.STORY_SEED_2, TrainToken.STORY_SEED_3)
+            val eggTrio = listOf(TrainToken.STORY_EGG_1, TrainToken.STORY_EGG_2, TrainToken.STORY_EGG_3)
+            val catTrio = listOf(TrainToken.STORY_CATERPILLAR_1, TrainToken.STORY_CATERPILLAR_2, TrainToken.STORY_CATERPILLAR_3)
+            val g = PatternSequenceRound(
+                id = "cat_q3", isGuided = true, isTrainMode = false,
+                visibleSlots = listOf(TrainToken.STORY_CATERPILLAR_1, TrainToken.STORY_CATERPILLAR_2, null),
+                answer = TrainToken.STORY_CATERPILLAR_3,
+                options = catTrio.shuffled(rng),
+                titlePrompt = LocalizedText("毛毛虫 → 结茧蛹 → 最后变成谁？", "Caterpillar → Chrysalis → Who flies out?"),
+                spokenPrompt = LocalizedText("毛毛虫结成小茧蛹之后，最后会变成谁飞出来呢？", "After the caterpillar rests in its chrysalis, who flies out?")
+            )
+            val qPool = listOf(
+                PatternSequenceRound(
+                    id = "cat_q4", isGuided = false, isTrainMode = false,
+                    visibleSlots = listOf(TrainToken.STORY_CATERPILLAR_1, null, TrainToken.STORY_CATERPILLAR_3),
+                    answer = TrainToken.STORY_CATERPILLAR_2,
+                    options = catTrio.shuffled(rng),
+                    titlePrompt = LocalizedText("毛毛虫变成花蝴蝶之前，中间是谁？", "Between caterpillar and butterfly, what is step 2?"),
+                    spokenPrompt = LocalizedText("毛毛虫变成花蝴蝶之前，中间要先变成什么呢？", "Between little caterpillar and butterfly, what comes in the middle?")
+                ),
+                PatternSequenceRound(
+                    id = "egg_q2", isGuided = false, isTrainMode = false,
+                    visibleSlots = listOf(TrainToken.STORY_EGG_1, TrainToken.STORY_EGG_2, null),
+                    answer = TrainToken.STORY_EGG_3,
+                    options = eggTrio.shuffled(rng),
+                    titlePrompt = LocalizedText("鸡蛋 → 咔嚓破壳 → 孵出了谁？", "Egg → Cracking shell → Who hatches out?"),
+                    spokenPrompt = LocalizedText("圆鸡蛋咔嚓破壳之后，最后钻出来的是谁呀？", "After the egg cracks open, who hatches out?")
+                ),
+                PatternSequenceRound(
+                    id = "egg_q5", isGuided = false, isTrainMode = false,
+                    visibleSlots = listOf(TrainToken.STORY_EGG_1, null, TrainToken.STORY_EGG_3),
+                    answer = TrainToken.STORY_EGG_2,
+                    options = eggTrio.shuffled(rng),
+                    titlePrompt = LocalizedText("圆鸡蛋和小鸡中间，发生了什么？", "Between whole egg and chick, what happens?"),
+                    spokenPrompt = LocalizedText("圆圆的鸡蛋和毛茸茸小鸡中间，发生了什么呀？", "Between the whole egg and the fluffy chick, what happens?")
+                ),
+                PatternSequenceRound(
+                    id = "abc_story_q2", isGuided = false, isTrainMode = false,
+                    visibleSlots = listOf(null, TrainToken.STORY_EGG_2, TrainToken.STORY_EGG_3),
+                    answer = TrainToken.STORY_EGG_1,
+                    options = eggTrio.shuffled(rng),
+                    titlePrompt = LocalizedText("最开始第 1 步是什么样子？", "What comes FIRST at the very beginning?"),
+                    spokenPrompt = LocalizedText("破壳孵出小鸡之前，最开始第 1 步是什么样子呢？", "Before the shell cracks, what comes first?")
+                ),
+                PatternSequenceRound(
+                    id = "seed_q1", isGuided = false, isTrainMode = false,
+                    visibleSlots = listOf(TrainToken.STORY_SEED_1, null, TrainToken.STORY_SEED_3),
+                    answer = TrainToken.STORY_SEED_2,
+                    options = seedTrio.shuffled(rng),
+                    titlePrompt = LocalizedText("播种和开花中间，发生了什么？", "Between seed and flower, what happens?"),
+                    spokenPrompt = LocalizedText("想一想，小种子种下之后、开花之前，中间那一步是什么呢？", "What happens after planting the seed, before it blooms?")
+                )
+            )
+            g to qPool
+        }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    val takeCount = if (theme == PatternTrainTheme.RAINBOW_CAPTAIN || theme == PatternTrainTheme.LIFE_CYCLE_STORIES) 4 else 3
+    val sampledQuizzes = quizPool.shuffled(rng).take(takeCount)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

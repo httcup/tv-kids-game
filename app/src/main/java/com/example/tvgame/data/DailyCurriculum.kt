@@ -23,11 +23,11 @@ enum class EngineArchetype(val capabilityBadge: LocalizedText) {
 }
 
 /**
- * 2–6 岁四阶独立早教课程体系（每阶段 12 天独立大纲，共 48 天）：
- * - [AGE_2]   2 岁托班（感官萌芽）：每日 2 小节（约 4 分钟），客体恒常、三原色、生活配对、自然听音；
- * - [AGE_3]   3 岁小班（分类数感）：每日 3 小节（约 5–6 分钟），基础形状、功能归类、1–4 按数取物、上下里外；
- * - [AGE_4]   4 岁中班（规律关系）：每日 3 小节（约 7 分钟），双维合成、AB/AABB 规律、影子拼图、数量守恒；
- * - [AGE_5_6] 5–6 岁大班（逻辑思维）：每日 3 小节（约 8–10 分钟），数的分合凑十、九宫格数独、蝴蝶镜像对称、方向迷宫与工作记忆。
+ * 2–6 岁四阶独立早教课程体系（每阶段 18 天独立大纲，共 72 天 / 198 小节连播）：
+ * - [AGE_2]   2 岁托班（感官萌芽）：每日 2 小节（18天 · 36节），客体恒常、三原色+紫粉甜果、生活配对、农场与自然听音；
+ * - [AGE_3]   3 岁小班（分类数感）：每日 3 小节（18天 · 54节），基础形状与综合工坊、功能归类、1–5 数感、七色彩虹与空间管家；
+ * - [AGE_4]   4 岁中班（规律关系）：每日 3 小节（18天 · 54节），双维合成、炼金大师混色、生命成长规律、6–8 双排数感与数量守恒；
+ * - [AGE_5_6] 5–6 岁大班（逻辑思维）：每日 3 小节（18天 · 54节），1–10 满牧场、十格木船凑十与减法、树屋数独大师赛、方向迷宫与工作记忆。
  */
 enum class CurriculumTier(
     val ageRange: IntRange,
@@ -40,10 +40,10 @@ enum class CurriculumTier(
         dailyStepCount = 2,
         shortBadge = LocalizedText("感官", "Age 2", "2さい", "2세", "2 años", "2 ans", "感官", "2 tuổi", "2 anos"),
         parentSummary = LocalizedText(
-            "🌱 2岁感官班（每日 2 节 · 12天）：躲猫猫配对 · 红黄蓝三原色 · 奇妙声音屋",
-            "🌱 Age 2 Sensory (2 parts/day · 12d): Peek-a-boo pairs, primary colors & sound windows",
-            "🌱 2さい感覚コース（1日2ステージ）：いないいないばあ・三原色・おとの窓",
-            "🌱 2세 감각반 (하루 2단계 · 12일): 까꿍 짝맞추기 · 삼원색 · 소리 창문"
+            "🌱 2岁感官班（每日 2 节 · 18天）：躲猫猫配对 · 红黄蓝紫粉甜果 · 农场声音屋",
+            "🌱 Age 2 Sensory (2 parts/day · 18d): Peek-a-boo pairs, five bright colors & farm sound windows",
+            "🌱 2さい感覚コース（1日2ステージ・18日）：いないいないばあ・カラフル果物・おとの窓",
+            "🌱 2세 감각반 (하루 2단계 · 18일): 까꿍 짝맞추기 · 다섯 색깔 과일 · 소리 창문"
         )
     ),
     AGE_3(
@@ -51,10 +51,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("分类", "Age 3", "3さい", "3세", "3 años", "3 ans", "分類", "3 tuổi", "3 anos"),
         parentSummary = LocalizedText(
-            "🌿 3岁小班（每日 3 节 · 12天）：圆方三角修补 · 用途分类 · 1–4 按数取物 · 上下里外",
-            "🌿 Age 3 Pre-K (3 parts/day · 12d): Shapes, sorting boxes, count 1–4 & spatial words",
-            "🌿 3さいコース（1日3ステージ）：まる・しかく・さんかく・なかま分け・1〜4のかず",
-            "🌿 3세 놀이반 (하루 3단계 · 12일): 모양 수리 · 분류함 · 숫자 1–4 · 위치 감각"
+            "🌿 3岁小班（每日 3 节 · 18天）：形状大工坊 · 七色果园 · 1–5 数感 · 生活空间大管家",
+            "🌿 Age 3 Pre-K (3 parts/day · 18d): Shape workshop, 7-color orchard, count 1–5 & space steward",
+            "🌿 3さいコース（1日3ステージ・18日）：かたち工房・7いろ果樹園・1〜5のかず・空間整理",
+            "🌿 3세 놀이반 (하루 3단계 · 18일): 모양 공방 · 7색 과수원 · 숫자 1–5 · 생활 공간 대장"
         )
     ),
     AGE_4(
@@ -62,10 +62,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("规律", "Age 4", "4さい", "4세", "4 años", "4 ans", "規律", "4 tuổi", "4 anos"),
         parentSummary = LocalizedText(
-            "🎈 4岁中班（每日 3 节 · 12天）：颜色×形状补丁 · 规律小火车 · 影子拼图 · 数量守恒",
-            "🎈 Age 4 Explorer (3 parts/day · 12d): 2D patches, pattern train, shadow puzzles & conservation",
-            "🎈 4さいコース（1日3ステージ）：いろ×かたち・きまり列車・かげパズル・数の保存",
-            "🎈 4세 탐구반 (하루 3단계 · 12일): 색×모양 패치 · 규칙 기차 · 그림자 퍼즐 · 수 보존"
+            "🎈 4岁中班（每日 3 节 · 18天）：双维补丁 · 大师炼金锅 · 生命成长规律 · 6–8 守恒与比多少",
+            "🎈 Age 4 Explorer (3 parts/day · 18d): 2D patches, master color pot, life cycles & 6–8 conservation",
+            "🎈 4さいコース（1日3ステージ・18日）：いろ×かたち・混色マスター・成長の順序・6〜8の保存",
+            "🎈 4세 탐구반 (하루 3단계 · 18일): 색×모양 패치 · 마스터 혼색 · 성장 이야기 · 6–8 수 보존"
         )
     ),
     AGE_5_6(
@@ -73,10 +73,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("思维", "Ages 5–6", "5〜6さい", "5–6세", "5–6 años", "5–6 ans", "思維", "5–6 tuổi", "5–6 anos"),
         parentSummary = LocalizedText(
-            "🚀 5–6岁大班（每日 3 节 · 12天）：渡河凑五凑十 · 树屋九宫格 · 蝴蝶对称 · 方向键迷宫",
-            "🚀 Ages 5–6 Logic (3 parts/day · 12d): Number-bond boats, 3×3 sudoku, symmetry & D-pad maze",
-            "🚀 5〜6さい思考コース（1日3ステージ）：5と10のボート・3×3パズル・対称・めいろ",
-            "🚀 5–6세 사고력반 (하루 3단계 · 12일): 가르기·모으기 배 · 3×3 스도쿠 · 대칭 · 미로"
+            "🚀 5–6岁大班（每日 3 节 · 18天）：10羊满牧场 · 十格船加减法 · 树屋逻辑大师赛 · 迷宫编程",
+            "🚀 Ages 5–6 Logic (3 parts/day · 18d): 10-sheep meadow, make-10 & subtraction boats, sudoku master & coding",
+            "🚀 5〜6さい思考コース（1日3ステージ・18日）：10の牧場・加減ボート・3×3推理マスター・めいろ",
+            "🚀 5–6세 사고력반 (하루 3단계 · 18일): 10마리 목장 · 가르기·모으기 배 · 논리 마스터 · 코딩 미로"
         )
     )
 }
@@ -97,8 +97,8 @@ data class BlueprintExtraStep(
 )
 
 /**
- * 四阶 48 天大纲中的单日完整课程蓝图定义：
- * - [blueprintId] 为新体系独立课程 ID（如 `age2_d01_peek_ears`、`age56_d01_boat_split_5`）；
+ * 四阶 72 天大纲中的单日完整课程蓝图定义：
+ * - [blueprintId] 为新体系独立课程 ID（如 `age2_d01_peek_ears`、`age56_d17_treehouse_master_cup`）；
  * - 当对应新引擎关卡已在 `GamePluginRegistry` 注册时直接激活；尚未注册时平滑回退到 [fallbackPluginId]。
  */
 data class CurriculumDayBlueprint(
@@ -141,14 +141,21 @@ data class TodayLessonPlan(
 }
 
 object DailyCurriculum {
-    // 已注册基础插件常量（供已落地关卡绑定与新引擎上线前的平滑回退）
+    // 已注册基础与扩容独立课包插件常量
     const val COLOR_DAY_1_RED = "color_day1_red_apple"
     const val COLOR_DAY_2_YELLOW = "color_day2_yellow_banana"
     const val COLOR_REVIEW_RED_YELLOW = "color_review_red_yellow"
     const val COLOR_DAY_3_BLUE = "color_day3_blue_berry"
     const val COLOR_DAY_4_GREEN = "color_day4_green_pear"
     const val COLOR_DAY_5_ORANGE = "color_day5_orange_fruit"
+    const val COLOR_DAY_6_PURPLE = "color_day6_purple_grape"
+    const val COLOR_DAY_7_PINK = "color_day7_pink_strawberry"
+    const val COLOR_REVIEW_PURPLE_PINK = "color_review_purple_pink"
+    const val COLOR_RAINBOW_SEVEN = "color_rainbow_seven"
+    const val COLOR_MATCH_L1_PACK = "color_match_level1_pack"
+    const val COLOR_MATCH_L2_PACK = "color_match_level2_pack"
     const val COLOR_APPLY_MIX = "color_mix_cauldron"
+    const val COLOR_APPLY_MIX_MASTER = "color_mix_master"
     const val COLOR_APPLY_DETECTIVE = "color_fruit_detective"
 
     const val NUMBER_DAY_1_ONE = "number_day1_one"
@@ -157,15 +164,25 @@ object DailyCurriculum {
     const val NUMBER_REVIEW_1_3 = "number_review_1_3"
     const val NUMBER_DAY_4_FOUR = "number_day4_four"
     const val NUMBER_DAY_5_FIVE = "number_day5_five"
+    const val NUMBER_DAY_6_7 = "number_day6_7"
+    const val NUMBER_DAY_8_9 = "number_day8_9"
+    const val NUMBER_DAY_10_TEN = "number_day10_ten"
+    const val NUMBER_SHEEP_FULL = "number_sheep_count_full"
     const val NUMBER_APPLY_COMPARE = "number_compare_more"
+    const val NUMBER_APPLY_COMPARE_PLUS = "number_compare_challenge"
 
     const val LOGIC_BIG = "logic_sort_big"
     const val LOGIC_MEDIUM_SMALL = "logic_sort_medium_small"
     const val LOGIC_LINEUP = "logic_sort_lineup"
+    const val LOGIC_THREE_BEARS_FULL = "logic_three_bears_full"
 
     const val MUSIC_TREAT_INSTRUMENT = "music_instrument_quiz"
+    const val MUSIC_FOREST_CONCERT = "music_forest_concert"
+    const val SOUND_FARM_CHORUS = "sound_farm_chorus"
+    const val SOUND_NATURE_VEHICLE_MIX = "sound_nature_vehicle_mix"
+    const val SOUND_TEMPO_PITCH_MIX = "sound_tempo_pitch_mix"
 
-    // 四阶独立蓝图课程 ID 常量（4 × 12 = 48 课）
+    // 四阶独立蓝图课程 ID 常量（4 × 18 = 72 课）
     const val AGE2_D01_PEEK_EARS = "age2_d01_peek_ears"
     const val AGE2_D02_RED_APPLE = "age2_d02_red_apple"
     const val AGE2_D03_FEED_CARROT = "age2_d03_feed_carrot"
@@ -178,6 +195,12 @@ object DailyCurriculum {
     const val AGE2_D10_WEAR_HAT_SHOES = "age2_d10_wear_hat_shoes"
     const val AGE2_D11_WHO_KNOCKS_BARK = "age2_d11_who_knocks_bark"
     const val AGE2_D12_TODDLER_GALA = "age2_d12_toddler_gala"
+    const val AGE2_D13_PURPLE_GRAPE = "age2_d13_purple_grape"
+    const val AGE2_D14_FARM_CHORUS = "age2_d14_farm_chorus"
+    const val AGE2_D15_PINK_STRAWBERRY = "age2_d15_pink_strawberry"
+    const val AGE2_D16_FOREST_TREATS = "age2_d16_forest_treats"
+    const val AGE2_D17_PURPLE_PINK_BASKET = "age2_d17_purple_pink_basket"
+    const val AGE2_D18_WIND_CAR_PARADE = "age2_d18_wind_car_parade"
 
     const val AGE3_D01_ROUND_WHEEL = "age3_d01_round_wheel"
     const val AGE3_D02_COUNT_1_2 = "age3_d02_count_1_2"
@@ -191,6 +214,12 @@ object DailyCurriculum {
     const val AGE3_D10_COUNT_4_DUCKS = "age3_d10_count_4_ducks"
     const val AGE3_D11_RAINY_OUTFIT = "age3_d11_rainy_outfit"
     const val AGE3_D12_THREE_BEARS_SIZE = "age3_d12_three_bears_size"
+    const val AGE3_D13_PURPLE_PINK_ORCHARD = "age3_d13_purple_pink_orchard"
+    const val AGE3_D14_FIVE_SHEEP_MEADOW = "age3_d14_five_sheep_meadow"
+    const val AGE3_D15_SHAPE_WORKSHOP = "age3_d15_shape_workshop"
+    const val AGE3_D16_TEMPO_PITCH_CONCERT = "age3_d16_tempo_pitch_concert"
+    const val AGE3_D17_RAINBOW_SEVEN_FRUITS = "age3_d17_rainbow_seven_fruits"
+    const val AGE3_D18_LITTLE_STEWARD_GALA = "age3_d18_little_steward_gala"
 
     const val AGE4_D01_BALLOON_PATCH = "age4_d01_balloon_patch"
     const val AGE4_D02_COLOR_MIX_POT = "age4_d02_color_mix_pot"
@@ -204,6 +233,12 @@ object DailyCurriculum {
     const val AGE4_D10_COMPARE_7_8 = "age4_d10_compare_7_8"
     const val AGE4_D11_TRIPLE_ATTRIBUTE = "age4_d11_triple_attribute"
     const val AGE4_D12_RAINBOW_CAPTAIN = "age4_d12_rainbow_captain"
+    const val AGE4_D13_SHEEP_6_7_PASTURE = "age4_d13_sheep_6_7_pasture"
+    const val AGE4_D14_MASTER_ALCHEMY_POT = "age4_d14_master_alchemy_pot"
+    const val AGE4_D15_LIFE_CYCLE_TRILOGY = "age4_d15_life_cycle_trilogy"
+    const val AGE4_D16_PASTURE_COMPARE_PLUS = "age4_d16_pasture_compare_plus"
+    const val AGE4_D17_FRUIT_STALL_GALA = "age4_d17_fruit_stall_gala"
+    const val AGE4_D18_DETECTIVE_GRAD_SHOW = "age4_d18_detective_grad_show"
 
     const val AGE56_D01_BOAT_SPLIT_5 = "age56_d01_boat_split_5"
     const val AGE56_D02_FOREST_MAZE = "age56_d02_forest_maze"
@@ -217,6 +252,12 @@ object DailyCurriculum {
     const val AGE56_D10_CLUE_ELIMINATION = "age56_d10_clue_elimination"
     const val AGE56_D11_CODE_BEAR_3STEP = "age56_d11_code_bear_3step"
     const val AGE56_D12_MAGIC_ACADEMY = "age56_d12_magic_academy"
+    const val AGE56_D13_SHEEP_8_9_MEADOW = "age56_d13_sheep_8_9_meadow"
+    const val AGE56_D14_BOAT_SUBTRACT_10 = "age56_d14_boat_subtract_10"
+    const val AGE56_D15_TEN_SHEEP_FULL = "age56_d15_ten_sheep_full"
+    const val AGE56_D16_PASTURE_EQUAL_MORE = "age56_d16_pasture_equal_more"
+    const val AGE56_D17_TREEHOUSE_MASTER_CUP = "age56_d17_treehouse_master_cup"
+    const val AGE56_D18_ORCHESTRA_GRAD_GALA = "age56_d18_orchestra_grad_gala"
 
     // 颜色岛自由选关页专属的 4–6 岁多维色彩交互剧场入口 ID（与对应分龄主课蓝图互通完成星标）
     const val COLOR_HUB_BALLOON_PATCH = "color_hub_balloon_patch"
@@ -238,7 +279,20 @@ object DailyCurriculum {
         setOf(COLOR_DAY_3_BLUE, AGE2_D08_BLUE_BERRY),
         setOf(COLOR_DAY_4_GREEN, AGE3_D03_GREEN_PEAR),
         setOf(COLOR_DAY_5_ORANGE, AGE3_D09_ORANGE_TANGERINE),
+        setOf(COLOR_DAY_6_PURPLE, AGE2_D13_PURPLE_GRAPE),
+        setOf(COLOR_DAY_7_PINK, AGE2_D15_PINK_STRAWBERRY),
+        setOf(COLOR_REVIEW_PURPLE_PINK, AGE2_D17_PURPLE_PINK_BASKET, AGE3_D13_PURPLE_PINK_ORCHARD),
+        setOf(COLOR_RAINBOW_SEVEN, AGE3_D17_RAINBOW_SEVEN_FRUITS),
         setOf(COLOR_APPLY_MIX, AGE4_D02_COLOR_MIX_POT),
+        setOf(COLOR_APPLY_MIX_MASTER, AGE4_D14_MASTER_ALCHEMY_POT),
+        setOf(NUMBER_DAY_5_FIVE, AGE3_D14_FIVE_SHEEP_MEADOW),
+        setOf(NUMBER_DAY_6_7, AGE4_D13_SHEEP_6_7_PASTURE),
+        setOf(NUMBER_DAY_8_9, AGE56_D13_SHEEP_8_9_MEADOW),
+        setOf(NUMBER_DAY_10_TEN, AGE56_D15_TEN_SHEEP_FULL),
+        setOf(NUMBER_APPLY_COMPARE_PLUS, AGE4_D16_PASTURE_COMPARE_PLUS, AGE56_D16_PASTURE_EQUAL_MORE),
+        setOf(SOUND_FARM_CHORUS, AGE2_D14_FARM_CHORUS),
+        setOf(SOUND_NATURE_VEHICLE_MIX, AGE2_D18_WIND_CAR_PARADE),
+        setOf(SOUND_TEMPO_PITCH_MIX, AGE3_D16_TEMPO_PITCH_CONCERT, AGE56_D18_ORCHESTRA_GRAD_GALA),
         setOf(LOGIC_LINEUP, AGE3_D12_THREE_BEARS_SIZE),
         setOf(AGE4_D01_BALLOON_PATCH, COLOR_HUB_BALLOON_PATCH),
         setOf(AGE4_D08_MISSING_PUZZLE, COLOR_HUB_RAINBOW_CORNER),
@@ -247,7 +301,7 @@ object DailyCurriculum {
         setOf(AGE56_D04_BUTTERFLY_MIRROR, COLOR_HUB_BUTTERFLY_MIRROR)
     )
 
-    /** 一、2 岁阶段（托班 · 每日 2 节 · 12 天完整大纲） */
+    /** 一、2 岁阶段（托班 · 每日 2 节 · 18 天完整大纲） */
     private val AGE_2_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_2, dayNumber = 1,
@@ -344,10 +398,58 @@ object DailyCurriculum {
             teachingGoal = "综合串联躲猫猫特征识别、食物配对与红黄蓝三原色",
             fallbackPluginId = NUMBER_DAY_2_TWO,
             extraSteps = listOf(BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_REVIEW_RED_YELLOW, COLOR_REVIEW_RED_YELLOW))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 13,
+            blueprintId = AGE2_D13_PURPLE_GRAPE, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("紫莹莹的甜葡萄", "Sweet Purple Grapes"),
+            teachingGoal = "拓展紫色感知，在一串串葡萄与原色水果对比中准确辨识紫色",
+            fallbackPluginId = COLOR_DAY_6_PURPLE,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D10_WEAR_HAT_SHOES, COLOR_DAY_4_GREEN))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 14,
+            blueprintId = AGE2_D14_FARM_CHORUS, engine = EngineArchetype.SOUND_WINDOW,
+            title = LocalizedText("热闹农场合唱窗", "Happy Farm Chorus"),
+            teachingGoal = "多动物音色记忆与声源辨析，区分小狗、小猫、小鸭、小羊与青蛙叫声",
+            fallbackPluginId = SOUND_FARM_CHORUS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D13_PURPLE_GRAPE, COLOR_DAY_6_PURPLE))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 15,
+            blueprintId = AGE2_D15_PINK_STRAWBERRY, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("粉嫩嫩的甜草莓", "Sweet Pink Strawberry"),
+            teachingGoal = "认识柔和粉色，区分粉草莓与红苹果、黄香蕉的色相差异",
+            fallbackPluginId = COLOR_DAY_7_PINK,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_TREAT_INSTRUMENT, MUSIC_TREAT_INSTRUMENT))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 16,
+            blueprintId = AGE2_D16_FOREST_TREATS, engine = EngineArchetype.PEEK_PAIR,
+            title = LocalizedText("森林野餐小衣橱", "Forest Picnic & Closet"),
+            teachingGoal = "综合动物爱吃的食物与出门穿戴物品配对，强化生活经验迁移",
+            fallbackPluginId = COLOR_DAY_3_BLUE,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D15_PINK_STRAWBERRY, COLOR_DAY_7_PINK))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 17,
+            blueprintId = AGE2_D17_PURPLE_PINK_BASKET, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("紫粉甜果小果篮", "Purple & Pink Basket"),
+            teachingGoal = "巩固紫色与粉色双色提取，在多彩果园中稳定分类装篮",
+            fallbackPluginId = COLOR_REVIEW_PURPLE_PINK,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D12_TODDLER_GALA, NUMBER_DAY_2_TWO))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 18,
+            blueprintId = AGE2_D18_WIND_CAR_PARADE, engine = EngineArchetype.SOUND_WINDOW,
+            title = LocalizedText("风雨车船大巡游", "Weather & Vehicle Parade"),
+            teachingGoal = "跨类别听觉总复习：分辨风雨雷声与火车、消防车、轮船汽笛",
+            fallbackPluginId = SOUND_NATURE_VEHICLE_MIX,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D17_PURPLE_PINK_BASKET, COLOR_REVIEW_PURPLE_PINK))
         )
     )
 
-    /** 二、3 岁阶段（小班 · 每日 3 节 · 12 天完整大纲） */
+    /** 二、3 岁阶段（小班 · 每日 3 节 · 18 天完整大纲） */
     private val AGE_3_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_3, dayNumber = 1,
@@ -480,10 +582,76 @@ object DailyCurriculum {
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D11_RAINY_OUTFIT, LOGIC_MEDIUM_SMALL),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, NUMBER_REVIEW_1_3, NUMBER_REVIEW_1_3)
             )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 13,
+            blueprintId = AGE3_D13_PURPLE_PINK_ORCHARD, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("紫葡萄与粉草莓", "Purple Grape & Pink Berry"),
+            teachingGoal = "进阶辨识紫色与粉色相近暖冷色系，扩充七色词汇表",
+            fallbackPluginId = COLOR_REVIEW_PURPLE_PINK,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D12_THREE_BEARS_SIZE, LOGIC_LINEUP),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 14,
+            blueprintId = AGE3_D14_FIVE_SHEEP_MEADOW, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("5 只小羊站一排", "5 Sheep in a Row"),
+            teachingGoal = "迈向五格满排基数 5，建立一只手五指对应的数量锚点",
+            fallbackPluginId = NUMBER_DAY_5_FIVE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D13_PURPLE_PINK_ORCHARD, COLOR_REVIEW_PURPLE_PINK),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age3_sound_tempo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 15,
+            blueprintId = AGE3_D15_SHAPE_WORKSHOP, engine = EngineArchetype.SHAPE_BUILDER,
+            title = LocalizedText("形状木匠大工坊", "Master Shape Workshop"),
+            teachingGoal = "圆、方、三角三大生活原型混合辨析（甜甜圈、闹钟、花格窗、西瓜与披萨）",
+            fallbackPluginId = LOGIC_BIG,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D14_FIVE_SHEEP_MEADOW, NUMBER_DAY_5_FIVE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age3_sound_pitch", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 16,
+            blueprintId = AGE3_D16_TEMPO_PITCH_CONCERT, engine = EngineArchetype.SOUND_WINDOW,
+            title = LocalizedText("快慢高低音乐会", "Tempo & Pitch Concert"),
+            teachingGoal = "综合听辨快慢节拍、高低音高与长短节奏型",
+            fallbackPluginId = SOUND_TEMPO_PITCH_MIX,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D15_SHAPE_WORKSHOP, LOGIC_BIG),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_REVIEW_PURPLE_PINK, COLOR_REVIEW_RED_YELLOW)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 17,
+            blueprintId = AGE3_D17_RAINBOW_SEVEN_FRUITS, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("七色彩虹大果园", "Seven-Color Rainbow Orchard"),
+            teachingGoal = "红、黄、蓝、绿、橙、紫、粉七色果园双章总检阅",
+            fallbackPluginId = COLOR_RAINBOW_SEVEN,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D16_TEMPO_PITCH_CONCERT, SOUND_TEMPO_PITCH_MIX),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, NUMBER_REVIEW_1_3, NUMBER_REVIEW_1_3)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 18,
+            blueprintId = AGE3_D18_LITTLE_STEWARD_GALA, engine = EngineArchetype.SORT_SPACE,
+            title = LocalizedText("生活空间大管家", "Little Space Steward"),
+            teachingGoal = "小班毕业综合挑战：串联大小反差、用途归类、上下里外方位与天气穿搭",
+            fallbackPluginId = LOGIC_LINEUP,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D17_RAINBOW_SEVEN_FRUITS, COLOR_RAINBOW_SEVEN),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
         )
     )
 
-    /** 三、4 岁阶段（中班 · 每日 3 节 · 12 天完整大纲） */
+    /** 三、4 岁阶段（中班 · 每日 3 节 · 18 天完整大纲） */
     private val AGE_4_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_4, dayNumber = 1,
@@ -616,10 +784,76 @@ object DailyCurriculum {
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D11_TRIPLE_ATTRIBUTE, COLOR_APPLY_DETECTIVE),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, LOGIC_LINEUP, LOGIC_LINEUP)
             )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 13,
+            blueprintId = AGE4_D13_SHEEP_6_7_PASTURE, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("双排牧场 6 与 7", "6 & 7 Sheep Pasture"),
+            teachingGoal = "借助五格双排阵（上5+下1/2）直观掌握 6 与 7 的结构化点数",
+            fallbackPluginId = NUMBER_DAY_6_7,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D12_RAINBOW_CAPTAIN, NUMBER_DAY_3_THREE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age4_rhythm_echo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 14,
+            blueprintId = AGE4_D14_MASTER_ALCHEMY_POT, engine = EngineArchetype.COLOR_LAB,
+            title = LocalizedText("大魔法师炼金锅", "Master Alchemy Cauldron"),
+            teachingGoal = "在原色与间色七色颜料瓶干扰下，稳定推理三原色两两混合结果",
+            fallbackPluginId = COLOR_APPLY_MIX_MASTER,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D13_SHEEP_6_7_PASTURE, NUMBER_DAY_6_7),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 15,
+            blueprintId = AGE4_D15_LIFE_CYCLE_TRILOGY, engine = EngineArchetype.PATTERN_TRAIN,
+            title = LocalizedText("生命成长三部曲", "Life Cycle Trilogy"),
+            teachingGoal = "串联种子开花、小鸡破壳与蝴蝶化茧成蝶三大自然生长时序推理",
+            fallbackPluginId = LOGIC_LINEUP,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D14_MASTER_ALCHEMY_POT, COLOR_APPLY_MIX_MASTER),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_RAINBOW_SEVEN, COLOR_APPLY_DETECTIVE)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 16,
+            blueprintId = AGE4_D16_PASTURE_COMPARE_PLUS, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("双牧场比多少挑战", "Pasture More-or-Equal"),
+            teachingGoal = "4–9 只双排小羊群落多少比较与相等判断",
+            fallbackPluginId = NUMBER_APPLY_COMPARE_PLUS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D15_LIFE_CYCLE_TRILOGY, LOGIC_LINEUP),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age4_rhythm_echo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 17,
+            blueprintId = AGE4_D17_FRUIT_STALL_GALA, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("丰收五格果摊秀", "Harvest Five-Frame Gala"),
+            teachingGoal = "综合运用五格阵结构一眼识数与跨摊位 6–8 数量比较",
+            fallbackPluginId = NUMBER_APPLY_COMPARE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D16_PASTURE_COMPARE_PLUS, NUMBER_APPLY_COMPARE_PLUS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 18,
+            blueprintId = AGE4_D18_DETECTIVE_GRAD_SHOW, engine = EngineArchetype.SHAPE_BUILDER,
+            title = LocalizedText("森林大侦探毕业秀", "Forest Detective Finale"),
+            teachingGoal = "中班毕业大满贯：综合双维补丁、外轮廓剪影、缺角拼图与三维特征推理",
+            fallbackPluginId = COLOR_APPLY_DETECTIVE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D17_FRUIT_STALL_GALA, NUMBER_APPLY_COMPARE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
         )
     )
 
-    /** 四、5–6 岁阶段（大班/幼小衔接 · 每日 3 节 · 12 天完整大纲） */
+    /** 四、5–6 岁阶段（大班/幼小衔接 · 每日 3 节 · 18 天完整大纲） */
     private val AGE_5_6_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_5_6, dayNumber = 1,
@@ -752,21 +986,92 @@ object DailyCurriculum {
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D11_CODE_BEAR_3STEP, NUMBER_DAY_3_THREE),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_DETECTIVE, COLOR_APPLY_DETECTIVE)
             )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 13,
+            blueprintId = AGE56_D13_SHEEP_8_9_MEADOW, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("丰收牧场 8 与 9", "8 & 9 Sheep Meadow"),
+            teachingGoal = "依托双排五格阵（5+3、5+4）快速构建 8 与 9 的准十格数感",
+            fallbackPluginId = NUMBER_DAY_8_9,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D12_MAGIC_ACADEMY, NUMBER_REVIEW_1_3),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 14,
+            blueprintId = AGE56_D14_BOAT_SUBTRACT_10, engine = EngineArchetype.BOAT_SPLIT,
+            title = LocalizedText("十格大船靠岸减法", "Ten-Seat Boat Subtraction"),
+            teachingGoal = "8 与 10 以内退位/拆分减法建模：观察跳上岸青蛙数推算十格船余量",
+            fallbackPluginId = NUMBER_DAY_5_FIVE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D13_SHEEP_8_9_MEADOW, NUMBER_DAY_8_9),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 15,
+            blueprintId = AGE56_D15_TEN_SHEEP_FULL, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("十全十美 10 只羊", "Full Ten-Sheep Pasture"),
+            teachingGoal = "掌握双排满十（5+5=10）十进制基石与 6–10 邻近数精准辨析",
+            fallbackPluginId = NUMBER_DAY_10_TEN,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D14_BOAT_SUBTRACT_10, NUMBER_DAY_5_FIVE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age4_rhythm_echo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 16,
+            blueprintId = AGE56_D16_PASTURE_EQUAL_MORE, engine = EngineArchetype.COUNT_STOP,
+            title = LocalizedText("大牧场多少与相等", "Big Pasture More & Equal"),
+            teachingGoal = "大数群（5–9）快速结构化比多少与双边等量守恒判断",
+            fallbackPluginId = NUMBER_APPLY_COMPARE_PLUS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D15_TEN_SHEEP_FULL, NUMBER_DAY_10_TEN),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_RAINBOW_SEVEN, COLOR_APPLY_DETECTIVE)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 17,
+            blueprintId = AGE56_D17_TREEHOUSE_MASTER_CUP, engine = EngineArchetype.GRID_SYMMETRY,
+            title = LocalizedText("树屋逻辑大师赛", "Treehouse Logic Master Cup"),
+            teachingGoal = "综合挑战 3×3 九宫数独、蝴蝶镜像对称、几何拼合与双否定线索排除",
+            fallbackPluginId = COLOR_APPLY_DETECTIVE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D16_PASTURE_EQUAL_MORE, NUMBER_APPLY_COMPARE_PLUS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 18,
+            blueprintId = AGE56_D18_ORCHESTRA_GRAD_GALA, engine = EngineArchetype.SOUND_WINDOW,
+            title = LocalizedText("魔法森林毕业盛典", "Magic Forest Grand Finale"),
+            teachingGoal = "幼小衔接毕业音乐盛典：综合快慢节拍、高低音区与复杂节奏回声记忆",
+            fallbackPluginId = SOUND_TEMPO_PITCH_MIX,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D17_TREEHOUSE_MASTER_CUP, COLOR_APPLY_DETECTIVE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, LOGIC_THREE_BEARS_FULL, LOGIC_LINEUP)
+            )
         )
     )
 
     val ALL_BLUEPRINTS: List<CurriculumDayBlueprint> =
         AGE_2_SYLLABUS + AGE_3_SYLLABUS + AGE_4_SYLLABUS + AGE_5_6_SYLLABUS
 
-    /** 兼容全量插件识别表（包含现有插件 ID 与全部 48 个新蓝图 ID） */
+    /** 兼容全量插件识别表（包含现有插件 ID 与全部 72 个分龄蓝图 ID） */
     val ORDERED_LESSONS: List<String> = buildList {
         addAll(
             listOf(
                 COLOR_DAY_1_RED, COLOR_DAY_2_YELLOW, NUMBER_DAY_1_ONE, NUMBER_DAY_2_TWO,
                 LOGIC_BIG, COLOR_REVIEW_RED_YELLOW, COLOR_DAY_3_BLUE, COLOR_DAY_4_GREEN,
                 NUMBER_DAY_3_THREE, NUMBER_REVIEW_1_3, LOGIC_MEDIUM_SMALL, COLOR_APPLY_MIX,
-                COLOR_DAY_5_ORANGE, NUMBER_DAY_4_FOUR, NUMBER_DAY_5_FIVE, LOGIC_LINEUP,
-                NUMBER_APPLY_COMPARE, COLOR_APPLY_DETECTIVE, MUSIC_TREAT_INSTRUMENT
+                COLOR_DAY_5_ORANGE, COLOR_DAY_6_PURPLE, COLOR_DAY_7_PINK, COLOR_REVIEW_PURPLE_PINK,
+                COLOR_RAINBOW_SEVEN, COLOR_MATCH_L1_PACK, COLOR_MATCH_L2_PACK, COLOR_APPLY_MIX_MASTER,
+                NUMBER_DAY_4_FOUR, NUMBER_DAY_5_FIVE, NUMBER_DAY_6_7, NUMBER_DAY_8_9,
+                NUMBER_DAY_10_TEN, NUMBER_SHEEP_FULL, LOGIC_LINEUP, LOGIC_THREE_BEARS_FULL,
+                NUMBER_APPLY_COMPARE, NUMBER_APPLY_COMPARE_PLUS, COLOR_APPLY_DETECTIVE,
+                MUSIC_TREAT_INSTRUMENT, MUSIC_FOREST_CONCERT, SOUND_FARM_CHORUS,
+                SOUND_NATURE_VEHICLE_MIX, SOUND_TEMPO_PITCH_MIX
             )
         )
         ALL_BLUEPRINTS.forEach { bp ->
@@ -781,7 +1086,7 @@ object DailyCurriculum {
         else -> CurriculumTier.AGE_5_6
     }
 
-    /** 获取指定年龄阶段的完整 12 天独立课程蓝图 */
+    /** 获取指定年龄阶段的完整 18 天独立课程蓝图 */
     fun syllabusForTier(tier: CurriculumTier): List<CurriculumDayBlueprint> = when (tier) {
         CurriculumTier.AGE_2 -> AGE_2_SYLLABUS
         CurriculumTier.AGE_3 -> AGE_3_SYLLABUS
@@ -792,24 +1097,16 @@ object DailyCurriculum {
     fun syllabusForAge(childAge: Int): List<CurriculumDayBlueprint> =
         syllabusForTier(tierForAge(childAge))
 
-    /** 返回某阶段 12 天的蓝图课程 ID 序列 */
+    /** 返回某阶段 18 天的蓝图课程 ID 序列 */
     fun orderedBlueprintIdsForTier(tier: CurriculumTier): List<String> =
         syllabusForTier(tier).map { it.blueprintId }
 
-    /**
-     * 解析蓝图课程对应的当前可运行插件 ID：
-     * - 若新引擎插件 `blueprintId` 已注册到 `GamePluginRegistry`，立即启用新插件；
-     * - 否则自动回退到同年龄段就绪的 `fallbackId`。
-     */
     fun resolvePlayablePluginId(
         blueprintId: String,
         fallbackId: String,
         isPluginRegistered: (String) -> Boolean = { id -> GamePluginRegistry.getPlugin(id) != null }
     ): String = if (isPluginRegistered(blueprintId)) blueprintId else fallbackId
 
-    /**
-     * 返回指定阶段在当前注册状态下的去重可玩主课序列（未注册全部新引擎时自动去重回退，一旦新引擎注册即 1:1 展开至 12 天）
-     */
     fun orderedLessonsForTier(
         tier: CurriculumTier,
         isPluginRegistered: (String) -> Boolean = { id -> GamePluginRegistry.getPlugin(id) != null }
@@ -848,14 +1145,12 @@ object DailyCurriculum {
 
     fun canonicalId(pluginId: String): String = LEGACY_IDS[pluginId] ?: pluginId
 
-    /** 返回与 [pluginId] 共享同一认知教学目标的等价插件 ID 集合（含自身） */
     fun equivalentPluginIds(pluginId: String): Set<String> {
         val id = canonicalId(pluginId)
         val matched = EQUIVALENT_PLUGIN_GROUPS.firstOrNull { id in it }
         return matched ?: setOf(id)
     }
 
-    /** 判断某关卡或其同源分龄蓝图是否已在 [completedPlugins] 中通关 */
     fun isPluginMasteredInSet(pluginId: String, completedPlugins: Set<String>): Boolean {
         val done = completedPlugins.map { canonicalId(it) }.toSet()
         return equivalentPluginIds(pluginId).any { it in done }
@@ -864,10 +1159,6 @@ object DailyCurriculum {
     fun isDailyPlugin(pluginId: String): Boolean =
         equivalentPluginIds(pluginId).any { it in ORDERED_LESSONS }
 
-    /**
-     * 判断连播中的某一小节通关后是否应记入已完成课程集合：
-     * 当天第 1 节主课直接记入；跨天预览未来的其他主课蓝图时不提前标为已掌握，独立听音甜点可正常记录。
-     */
     fun recordsAsCompletedLesson(stepPluginId: String, primaryPluginId: String): Boolean {
         val stepId = canonicalId(stepPluginId)
         val primaryId = canonicalId(primaryPluginId)
@@ -875,7 +1166,6 @@ object DailyCurriculum {
         return ALL_BLUEPRINTS.none { it.blueprintId == stepId }
     }
 
-    /** 判断某日蓝图课程是否已由当前宝宝掌握完成 */
     fun isDayBlueprintMastered(
         bp: CurriculumDayBlueprint,
         completedPlugins: Set<String>,
@@ -886,7 +1176,7 @@ object DailyCurriculum {
             isPluginMasteredInSet(playable, completedPlugins)
     }
 
-    /** 构建指定阶段完整 12 天蓝图中第 [dayIndex]（0..11）天的蓝图连播步骤 */
+    /** 构建指定阶段完整 18 天蓝图中第 [dayIndex]（0..17）天的蓝图连播步骤 */
     fun blueprintStepsForDay(
         tier: CurriculumTier,
         dayIndex: Int,
@@ -925,7 +1215,6 @@ object DailyCurriculum {
         }
     }
 
-    /** 构建当前可玩序列第 [lessonIndex] 课的连播列表 */
     fun stepsForTierLessonIndex(
         tier: CurriculumTier,
         lessonIndex: Int,
@@ -953,7 +1242,6 @@ object DailyCurriculum {
             return firstOpen >= 0 && indexInTier > firstOpen
         }
 
-        // 仅对 2 岁感官萌芽段拦截超纲高阶课；大龄段自由回玩低龄基础课不弹窗拦截
         return tier == CurriculumTier.AGE_2 && isDailyPlugin(pluginId)
     }
 

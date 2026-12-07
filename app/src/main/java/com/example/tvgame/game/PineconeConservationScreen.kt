@@ -94,7 +94,9 @@ enum class Age4NumberLessonMode {
     /** D6：松果排宽还是一样多（皮亚杰数量守恒：一一对应连线破除长短错觉） */
     PIAGET_CONSERVATION,
     /** D10：7 与 8 的果子摊（5+n 五格果筐数群点数 + 两摊多少比较） */
-    STALL_COMPARE_7_8
+    STALL_COMPARE_7_8,
+    /** D16 综合：丰收五格果摊嘉年华（5+n 点数与两摊比多少 5 轮综合挑战） */
+    NUMBER_MASTER_GALA
 }
 
 internal enum class LayoutPattern { CIRCLE, DICE, FIVE_FRAME }
@@ -154,7 +156,7 @@ internal fun buildPinecone56Rounds(
         }
     }
     val guidedPair = listOf(5, 6).random(rng) to LayoutPattern.DICE
-    val pickedQuizzes = allQuizCombos.filter { it != guidedPair }.shuffled(rng).take(2)
+    val pickedQuizzes = allQuizCombos.filter { it != guidedPair }.shuffled(rng).take(3)
     val seq = if (isQuickReview) pickedQuizzes else listOf(guidedPair) + pickedQuizzes
     return seq.map { (cnt, pat) ->
         Triple(cnt, pat, listOf(4, 5, 6).shuffled(rng))
@@ -198,13 +200,14 @@ internal fun buildConservationRounds(
             spoken = LocalizedText("上排拉得很宽只有四颗，下排挤在一起有五颗，哪排真正更多？", "Top is spread wide with four, bottom is tight with five, which row truly has more?")
         )
     )
-    val sampled = quizPool.shuffled(rng).take(2)
+    val sampled = quizPool.shuffled(rng).take(3)
     return if (isQuickReview) sampled else listOf(guided) + sampled
 }
 
 internal fun buildFruitStallRounds(
     seed: Int = 0,
-    isQuickReview: Boolean = false
+    isQuickReview: Boolean = false,
+    quizCount: Int = 3
 ): List<FruitStallRound> {
     val rng = Random(seed xor 93179)
     val red = Color(0xFFEF5B5B)
@@ -293,8 +296,9 @@ internal fun buildFruitStallRounds(
         )
     )
 
-    // Pick 1 compare quiz + 1 structured count quiz in random order!
-    val quizzes = listOf(compareQuizPool.take(2).random(rng), countQuizPool.random(rng)).shuffled(rng)
+    val pickedCompare = compareQuizPool.shuffled(rng).take((quizCount + 1) / 2)
+    val pickedCount = countQuizPool.shuffled(rng).take(quizCount - pickedCompare.size)
+    val quizzes = (pickedCompare + pickedCount).shuffled(rng)
     return if (isQuickReview) quizzes else listOf(guided) + quizzes
 }
 
@@ -320,13 +324,14 @@ fun PineconeConservationScreen(
         )
         return
     }
-    if (lessonMode == Age4NumberLessonMode.STALL_COMPARE_7_8) {
+    if (lessonMode == Age4NumberLessonMode.STALL_COMPARE_7_8 || lessonMode == Age4NumberLessonMode.NUMBER_MASTER_GALA) {
         FruitStallCompare78Screen(
             language = language,
             audioManager = audioManager,
             levelTitle = levelTitle,
             onLevelCompleted = onLevelCompleted,
-            onBackToHome = onBackToHome
+            onBackToHome = onBackToHome,
+            quizCount = if (lessonMode == Age4NumberLessonMode.NUMBER_MASTER_GALA) 4 else 3
         )
         return
     }
@@ -340,7 +345,9 @@ fun PineconeConservationScreen(
     val rounds = remember(isQuickReview, sessionSeed) {
         buildPinecone56Rounds(seed = sessionSeed, isQuickReview = isQuickReview)
     }
-    val totalStars = 2
+    val totalStars = remember(rounds, isQuickReview) {
+        (if (isQuickReview) rounds.size else (rounds.size - 1)).coerceAtLeast(1)
+    }
 
     var inIntro by remember(isQuickReview, lessonMode) {
         mutableStateOf(!isQuickReview)
@@ -614,16 +621,17 @@ private fun FruitStallCompare78Screen(
     audioManager: KidsAudioManager,
     levelTitle: LocalizedText,
     onLevelCompleted: (stars: Int) -> Unit,
-    onBackToHome: () -> Unit
+    onBackToHome: () -> Unit,
+    quizCount: Int = 3
 ) {
     val dailyCtx = LocalDailySessionContext.current
     val isQuickReview = dailyCtx?.quickReview == true
     val strings = AppStringsProvider.get(language)
     val scope = rememberCoroutineScope()
-    var sessionSeed by remember { mutableIntStateOf(Random.nextInt()) }
+    var sessionSeed by remember(quizCount) { mutableIntStateOf(Random.nextInt()) }
 
-    val rounds = remember(isQuickReview, sessionSeed) {
-        buildFruitStallRounds(seed = sessionSeed, isQuickReview = isQuickReview)
+    val rounds = remember(isQuickReview, sessionSeed, quizCount) {
+        buildFruitStallRounds(seed = sessionSeed, isQuickReview = isQuickReview, quizCount = quizCount)
     }
     val totalStars = remember(rounds) { rounds.count { !it.isGuided }.coerceAtLeast(1) }
 
@@ -1225,7 +1233,7 @@ private fun PiagetRowConservationScreen(
     val rounds = remember(isQuickReview, sessionSeed) {
         buildConservationRounds(seed = sessionSeed, isQuickReview = isQuickReview)
     }
-    val totalStars = 2
+    val totalStars = remember(rounds) { rounds.count { !it.isGuided }.coerceAtLeast(1) }
 
     var inIntro by remember(isQuickReview) { mutableStateOf(!isQuickReview) }
     var introLinked by remember(sessionSeed) { mutableStateOf(false) }
@@ -1585,7 +1593,8 @@ fun Age4PineconeModeIcon(
             drawPairingLines = true,
             modifier = modifier
         )
-        Age4NumberLessonMode.STALL_COMPARE_7_8 -> FruitStallCrateCanvas(
+        Age4NumberLessonMode.STALL_COMPARE_7_8,
+        Age4NumberLessonMode.NUMBER_MASTER_GALA -> FruitStallCrateCanvas(
             count = 8,
             fruitColor = Color(0xFFFF8C42),
             showNumberBadge = false,

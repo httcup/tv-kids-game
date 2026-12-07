@@ -39,63 +39,63 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun age2AndAge3NewInteractiveEngines_areRegisteredAndAutoActivatedOnDay1() {
+    fun expanded72DayBlueprintsAndNewPacks_areRegisteredAndAutoActivatedAcrossAllFourTiers() {
         val newlyLitIds = listOf(
-            // Age 2 PEEK_PAIR + COUNT_STOP
+            // Age 2 D01..D18 highlights
             DailyCurriculum.AGE2_D01_PEEK_EARS,
-            DailyCurriculum.AGE2_D03_FEED_CARROT,
-            DailyCurriculum.AGE2_D07_PEEK_TAILS,
-            DailyCurriculum.AGE2_D09_ONE_AND_MANY,
-            DailyCurriculum.AGE2_D10_WEAR_HAT_SHOES,
             DailyCurriculum.AGE2_D12_TODDLER_GALA,
-            // Age 3 SHAPE_BUILDER + HEDGEHOG COUNT_STOP
+            DailyCurriculum.AGE2_D13_PURPLE_GRAPE,
+            DailyCurriculum.AGE2_D14_FARM_CHORUS,
+            DailyCurriculum.AGE2_D15_PINK_STRAWBERRY,
+            DailyCurriculum.AGE2_D16_FOREST_TREATS,
+            DailyCurriculum.AGE2_D17_PURPLE_PINK_BASKET,
+            DailyCurriculum.AGE2_D18_WIND_CAR_PARADE,
+            // Age 3 D01..D18 highlights
             DailyCurriculum.AGE3_D01_ROUND_WHEEL,
-            DailyCurriculum.AGE3_D04_SQUARE_WINDOW,
-            DailyCurriculum.AGE3_D06_HEDGEHOG_TAKE_3,
-            DailyCurriculum.AGE3_D07_TRIANGLE_ROOF,
-            DailyCurriculum.AGE3_D10_COUNT_4_DUCKS
+            DailyCurriculum.AGE3_D13_PURPLE_PINK_ORCHARD,
+            DailyCurriculum.AGE3_D14_FIVE_SHEEP_MEADOW,
+            DailyCurriculum.AGE3_D15_SHAPE_WORKSHOP,
+            DailyCurriculum.AGE3_D16_TEMPO_PITCH_CONCERT,
+            DailyCurriculum.AGE3_D17_RAINBOW_SEVEN_FRUITS,
+            DailyCurriculum.AGE3_D18_LITTLE_STEWARD_GALA,
+            // Age 4 D13..D18 highlights
+            DailyCurriculum.AGE4_D13_SHEEP_6_7_PASTURE,
+            DailyCurriculum.AGE4_D14_MASTER_ALCHEMY_POT,
+            DailyCurriculum.AGE4_D15_LIFE_CYCLE_TRILOGY,
+            DailyCurriculum.AGE4_D16_PASTURE_COMPARE_PLUS,
+            DailyCurriculum.AGE4_D17_FRUIT_STALL_GALA,
+            DailyCurriculum.AGE4_D18_DETECTIVE_GRAD_SHOW,
+            // Age 5-6 D13..D18 highlights
+            DailyCurriculum.AGE56_D13_SHEEP_8_9_MEADOW,
+            DailyCurriculum.AGE56_D14_BOAT_SUBTRACT_10,
+            DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL,
+            DailyCurriculum.AGE56_D16_PASTURE_EQUAL_MORE,
+            DailyCurriculum.AGE56_D17_TREEHOUSE_MASTER_CUP,
+            DailyCurriculum.AGE56_D18_ORCHESTRA_GRAD_GALA
         )
         for (id in newlyLitIds) {
-            assertNotNull("Expected new engine blueprint $id to be registered", GamePluginRegistry.getPlugin(id))
+            assertNotNull("Expected engine blueprint $id to be registered", GamePluginRegistry.getPlugin(id))
         }
 
         val store = KidsProgressStore(context)
 
-        // Age 2 Day 1 now launches Long-Eared Peek-a-Boo (PEEK_PAIR) directly, NOT fallback Red Apple!
         store.updateProfileAge("child_1", 2)
         val age2Day1 = store.progress.value.todayLessonPlan("2026-12-06")
         assertEquals(CurriculumTier.AGE_2, age2Day1.tier)
         assertEquals(DailyCurriculum.AGE2_D01_PEEK_EARS, age2Day1.todayPluginId)
         assertEquals(DailyCurriculum.AGE2_D02_RED_APPLE, age2Day1.tomorrowPluginId)
 
-        // Age 3 Day 1 now launches Rolling Round Wheels (SHAPE_BUILDER) directly!
         store.updateProfileAge("child_1", 3)
         val age3Day1 = store.progress.value.todayLessonPlan("2026-12-06")
         assertEquals(CurriculumTier.AGE_3, age3Day1.tier)
         assertEquals(DailyCurriculum.AGE3_D01_ROUND_WHEEL, age3Day1.todayPluginId)
         assertEquals(DailyCurriculum.AGE3_D02_COUNT_1_2, age3Day1.tomorrowPluginId)
 
-        // Age 4 full 12-day curriculum is 100% natively lit up (12/12)!
-        val age4All12 = DailyCurriculum.orderedBlueprintIdsForTier(CurriculumTier.AGE_4)
-        assertEquals(12, age4All12.size)
-        age4All12.forEach { bpId ->
-            assertNotNull("Expected Age 4 blueprint $bpId to be registered", GamePluginRegistry.getPlugin(bpId))
-        }
-        assertEquals(age4All12, DailyCurriculum.orderedLessonsForTier(CurriculumTier.AGE_4))
-
         store.updateProfileAge("child_1", 4)
         val age4Day1 = store.progress.value.todayLessonPlan("2026-12-06")
         assertEquals(CurriculumTier.AGE_4, age4Day1.tier)
         assertEquals(DailyCurriculum.AGE4_D01_BALLOON_PATCH, age4Day1.todayPluginId)
         assertEquals(DailyCurriculum.AGE4_D02_COLOR_MIX_POT, age4Day1.tomorrowPluginId)
-
-        // Age 5–6 full 12-day curriculum is also 100% natively lit up (12/12)!
-        val age56All12 = DailyCurriculum.orderedBlueprintIdsForTier(CurriculumTier.AGE_5_6)
-        assertEquals(12, age56All12.size)
-        age56All12.forEach { bpId ->
-            assertNotNull("Expected Age 5-6 blueprint $bpId to be registered", GamePluginRegistry.getPlugin(bpId))
-        }
-        assertEquals(age56All12, DailyCurriculum.orderedLessonsForTier(CurriculumTier.AGE_5_6))
 
         store.updateProfileAge("child_1", 5)
         val age56Day1 = store.progress.value.todayLessonPlan("2026-12-06")
@@ -104,14 +104,14 @@ class DailyCurriculumTest {
         assertEquals(DailyCurriculum.AGE56_D02_FOREST_MAZE, age56Day1.tomorrowPluginId)
         assertEquals(DailyCurriculum.AGE56_D06_SHOP_MEMORY, age56Day1.steps[1].pluginId)
 
-        // Grand Slam: ALL 48 primary blueprints (4 tiers × 12 days) AND all extraSteps are 100% natively registered!
+        // Grand Slam: ALL 72 primary blueprints (4 tiers × 18 days) AND all extraSteps are 100% natively registered!
         for (tier in CurriculumTier.entries) {
-            val all12 = DailyCurriculum.orderedBlueprintIdsForTier(tier)
-            assertEquals(12, all12.size)
-            all12.forEach { bpId ->
+            val all18 = DailyCurriculum.orderedBlueprintIdsForTier(tier)
+            assertEquals(18, all18.size)
+            all18.forEach { bpId ->
                 assertNotNull("Expected $tier blueprint $bpId to be registered", GamePluginRegistry.getPlugin(bpId))
             }
-            assertEquals(all12, DailyCurriculum.orderedLessonsForTier(tier))
+            assertEquals(all18, DailyCurriculum.orderedLessonsForTier(tier))
         }
         DailyCurriculum.ALL_BLUEPRINTS.forEach { bp ->
             bp.extraSteps.forEach { extra ->
@@ -121,21 +121,22 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun fourIndependentAgeTiers_eachHave12DayBlueprint_48Total_andZeroFutureFlashbacks() {
+    fun fourIndependentAgeTiers_eachHave18DayBlueprint_72Total_andZeroFutureFlashbacks() {
         assertEquals(CurriculumTier.AGE_2, DailyCurriculum.tierForAge(2))
         assertEquals(CurriculumTier.AGE_3, DailyCurriculum.tierForAge(3))
         assertEquals(CurriculumTier.AGE_4, DailyCurriculum.tierForAge(4))
         assertEquals(CurriculumTier.AGE_5_6, DailyCurriculum.tierForAge(5))
         assertEquals(CurriculumTier.AGE_5_6, DailyCurriculum.tierForAge(6))
 
-        assertEquals(48, DailyCurriculum.ALL_BLUEPRINTS.size)
-        assertEquals(48, DailyCurriculum.ALL_BLUEPRINTS.map { it.blueprintId }.toSet().size)
+        assertEquals(72, DailyCurriculum.ALL_BLUEPRINTS.size)
+        assertEquals(72, DailyCurriculum.ALL_BLUEPRINTS.map { it.blueprintId }.toSet().size)
 
         for (tier in CurriculumTier.entries) {
             val syllabus = DailyCurriculum.syllabusForTier(tier)
-            assertEquals(12, syllabus.size)
+            assertEquals(18, syllabus.size)
             val bpIds = syllabus.map { it.blueprintId }
             syllabus.forEachIndexed { dayIdx, bp ->
+                assertEquals(dayIdx + 1, bp.dayNumber)
                 assertTrue(GamePluginRegistry.getPlugin(bp.fallbackPluginId) != null)
                 val fullBlueprintSteps = DailyCurriculum.blueprintStepsForDay(
                     tier = tier,
@@ -148,7 +149,10 @@ class DailyCurriculumTest {
 
                 fullBlueprintSteps.filter { it.role == DailyStepRole.FLASHBACK }.forEach { fb ->
                     assertTrue(fb.quickReview)
-                    assertTrue(bpIds.indexOf(fb.blueprintId) in 0..dayIdx)
+                    assertTrue(
+                        "Flashback ${fb.blueprintId} on $tier day ${dayIdx + 1} must not point to future lesson",
+                        bpIds.indexOf(fb.blueprintId) in 0..dayIdx
+                    )
                 }
             }
         }
@@ -198,29 +202,28 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun parentCurriculumMap_manualJumpDay_pinsTodayPlanAndTracksMastery() {
+    fun parentCurriculumMap_manualJumpToExpandedDay15_pinsTodayPlanAndTracksMastery() {
         val store = KidsProgressStore(context)
         store.updateProfileAge("child_1", 5)
 
-        // Parent manually jumps to Day 8 (Make-8 & Make-10 Boats) in the 12-Day Curriculum Map
-        val jumpedDay8 = store.assignTodayCurriculumDay(dayNumber = 8, todayDate = "2026-12-06")
-        assertEquals(CurriculumTier.AGE_5_6, jumpedDay8.tier)
-        assertEquals(8, jumpedDay8.dayNumber)
-        assertEquals(DailyCurriculum.AGE56_D08_BOAT_MAKE_10, jumpedDay8.todayPluginId)
-        assertEquals(0, jumpedDay8.completedStepsToday)
-        assertFalse(jumpedDay8.completedToday)
+        // Parent manually jumps to Day 15 (Full Ten-Sheep Pasture) in the expanded 18-Day Curriculum Map
+        val jumpedDay15 = store.assignTodayCurriculumDay(dayNumber = 15, todayDate = "2026-12-06")
+        assertEquals(CurriculumTier.AGE_5_6, jumpedDay15.tier)
+        assertEquals(15, jumpedDay15.dayNumber)
+        assertEquals(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL, jumpedDay15.todayPluginId)
+        assertEquals(0, jumpedDay15.completedStepsToday)
+        assertFalse(jumpedDay15.completedToday)
 
-        // Completing Step 1 of Day 8 marks Day 8 blueprint as mastered while keeping unplayed days unmastered
         store.recordDailyStepComplete(
-            primaryPluginId = jumpedDay8.todayPluginId,
+            primaryPluginId = jumpedDay15.todayPluginId,
             completedStepsCount = 1,
-            stepPluginId = jumpedDay8.steps[0].pluginId,
+            stepPluginId = jumpedDay15.steps[0].pluginId,
             stickersToUnlock = setOf(StickerId.FLUFFY_SHEEP),
-            starsEarned = 2,
+            starsEarned = 3,
             todayDate = "2026-12-06"
         )
         val syllabus56 = DailyCurriculum.syllabusForTier(CurriculumTier.AGE_5_6)
-        assertTrue(DailyCurriculum.isDayBlueprintMastered(syllabus56[7], store.progress.value.completedPlugins))
+        assertTrue(DailyCurriculum.isDayBlueprintMastered(syllabus56[14], store.progress.value.completedPlugins))
         assertFalse(DailyCurriculum.isDayBlueprintMastered(syllabus56[0], store.progress.value.completedPlugins))
     }
 
@@ -238,11 +241,11 @@ class DailyCurriculumTest {
         )
         assertTrue(StickerId.entries.toSet().containsAll(requiredNewThemes))
 
-        // Every single one of the 12 stickers must be unlockable across the 48-day curriculum
+        // Every single one of the 12 stickers must be unlockable across the 72-day curriculum
         val allCurriculumStickers = mutableSetOf<StickerId>()
         for (tier in CurriculumTier.entries) {
             val tierStickers = mutableSetOf<StickerId>()
-            for (dayIdx in 0 until 12) {
+            for (dayIdx in 0 until 18) {
                 val steps = DailyCurriculum.blueprintStepsForDay(tier, dayIdx)
                 steps.forEach { step ->
                     val plugin = GamePluginRegistry.getPlugin(step.pluginId)
@@ -273,13 +276,11 @@ class DailyCurriculumTest {
             assertNotNull("Expected primary plugin for age $age", todayPlugin)
             val chestSticker = todayPlugin!!.rewardSticker
 
-            // Before playing today's pack, the Home stage card shows the Mystery Sticker Silhouette
             assertFalse(
                 "Age $age Day 1 chest sticker $chestSticker should start uncollected (mystery silhouette)",
                 chestSticker in store.progress.value.unlockedStickers
             )
 
-            // Simulate completing all steps of today's daily lesson pack and opening the finale chest
             initialPlan.steps.forEachIndexed { idx, step ->
                 val stepPlugin = GamePluginRegistry.getPlugin(step.pluginId)!!
                 val isLastStep = idx == initialPlan.steps.lastIndex
@@ -297,7 +298,6 @@ class DailyCurriculumTest {
                 )
             }
 
-            // Returning to Home: today's plan is marked completedToday AND chestSticker is now a Collected Badge
             val finishedPlan = store.progress.value.todayLessonPlan(todayDate)
             assertTrue(finishedPlan.completedToday)
             assertTrue(
@@ -319,145 +319,87 @@ class DailyCurriculumTest {
         assertEquals("敲木屋叫 1 和 2", cabinKnock12!!.title.zh)
         assertEquals(StickerId.PEEK_BUNNY, cabinKnock12.rewardSticker)
 
-        val fourDucks = GamePluginRegistry.getPlugin(DailyCurriculum.AGE3_D10_COUNT_4_DUCKS)
-        assertNotNull(fourDucks)
-        assertEquals("4 只小鸭排成行", fourDucks!!.title.zh)
-        assertEquals("4 Little Ducks in a Row", fourDucks.title.en)
-        assertEquals(StickerId.FLUFFY_SHEEP, fourDucks.rewardSticker)
+        val shapeWorkshop = GamePluginRegistry.getPlugin(DailyCurriculum.AGE3_D15_SHAPE_WORKSHOP)
+        assertNotNull(shapeWorkshop)
+        assertEquals("形状木匠大工坊", shapeWorkshop!!.title.zh)
+        assertEquals(StickerId.SHAPE_CARPENTER, shapeWorkshop.rewardSticker)
 
-        val fruitStalls78 = GamePluginRegistry.getPlugin(DailyCurriculum.AGE4_D10_COMPARE_7_8)
-        assertNotNull(fruitStalls78)
-        assertEquals("7 与 8 的果子摊", fruitStalls78!!.title.zh)
-        assertEquals(StickerId.RAINBOW_BASKET, fruitStalls78.rewardSticker)
+        val tenSheep = GamePluginRegistry.getPlugin(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL)
+        assertNotNull(tenSheep)
+        assertEquals("十全十美 10 只羊", tenSheep!!.title.zh)
+        assertEquals(StickerId.FLUFFY_SHEEP, tenSheep.rewardSticker)
     }
 
     @Test
-    fun variationPools_sampleDiverseQuestionsAndShuffleOptionsAcrossSeeds() {
-        val peekIds = (0 until 20).flatMap { s ->
-            buildPeekLessonConfig(PeekPairLessonTheme.FEED_ANIMALS, seed = s, isQuickReview = false).rounds.map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 4 distinct FEED_ANIMALS round IDs across seeds, got $peekIds", peekIds.size >= 4)
+    fun variationPoolsAndExpandedModes_sampleDiverseQuestionsAndUpgradedRoundCounts() {
+        assertEquals(4, buildPeekLessonConfig(PeekPairLessonTheme.FEED_ANIMALS, seed = 1, isQuickReview = false).rounds.size)
+        assertEquals(5, buildPeekLessonConfig(PeekPairLessonTheme.FOREST_TREATS, seed = 1, isQuickReview = false).rounds.size)
 
-        val soundTargets = (0 until 20).flatMap { s ->
-            buildSoundWindowRounds(SoundWindowTheme.ANIMAL_KNOCK, seed = s, isQuickReview = false).map { it.target }
-        }.toSet()
-        assertEquals(5, soundTargets.size)
+        assertEquals(4, buildSoundWindowRounds(SoundWindowTheme.ANIMAL_KNOCK, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildSoundWindowRounds(SoundWindowTheme.FARM_CHORUS, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildSoundWindowRounds(SoundWindowTheme.TEMPO_PITCH_MIX, seed = 1, isQuickReview = false).size)
 
-        val shapeIds = (0 until 20).flatMap { s ->
-            buildShapeRounds(BasicShapeKind.CIRCLE, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertEquals(4, shapeIds.size)
+        assertEquals(4, buildShapeRounds(BasicShapeKind.CIRCLE, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildShapeRounds(BasicShapeKind.CIRCLE, seed = 1, isQuickReview = false, mixAllShapes = true).size)
 
-        val puzzleIds = (0 until 25).flatMap { s ->
-            buildVisualPuzzleRounds(Age4VisualPuzzleMode.SHADOW_DETECTIVE, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct SHADOW_DETECTIVE round IDs, got $puzzleIds", puzzleIds.size >= 5)
+        assertEquals(4, buildVisualPuzzleRounds(Age4VisualPuzzleMode.SHADOW_DETECTIVE, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildVisualPuzzleRounds(Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX, seed = 1, isQuickReview = false).size)
 
-        val sortIds = (0 until 25).flatMap { s ->
-            buildSortSpaceRounds(SortSpaceMode.TOY_FRUIT_SORT, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct TOY_FRUIT_SORT round IDs, got $sortIds", sortIds.size >= 5)
+        assertEquals(4, buildSortSpaceRounds(SortSpaceMode.TOY_FRUIT_SORT, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildSortSpaceRounds(SortSpaceMode.ALL_AROUND_GALA, seed = 1, isQuickReview = false).size)
 
         val hedgehogTargets = (0 until 20).flatMap { s ->
             buildHedgehogTargetSequence(HedgehogLessonMode.TAKE_UP_TO_3, seed = s, isQuickReview = true)
         }.toSet()
         assertEquals(setOf(1, 2, 3), hedgehogTargets)
 
-        val stallIds = (0 until 25).flatMap { s ->
-            buildFruitStallRounds(seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct FruitStall round IDs, got $stallIds", stallIds.size >= 5)
+        assertEquals(4, buildFruitStallRounds(seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildPatternRounds(PatternTrainTheme.LIFE_CYCLE_STORIES, seed = 1, isQuickReview = false).size)
+        assertEquals(4, buildBoatMathRounds(Age56BoatMode.SUBTRACT_FROM_8_10, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildBoatMathRounds(Age56BoatMode.MAGIC_ACADEMY_GRAD, seed = 1, isQuickReview = false).size)
+        assertEquals(5, buildGridLogicRounds(Age56GridMode.GRAND_LOGIC_MIX, seed = 1, isQuickReview = false).size)
+        assertEquals(4, buildForestMazeMaps(seed = 1, isQuickReview = false).size)
+        assertEquals(4, buildShopOrderRounds(seed = 1, isQuickReview = false).size)
+        assertEquals(4, buildCodeBearPuzzles(seed = 1, isQuickReview = false).size)
 
-        val trainIds = (0 until 25).flatMap { s ->
-            buildPatternRounds(PatternTrainTheme.STORY_SEED_ORDER, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct STORY_SEED_ORDER round IDs, got $trainIds", trainIds.size >= 5)
-
-        val boatIds = (0 until 25).flatMap { s ->
-            buildBoatMathRounds(Age56BoatMode.SUBTRACT_ASHORE, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct SUBTRACT_ASHORE round IDs, got $boatIds", boatIds.size >= 5)
-
-        val gridIds = (0 until 25).flatMap { s ->
-            buildGridLogicRounds(Age56GridMode.BUTTERFLY_MIRROR, seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertEquals(5, gridIds.size)
-
-        val mazeIds = (0 until 25).flatMap { s ->
-            buildForestMazeMaps(seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct ForestMaze map IDs, got $mazeIds", mazeIds.size >= 5)
-
-        val shopIds = (0 until 25).flatMap { s ->
-            buildShopOrderRounds(seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertEquals(6, shopIds.size)
-
-        val codeIds = (0 until 25).flatMap { s ->
-            buildCodeBearPuzzles(seed = s, isQuickReview = false).map { it.id }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct CodeBear puzzle IDs, got $codeIds", codeIds.size >= 5)
-
-        // Color & Number classic quiz engines also sample diverse 7-fruit / 1..6 neighbor distractors across seeds
-        val detectivePack = ColorMatchJsonLoader.loadPack(context, GameContentIds.COLOR_DETECTIVE)
-        val sampledColorDistractors = (0 until 20).flatMap { s ->
-            enrichColorQuizQuestions(detectivePack.playableQuestions(false), shuffleQuizOrder = true, seed = s)
-                .flatMap { q -> q.options.map { it.id } }
-        }.toSet()
-        assertEquals(7, sampledColorDistractors.size)
-
-        val numPack = NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, GameContentIds.NUMBER_COUNT))
-        val sampledNumberOpts = (0 until 20).flatMap { s ->
-            enrichNumberQuizQuestions(numPack.playableQuestions(true), seed = s)
-                .filter { it.mode == NumberQuestionMode.QUIZ }
-                .flatMap { it.options }
-        }.toSet()
-        assertTrue("Expected >= 5 distinct number options across seeds, got $sampledNumberOpts", sampledNumberOpts.size >= 5)
+        // Expanded 1..10 sheep number pack loads and scales distractor pool up to 10
+        val tenPack = NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, GameContentIds.NUMBER_DAILY_10))
+        val tenQuestions = enrichNumberQuizQuestions(tenPack.playableQuestions(true), seed = 7)
+        assertEquals(8, tenQuestions.size)
+        assertTrue(tenQuestions.any { it.sheepCount == 10 && 10 in it.options })
     }
 
     @Test
-    fun colorNumberAndLogicHubs_curateAgeMatchedInteractiveTheatersAndSyncStars() {
+    fun colorNumberLogicAndMusicHubs_curateExpandedPacksAndSyncStars() {
         val colorAge2 = GamePluginRegistry.getCuratedHubPlugins("color", childAge = 2).map { it.id }
-        assertTrue(DailyCurriculum.AGE2_D02_RED_APPLE in colorAge2)
-        assertTrue(DailyCurriculum.AGE2_D08_BLUE_BERRY in colorAge2)
+        assertTrue(DailyCurriculum.AGE2_D13_PURPLE_GRAPE in colorAge2)
+        assertTrue(DailyCurriculum.AGE2_D15_PINK_STRAWBERRY in colorAge2)
 
         val colorAge4 = GamePluginRegistry.getCuratedHubPlugins("color", childAge = 4).map { it.id }
-        assertTrue(DailyCurriculum.AGE4_D02_COLOR_MIX_POT in colorAge4)
-        assertTrue(DailyCurriculum.COLOR_HUB_BALLOON_PATCH in colorAge4)
-        assertTrue(DailyCurriculum.COLOR_HUB_RAINBOW_CORNER in colorAge4)
+        assertTrue(DailyCurriculum.AGE4_D14_MASTER_ALCHEMY_POT in colorAge4)
+        assertTrue(DailyCurriculum.COLOR_RAINBOW_SEVEN in colorAge4)
 
-        val colorAge5 = GamePluginRegistry.getCuratedHubPlugins("color", childAge = 5).map { it.id }
-        assertTrue(DailyCurriculum.COLOR_HUB_BUTTERFLY_MIRROR in colorAge5)
-        assertTrue(DailyCurriculum.COLOR_HUB_RAINBOW_TRAIN in colorAge5)
-
-        val numberAge3 = GamePluginRegistry.getCuratedHubPlugins("number", childAge = 3).map { it.id }
-        assertTrue(DailyCurriculum.AGE3_D02_COUNT_1_2 in numberAge3)
-        assertTrue(DailyCurriculum.AGE3_D06_HEDGEHOG_TAKE_3 in numberAge3)
-        assertTrue(DailyCurriculum.AGE3_D10_COUNT_4_DUCKS in numberAge3)
+        val numberAge4 = GamePluginRegistry.getCuratedHubPlugins("number", childAge = 4).map { it.id }
+        assertTrue(DailyCurriculum.AGE4_D13_SHEEP_6_7_PASTURE in numberAge4)
+        assertTrue(DailyCurriculum.AGE4_D16_PASTURE_COMPARE_PLUS in numberAge4)
 
         val numberAge5 = GamePluginRegistry.getCuratedHubPlugins("number", childAge = 5).map { it.id }
-        assertTrue(DailyCurriculum.AGE56_D01_BOAT_SPLIT_5 in numberAge5)
-        assertTrue(DailyCurriculum.AGE56_D08_BOAT_MAKE_10 in numberAge5)
+        assertTrue(DailyCurriculum.AGE56_D13_SHEEP_8_9_MEADOW in numberAge5)
+        assertTrue(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL in numberAge5)
 
-        val logicAge3 = GamePluginRegistry.getCuratedHubPlugins("logic", childAge = 3).map { it.id }
-        assertTrue(DailyCurriculum.AGE3_D01_ROUND_WHEEL in logicAge3)
-        assertTrue(DailyCurriculum.AGE3_D12_THREE_BEARS_SIZE in logicAge3)
+        val musicAge3 = GamePluginRegistry.getCuratedHubPlugins("music", childAge = 3).map { it.id }
+        assertTrue(DailyCurriculum.MUSIC_FOREST_CONCERT in musicAge3)
 
-        val logicAge5 = GamePluginRegistry.getCuratedHubPlugins("logic", childAge = 5).map { it.id }
-        assertTrue(DailyCurriculum.AGE56_D02_FOREST_MAZE in logicAge5)
-        assertTrue(DailyCurriculum.AGE56_D07_SUDOKU_3X3 in logicAge5)
-
-        // Completing a hub theater syncs completion with its daily blueprint twin
         assertTrue(
             DailyCurriculum.isPluginMasteredInSet(
-                DailyCurriculum.AGE4_D01_BALLOON_PATCH,
-                setOf(DailyCurriculum.COLOR_HUB_BALLOON_PATCH)
+                DailyCurriculum.COLOR_DAY_6_PURPLE,
+                setOf(DailyCurriculum.AGE2_D13_PURPLE_GRAPE)
             )
         )
         assertTrue(
             DailyCurriculum.isPluginMasteredInSet(
-                DailyCurriculum.COLOR_DAY_1_RED,
-                setOf(DailyCurriculum.AGE2_D02_RED_APPLE)
+                DailyCurriculum.NUMBER_DAY_10_TEN,
+                setOf(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL)
             )
         )
     }

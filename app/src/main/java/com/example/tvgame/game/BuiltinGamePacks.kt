@@ -105,7 +105,10 @@ internal fun defaultLogicRounds(): List<SortRound> = listOf(
     SortRound(3, Color(0xFF3CAED8), Color(0xFFE3F6FC), listOf(BearSize.LARGE, BearSize.SMALL, BearSize.MEDIUM)),
     SortRound(4, Color(0xFFE07070), Color(0xFFFFECEC), listOf(BearSize.MEDIUM, BearSize.LARGE, BearSize.SMALL)),
     SortRound(5, Color(0xFF6AB04C), Color(0xFFE8F8E0), listOf(BearSize.LARGE, BearSize.MEDIUM, BearSize.SMALL)),
-    SortRound(6, Color(0xFFFFB347), Color(0xFFFFF3E0), listOf(BearSize.SMALL, BearSize.MEDIUM, BearSize.LARGE))
+    SortRound(6, Color(0xFFFFB347), Color(0xFFFFF3E0), listOf(BearSize.SMALL, BearSize.MEDIUM, BearSize.LARGE)),
+    SortRound(7, Color(0xFFEC6B9E), Color(0xFFFFEAF3), listOf(BearSize.MEDIUM, BearSize.SMALL, BearSize.LARGE)),
+    SortRound(8, Color(0xFF4BA39C), Color(0xFFE3F7F5), listOf(BearSize.SMALL, BearSize.LARGE, BearSize.MEDIUM)),
+    SortRound(9, Color(0xFFD9822B), Color(0xFFFFF2E2), listOf(BearSize.LARGE, BearSize.SMALL, BearSize.MEDIUM))
 )
 
 internal fun defaultLogicChapters(): List<LocalizedText> = listOf(
@@ -117,6 +120,10 @@ internal fun defaultLogicChapters(): List<LocalizedText> = listOf(
 internal data class PaintDef(val id: String, val zh: String, val en: String, val colorHex: String, val color: Color)
 
 internal fun defaultPaints(): Map<String, PaintDef> = mapOf(
+    "red" to PaintDef("red", "红色", "Red", "#EF5B5B", Color(0xFFEF5B5B)),
+    "yellow" to PaintDef("yellow", "黄色", "Yellow", "#F6C65B", Color(0xFFF6C65B)),
+    "blue" to PaintDef("blue", "蓝色", "Blue", "#3CAED8", Color(0xFF3CAED8)),
+    "pink" to PaintDef("pink", "粉色", "Pink", "#FF6B9D", Color(0xFFFF6B9D)),
     "orange" to PaintDef("orange", "橙色", "Orange", "#FF8C42", Color(0xFFFF8C42)),
     "green" to PaintDef("green", "绿色", "Green", "#6AB04C", Color(0xFF6AB04C)),
     "purple" to PaintDef("purple", "紫色", "Purple", "#8C6FD1", Color(0xFF8C6FD1))

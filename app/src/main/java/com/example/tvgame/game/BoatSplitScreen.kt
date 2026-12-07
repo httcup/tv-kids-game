@@ -95,7 +95,9 @@ enum class Age56BoatMode {
     /** D8：双层船凑 8 与凑 10（幼小衔接十格阵凑 8 与凑 10 全变式池） */
     MAKE_8_AND_10,
     /** D12：魔法学院毕业礼（凑十法 + 凑八 + 具象减法综合随机题池） */
-    MAGIC_ACADEMY_GRAD
+    MAGIC_ACADEMY_GRAD,
+    /** D14：十格大船靠岸减法（8 与 10 的双排木船跳上岸减法专场） */
+    SUBTRACT_FROM_8_10
 }
 
 internal data class BoatMathRound(
@@ -443,7 +445,7 @@ private fun BoatSplitIntroTheater(
                 "5 座小木船已经坐了 3 只小青蛙，还空着 2 个座位！按确认键让它们跳上船凑满 5 只吧！",
                 "The 5-seat boat has 3 frogs and 2 empty seats! Press OK to fill all 5!"
             )
-            Age56BoatMode.SUBTRACT_ASHORE -> LocalizedText(
+            Age56BoatMode.SUBTRACT_ASHORE, Age56BoatMode.SUBTRACT_FROM_8_10 -> LocalizedText(
                 "船上本来有 5 只小青蛙，按一下确认键，看 2 只跳上岸后船上还剩几只！",
                 "5 frogs are on the boat! Press OK to watch 2 hop ashore and see how many stay!"
             )
@@ -460,7 +462,7 @@ private fun BoatSplitIntroTheater(
                 "3 加 2 等于 5！5 个座位全坐满啦！再按确认键亲自当小船长吧！",
                 "3 plus 2 makes 5! Full boat! Press OK again to play!"
             )
-            Age56BoatMode.SUBTRACT_ASHORE -> LocalizedText(
+            Age56BoatMode.SUBTRACT_ASHORE, Age56BoatMode.SUBTRACT_FROM_8_10 -> LocalizedText(
                 "5 减 2 等于 3！跳上岸 2 只，船上还剩 3 只！再按确认键开始闯关吧！",
                 "5 minus 2 leaves 3 frogs in the boat! Press OK to start!"
             )
@@ -474,14 +476,14 @@ private fun BoatSplitIntroTheater(
     val inviteRawKey = remember(boatMode) {
         when (boatMode) {
             Age56BoatMode.MAKE_5 -> "boat_make5_intro"
-            Age56BoatMode.SUBTRACT_ASHORE -> "boat_subtract_intro"
+            Age56BoatMode.SUBTRACT_ASHORE, Age56BoatMode.SUBTRACT_FROM_8_10 -> "boat_subtract_intro"
             Age56BoatMode.MAKE_8_AND_10, Age56BoatMode.MAGIC_ACADEMY_GRAD -> "boat_make10_intro"
         }
     }
     val revealRawKey = remember(boatMode) {
         when (boatMode) {
             Age56BoatMode.MAKE_5 -> "boat_make5_reveal"
-            Age56BoatMode.SUBTRACT_ASHORE -> "boat_subtract_reveal"
+            Age56BoatMode.SUBTRACT_ASHORE, Age56BoatMode.SUBTRACT_FROM_8_10 -> "boat_subtract_reveal"
             Age56BoatMode.MAKE_8_AND_10, Age56BoatMode.MAGIC_ACADEMY_GRAD -> "boat_make10_reveal"
         }
     }
@@ -574,7 +576,7 @@ private fun BoatSplitIntroTheater(
                             departedAshore = 0,
                             modifier = Modifier.size(width = 640.dp, height = 210.dp)
                         )
-                        Age56BoatMode.SUBTRACT_ASHORE -> RiverBoatFrameCanvas(
+                        Age56BoatMode.SUBTRACT_ASHORE, Age56BoatMode.SUBTRACT_FROM_8_10 -> RiverBoatFrameCanvas(
                             totalSeats = 5,
                             seatedCount = if (step >= 1) 3 else 5,
                             addedCount = 0,
@@ -602,10 +604,16 @@ fun Age56BoatModeIcon(
     mode: Age56BoatMode,
     modifier: Modifier = Modifier
 ) {
-    val seats = if (mode == Age56BoatMode.MAKE_8_AND_10 || mode == Age56BoatMode.MAGIC_ACADEMY_GRAD) 10 else 5
+    val seats = when (mode) {
+        Age56BoatMode.MAKE_8_AND_10,
+        Age56BoatMode.MAGIC_ACADEMY_GRAD,
+        Age56BoatMode.SUBTRACT_FROM_8_10 -> 10
+        else -> 5
+    }
     val seated = when (mode) {
         Age56BoatMode.MAKE_5 -> 3
         Age56BoatMode.SUBTRACT_ASHORE -> 3
+        Age56BoatMode.SUBTRACT_FROM_8_10 -> 7
         Age56BoatMode.MAKE_8_AND_10 -> 7
         Age56BoatMode.MAGIC_ACADEMY_GRAD -> 8
     }
@@ -613,7 +621,11 @@ fun Age56BoatModeIcon(
         totalSeats = seats,
         seatedCount = seated,
         addedCount = 0,
-        departedAshore = if (mode == Age56BoatMode.SUBTRACT_ASHORE) 2 else 0,
+        departedAshore = when (mode) {
+            Age56BoatMode.SUBTRACT_ASHORE -> 2
+            Age56BoatMode.SUBTRACT_FROM_8_10 -> 3
+            else -> 0
+        },
         modifier = modifier
     )
 }
@@ -968,8 +980,45 @@ internal fun buildBoatMathRounds(
             )
             g to qPool
         }
+
+        Age56BoatMode.SUBTRACT_FROM_8_10 -> {
+            val g = BoatMathRound(
+                id = "grad_q3", isGuided = true, isSubtraction = true,
+                totalSeats = 8, initialAboard = 8, departedCount = 3, answer = 5, options = numOptions(5, 8),
+                titleFormula = LocalizedText("8 只跳上岸 3 只：8 - 3 = ?", "3 Hopped Ashore: 8 - 3 = ?"),
+                spokenPrompt = LocalizedText("八只小青蛙跳上岸三只，大木船上还剩几只呢？", "Eight frogs, three hopped ashore, how many remain on the boat?")
+            )
+            val qPool = listOf(
+                BoatMathRound(
+                    id = "sub10_q1", isGuided = false, isSubtraction = true,
+                    totalSeats = 10, initialAboard = 10, departedCount = 3, answer = 7, options = numOptions(7, 9),
+                    titleFormula = LocalizedText("10 只跳上岸 3 只：10 - 3 = ?", "3 Hopped Ashore: 10 - 3 = ?"),
+                    spokenPrompt = LocalizedText("十格大船十只青蛙跳上岸三只，船上还剩几只？", "Ten frogs on the big boat, three hopped ashore, how many stay on the boat?")
+                ),
+                BoatMathRound(
+                    id = "sub10_q2", isGuided = false, isSubtraction = true,
+                    totalSeats = 10, initialAboard = 10, departedCount = 4, answer = 6, options = numOptions(6, 9),
+                    titleFormula = LocalizedText("10 只跳上岸 4 只：10 - 4 = ?", "4 Hopped Ashore: 10 - 4 = ?"),
+                    spokenPrompt = LocalizedText("十只小青蛙跳上岸四只，数一数大木船上还剩几只？", "Ten frogs, four hopped ashore, how many frogs remain on the boat?")
+                ),
+                BoatMathRound(
+                    id = "sub8_q3", isGuided = false, isSubtraction = true,
+                    totalSeats = 8, initialAboard = 8, departedCount = 2, answer = 6, options = numOptions(6, 8),
+                    titleFormula = LocalizedText("8 只跳上岸 2 只：8 - 2 = ?", "2 Hopped Ashore: 8 - 2 = ?"),
+                    spokenPrompt = LocalizedText("八只小青蛙跳上岸两只，木船上还剩几只小青蛙？", "Eight frogs, two hopped ashore, how many remain in the boat?")
+                ),
+                BoatMathRound(
+                    id = "grad_q1", isGuided = false, isSubtraction = true,
+                    totalSeats = 6, initialAboard = 6, departedCount = 2, answer = 4, options = numOptions(4, 6),
+                    titleFormula = LocalizedText("下船减法：6 - 2 = ?", "Ashore Subtraction: 6 - 2 = ?"),
+                    spokenPrompt = LocalizedText("6 只青蛙跳上岸 2 只，木船上还剩几只呢？", "6 frogs, 2 hopped ashore—how many remain?")
+                )
+            )
+            g to qPool
+        }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    val takeCount = if (mode == Age56BoatMode.MAGIC_ACADEMY_GRAD) 4 else 3
+    val sampledQuizzes = quizPool.shuffled(rng).take(takeCount)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

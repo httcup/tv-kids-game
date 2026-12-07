@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "gameType": "color_mix",
+  "packId": "color_mix_master",
+  "rounds": [
+    {
+      "id": 1,
+      "left": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "right": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "resultId": "purple",
+      "resultColor": "#8C6FD1",
+      "voiceCue": "MIX_RED_BLUE",
+      "optionIds": [
+        "purple",
+        "pink",
+        "orange"
+      ]
+    },
+    {
+      "id": 2,
+      "left": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "right": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "resultId": "green",
+      "resultColor": "#6AB04C",
+      "voiceCue": "MIX_BLUE_YELLOW",
+      "optionIds": [
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    {
+      "id": 3,
+      "left": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "right": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "resultId": "orange",
+      "resultColor": "#FF8C42",
+      "voiceCue": "MIX_RED_YELLOW",
+      "optionIds": [
+        "red",
+        "pink",
+        "orange"
+      ]
+    },
+    {
+      "id": 4,
+      "left": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "right": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "resultId": "purple",
+      "resultColor": "#8C6FD1",
+      "voiceCue": "MIX_RED_BLUE",
+      "optionIds": [
+        "green",
+        "purple",
+        "blue"
+      ]
+    },
+    {
+      "id": 5,
+      "left": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "right": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "resultId": "orange",
+      "resultColor": "#FF8C42",
+      "voiceCue": "MIX_RED_YELLOW",
+      "optionIds": [
+        "orange",
+        "yellow",
+        "purple"
+      ]
+    },
+    {
+      "id": 6,
+      "left": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "right": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "resultId": "green",
+      "resultColor": "#6AB04C",
+      "voiceCue": "MIX_BLUE_YELLOW",
+      "optionIds": [
+        "orange",
+        "yellow",
+        "green"
+      ]
+    },
+    {
+      "id": 7,
+      "left": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "right": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "resultId": "purple",
+      "resultColor": "#8C6FD1",
+      "voiceCue": "MIX_RED_BLUE",
+      "optionIds": [
+        "pink",
+        "orange",
+        "purple"
+      ]
+    },
+    {
+      "id": 8,
+      "left": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "right": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "resultId": "green",
+      "resultColor": "#6AB04C",
+      "voiceCue": "MIX_BLUE_YELLOW",
+      "optionIds": [
+        "green",
+        "purple",
+        "pink"
+      ]
+    },
+    {
+      "id": 9,
+      "left": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "right": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "resultId": "orange",
+      "resultColor": "#FF8C42",
+      "voiceCue": "MIX_RED_YELLOW",
+      "optionIds": [
+        "green",
+        "orange",
+        "purple"
+      ]
+    }
+  ]
+}

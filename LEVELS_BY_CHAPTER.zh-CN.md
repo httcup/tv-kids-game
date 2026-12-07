@@ -2,83 +2,51 @@
 
 **[English](LEVELS_BY_CHAPTER.md)**
 
-## 课程（每天一课，按顺序解锁）
+## 一、四阶 72 天螺旋课程体系（每阶段 18 天，共 198 节连播）
 
-课表在 [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt)。首页主入口是「今日一课」。后面的课不锁，选中后再按一次确认就能学。
+分龄螺旋课程大纲定义在 [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt)，完整课表见 [`docs/AGE_CURRICULUM.md`](docs/AGE_CURRICULUM.md)：
 
-| 课 | 单元 | 目标 | 题库 |
-|----|------|------|------|
-| 1–2 | 颜色 | 红、黄 | `color_daily_red` · `color_daily_yellow` |
-| 3 | 颜色 | 红黄复习 | `color_review_red_yellow` |
-| 4–6 | 颜色 | 蓝、绿、橙 | `color_daily_blue` · `green` · `orange` |
-| 7 | 颜色 | 红+黄=橙 | 颜料魔法锅 |
-| 8 | 颜色 | 五色复习 | 果子侦探 |
-| 9–11 | 数量 | 1、2、3 | `number_daily_1` · `_2` · `_3` |
-| 12 | 数量 | 1–3 复习 | `number_review_1_3` |
-| 13–14 | 数量 | 4、5 | `number_daily_4` · `_5` |
-| 15 | 数量 | 谁更多 | 比多少 |
-| 16–18 | 大小 | 大 / 中小 / 排队 | 小熊排序第 1–2、3–4、5–6 轮 |
+- **2 岁感官班（18 天 × 2 节 = 36 节）**：拨草躲猫猫、红黄蓝紫粉五色鲜果、生活喂食穿戴配对、农场动物与风雨车船声音木窗。
+- **3 岁小班（18 天 × 3 节 = 54 节）**：圆方三角修理铺与形状大工坊、红黄蓝绿橙紫粉七色大果园、`1–5` 小羊与刺猬按数取物、生活空间大管家。
+- **4 岁中班（18 天 × 3 节 = 54 节）**：双维补丁、大师炼金混色锅、`AB/AABB/ABC` 规律火车与生命成长三部曲、`6–8` 双排五格数感与皮亚杰数量守恒。
+- **5–6 岁大班（18 天 × 3 节 = 54 节）**：`1–10` 双排满牧场、十格木船凑十与靠岸减法、树屋逻辑大师赛（3×3 数独+镜像+拼合+排除）、方向键迷宫与三步编程。
 
----
+## 二、内置 JSON 题库清单总览（共 30 个内置 Manifest）
 
-## 颜色岛（JSON 按章拆分）
+### 1. 颜色岛（15 个内置 Manifest）
+公共物品词典：[`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)（7 种鲜果全覆盖离线双语语音）
 
-公共物品词典：[`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)
+| 选关插件 / 课包 | 清单 Manifest | 题量与结构 |
+| :--- | :--- | :--- |
+| 单色每日课（红/黄/蓝/绿/橙/紫/粉） | `color_daily_{red,yellow,blue,green,orange,purple,pink}_manifest.json` | 每包 **8 题**（`intro`×2 + `practice`×2 + `quiz`×4） |
+| 红黄小复习 / 紫粉甜果复习 | `color_review_{red_yellow,purple_pink}_manifest.json` | 每包 **6 题**（`practice`×2 + `quiz`×4） |
+| 七色彩虹大果园 | `color_rainbow_seven_manifest.json` | 双章共 **8 题**（覆盖红黄蓝绿橙紫粉全部 7 色） |
+| 双色果园入门包 / 多彩果园进阶包 | `color_match_level1_manifest.json` · `color_match_level2_manifest.json` | 各 3 章递进（保留单元测试基准结构） |
+| 果子小侦探 | `color_match_detective_manifest.json` | 双章 6 题 + 动态 7 色干扰抽样 |
+| 颜料魔法锅 / 大师炼金魔法锅 | `color_mix_cauldron_manifest.json` · `color_mix_master_manifest.json` | 各 **9 轮**（大师锅引入原色+粉色七色颜料瓶干扰） |
 
-| 选关插件 | 清单 manifest | 章节文件（仅 `questions`） |
-|----------|---------------|---------------------------|
-| 第 1 关 | `color_match_level1_manifest.json` | `level1/ch01.json`（认识红色：看×2 跟×2）· `ch02`（认识黄色：看×2 跟×2）· `ch03`（红黄小测验：测×2） |
-| 第 2 关 | `color_match_level2_manifest.json` | `level2/ch01`（1–3）· `ch02`（4–6）· `ch03`（7–8） |
-| 果子侦探 | `color_match_detective_manifest.json` | `detective/ch01`（1–3）· `detective/ch02`（4–6） |
+### 2. 数字岛（12 个内置 Manifest）
 
-游玩时顶栏会显示 **关卡名 · 章节名**，并在教学关展示图形化的 **看一看 › 跟一跟 › 测一测** 阶段条；进入新章会简短播报章节标题。
+| 选关插件 / 课包 | 清单 Manifest | 题量与结构 |
+| :--- | :--- | :--- |
+| 每日单数课（1~5 只小羊） | `number_daily_{1,2,3,4,5}_manifest.json` | 每包 **8 题**（`intro`×2 + `practice`×2 + `quiz`×4） |
+| 双排五格进阶课（6–7 / 8–9 / 10 只小羊） | `number_daily_{6_7,8_9,10}_manifest.json` | 每包 **8 题**（双排 `5 + (N-5)` 五格牧场排布） |
+| 1 到 3 小复习 | `number_review_1_3_manifest.json` | **6 题**（`practice`×2 + `quiz`×4） |
+| 小羊牧场三章闯关 | `number_sheep_count_manifest.json` | 3 章共 **10 题**（看 → 跟 → 测完整基准包） |
+| 比一比谁更多 / 双排牧场比多少 | `number_compare_more_manifest.json` · `number_compare_challenge_manifest.json` | 各 **10 轮**（进阶包覆盖 `4–9` 只双排羊群多少与相等判断） |
 
-仍保留整包旧文件（如 `color_match_level1.json`）作回退；推荐只改章文件 + manifest。
+### 3. 逻辑岛与音乐岛（3 个内置 JSON Manifest + 10 大交互引擎动态题池）
 
-加载与教学脚手架逻辑：[`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
+| 选关插件 / 课包 | 清单 Manifest | 题量与结构 |
+| :--- | :--- | :--- |
+| 三只小熊比大小（大 / 中小 / 排队 / 全集） | `logic_bear_sort_manifest.json` | **9 轮**（3 章 × 每章 3 轮，亦可一次畅玩全 9 轮） |
+| 听音辨乐器 / 森林乐团大合奏 | `music_instrument_quiz_manifest.json` · `music_forest_concert_manifest.json` | 各 **9 轮**（小鼓、钢琴、摇铃多曲目听辨） |
 
-第 1 关遵循蒙台梭利三段式与脚手架渐隐法，按 **看 → 跟 → 测** 编排。题目可写可选 `mode`：
+## 三、外置扩展题包示例（`content_pack_example/packs/`，共 4 套）
 
-| `mode` | 幼儿教学阶段与画面表现 | 计星 |
-|--------|------------------------|------|
-| `intro` | **看一看**：第 1 拍「初识孤立属性」（纯色圆盘 → 大果子，无干扰建立色物联结）；第 2 拍「正反对比」（主角保持全尺寸高亮打 `✓`，异色对比物柔化打 `✕`）。支持 `🔊 再看一次` 与 `继续 ▶` | 否 |
-| `practice` | **跟一跟（两级渐隐脚手架）**：第 1 次强引导（干扰卡半透明降噪 + 目标卡上方弹跳箭头 `▼ 试一试` + 光环）；第 2 次半引导移焦（双卡等亮 + 目标移至右侧保留轻圆点标，练习按 `▶` 键找颜色） | 是 |
-| `quiz`（默认） | **测一测（独立提取 + 动态兜底）**：三选一零提示；选错时先点名所选果子的颜色解惑并淡化已错项，连续错 2 次自动亮起指路箭头扶一把 | 是 |
+可通过 `./scripts/push_example_content_pack.sh` 一键通过 ADB 推送到电视/模拟器外置目录热加载：
 
-再玩一次（或通关后再进）会自动跳过 `intro`，直接从 `practice` 开始巩固。
-
-### 新增一章的步骤
-
-1. 在对应目录新增 `chXX.json`（`questions` 数组）。
-2. 在 manifest 的 `chapters` 里追加一条：`id`、`title`（多语言）、`questionsAsset` 路径。
-3. 无需改 Kotlin。
-
----
-
-## 数字岛 · 数数（`number_sheep_count_manifest.json` 按章看 → 跟 → 测）
-
-题库清单：[`app/src/main/assets/number_sheep_count_manifest.json`](app/src/main/assets/number_sheep_count_manifest.json) · 教学脚手架：[`NumberCountTeach.kt`](app/src/main/java/com/example/tvgame/game/NumberCountTeach.kt) · [`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt)
-
-同样支持可选 `mode`（`intro` / `practice` / `quiz`，未写默认 `quiz`）：
-
-| 章 | 题号 | 教学阶段与内容 |
-|----|------|----------------|
-| 第一章：跟着点数 1~3 | 1–4 | `intro`×2（逐只弹跳点亮 `1..N` 一一对应点数 → 右侧大号基数数字+圆点卡，不计星）· `practice`×2（首题二选一强引导 + 羊群序号，次题恢复等亮并移至右侧练方向键） |
-| 第二章：自己数 1~3 | 5–7 | `quiz`×3（1、2、3 只小羊三选一零提示巩固） |
-| 第三章：挑战 4~5 | 8–10 | `quiz`×3（4、5、4 只小羊进阶测验；选错提示“还没数完 / 比小羊多啦”，连错 2 次自动浮现羊群序号与指路箭头） |
-
-## 数字岛 · 比多少
-
-[`NumberCompareScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCompareScreen.kt)：`compareRounds` 8 轮，可按前半/后半自行视为两章（尚未拆顶栏标题）。
-
----
-
-## 逻辑岛
-
-[`LogicSortScreen.kt`](app/src/main/java/com/example/tvgame/game/LogicSortScreen.kt)：6 轮，`logicChapterTitles` 每 **2 轮** 一章（共 3 章）。
-
----
-
-## 颜料魔法锅 / 音乐岛
-
-题量仍在单文件列表中（`colorMixRounds`、`instrumentCatalog`）。若要按章拆，可沿用颜色岛 manifest 模式或在该列表旁加 `chapter` 注释分组。
+1. `summer_pack_manifest.json`：夏日色彩示例包（颜色岛）
+2. `orchard_feast_pack_manifest.json`：金秋七色果园盛宴包（颜色岛 · 6 题）
+3. `pasture_party_pack_manifest.json`：十羊丰收牧场派对包（数字岛 · `4–10` 只双排小羊 · 6 题）
+4. `forest_symphony_pack_manifest.json`：森林交响乐团扩展包（音乐岛 · 8 轮）

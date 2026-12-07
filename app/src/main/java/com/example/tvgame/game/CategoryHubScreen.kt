@@ -103,6 +103,7 @@ fun CategoryHubScreen(
     val targetFocus = remember(category.id, showAllLevels, initialFocusIdx) { FocusRequester() }
     val filterPillFocus = remember(category.id) { FocusRequester() }
     var pendingLesson by remember { mutableStateOf<MiniGamePlugin?>(null) }
+    var suppressInitialFocusVoice by remember(category.id, lang) { mutableStateOf(true) }
 
     BackHandler {
         if (pendingLesson != null) {
@@ -124,6 +125,7 @@ fun CategoryHubScreen(
     }
 
     LaunchedEffect(category.id, lang) {
+        suppressInitialFocusVoice = true
         val fallbackWelcome = strings.categoryPickPrompt(category.title.get(lang))
         audioManager.speak(fallbackWelcome, welcomeCue)
         delay(120L)
@@ -293,11 +295,16 @@ fun CategoryHubScreen(
                         focusedScale = 1.10f,
                         selectedRingColor = if (isToday) StarGold else null,
                         onFocused = {
-                            audioManager.playFocusTick()
-                            if (languageHint != null) {
-                                audioManager.speakByKey(languageHint, "lang_not_supported")
+                            if (idx == initialFocusIdx && suppressInitialFocusVoice) {
+                                suppressInitialFocusVoice = false
                             } else {
-                                audioManager.speakByKey(plugin.title.get(lang), plugin.titleAudioKey)
+                                suppressInitialFocusVoice = false
+                                audioManager.playFocusTick()
+                                if (languageHint != null) {
+                                    audioManager.speakByKey(languageHint, "lang_not_supported")
+                                } else {
+                                    audioManager.speakByKey(plugin.title.get(lang), plugin.titleAudioKey)
+                                }
                             }
                         },
                         onSelected = {

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "gameType": "color_match",
+  "packId": "orchard_feast_external",
+  "pluginId": "ext_color_orchard_feast",
+  "categoryId": "color",
+  "minAge": 2,
+  "maxAge": 6,
+  "title": {
+    "zh": "丰收七彩果园（外置包）",
+    "en": "Harvest Rainbow Orchard"
+  },
+  "subtitle": {
+    "zh": "7色果篮挑战",
+    "en": "7-Color Basket"
+  },
+  "levelTitle": {
+    "zh": "丰收七彩果园",
+    "en": "Harvest Orchard"
+  },
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "果园采摘季",
+        "en": "Harvest Picking"
+      },
+      "questionsAsset": "color_match/packs/orchard_feast/ch01.json"
+    }
+  ]
+}

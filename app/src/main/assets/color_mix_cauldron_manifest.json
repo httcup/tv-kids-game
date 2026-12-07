@@ -128,6 +128,69 @@
         "purple",
         "orange"
       ]
+    },
+    {
+      "id": 7,
+      "left": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "right": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "resultId": "orange",
+      "resultColor": "#FF8C42",
+      "voiceCue": "MIX_RED_YELLOW",
+      "optionIds": [
+        "purple",
+        "orange",
+        "green"
+      ]
+    },
+    {
+      "id": 8,
+      "left": {
+        "zh": "黄色",
+        "en": "Yellow",
+        "color": "#F6C65B"
+      },
+      "right": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "resultId": "green",
+      "resultColor": "#6AB04C",
+      "voiceCue": "MIX_BLUE_YELLOW",
+      "optionIds": [
+        "green",
+        "pink",
+        "orange"
+      ]
+    },
+    {
+      "id": 9,
+      "left": {
+        "zh": "蓝色",
+        "en": "Blue",
+        "color": "#3CAED8"
+      },
+      "right": {
+        "zh": "红色",
+        "en": "Red",
+        "color": "#EF5B5B"
+      },
+      "resultId": "purple",
+      "resultColor": "#8C6FD1",
+      "voiceCue": "MIX_RED_BLUE",
+      "optionIds": [
+        "orange",
+        "green",
+        "purple"
+      ]
     }
   ]
 }

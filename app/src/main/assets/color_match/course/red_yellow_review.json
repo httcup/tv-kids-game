@@ -132,6 +132,52 @@
         "pt": "Agora o amarelo! Qual é a banana amarela?"
       },
       "promptAudioKey": "cm_course_red_yellow_review_q4"
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "blue_berry",
+        "yellow_banana",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기"
+      },
+      "spokenPrompt": {
+        "zh": "哪一个是红色的苹果？",
+        "en": "Which one is the red apple?"
+      },
+      "promptAudioKey": "q_color_red"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "yellow_banana",
+        "orange_fruit",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找黄香蕉",
+        "zh_tw": "找黃香蕉",
+        "en": "Find Yellow",
+        "ja": "きいろをさがそう",
+        "ko": "노랑 찾기"
+      },
+      "spokenPrompt": {
+        "zh": "哪一个是黄色的香蕉？",
+        "en": "Which one is the yellow banana?"
+      },
+      "promptAudioKey": "q_color_yellow"
     }
   ]
 }

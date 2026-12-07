@@ -1,0 +1,121 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "purple_grape"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "紫色",
+        "en": "Purple"
+      },
+      "spokenPrompt": {
+        "zh": "先复习紫色，一串紫莹莹的甜葡萄！",
+        "en": "First review purple, a sweet bunch of purple grapes!"
+      },
+      "promptAudioKey": "cm_daily_purple_q1"
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "粉色",
+        "en": "Pink"
+      },
+      "spokenPrompt": {
+        "zh": "再复习粉色，一颗粉嫩嫩的甜草莓！",
+        "en": "Next review pink, a sweet pink strawberry!"
+      },
+      "promptAudioKey": "cm_daily_pink_q1"
+    },
+    {
+      "id": 3,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "pink_strawberry",
+        "purple_grape",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "en": "Find Purple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 4,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "purple_grape",
+        "green_pear",
+        "pink_strawberry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "en": "Find Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "blue_berry",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "en": "Find Purple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry",
+        "red_apple",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "en": "Find Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    }
+  ]
+}

@@ -198,6 +198,60 @@
         "pt": "Última! Entre as três frutas, ache a laranja!"
       },
       "promptAudioKey": "cm_daily_orange_fruit_q6"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "red_apple",
+        "orange_fruit",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找橙色",
+        "zh_tw": "找橙色",
+        "en": "Find Orange",
+        "ja": "オレンジをさがそう",
+        "ko": "주황 찾기",
+        "es": "Busca Naranja",
+        "fr": "Trouve Orange",
+        "vi": "Tìm màu cam",
+        "pt": "Ache Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "红苹果、黄香蕉中间，哪颗是橙色的橘子？",
+        "en": "Between red and yellow, which one is the orange?"
+      },
+      "promptAudioKey": "q_color_orange"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "purple_grape",
+        "green_pear",
+        "orange_fruit"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找甜橘子",
+        "zh_tw": "找甜橘子",
+        "en": "Sweet Orange",
+        "ja": "オレンジのみかん",
+        "ko": "주황 귤",
+        "es": "Naranja",
+        "fr": "Orange",
+        "vi": "Quả Cam",
+        "pt": "Laranja"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题，选出橙色的甜橘子吧！",
+        "en": "Last question, pick the sweet orange!"
+      },
+      "promptAudioKey": "q_color_orange"
     }
   ]
 }

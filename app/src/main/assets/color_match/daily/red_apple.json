@@ -198,6 +198,60 @@
         "pt": "Última! Entre as três frutas, ache a maçã vermelha!"
       },
       "promptAudioKey": "cm_daily_red_apple_q6"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "orange_fruit",
+        "red_apple",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红色",
+        "zh_tw": "找紅色",
+        "en": "Find Red",
+        "ja": "あかをさがそう",
+        "ko": "빨강 찾기",
+        "es": "Busca Rojo",
+        "fr": "Trouve Rouge",
+        "vi": "Tìm màu đỏ",
+        "pt": "Ache Vermelho"
+      },
+      "spokenPrompt": {
+        "zh": "哪一颗是红彤彤的苹果呀？",
+        "en": "Which one is the bright red apple?"
+      },
+      "promptAudioKey": "q_color_red"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "pink_strawberry",
+        "blue_berry",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "zh_tw": "找紅蘋果",
+        "en": "Red Apple",
+        "ja": "あかいりんご",
+        "ko": "빨간 사과",
+        "es": "Manzana Roja",
+        "fr": "Pomme Rouge",
+        "vi": "Táo Đỏ",
+        "pt": "Maçã Vermelha"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题！找出红色的苹果吧！",
+        "en": "Last one! Find the red apple!"
+      },
+      "promptAudioKey": "q_color_red"
     }
   ]
 }

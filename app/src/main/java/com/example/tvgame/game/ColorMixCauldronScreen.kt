@@ -105,7 +105,8 @@ fun ColorMixCauldronScreen(
     audioManager: KidsAudioManager,
     onLevelCompleted: (stars: Int) -> Unit,
     onBack: () -> Unit,
-    contentManifest: String = GameContentIds.COLOR_MIX
+    contentManifest: String = GameContentIds.COLOR_MIX,
+    levelTitle: LocalizedText? = null
 ) {
     val context = LocalContext.current
     var sessionSeed by remember(contentManifest) { mutableIntStateOf(Random.nextInt()) }
@@ -231,7 +232,7 @@ fun ColorMixCauldronScreen(
                 InteractiveCauldronPourStage(
                     language = language,
                     audioManager = audioManager,
-                    topBarTitle = strings.mixTitle,
+                    topBarTitle = levelTitle?.get(language) ?: strings.mixTitle,
                     earnedStars = earnedStars,
                     totalStars = colorMixRounds.size,
                     stageBadge = stageStrip,
@@ -267,7 +268,7 @@ fun ColorMixCauldronScreen(
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 KidsLevelTopBar(
-                    islandTitle = strings.mixTitle,
+                    islandTitle = levelTitle?.get(language) ?: strings.mixTitle,
                     accentColor = Color(0xFFFF8C42),
                     earnedStars = earnedStars,
                     totalStars = colorMixRounds.size,

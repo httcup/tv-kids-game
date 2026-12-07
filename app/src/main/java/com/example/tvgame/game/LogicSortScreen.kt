@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -168,8 +169,31 @@ fun LogicSortScreen(
         BearSize.entries.firstOrNull { it !in placedBears }
     }
 
-    val dollRequesters = remember(roundIndex) { BearSize.entries.associateWith { FocusRequester() } }
-    val slotRequesters = remember(roundIndex) { BearSize.entries.associateWith { FocusRequester() } }
+    val dollRequesters = remember(roundIndex, sessionSeed) { BearSize.entries.associateWith { FocusRequester() } }
+    val slotRequesters = remember(roundIndex, sessionSeed) { BearSize.entries.associateWith { FocusRequester() } }
+    var suppressAutoDollVoice by remember(inIntroStage, roundIndex, sessionSeed) { mutableStateOf(true) }
+    var suppressAutoSlotVoice by remember(inIntroStage, roundIndex, sessionSeed) { mutableStateOf(false) }
+
+    fun placeStepPromptFor(bear: BearSize): Pair<String, String> = when (bear) {
+        BearSize.LARGE -> LocalizedText(
+            "选好大熊啦！按左右键找一把最大的大木椅，再按确认键坐下吧！",
+            "Big Bear is ready! Use Left and Right to pick the Big Chair, then press OK!",
+            "おおきいくまだよ！左右でおおきいいすをえらんでOKをおそう！",
+            "큰 곰이에요! 좌우로 가장 큰 의자를 골라 확인을 눌러요!"
+        ).get(language) to "logic_sort_place_large"
+        BearSize.MEDIUM -> LocalizedText(
+            "选好中熊啦！按左右键找一把大小正合适的中木椅，按确认键坐下吧！",
+            "Medium Bear is ready! Pick the Medium Chair and press OK!",
+            "ちゅうくらいのくまだよ！ぴったりのいすをえらんでOKをおそう！",
+            "중간 곰이에요! 딱 맞는 중간 의자를 골라 확인을 눌러요!"
+        ).get(language) to "logic_sort_place_medium"
+        BearSize.SMALL -> LocalizedText(
+            "选好小熊啦！按左右键找一把最小的小木椅，再按确认键坐下吧！",
+            "Small Bear is ready! Pick the Small Chair and press OK!",
+            "ちいさいくまだよ！ちいさいいすをえらんでOKをおそう！",
+            "작은 곰이에요! 가장 작은 의자를 골라 확인을 눌러요!"
+        ).get(language) to "logic_sort_place_small"
+    }
 
     val stageStrip: @Composable () -> Unit = {
         TeachStageStrip(
@@ -188,7 +212,9 @@ fun LogicSortScreen(
     BackHandler {
         if (!isLevelComplete && !inIntroStage && currentStep == SortStep.PLACE_SLOT && heldBear != null) {
             heldBear = null
+            suppressAutoDollVoice = true
             currentStep = SortStep.PICK_DOLL
+            audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
         } else {
             audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
             onBackToHome()
@@ -218,6 +244,7 @@ fun LogicSortScreen(
     LaunchedEffect(inIntroStage, roundIndex, isLevelComplete, language) {
         if (!isLevelComplete && !inIntroStage) {
             wrongAttemptsOnSlot = 0
+            suppressAutoDollVoice = true
             audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
         }
     }
@@ -262,13 +289,42 @@ fun LogicSortScreen(
             )
         } else {
             val shortBubbleTitle = if (currentStep == SortStep.PICK_DOLL) {
-                LocalizedText("选一只小熊", "Pick a Bear", "くまをえらぼう", "곰돌이 선택", "Elige un oso", "Choisis un ours", "選一隻小熊", "Chọn gấu", "Escolha um urso").get(language)
+                LocalizedText(
+                    "第一步：按左右键选一只小熊，按 OK 抱起它",
+                    "Step 1: Pick a Bear and press OK",
+                    "くまをえらんでOKをおそう",
+                    "곰돌이를 골라 확인을 눌러요",
+                    "Elige un oso y pulsa OK",
+                    "Choisis un ours et appuie sur OK"
+                ).get(language)
             } else {
-                heldBear?.label?.get(language) ?: levelTitle.get(language)
+                val bearLbl = heldBear?.label?.get(language) ?: ""
+                LocalizedText(
+                    "第二步：帮${bearLbl}选一把合适的木椅子坐下吧！",
+                    "Step 2: Pick the right chair for $bearLbl!",
+                    "${bearLbl}にぴったりのいすをえらぼう！",
+                    "${bearLbl}에게 맞는 의자를 골라주세요!"
+                ).get(language)
             }
 
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { ev ->
+                        if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp && !isTransitioning) {
+                            audioManager.playFocusTick()
+                            val activeHeld = heldBear
+                            if (currentStep == SortStep.PLACE_SLOT && activeHeld != null) {
+                                val (line, key) = placeStepPromptFor(activeHeld)
+                                audioManager.speakByKey(line, key)
+                            } else {
+                                audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
+                            }
+                            true
+                        } else {
+                            false
+                        }
+                    },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -320,9 +376,14 @@ fun LogicSortScreen(
                                 isCardFocused = isChairFocused
                             )
 
+                            val slotFocus = slotRequesters.getValue(slotSize)
                             ToyFocusCard(
                                 modifier = Modifier
-                                    .focusRequester(slotRequesters.getValue(slotSize))
+                                    .focusRequester(slotFocus)
+                                    .focusProperties {
+                                        up = slotFocus
+                                        down = slotFocus
+                                    }
                                     .width(196.dp)
                                     .height(136.dp)
                                     .offset { IntOffset(shakeOffset.value.roundToInt(), 0) },
@@ -334,8 +395,12 @@ fun LogicSortScreen(
                                 onFocusStateChanged = { isChairFocused = it },
                                 onFocused = {
                                     if (currentStep == SortStep.PLACE_SLOT && !isTransitioning) {
-                                        audioManager.playFocusTick()
-                                        audioManager.speakByKey(slotSize.slotLabel.get(language), slotSize.slotAudioKey)
+                                        if (suppressAutoSlotVoice) {
+                                            suppressAutoSlotVoice = false
+                                        } else {
+                                            audioManager.playFocusTick()
+                                            audioManager.speakByKey(slotSize.slotLabel.get(language), slotSize.slotAudioKey)
+                                        }
                                     }
                                 },
                                 onSelected = {
@@ -369,28 +434,12 @@ fun LogicSortScreen(
                                     } else {
                                         wrongShakeSlot = slotSize
                                         wrongAttemptsOnSlot += 1
-                                        val tooSmallChair = slotSize.ordinal > picking.ordinal
-                                        val gentleSizeHint = if (tooSmallChair) {
-                                            LocalizedText(
-                                                "哎呀，这把椅子太小啦，找一把更大的椅子吧！",
-                                                "Oops, that chair is too small! Let's find a bigger chair!",
-                                                "そのいすはちいさいよ！もっとおおきいいすをさがそう！",
-                                                "그 의자는 너무 작아요! 더 큰 의자를 찾아봐요!"
-                                            ).get(language)
-                                        } else {
-                                            LocalizedText(
-                                                "这把椅子太大啦，找一把小一点的椅子吧！",
-                                                "That chair is too big! Let's find a smaller chair!",
-                                                "そのいすはおおきいよ！ちいさいいすをさがそう！",
-                                                "그 의자는 너무 커요! 더 작은 의자를 찾아봐요!"
-                                            ).get(language)
-                                        }
+                                        val (placeLine, placeKey) = placeStepPromptFor(picking)
                                         audioManager.speakWrongThenReplayQuestion(
                                             scope = scope,
                                             language = language,
-                                            questionFallback = sortRoundVoice.get(language),
-                                            questionRawKey = "logic_sort_round_prompt",
-                                            extraGentleHint = gentleSizeHint
+                                            questionFallback = placeLine,
+                                            questionRawKey = placeKey
                                         )
                                         scope.launch {
                                             delay(650L)
@@ -455,9 +504,14 @@ fun LogicSortScreen(
                                 isCardFocused = isBearFocused
                             )
 
+                            val dollFocus = dollRequesters.getValue(bearSize)
                             ToyFocusCard(
                                 modifier = Modifier
-                                    .focusRequester(dollRequesters.getValue(bearSize))
+                                    .focusRequester(dollFocus)
+                                    .focusProperties {
+                                        up = dollFocus
+                                        down = dollFocus
+                                    }
                                     .width(196.dp)
                                     .height(126.dp)
                                     .offset(y = liftOffset)
@@ -474,17 +528,23 @@ fun LogicSortScreen(
                                 onFocusStateChanged = { isBearFocused = it },
                                 onFocused = {
                                     if (!isPlaced && currentStep == SortStep.PICK_DOLL && !isTransitioning) {
-                                        audioManager.playFocusTick()
-                                        audioManager.speakByKey(bearSize.label.get(language), bearSize.bearAudioKey)
+                                        if (suppressAutoDollVoice) {
+                                            suppressAutoDollVoice = false
+                                        } else {
+                                            audioManager.playFocusTick()
+                                            audioManager.speakByKey(bearSize.label.get(language), bearSize.bearAudioKey)
+                                        }
                                     }
                                 },
                                 onSelected = {
                                     if (isPlaced || isTransitioning) return@ToyFocusCard
                                     heldBear = bearSize
                                     wrongAttemptsOnSlot = 0
+                                    suppressAutoSlotVoice = true
                                     currentStep = SortStep.PLACE_SLOT
                                     audioManager.playFocusTick()
-                                    audioManager.speakByKey(bearSize.label.get(language), bearSize.bearAudioKey)
+                                    val (placeVoice, placeKey) = placeStepPromptFor(bearSize)
+                                    audioManager.speakByKey(placeVoice, placeKey)
                                 }
                             ) {
                                 Box(

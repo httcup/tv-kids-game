@@ -1,0 +1,125 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "red_apple",
+        "purple_grape",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "en": "Purple Grape"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 2,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry",
+        "green_pear",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "en": "Pink Strawberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 3,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "yellow_banana",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找橙橘子",
+        "en": "Orange"
+      },
+      "spokenPrompt": {
+        "zh": "请找出橙色的橘子！",
+        "en": "Find the orange!"
+      },
+      "promptAudioKey": "q_color_orange"
+    },
+    {
+      "id": 4,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "red_apple",
+        "blue_berry",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿小梨",
+        "en": "Green Pear"
+      },
+      "spokenPrompt": {
+        "zh": "请找出绿色的小梨！",
+        "en": "Find the green pear!"
+      },
+      "promptAudioKey": "q_color_green"
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry",
+        "orange_fruit",
+        "pink_strawberry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝莓",
+        "en": "Blueberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出蓝色的蓝莓！",
+        "en": "Find the blue blueberry!"
+      },
+      "promptAudioKey": "q_color_blue"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "purple_grape",
+        "red_apple",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "en": "Red Apple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出红色的苹果！",
+        "en": "Find the red apple!"
+      },
+      "promptAudioKey": "q_color_red"
+    }
+  ]
+}

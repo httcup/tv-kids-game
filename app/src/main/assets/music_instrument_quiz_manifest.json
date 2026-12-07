@@ -20,6 +20,21 @@
     },
     {
       "instrument": "DRUM"
+    },
+    {
+      "id": 7,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 8,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 9,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
     }
   ]
 }

@@ -209,7 +209,7 @@ private fun StorybookLivingBackground(
             val sunGlowBrush = Brush.radialGradient(
                 colors = listOf(SunGlow, Color.Transparent),
                 center = sunCenter,
-                radius = 128f
+                radius = 136f
             )
             val groundVignette = Brush.verticalGradient(
                 colors = listOf(Color.Transparent, Color(0xFF4A6B55).copy(alpha = 0.06f)),
@@ -217,6 +217,15 @@ private fun StorybookLivingBackground(
                 endY = h
             )
 
+            val mistyRidge = Path().apply {
+                moveTo(0f, h * 0.74f)
+                quadraticTo(w * 0.18f, h * 0.62f, w * 0.38f, h * 0.71f)
+                quadraticTo(w * 0.62f, h * 0.59f, w * 0.84f, h * 0.69f)
+                quadraticTo(w * 0.94f, h * 0.65f, w, h * 0.68f)
+                lineTo(w, h)
+                lineTo(0f, h)
+                close()
+            }
             val farHill = Path().apply {
                 moveTo(0f, h * 0.78f)
                 quadraticTo(w * 0.22f, h * 0.66f, w * 0.48f, h * 0.76f)
@@ -247,15 +256,16 @@ private fun StorybookLivingBackground(
                 val c = cos(angle).toFloat()
                 val s = sin(angle).toFloat()
                 Offset(sunCenter.x + 54f * c, sunCenter.y + 54f * s) to
-                    Offset(sunCenter.x + 72f * c, sunCenter.y + 72f * s)
+                    Offset(sunCenter.x + 74f * c, sunCenter.y + 74f * s)
             }
 
             val flowers = listOf(
                 Triple(w * 0.09f, h * 0.93f, Color(0xFFFFB3C6)),
                 Triple(w * 0.22f, h * 0.90f, Color(0xFFFFE066)),
-                Triple(w * 0.38f, h * 0.94f, Color(0xFFFFFFFF)),
+                Triple(w * 0.36f, h * 0.94f, Color(0xFFFFFDF8)),
+                Triple(w * 0.64f, h * 0.94f, Color(0xFFFFD6A5)),
                 Triple(w * 0.78f, h * 0.92f, Color(0xFFFFB3C6)),
-                Triple(w * 0.90f, h * 0.90f, Color(0xFFFFE066))
+                Triple(w * 0.91f, h * 0.90f, Color(0xFFFFE066))
             )
 
             onDrawBehind {
@@ -267,7 +277,7 @@ private fun StorybookLivingBackground(
 
                 drawRect(brush = skyBrush)
 
-                drawCircle(brush = sunGlowBrush, radius = 128f, center = sunCenter)
+                drawCircle(brush = sunGlowBrush, radius = 136f, center = sunCenter)
                 rotate(degrees = sunSpin, pivot = sunCenter) {
                     sunRayOffsets.forEach { (start, end) ->
                         drawLine(
@@ -285,10 +295,14 @@ private fun StorybookLivingBackground(
                 drawStoryCloud(Offset(w * 0.56f + cloudDriftFast, h * 0.10f), 0.85f)
                 drawStoryCloud(Offset(w * 0.76f + cloudDriftSlow * 0.6f, h * 0.22f), 0.65f)
 
+                drawPath(
+                    path = mistyRidge,
+                    color = Color(0xFFB7DEC6).copy(alpha = 0.46f)
+                )
                 drawRect(brush = groundVignette)
 
-                val sparkleColor = Color.White.copy(alpha = 0.65f * sparklePulse)
-                val sparkleRadius = 5.5f * sparklePulse
+                val sparkleColor = Color(0xFFFFF8D6).copy(alpha = 0.72f * sparklePulse)
+                val sparkleRadius = 5.2f * sparklePulse
                 drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.28f, h * 0.25f + cloudDriftFast * 0.3f))
                 drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.44f, h * 0.19f - cloudDriftSlow * 0.2f))
                 drawCircle(sparkleColor, sparkleRadius, Offset(w * 0.68f, h * 0.30f + cloudDriftSlow * 0.25f))
@@ -302,12 +316,48 @@ private fun StorybookLivingBackground(
 
                 drawHillWithPaperDepth(frontHill, HillFront, Color(0xFF5FA878))
 
-                flowers.forEach { (fx, fy, petal) ->
-                    drawCircle(color = petal, radius = 8f, center = Offset(fx, fy))
-                    drawCircle(color = SunYellow, radius = 3.5f, center = Offset(fx, fy))
+                flowers.forEachIndexed { idx, (fx, fy, petal) ->
+                    drawStorybookWildflower(
+                        center = Offset(fx, fy),
+                        petalColor = petal,
+                        scale = if (idx % 2 == 0) 1.0f else 0.86f
+                    )
                 }
             }
         }
+    )
+}
+
+private fun DrawScope.drawStorybookWildflower(
+    center: Offset,
+    petalColor: Color,
+    scale: Float
+) {
+    // 两侧嫩绿小草叶
+    drawOval(
+        color = Color(0xFF4C9A67),
+        topLeft = Offset(center.x - 11f * scale, center.y + 1f * scale),
+        size = Size(9f * scale, 5f * scale)
+    )
+    drawOval(
+        color = Color(0xFF4C9A67),
+        topLeft = Offset(center.x + 2f * scale, center.y + 1f * scale),
+        size = Size(9f * scale, 5f * scale)
+    )
+    // 五瓣立体花朵 + 暖金花蕊
+    val ringR = 5.4f * scale
+    val petalR = 4.6f * scale
+    for (i in 0 until 5) {
+        val a = (i * 72.0 - 18.0) * PI / 180.0
+        val px = center.x + (ringR * cos(a)).toFloat()
+        val py = center.y + (ringR * sin(a)).toFloat()
+        drawCircle(color = petalColor, radius = petalR, center = Offset(px, py))
+    }
+    drawCircle(color = SunYellow, radius = 4.2f * scale, center = center)
+    drawCircle(
+        color = Color.White.copy(alpha = 0.55f),
+        radius = 1.5f * scale,
+        center = center + Offset(-1.2f * scale, -1.2f * scale)
     )
 }
 
@@ -340,10 +390,10 @@ private val FocusShadowWarm = Color(0xFF2B2118)
 
 /**
  * 立体绘本积木质感卡片：
- * - 聚焦时采用纯净暖白高光边框 + 柔和立体悬浮投影 + 弹性放大上浮，清爽不抢插画风头
- * - 使用 graphicsLayer 硬件加速缩放与上浮，避免焦点切换触发布局重排
- * - 仅在真正聚焦且设备支持时开启细腻呼吸高光，未聚焦卡片零持续动画开销
- * - 内置遥控器 OK/Enter/Space 确认防抖，兼容 Android TV 5.0–15 各类固件
+ * - 聚焦时采用高辨识度「暖琥珀金外环 + 内嵌暖白纸感高光边」双层光晕，在 3 米外客厅电视浅色背景下一眼可辨；
+ * - 使用 graphicsLayer 硬件加速缩放与上浮，避免焦点切换触发布局重排；
+ * - 仅在真正聚焦且设备支持时开启细腻呼吸高光，未聚焦卡片零持续动画开销；
+ * - 内置遥控器 OK/Enter/Space 确认防抖，兼容 Android TV 5.0–15 各类固件。
  */
 @Composable
 fun ToyFocusCard(
@@ -353,7 +403,7 @@ fun ToyFocusCard(
     cornerRadius: Dp = 32.dp,
     focusedScale: Float = 1.09f,
     selectedRingColor: Color? = null,
-    focusBorderColor: Color = FocusRingWarmWhite,
+    focusBorderColor: Color = FocusRingGold,
     focusShadowColor: Color = FocusShadowWarm,
     onFocusStateChanged: (Boolean) -> Unit = {},
     onFocused: () -> Unit = {},
@@ -395,13 +445,13 @@ fun ToyFocusCard(
         label = "toy_card_lift"
     )
 
-    // 仅在卡片处于聚焦态且高配模式时运行细腻暖白呼吸高光，未聚焦卡片零空转开销
+    // 仅在卡片处于聚焦态且高配模式时运行细腻呼吸高光，未聚焦卡片零空转开销
     val haloAlpha = if (isFocused && perf.enableFocusPulse) {
         val pulseTransition = rememberInfiniteTransition(label = "focus_halo_pulse")
         val anim by pulseTransition.animateFloat(
-            initialValue = 0.78f,
+            initialValue = 0.80f,
             targetValue = 1.0f,
-            animationSpec = infiniteRepeatable(tween(950, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            animationSpec = infiniteRepeatable(tween(920, easing = FastOutSlowInEasing), RepeatMode.Reverse),
             label = "halo_alpha"
         )
         anim
@@ -410,6 +460,8 @@ fun ToyFocusCard(
     }
 
     val shape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
+    val innerRimRadius = remember(cornerRadius) { (cornerRadius - 4.dp).coerceAtLeast(8.dp) }
+    val innerRimShape = remember(innerRimRadius) { RoundedCornerShape(innerRimRadius) }
 
     Box(
         modifier = modifier
@@ -445,22 +497,27 @@ fun ToyFocusCard(
             .focusable()
             .clickable { triggerSelect() }
     ) {
-        // 积木 3D 底部厚度（不用 platform shadow，避免圆角外露出父级背景）
-        val baseModifier = Modifier
-            .matchParentSize()
-            .padding(top = 7.dp)
-            .clip(shape)
-            .background(depthColor)
-
-        Box(modifier = baseModifier)
+        // 积木 3D 底部厚度（聚焦时同步泛起柔和琥珀金底座深度）
+        val activeBaseDepth = if (isFocused) {
+            lerp(depthColor, FocusRingGold, 0.55f)
+        } else {
+            depthColor
+        }
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 7.dp)
+                .clip(shape)
+                .background(activeBaseDepth)
+        )
 
         val faceShadowElevation = when {
             !perf.enableRichShadows -> if (isFocused) 6.dp else 2.dp
-            isFocused -> 12.dp
+            isFocused -> 13.dp
             else -> 4.dp
         }
 
-        // 卡片本体与纯净暖白高光边框
+        // 卡片本体与双层绘本高光焦点框
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -477,9 +534,9 @@ fun ToyFocusCard(
                 .border(
                     width = if (isFocused) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp,
                     color = when {
-                        selectedRingColor != null && !isFocused -> selectedRingColor
-                        isFocused -> focusBorderColor.copy(alpha = haloAlpha)
-                        else -> depthColor.copy(alpha = 0.45f)
+                        isFocused -> (selectedRingColor ?: focusBorderColor).copy(alpha = haloAlpha)
+                        selectedRingColor != null -> selectedRingColor
+                        else -> depthColor.copy(alpha = 0.50f)
                     },
                     shape = shape
                 )
@@ -487,13 +544,22 @@ fun ToyFocusCard(
             Box(
                 modifier = Modifier
                     .matchParentSize()
+                    .let { mod ->
+                        if (isFocused) {
+                            mod
+                                .padding(3.5.dp)
+                                .border(1.8.dp, FocusRingWarmWhite.copy(alpha = 0.90f), innerRimShape)
+                        } else {
+                            mod
+                        }
+                    }
                     .clip(shape)
                     .drawWithCache {
                         val radiusPx = cornerRadius.toPx()
                         onDrawBehind {
                             drawPaperSheenStrip(
                                 cornerRadius = radiusPx,
-                                alpha = if (isFocused) 0.36f else 0.24f
+                                alpha = if (isFocused) 0.38f else 0.24f
                             )
                         }
                     }
@@ -506,7 +572,7 @@ fun ToyFocusCard(
 
 /**
  * TV 遥控器专用立体绘本操作按钮：
- * 聚焦时采用纯净暖白高光边框 + 柔和外投影 + 轻盈弹性上浮。
+ * 聚焦时采用暖金+柔白双层高光框与轻盈弹性上浮。
  */
 @Composable
 fun ToyActionButton(
@@ -528,7 +594,7 @@ fun ToyActionButton(
         depthColor = depthColor,
         cornerRadius = cornerRadius,
         focusedScale = 1.08f,
-        focusBorderColor = FocusRingWarmWhite,
+        focusBorderColor = FocusRingGold,
         focusShadowColor = FocusShadowWarm,
         onFocused = onFocused,
         onSelected = onClick
@@ -648,12 +714,13 @@ fun KidsLevelTopBar(
                     .border(3.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(28.dp))
                     .padding(horizontal = 20.dp, vertical = 9.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(15.dp)
-                        .clip(CircleShape)
-                        .background(accentColor)
-                )
+                Canvas(modifier = Modifier.size(16.dp)) {
+                    drawClaySphere(
+                        center = Offset(size.width * 0.5f, size.height * 0.5f),
+                        radius = size.minDimension * 0.48f,
+                        baseColor = accentColor
+                    )
+                }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = islandTitle,
@@ -747,7 +814,10 @@ private fun StarDot(filled: Boolean, size: Dp, lowPower: Boolean) {
                 scaleY = scale
             }
             .clip(CircleShape)
-            .background(if (filled) StarGold else StarEmpty),
+            .background(if (filled) StarGold else StarEmpty)
+            .let { mod ->
+                if (filled) mod.border(1.5.dp, Color.White.copy(alpha = 0.85f), CircleShape) else mod
+            },
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -810,6 +880,9 @@ fun MascotPromptBubble(
     }
 }
 
+/**
+ * 3D 黏土绘本向导小熊头像（立体圆耳 + 奶油吻部 + 立体光泽鼻头 + 森林绿针织围巾）
+ */
 @Composable
 fun LittleBearAvatar(modifier: Modifier = Modifier, cheer: Boolean = false) {
     Canvas(modifier = modifier) {
@@ -818,64 +891,160 @@ fun LittleBearAvatar(modifier: Modifier = Modifier, cheer: Boolean = false) {
         val furLight = Color(0xFFE5AE75)
         val furDark = Color(0xFFB87642)
         val earInner = Color(0xFFFFD8BE)
-        val muzzle = Color(0xFFFFF2E2)
+        val muzzle = Color(0xFFFFF3E4)
         val cheek = Color(0xFFFF9EBB)
-        val scarf = Color(0xFF6AB04C)
+        val scarf = Color(0xFF5FB356)
+        val scarfDeep = Color(0xFF3F8738)
 
-        drawOval(
-            color = Color(0xFF5A3D2A).copy(alpha = 0.12f),
-            topLeft = Offset(w * 0.22f, h * 0.88f),
-            size = Size(w * 0.56f, h * 0.08f)
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.92f, w * 0.58f, h * 0.09f, alpha = 0.16f)
+
+        // 3D 立体双耳与暖粉内耳窝
+        val leftEar = Offset(w * 0.23f, h * 0.24f)
+        val rightEar = Offset(w * 0.77f, h * 0.24f)
+        drawClaySphere(leftEar, w * 0.17f, furDark)
+        drawClaySphere(leftEar + Offset(w * 0.01f, h * 0.01f), w * 0.092f, earInner)
+        drawClaySphere(rightEar, w * 0.17f, furDark)
+        drawClaySphere(rightEar + Offset(-w * 0.01f, h * 0.01f), w * 0.092f, earInner)
+
+        // 下方立体森林绿小围巾
+        drawClayOval(
+            topLeft = Offset(w * 0.23f, h * 0.74f),
+            ovalSize = Size(w * 0.54f, h * 0.17f),
+            baseColor = scarf,
+            highlightAlpha = 0.28f
+        )
+        drawRoundRect(
+            brush = Brush.verticalGradient(listOf(scarf, scarfDeep)),
+            topLeft = Offset(w * 0.57f, h * 0.77f),
+            size = Size(w * 0.12f, h * 0.16f),
+            cornerRadius = CornerRadius(w * 0.05f, w * 0.05f)
         )
 
-        drawCircle(furDark, radius = w * 0.17f, center = Offset(w * 0.24f, h * 0.24f))
-        drawCircle(earInner, radius = w * 0.09f, center = Offset(w * 0.24f, h * 0.24f))
-        drawCircle(furDark, radius = w * 0.17f, center = Offset(w * 0.76f, h * 0.24f))
-        drawCircle(earInner, radius = w * 0.09f, center = Offset(w * 0.76f, h * 0.24f))
+        // 3D 黏土圆脑袋
+        drawClaySphere(Offset(w * 0.50f, h * 0.54f), w * 0.37f, furLight)
 
-        drawClaySphere(Offset(w * 0.5f, h * 0.55f), w * 0.38f, furLight)
-        drawArc(
-            color = scarf,
-            startAngle = 200f,
-            sweepAngle = 140f,
-            useCenter = false,
-            topLeft = Offset(w * 0.28f, h * 0.52f),
-            size = Size(w * 0.44f, h * 0.16f),
-            style = Stroke(width = w * 0.07f, cap = StrokeCap.Round)
+        // 立体奶油吻部
+        drawClayOval(
+            topLeft = Offset(w * 0.33f, h * 0.54f),
+            ovalSize = Size(w * 0.34f, h * 0.23f),
+            baseColor = muzzle,
+            highlightAlpha = 0.35f
         )
-        drawCircle(scarf.copy(alpha = 0.85f), radius = w * 0.055f, center = Offset(w * 0.62f, h * 0.58f))
 
-        drawCircle(muzzle, radius = w * 0.165f, center = Offset(w * 0.5f, h * 0.64f))
-
-        val eyeY = if (cheer) h * 0.47f else h * 0.49f
-        val eyeOpen = if (cheer) w * 0.038f else w * 0.048f
-        drawCircle(OutlineWarm, radius = eyeOpen, center = Offset(w * 0.37f, eyeY))
-        drawCircle(OutlineWarm, radius = eyeOpen, center = Offset(w * 0.63f, eyeY))
-        drawCircle(Color.White, radius = w * 0.018f, center = Offset(w * 0.355f, eyeY - h * 0.015f))
-        drawCircle(Color.White, radius = w * 0.018f, center = Offset(w * 0.615f, eyeY - h * 0.015f))
-
-        drawCircle(cheek.copy(alpha = 0.72f), radius = w * 0.065f, center = Offset(w * 0.27f, h * 0.59f))
-        drawCircle(cheek.copy(alpha = 0.72f), radius = w * 0.065f, center = Offset(w * 0.73f, h * 0.59f))
-
-        drawOval(OutlineWarm, topLeft = Offset(w * 0.44f, h * 0.55f), size = Size(w * 0.12f, h * 0.08f))
+        // 灵动双眼与左上高光点
+        val eyeY = if (cheer) h * 0.46f else h * 0.48f
         if (cheer) {
-            drawCircle(
+            val smileEyeStroke = (w * 0.042f).coerceAtLeast(1.6f)
+            drawArc(
                 color = OutlineWarm,
-                radius = w * 0.05f,
-                center = Offset(w * 0.5f, h * 0.66f),
-                style = Stroke(width = 2.5f, cap = StrokeCap.Round)
+                startAngle = 195f,
+                sweepAngle = 150f,
+                useCenter = false,
+                topLeft = Offset(w * 0.30f, eyeY - h * 0.04f),
+                size = Size(w * 0.14f, h * 0.10f),
+                style = Stroke(width = smileEyeStroke, cap = StrokeCap.Round)
+            )
+            drawArc(
+                color = OutlineWarm,
+                startAngle = 195f,
+                sweepAngle = 150f,
+                useCenter = false,
+                topLeft = Offset(w * 0.56f, eyeY - h * 0.04f),
+                size = Size(w * 0.14f, h * 0.10f),
+                style = Stroke(width = smileEyeStroke, cap = StrokeCap.Round)
+            )
+        } else {
+            val eyeR = w * 0.048f
+            drawCircle(OutlineWarm, radius = eyeR, center = Offset(w * 0.37f, eyeY))
+            drawCircle(OutlineWarm, radius = eyeR, center = Offset(w * 0.63f, eyeY))
+            drawCircle(Color.White, radius = w * 0.019f, center = Offset(w * 0.354f, eyeY - h * 0.015f))
+            drawCircle(Color.White, radius = w * 0.019f, center = Offset(w * 0.614f, eyeY - h * 0.015f))
+        }
+
+        // 粉嫩腮红
+        drawCircle(cheek.copy(alpha = 0.74f), radius = w * 0.068f, center = Offset(w * 0.26f, h * 0.58f))
+        drawCircle(cheek.copy(alpha = 0.74f), radius = w * 0.068f, center = Offset(w * 0.74f, h * 0.58f))
+
+        // 3D 光泽小鼻头 + 甜美微笑
+        drawClayOval(
+            topLeft = Offset(w * 0.44f, h * 0.55f),
+            ovalSize = Size(w * 0.12f, h * 0.08f),
+            baseColor = OutlineWarm,
+            highlightAlpha = 0.45f
+        )
+        if (cheer) {
+            drawArc(
+                color = Color(0xFFD96B52),
+                startAngle = 0f,
+                sweepAngle = 180f,
+                useCenter = true,
+                topLeft = Offset(w * 0.42f, h * 0.61f),
+                size = Size(w * 0.16f, h * 0.11f)
             )
         } else {
             drawArc(
                 color = OutlineWarm,
-                startAngle = 15f,
-                sweepAngle = 150f,
+                startAngle = 16f,
+                sweepAngle = 148f,
                 useCenter = false,
                 topLeft = Offset(w * 0.41f, h * 0.62f),
-                size = Size(w * 0.18f, h * 0.11f),
-                style = Stroke(width = 3f, cap = StrokeCap.Round)
+                size = Size(w * 0.18f, h * 0.10f),
+                style = Stroke(width = (w * 0.036f).coerceAtLeast(1.8f), cap = StrokeCap.Round)
             )
         }
+    }
+}
+
+/**
+ * 绘本风暖色立体小喇叭声波矢量图标（彻底替代生硬冰冷的系统蓝色 🔊 Emoji）
+ */
+@Composable
+fun StorybookSpeakerWaveIcon(
+    tint: Color = Color(0xFFE07A3C),
+    waveAlpha: Float = 1f,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val coneLit = lerp(tint, Color.White, 0.28f)
+        val coneDark = lerp(tint, Color(0xFF3E2212), 0.24f)
+
+        // 喇叭底座与扩音锥
+        val speakerPath = Path().apply {
+            moveTo(w * 0.10f, h * 0.37f)
+            lineTo(w * 0.28f, h * 0.37f)
+            lineTo(w * 0.52f, h * 0.17f)
+            lineTo(w * 0.52f, h * 0.83f)
+            lineTo(w * 0.28f, h * 0.63f)
+            lineTo(w * 0.10f, h * 0.63f)
+            close()
+        }
+        drawPath(
+            path = speakerPath,
+            brush = Brush.verticalGradient(listOf(coneLit, tint, coneDark))
+        )
+
+        // 两道圆润声波弧线
+        val stroke1 = (w * 0.088f).coerceAtLeast(1.4f)
+        drawArc(
+            color = tint.copy(alpha = (0.95f * waveAlpha).coerceIn(0.25f, 1f)),
+            startAngle = -42f,
+            sweepAngle = 84f,
+            useCenter = false,
+            topLeft = Offset(w * 0.38f, h * 0.26f),
+            size = Size(w * 0.34f, h * 0.48f),
+            style = Stroke(width = stroke1, cap = StrokeCap.Round)
+        )
+        drawArc(
+            color = tint.copy(alpha = (0.72f * waveAlpha).coerceIn(0.15f, 1f)),
+            startAngle = -46f,
+            sweepAngle = 92f,
+            useCenter = false,
+            topLeft = Offset(w * 0.46f, h * 0.14f),
+            size = Size(w * 0.46f, h * 0.72f),
+            style = Stroke(width = stroke1 * 0.92f, cap = StrokeCap.Round)
+        )
     }
 }
 
@@ -1147,28 +1316,101 @@ fun GuidedCardPointer(
     }
 }
 
+private val KeycapPrefixes = listOf(
+    "◀ ▶ ▲ ▼",
+    "▲ ▼ ◀ ▶",
+    "◀ ▶",
+    "▲ ▼",
+    "▲▼",
+    "● OK",
+    "OK",
+    "▲",
+    "▼",
+    "◀",
+    "▶",
+    "↩"
+)
+
+/**
+ * 绘本键帽式底部遥控器操作提示栏：
+ * - 自动将按键符号（`▲`、`◀ ▶`、`● OK`、`↩`）渲染为立体暖石键帽，与说明文字形成清晰层次；
+ * - 自动将系统蓝色 `🔊` Emoji 替换为绘本暖色矢量小喇叭 [StorybookSpeakerWaveIcon]，整体色调温暖统一。
+ */
 @Composable
 fun RemoteGuideBar(hints: List<String>) {
     Surface(
-        color = CreamCard.copy(alpha = 0.88f),
-        shape = RoundedCornerShape(22.dp),
-        shadowElevation = 1.dp
+        color = CreamCard.copy(alpha = 0.94f),
+        shape = RoundedCornerShape(24.dp),
+        shadowElevation = 2.dp
     ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .border(1.5.dp, CreamBorder, RoundedCornerShape(22.dp))
-                .padding(horizontal = 20.dp, vertical = 6.dp)
+                .border(1.8.dp, CreamBorder, RoundedCornerShape(24.dp))
+                .padding(horizontal = 16.dp, vertical = 5.dp)
         ) {
-            hints.forEach { hint ->
+            hints.forEachIndexed { idx, rawHint ->
+                RemoteKeycapHintItem(rawHint = rawHint.trim())
+                if (idx < hints.lastIndex) {
+                    Box(
+                        modifier = Modifier
+                            .size(4.dp)
+                            .clip(CircleShape)
+                            .background(CreamBorder)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemoteKeycapHintItem(rawHint: String) {
+    val hasSpeaker = rawHint.contains("🔊")
+    val cleaned = rawHint.replace("🔊", "").replace(Regex("\\s+"), " ").trim()
+    val matchedKey = KeycapPrefixes.firstOrNull { prefix ->
+        cleaned == prefix || cleaned.startsWith("$prefix ")
+    }
+    val keyLabel = matchedKey ?: cleaned
+    val descLabel = if (matchedKey != null) cleaned.removePrefix(matchedKey).trim() else ""
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        if (keyLabel.isNotEmpty()) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFFF3E9D7))
+                    .border(1.2.dp, Color(0xFFD8C8AF), RoundedCornerShape(10.dp))
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Text(
-                    text = hint,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = TextWarmMuted
+                    text = keyLabel,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextWarmDark,
+                    maxLines = 1
                 )
             }
+        }
+        if (hasSpeaker) {
+            StorybookSpeakerWaveIcon(
+                tint = Color(0xFFE07A3C),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+        if (descLabel.isNotEmpty()) {
+            Text(
+                text = descLabel,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextWarmMuted,
+                maxLines = 1
+            )
         }
     }
 }

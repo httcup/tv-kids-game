@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "packId": "color_daily_purple",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "紫色的葡萄",
+        "zh_tw": "紫色的葡萄",
+        "en": "Purple Grape",
+        "ja": "むらさきのぶどう",
+        "ko": "보라 포도",
+        "es": "Uva Morada",
+        "fr": "Raisin Violet"
+      },
+      "questionsAsset": "color_match/daily/purple_grape.json"
+    }
+  ]
+}

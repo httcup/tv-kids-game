@@ -198,6 +198,60 @@
         "pt": "Última! Entre as três frutas, ache a banana amarela!"
       },
       "promptAudioKey": "cm_daily_yellow_banana_q6"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "orange_fruit",
+        "yellow_banana",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找黄色",
+        "zh_tw": "找黃色",
+        "en": "Find Yellow",
+        "ja": "きいろをさがそう",
+        "ko": "노랑 찾기",
+        "es": "Busca Amarillo",
+        "fr": "Trouve Jaune",
+        "vi": "Tìm màu vàng",
+        "pt": "Ache Amarelo"
+      },
+      "spokenPrompt": {
+        "zh": "哪一个是黄澄澄的香蕉？",
+        "en": "Which one is the sunny yellow banana?"
+      },
+      "promptAudioKey": "q_color_yellow"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "purple_grape",
+        "blue_berry",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找黄香蕉",
+        "zh_tw": "找黃香蕉",
+        "en": "Yellow Banana",
+        "ja": "きいろいバナナ",
+        "ko": "노란 바나나",
+        "es": "Plátano Amarillo",
+        "fr": "Banane Jaune",
+        "vi": "Chuối Vàng",
+        "pt": "Banana Amarela"
+      },
+      "spokenPrompt": {
+        "zh": "再找一找黄色的弯香蕉吧！",
+        "en": "Find the yellow banana once more!"
+      },
+      "promptAudioKey": "q_color_yellow"
     }
   ]
 }

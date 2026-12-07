@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "packId": "color_review_purple_pink",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "紫粉甜果篮",
+        "zh_tw": "紫粉甜果籃",
+        "en": "Purple & Pink Basket",
+        "ja": "むらさきとピンク",
+        "ko": "보라와 분홍"
+      },
+      "questionsAsset": "color_match/course/purple_pink_review.json"
+    }
+  ]
+}

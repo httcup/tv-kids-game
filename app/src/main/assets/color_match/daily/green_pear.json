@@ -198,6 +198,60 @@
         "pt": "Última! Entre as três frutas, ache a pera verde!"
       },
       "promptAudioKey": "cm_daily_green_pear_q6"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "yellow_banana",
+        "green_pear",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿色",
+        "zh_tw": "找綠色",
+        "en": "Find Green",
+        "ja": "みどりをさがそう",
+        "ko": "초록 찾기",
+        "es": "Busca Verde",
+        "fr": "Trouve Vert",
+        "vi": "Tìm xanh lá",
+        "pt": "Ache Verde"
+      },
+      "spokenPrompt": {
+        "zh": "哪一个是绿油油的小梨子？",
+        "en": "Which one is the fresh green pear?"
+      },
+      "promptAudioKey": "q_color_green"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "orange_fruit",
+        "purple_grape",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿小梨",
+        "zh_tw": "找綠小梨",
+        "en": "Green Pear",
+        "ja": "みどりのなし",
+        "ko": "초록 배",
+        "es": "Pera Verde",
+        "fr": "Poire Verte",
+        "vi": "Lê Xanh Lá",
+        "pt": "Pera Verde"
+      },
+      "spokenPrompt": {
+        "zh": "再找一次绿色的小梨子吧！",
+        "en": "Find the green pear one more time!"
+      },
+      "promptAudioKey": "q_color_green"
     }
   ]
 }

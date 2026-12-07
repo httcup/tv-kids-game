@@ -145,14 +145,15 @@ fun ShapeBuilderScreen(
     focusShape: BasicShapeKind,
     levelTitle: LocalizedText,
     onLevelCompleted: (stars: Int) -> Unit,
-    onBackToHome: () -> Unit
+    onBackToHome: () -> Unit,
+    mixAllShapes: Boolean = false
 ) {
     val dailyCtx = LocalDailySessionContext.current
     val isQuickReview = dailyCtx?.quickReview == true
     val strings = AppStringsProvider.get(language)
-    var sessionSeed by remember(focusShape) { mutableIntStateOf(Random.nextInt()) }
-    val rounds = remember(focusShape, isQuickReview, sessionSeed) {
-        buildShapeRounds(focusShape, seed = sessionSeed, isQuickReview = isQuickReview)
+    var sessionSeed by remember(focusShape, mixAllShapes) { mutableIntStateOf(Random.nextInt()) }
+    val rounds = remember(focusShape, mixAllShapes, isQuickReview, sessionSeed) {
+        buildShapeRounds(focusShape, seed = sessionSeed, isQuickReview = isQuickReview, mixAllShapes = mixAllShapes)
     }
     val totalStars = remember(rounds) { rounds.count { !it.isGuided }.coerceAtLeast(1) }
     val scope = rememberCoroutineScope()
@@ -990,7 +991,8 @@ fun ShapeItemCanvas(
 internal fun buildShapeRounds(
     focusShape: BasicShapeKind,
     seed: Int = 0,
-    isQuickReview: Boolean = false
+    isQuickReview: Boolean = false,
+    mixAllShapes: Boolean = false
 ): List<ShapeRoundSpec> {
     val rng = Random(seed xor focusShape.ordinal * 41233)
 
@@ -1107,6 +1109,49 @@ internal fun buildShapeRounds(
         }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    if (mixAllShapes) {
+        val mixedPool = listOf(
+            ShapeRoundSpec(
+                id = "cir_q2", isGuided = false, targetShape = BasicShapeKind.CIRCLE,
+                promptTitle = LocalizedText("哪种点心也是圆圆的？", "Which snack is Round too?"),
+                spokenPrompt = LocalizedText("找一找，哪种好吃的点心也是圆圆的圆形？", "Which yummy snack is round like a circle?"),
+                options = trio(lifeDonut, squareLifeList, triLifeList), correctId = "c_life"
+            ),
+            ShapeRoundSpec(
+                id = "cir_q3", isGuided = false, targetShape = BasicShapeKind.CIRCLE,
+                promptTitle = LocalizedText("滴答滴答！哪件物品也是圆形？", "Tick-tock! Which item is Round?"),
+                spokenPrompt = LocalizedText("滴答滴答！找一找，哪件生活物品也是圆溜溜的圆形？", "Tick tock! Which everyday item is round like a circle?"),
+                options = trio(lifeClock, squareLifeList, triLifeList), correctId = "c_clock"
+            ),
+            ShapeRoundSpec(
+                id = "sq_q2", isGuided = false, targetShape = BasicShapeKind.SQUARE,
+                promptTitle = LocalizedText("哪块点心也是正方形的？", "Which snack is a Square?"),
+                spokenPrompt = LocalizedText("看一看，哪块点心也是四四方方的正方形？", "Which snack is shaped like a square?"),
+                options = trio(lifeBiscuit, circleLifeList, triLifeList), correctId = "s_life"
+            ),
+            ShapeRoundSpec(
+                id = "sq_q3", isGuided = false, targetShape = BasicShapeKind.SQUARE,
+                promptTitle = LocalizedText("哪扇小木窗是四四方方的正方形？", "Which little window is a Square?"),
+                spokenPrompt = LocalizedText("看一看，哪扇小窗户是四四方方的正方形？", "Look closely, which little window is a four sided square?"),
+                options = trio(lifeWindow, circleLifeList, triLifeList), correctId = "s_window"
+            ),
+            ShapeRoundSpec(
+                id = "tri_q2", isGuided = false, targetShape = BasicShapeKind.TRIANGLE,
+                promptTitle = LocalizedText("哪块水果切成了三角形？", "Which fruit slice is a Triangle?"),
+                spokenPrompt = LocalizedText("找一找，哪块水果也是尖尖角的三角形呀？", "Which fruit slice is shaped like a triangle?"),
+                options = trio(lifeMelon, circleLifeList, squareLifeList), correctId = "t_life"
+            ),
+            ShapeRoundSpec(
+                id = "tri_q3", isGuided = false, targetShape = BasicShapeKind.TRIANGLE,
+                promptTitle = LocalizedText("香喷喷披萨，哪一块是三角形？", "Yummy pizza! Which slice is a Triangle?"),
+                spokenPrompt = LocalizedText("香喷喷的披萨来啦！哪一块是尖尖角的三角形？", "Yummy pizza time! Which slice is shaped like a pointy triangle?"),
+                options = trio(lifePizza, circleLifeList, squareLifeList), correctId = "t_pizza"
+            )
+        )
+        val picked = mixedPool.shuffled(rng).take(4)
+        return if (isQuickReview) picked else listOf(guided) + picked
+    }
+
+    val sampledQuizzes = quizPool.shuffled(rng).take(3)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

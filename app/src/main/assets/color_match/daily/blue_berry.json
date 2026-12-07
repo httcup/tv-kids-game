@@ -198,6 +198,60 @@
         "pt": "Última! Entre as três frutas, ache o mirtilo azul!"
       },
       "promptAudioKey": "cm_daily_blue_berry_q6"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "purple_grape",
+        "blue_berry",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝色",
+        "zh_tw": "找藍色",
+        "en": "Find Blue",
+        "ja": "あおをさがそう",
+        "ko": "파랑 찾기",
+        "es": "Busca Azul",
+        "fr": "Trouve Bleu",
+        "vi": "Tìm màu xanh",
+        "pt": "Ache Azul"
+      },
+      "spokenPrompt": {
+        "zh": "仔细看，哪一颗是蓝色的蓝莓？",
+        "en": "Look closely, which one is the blue blueberry?"
+      },
+      "promptAudioKey": "q_color_blue"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "red_apple",
+        "yellow_banana",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝莓",
+        "zh_tw": "找藍莓",
+        "en": "Blueberry",
+        "ja": "あおいブルーベリー",
+        "ko": "파란 블루베리",
+        "es": "Arándano Azul",
+        "fr": "Myrtille Bleue",
+        "vi": "Việt Quất Xanh",
+        "pt": "Mirtilo Azul"
+      },
+      "spokenPrompt": {
+        "zh": "最后一题，把蓝色的蓝莓找出来吧！",
+        "en": "Last one, find the blue blueberry!"
+      },
+      "promptAudioKey": "q_color_blue"
     }
   ]
 }

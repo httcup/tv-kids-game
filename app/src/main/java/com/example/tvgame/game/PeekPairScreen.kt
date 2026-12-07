@@ -107,7 +107,9 @@ enum class PeekPairLessonTheme {
     /** D10：宝宝穿鞋戴帽（身体部位与穿戴物一一对应） */
     WEAR_OUTFIT,
     /** D12：森林周岁游园会（躲猫猫 + 喂食 + 穿戴综合复习） */
-    TODDLER_GALA
+    TODDLER_GALA,
+    /** D15/进阶：森林野餐与小衣橱（喂食 + 穿戴生活配对大闯关） */
+    FOREST_TREATS
 }
 
 enum class PeekVisualToken {
@@ -1391,8 +1393,12 @@ internal fun buildPeekLessonConfig(
         )
     )
 
-    fun assembleRounds(guidedPool: List<PeekRoundSpec>, quizPool: List<PeekRoundSpec>): List<PeekRoundSpec> {
-        val pickedQuizzes = quizPool.shuffled(rng).take(2)
+    fun assembleRounds(
+        guidedPool: List<PeekRoundSpec>,
+        quizPool: List<PeekRoundSpec>,
+        quizCount: Int = 3
+    ): List<PeekRoundSpec> {
+        val pickedQuizzes = quizPool.shuffled(rng).take(quizCount)
         return if (isQuickReview) {
             pickedQuizzes
         } else {
@@ -1443,12 +1449,7 @@ internal fun buildPeekLessonConfig(
         )
         PeekPairLessonTheme.TODDLER_GALA -> {
             val galaGuidedPool = listOf(earsGuided, feedGuided, tailsGuided, wearHatGuided)
-            val galaQuizBuckets = listOf(
-                earsQuizPool.random(rng),
-                feedQuizPool.random(rng),
-                tailsQuizPool.random(rng),
-                wearQuizPool.random(rng)
-            )
+            val galaQuizBuckets = (earsQuizPool + feedQuizPool + tailsQuizPool + wearQuizPool)
             PeekLessonConfig(
                 accentColor = IslandLogicMain,
                 introInviteRawKey = "peek_gala_intro",
@@ -1457,7 +1458,21 @@ internal fun buildPeekLessonConfig(
                 introLeftToken = PeekVisualToken.BUSH_RABBIT_EARS,
                 introActionToken = PeekVisualToken.ANIMAL_RABBIT,
                 isBushPeekIntro = true,
-                rounds = assembleRounds(galaGuidedPool, galaQuizBuckets)
+                rounds = assembleRounds(galaGuidedPool, galaQuizBuckets, quizCount = 4)
+            )
+        }
+        PeekPairLessonTheme.FOREST_TREATS -> {
+            val treatsGuidedPool = listOf(feedGuided, wearHatGuided)
+            val treatsQuizPool = feedQuizPool + wearQuizPool
+            PeekLessonConfig(
+                accentColor = PeekCoralAccent,
+                introInviteRawKey = "peek_feed_intro",
+                introInviteVoice = LocalizedText("小兔子的肚子咕噜噜叫啦！按一下确认键，喂它吃香甜的大胡萝卜吧！", "Little Bunny is hungry! Press OK to feed Bunny a sweet orange carrot!"),
+                introRevealVoice = LocalizedText("哇！找到了！再按一次确认键，轮到你来找好朋友咯！", "Yay, found you! Press OK again, now it is your turn to play!"),
+                introLeftToken = PeekVisualToken.ANIMAL_RABBIT,
+                introActionToken = PeekVisualToken.ITEM_CARROT,
+                isBushPeekIntro = false,
+                rounds = assembleRounds(treatsGuidedPool, treatsQuizPool, quizCount = 4)
             )
         }
     }

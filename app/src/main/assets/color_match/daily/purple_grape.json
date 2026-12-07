@@ -1,0 +1,171 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "purple_grape"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "认识紫色",
+        "zh_tw": "認識紫色",
+        "en": "Meet Purple",
+        "ja": "むらさき",
+        "ko": "보라색"
+      },
+      "spokenPrompt": {
+        "zh": "看，一串紫莹莹的甜葡萄！这就是紫色，按确认键尝一尝吧！",
+        "en": "Look, a bunch of sweet purple grapes! This is purple. Press OK!"
+      },
+      "promptAudioKey": "cm_daily_purple_q1"
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "purple_grape"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "紫葡萄",
+        "zh_tw": "紫葡萄",
+        "en": "Purple Grape",
+        "ja": "ぶどう",
+        "ko": "보라 포도"
+      },
+      "spokenPrompt": {
+        "zh": "圆溜溜的紫葡萄真漂亮！再按一下确认键记住紫色吧！",
+        "en": "Round purple grapes look so yummy! Press OK again to remember purple!"
+      },
+      "promptAudioKey": "cm_daily_purple_q2"
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "purple_grape",
+        "yellow_banana"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "跟着选紫色",
+        "zh_tw": "跟著選紫色",
+        "en": "Try Purple"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出紫色的葡萄吧！",
+        "en": "Follow the arrow and pick the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "green_pear",
+        "purple_grape"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "选紫葡萄",
+        "zh_tw": "選紫葡萄",
+        "en": "Pick Purple"
+      },
+      "spokenPrompt": {
+        "zh": "哪一个是紫色的葡萄呢？",
+        "en": "Which one is the purple grape?"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "red_apple",
+        "purple_grape",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫色",
+        "zh_tw": "找紫色",
+        "en": "Find Purple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "blue_berry",
+        "orange_fruit",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "zh_tw": "找紫葡萄",
+        "en": "Purple Grape"
+      },
+      "spokenPrompt": {
+        "zh": "蓝莓旁边，哪一串是紫色的葡萄？",
+        "en": "Which bunch is the purple grapes?"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "purple_grape",
+        "pink_strawberry",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫色",
+        "zh_tw": "找紫色",
+        "en": "Find Purple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "yellow_banana",
+        "purple_grape",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "zh_tw": "找紫葡萄",
+        "en": "Purple Grape"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    }
+  ]
+}

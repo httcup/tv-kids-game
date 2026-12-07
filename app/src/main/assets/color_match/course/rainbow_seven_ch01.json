@@ -1,0 +1,85 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "quiz",
+      "targetItemId": "red_apple",
+      "optionIds": [
+        "red_apple",
+        "orange_fruit",
+        "pink_strawberry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找红苹果",
+        "en": "Red Apple"
+      },
+      "spokenPrompt": {
+        "zh": "请找出红色的苹果！",
+        "en": "Find the red apple!"
+      },
+      "promptAudioKey": "q_color_red"
+    },
+    {
+      "id": 2,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "yellow_banana",
+        "orange_fruit",
+        "red_apple"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找橙橘子",
+        "en": "Orange"
+      },
+      "spokenPrompt": {
+        "zh": "请找出橙色的橘子！",
+        "en": "Find the orange!"
+      },
+      "promptAudioKey": "q_color_orange"
+    },
+    {
+      "id": 3,
+      "mode": "quiz",
+      "targetItemId": "yellow_banana",
+      "optionIds": [
+        "green_pear",
+        "orange_fruit",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找黄香蕉",
+        "en": "Yellow Banana"
+      },
+      "spokenPrompt": {
+        "zh": "请找出黄色的香蕉！",
+        "en": "Find the yellow banana!"
+      },
+      "promptAudioKey": "q_color_yellow"
+    },
+    {
+      "id": 4,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "red_apple",
+        "pink_strawberry",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "en": "Pink Strawberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    }
+  ]
+}

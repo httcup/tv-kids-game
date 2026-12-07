@@ -187,7 +187,7 @@ internal fun buildForestMazeMaps(
             rocks = setOf(1 to 1, 2 to 1, 0 to 3, 3 to 2)
         )
     )
-    val sampled = quizPool.shuffled(rng).take(2)
+    val sampled = quizPool.shuffled(rng).take(3)
     return if (isQuickReview) sampled else listOf(guidedPool.random(rng)) + sampled
 }
 
@@ -264,7 +264,7 @@ internal fun buildShopOrderRounds(
             promptRawKey = "maze_shop_q5_prompt"
         )
     )
-    val sampled = quizPool.shuffled(rng).take(2)
+    val sampled = quizPool.shuffled(rng).take(3)
     return if (isQuickReview) sampled else listOf(guided) + sampled
 }
 
@@ -320,7 +320,7 @@ internal fun buildCodeBearPuzzles(
             options = dirOpts(StepDir.UP)
         )
     )
-    val sampled = quizPool.shuffled(rng).take(2)
+    val sampled = quizPool.shuffled(rng).take(3)
     return if (isQuickReview) sampled else listOf(guided) + sampled
 }
 

@@ -76,9 +76,9 @@ private enum class ProfileMode {
 }
 
 /**
- * 家庭多孩子档案切换、新建与家长中心（含本阶段 12 天可视化课程进度地图 + 任意课次手动跳选 + 年龄管理）：
+ * 家庭多孩子档案切换、新建与家长中心（含本阶段 18 天可视化课程进度地图 + 任意课次手动跳选 + 年龄管理）：
  * - 普通模式：零键盘切换或添加新宝宝
- * - 家长中心模式：通过简单算式验证后，直达「本阶段 12 天课程进度地图」，查看掌握能力、手动跳选课程或修改年龄
+ * - 家长中心模式：通过简单算式验证后，直达「本阶段 18 天课程进度地图」，查看掌握能力、手动跳选课程或修改年龄
  */
 @Composable
 fun ProfilePickerScreen(
@@ -107,6 +107,7 @@ fun ProfilePickerScreen(
     var gateError by remember { mutableStateOf<String?>(null) }
 
     val firstFocus = remember(mode, editingProfile?.id) { FocusRequester() }
+    var suppressInitialFocusVoice by remember(mode, lang, editingProfile?.id) { mutableStateOf(true) }
 
     BackHandler {
         when (mode) {
@@ -118,11 +119,12 @@ fun ProfilePickerScreen(
     }
 
     LaunchedEffect(mode, lang) {
+        suppressInitialFocusVoice = true
         val voice = when (mode) {
             ProfileMode.SELECT -> LocalizedText("现在是谁在玩呀？选一个宝宝头像，或者进入家长中心查看课程进度地图！", "Who is playing today? Pick a profile or open Parent Center!").get(lang)
             ProfileMode.CREATE -> LocalizedText("选一个可爱头像和宝宝年龄，就可以创建新档案啦！", "Pick a cute avatar and age to add a child!").get(lang)
-            ProfileMode.PARENT_GATE -> LocalizedText("请爸爸妈妈算一算，验证通过后进入 12 天课程进度地图与档案管理。", "Parent check! Solve the sum to open the 12-day curriculum map.").get(lang)
-            ProfileMode.CURRICULUM_MAP -> LocalizedText("家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。", "12-Day Curriculum Map: inspect skills and press OK to jump to any day.").get(lang)
+            ProfileMode.PARENT_GATE -> LocalizedText("请爸爸妈妈算一算，验证通过后进入 18 天课程进度地图与档案管理。", "Parent check! Solve the sum to open the 18-day curriculum map.").get(lang)
+            ProfileMode.CURRICULUM_MAP -> LocalizedText("家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。", "18-Day Curriculum Map: inspect skills and press OK to jump to any day.").get(lang)
             ProfileMode.MANAGE_PICK -> LocalizedText("家长管理模式：请选择要修改年龄或删除的宝宝档案。", "Parent mode: pick a profile to edit age or delete.").get(lang)
             ProfileMode.MANAGE_EDIT -> LocalizedText("请选择新的年龄保存，或删除该档案。", "Pick a new age to save, or delete this profile.").get(lang)
         }
@@ -149,7 +151,7 @@ fun ProfilePickerScreen(
         ) {
             KidsLevelTopBar(
                 islandTitle = if (mode == ProfileMode.CURRICULUM_MAP) {
-                    LocalizedText("家长中心 · 12天课程进度地图", "Parent Center · 12-Day Map", "12日間カリキュラムマップ", "12일 커리큘럼 진도 지도").get(lang)
+                    LocalizedText("家长中心 · 18天课程进度地图", "Parent Center · 18-Day Map", "18日間カリキュラムマップ", "18일 커리큘럼 진도 지도").get(lang)
                 } else {
                     LocalizedText("家庭宝宝档案", "Family Profiles", "かぞくプロフィール", "가족 프로필", "Perfiles", "Profils").get(lang)
                 },
@@ -184,8 +186,16 @@ fun ProfilePickerScreen(
                                 focusedScale = 1.10f,
                                 selectedRingColor = if (isActive) IslandHomeMain else null,
                                 onFocused = {
-                                    audioManager.playFocusTick()
-                                    audioManager.speakByKey("${profile.avatar.displayName.get(lang)}，${formatAgeRange(profile.age..profile.age, lang)}", "profile_card_${profile.avatar.name.lowercase()}_${profile.age.coerceIn(2, 6)}")
+                                    if (idx == 0 && suppressInitialFocusVoice) {
+                                        suppressInitialFocusVoice = false
+                                    } else {
+                                        suppressInitialFocusVoice = false
+                                        audioManager.playFocusTick()
+                                        audioManager.speakByKey(
+                                            "${profile.avatar.displayName.get(lang)}，${formatAgeRange(profile.age..profile.age, lang)}",
+                                            "profile_card_${profile.avatar.name.lowercase()}_${profile.age.coerceIn(2, 6)}"
+                                        )
+                                    }
                                 },
                                 onSelected = { onSelectProfile(profile) }
                             ) {
@@ -271,7 +281,7 @@ fun ProfilePickerScreen(
                         }
                     }
 
-                    // 家长中心入口（12天课程进度地图 / 跳选课程 / 修改年龄）
+                    // 家长中心入口（18天课程进度地图 / 跳选课程 / 修改年龄）
                     ToyFocusCard(
                         modifier = Modifier
                             .width(412.dp)
@@ -291,10 +301,10 @@ fun ProfilePickerScreen(
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(
                                 text = LocalizedText(
-                                    "🔒 家长中心（12天课程地图 · 跳选课程 · 年龄设置）",
-                                    "🔒 Parent Center (12-Day Map · Jump Lesson · Age)",
-                                    "🔒 保護者センター（12日進度マップ・年齢設定）",
-                                    "🔒 보호자 센터 (12일 진도 지도 · 수업 선택 · 나이)"
+                                    "🔒 家长中心（18天课程地图 · 跳选课程 · 年龄设置）",
+                                    "🔒 Parent Center (18-Day Map · Jump Lesson · Age)",
+                                    "🔒 保護者センター（18日進度マップ・年齢設定）",
+                                    "🔒 보호자 센터 (18일 진도 지도 · 수업 선택 · 나이)"
                                 ).get(lang),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.ExtraBold,
@@ -408,8 +418,8 @@ fun ProfilePickerScreen(
                             )
                             Text(
                                 text = gateError ?: LocalizedText(
-                                    "验证通过后可查看本阶段 12 天课程地图、手动跳课或修改年龄",
-                                    "Solve to open the 12-day curriculum map, jump days, or edit age"
+                                    "验证通过后可查看本阶段 18 天课程地图、手动跳课或修改年龄",
+                                    "Solve to open the 18-day curriculum map, jump days, or edit age"
                                 ).get(lang),
                                 fontSize = 17.sp,
                                 color = if (gateError != null) IslandColorMain else TextWarmMuted,

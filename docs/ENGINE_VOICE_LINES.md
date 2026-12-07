@@ -1,6 +1,6 @@
 # 十大交互剧场引擎、四岛选关与百宝箱全量预生成语音脚本表 (`res/raw/`)
 
-- **双语预生成语音条数**：`864` 组双语词条（共 `1728` 个 MP3 文件，`zh_*.mp3` + `en_*.mp3`，总计约 `33.07 MB`）
+- **双语预生成语音条数**：`949` 组双语词条（共 `1898` 个 MP3 文件，`zh_*.mp3` + `en_*.mp3`，总计约 `40.29 MB`）
 - **合成模型**：开源 **Qwen3-TTS-12Hz-1.7B (`ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`, Apache-2.0)** 多语言大模型语音合成（本机 `llama.cpp` 离线推理，**苏瑶 `Serena`** 温柔姐姐参考音色 `scripts/voices/serena_suyao_ref.wav`，24 kHz 采样率，`-16 LUFS` 响度均衡，48 kbps 单声道 MP3 + 70 ms 防截断尾静音）
 - **播放链路**：覆盖首页剧场、四大岛屿选关、78+ 关卡卡片标题、家庭档案、过场桥接、百宝箱与十大交互引擎全量题库，全部绑定 `audioManager.speakByKey(..., rawKey)` 并静态注册至 `VoiceRawResources.kt`，通过 `KidsAudioManager` 内置 `MediaPlayer`（`openRawResourceFd`）实现 **零长句截断、零缓存溢出、零系统机械 TTS 泄漏**。
 - **一键重生成命令**：`./scripts/generate_voice_raw.sh`（底层调用 `scripts/generate_piper_voice_raw.py --backend qwen3`）
@@ -9,18 +9,18 @@
 
 | 模块 / 引擎分类 | 双语 Key 数量 | 生成 MP3 文件数 |
 | :--- | :---: | :---: |
-| 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) | 211 | 422 |
-| 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR) | 33 | 66 |
-| 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW) | 61 | 122 |
-| 3. 果园采摘与魔法混色锅 (COLOR_LAB) | 88 | 176 |
+| 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) | 258 | 516 |
+| 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR) | 36 | 72 |
+| 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW) | 63 | 126 |
+| 3. 果园采摘与魔法混色锅 (COLOR_LAB) | 106 | 212 |
 | 4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER) | 108 | 216 |
-| 5. 用途分类、空间方位与大小排序 (SORT_SPACE) | 69 | 138 |
-| 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP) | 127 | 254 |
+| 5. 用途分类、空间方位与大小排序 (SORT_SPACE) | 72 | 144 |
+| 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP) | 136 | 272 |
 | 7. 规律小火车与故事排序 (PATTERN_TRAIN) | 41 | 82 |
-| 8. 渡河木船数的分合与十格阵 (BOAT_SPLIT) | 28 | 56 |
+| 8. 渡河木船数的分合与十格阵 (BOAT_SPLIT) | 31 | 62 |
 | 9. 树屋数独、蝴蝶镜像与排除推理 (GRID_SYMMETRY) | 69 | 138 |
 | 10. 方向键迷宫、超市记忆与三步编程 (MAZE_MEMORY) | 29 | 58 |
-| **合计** | **864** | **1728** |
+| **合计** | **949** | **1898** |
 
 ## 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)
 
@@ -40,7 +40,7 @@
 | `eye_care_sleep` | 今天的探险完成啦，小动物要睡觉咯，我们也闭上眼睛休息一下吧！ | Today's adventure is complete! The animals are sleepy, let us rest our eyes too! |
 | `exit_confirm` | 要休息一下，退出魔法森林吗？ | Ready to take a break and leave the magic forest? |
 | `back_to_home` | 回到魔法森林首页 | Back to Magic Forest home. |
-| `parent_map_intro` | 家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。 | Parent Curriculum Map: use arrows to inspect daily skills, or press O K to jump to any day. |
+| `parent_map_intro` | 家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。 | 18-Day Curriculum Map: inspect skills and press OK to jump to any day. |
 | `chest_open_invite` | 哇，发现一个神秘贴纸宝箱！快按一下确认键，亲手打开宝箱领贴纸吧！ | Wow, a mystery sticker chest! Press O K to open the treasure chest! |
 | `sticker_rainbow_basket` | 哇！获得彩虹小果篮贴纸啦！红黄蓝绿紫，水果真香甜！ | Yay! You got the Rainbow Basket sticker! Colorful fruits are so yummy! |
 | `sticker_magic_cauldron` | 咕嘟咕嘟！获得魔法颜料锅贴纸啦！混色魔法真神奇！ | Bubble bubble! You unlocked the Magic Color Pot sticker! |
@@ -135,7 +135,7 @@
 | `eye_care_unlocked` | 验证成功，欢迎回到魔法森林！ | Unlocked! Welcome back to Magic Forest! |
 | `profile_select_intro` | 现在是谁在玩呀？选一个宝宝头像，或者进入家长中心查看课程进度地图！ | Who is playing today? Pick a profile or open Parent Center! |
 | `profile_create_intro` | 选一个可爱头像和宝宝年龄，就可以创建新档案啦！ | Pick a cute avatar and age to add a child! |
-| `profile_gate_intro` | 请爸爸妈妈算一算，验证通过后进入 12 天课程进度地图与档案管理。 | Parent check! Solve the sum to open the twelve day curriculum map. |
+| `profile_gate_intro` | 请爸爸妈妈算一算，验证通过后进入 18 天课程进度地图与档案管理。 | Parent check! Solve the sum to open the 18-day curriculum map. |
 | `profile_manage_pick_intro` | 家长管理模式：请选择要修改年龄或删除的宝宝档案。 | Parent mode: pick a profile to edit age or delete. |
 | `profile_manage_edit_intro` | 请选择新的年龄保存，或删除该档案。 | Pick a new age to save, or delete this profile. |
 | `profile_card_bear_2` | 小熊，2岁 | Bear, Age 2 |
@@ -237,6 +237,53 @@
 | `plugin_title_number_compare_more` | 比一比谁更多 | More or Less |
 | `plugin_title_music_instrument_quiz` | 听音辨乐器 | Guess the Instrument |
 | `plugin_title_ext_summer_colors_example` | 夏日色彩示例包 | Summer Colors Pack |
+| `plugin_title_age2_d13_purple_grape` | 紫莹莹的甜葡萄 | Sweet Purple Grapes |
+| `plugin_title_age2_d14_farm_chorus` | 热闹农场合唱窗 | Happy Farm Chorus |
+| `plugin_title_age2_d15_pink_strawberry` | 粉嫩嫩的甜草莓 | Sweet Pink Strawberry |
+| `plugin_title_age2_d16_forest_treats` | 森林野餐小衣橱 | Forest Picnic & Closet |
+| `plugin_title_age2_d17_purple_pink_basket` | 紫粉甜果小果篮 | Purple & Pink Basket |
+| `plugin_title_age2_d18_wind_car_parade` | 风雨车船大巡游 | Weather & Vehicle Parade |
+| `plugin_title_age3_d13_purple_pink_orchard` | 紫葡萄与粉草莓 | Purple Grape & Pink Berry |
+| `plugin_title_age3_d14_five_sheep_meadow` | 5 只小羊站一排 | 5 Sheep in a Row |
+| `plugin_title_age3_d15_shape_workshop` | 形状木匠大工坊 | Master Shape Workshop |
+| `plugin_title_age3_d16_tempo_pitch_concert` | 快慢高低音乐会 | Tempo & Pitch Concert |
+| `plugin_title_age3_d17_rainbow_seven_fruits` | 七色彩虹大果园 | Seven-Color Rainbow Orchard |
+| `plugin_title_age3_d18_little_steward_gala` | 生活空间大管家 | Little Space Steward |
+| `plugin_title_age4_d13_sheep_6_7_pasture` | 双排牧场 6 与 7 | 6 & 7 Sheep Pasture |
+| `plugin_title_age4_d14_master_alchemy_pot` | 大魔法师炼金锅 | Master Alchemy Cauldron |
+| `plugin_title_age4_d15_life_cycle_trilogy` | 生命成长三部曲 | Life Cycle Trilogy |
+| `plugin_title_age4_d16_pasture_compare_plus` | 双牧场比多少挑战 | Pasture More-or-Equal |
+| `plugin_title_age4_d17_fruit_stall_gala` | 丰收五格果摊秀 | Harvest Five-Frame Gala |
+| `plugin_title_age4_d18_detective_grad_show` | 森林大侦探毕业秀 | Forest Detective Finale |
+| `plugin_title_age56_d13_sheep_8_9_meadow` | 丰收牧场 8 与 9 | 8 & 9 Sheep Meadow |
+| `plugin_title_age56_d14_boat_subtract_10` | 十格大船靠岸减法 | Ten-Seat Boat Subtraction |
+| `plugin_title_age56_d15_ten_sheep_full` | 十全十美 10 只羊 | Full Ten-Sheep Pasture |
+| `plugin_title_age56_d16_pasture_equal_more` | 大牧场多少与相等 | Big Pasture More & Equal |
+| `plugin_title_age56_d17_treehouse_master_cup` | 树屋逻辑大师赛 | Treehouse Logic Master Cup |
+| `plugin_title_age56_d18_orchestra_grad_gala` | 魔法森林毕业盛典 | Magic Forest Grand Finale |
+| `plugin_title_color` | 颜色岛 | Color Island |
+| `plugin_title_color_day6_purple_grape` | 紫色的葡萄 | Purple Grape |
+| `plugin_title_color_day7_pink_strawberry` | 粉色的小草莓 | Pink Strawberry |
+| `plugin_title_color_match_level1_pack` | 双色果园入门包 | Two-Color Starter Pack |
+| `plugin_title_color_match_level2_pack` | 多彩果园进阶包 | Multi-Color Course Pack |
+| `plugin_title_color_mix_master` | 大师炼金魔法锅 | Master Paint Cauldron |
+| `plugin_title_color_rainbow_seven` | 七色彩虹大果园 | Rainbow Seven Orchard |
+| `plugin_title_color_review_purple_pink` | 紫粉甜果复习 | Purple & Pink Review |
+| `plugin_title_ext_color_orchard_feast` | 丰收七彩果园（外置包） | Harvest Rainbow Orchard |
+| `plugin_title_ext_music_forest_symphony` | 星空森林交响夜（外置包） | Starry Forest Symphony |
+| `plugin_title_ext_number_pasture_party` | 双排牧场数羊派对（外置包） | Pasture Sheep Party |
+| `plugin_title_logic` | 逻辑岛 | Logic Island |
+| `plugin_title_logic_three_bears_full` | 三只小熊全集挑战 | Three Bears Full Pack |
+| `plugin_title_number` | 数字岛 | Number Island |
+| `plugin_title_number_compare_challenge` | 双排牧场比多少 | Big Pasture Compare |
+| `plugin_title_number_day10_ten` | 10 只小羊满牧场 | 10 Sheep Meadow |
+| `plugin_title_number_day6_7` | 6 与 7 只小羊 | 6 & 7 Sheep |
+| `plugin_title_number_day8_9` | 8 与 9 只小羊 | 8 & 9 Sheep |
+| `plugin_title_number_sheep_count_full` | 小羊牧场三章闯关 | Sheep Meadow 3-Chapter |
+| `plugin_title_sound_farm_chorus` | 热闹农场合唱窗 | Happy Farm Chorus |
+| `plugin_title_sound_nature_vehicle_mix` | 风雨车船听音窗 | Weather & Vehicle Sounds |
+| `plugin_title_sound_tempo_pitch_mix` | 快慢高低音乐会 | Tempo & Pitch Concert |
+| `plugin_title_music_forest_concert` | 森林乐团大合奏 | Forest Orchestra Concert |
 
 ## 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)
 
@@ -275,6 +322,9 @@
 | `peek_opt_bone` | 香香肉骨头 | Tasty Bone |
 | `peek_opt_pinecone` | 香脆小松果 | Crunchy Pinecone |
 | `peek_opt_mittens` | 暖和小手套 | Warm Mittens |
+| `peek_feed_q0_prompt` | 小兔子肚子咕咕叫，按确认键喂它吃香脆胡萝卜吧！ | Feed hungry Bunny the crunchy carrot! |
+| `peek_tails_q0_prompt` | 看！蓬松的大尾巴是小松鼠的，按确认键找它出来吧！ | Find the squirrel's big fluffy tail! |
+| `peek_wear_q0_prompt` | 大太阳出来啦，给小熊头上戴好小黄帽吧！ | Put the sunny hat on Bear's head! |
 
 ## 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)
 
@@ -320,6 +370,8 @@
 | `sound_open_low_bear_note` | 咔嚓推开窗，原来是低音大熊！再按一次确认键开始听音闯关吧！ | Open the shutters, it's Low Bear Tuba! Press O K to play! |
 | `sound_open_rhythm_short_short_long` | 咔嚓推开窗，原来是哒哒嗒节奏卡！再按一次确认键开始听音闯关吧！ | Open the shutters, it's Ta Ta Taaa! Press O K to play! |
 | `sound_open_rhythm_long_short_short` | 咔嚓推开窗，原来是嗒哒哒节奏卡！再按一次确认键开始听音闯关吧！ | Open the shutters, it's Taaa Ta Ta! Press O K to play! |
+| `music_quiz_intro_prompt` | 仔细听，刚才唱歌的是哪种乐器呀？按左右键选出它，再按确认键吧！ | Listen closely! Which instrument just sang? Use Left and Right to pick it, then press OK! |
+| `music_quiz_round_prompt` | 再听一听，这次是哪种乐器在唱歌呀？ | Listen again! Which instrument is singing now? |
 | `music_opt_drum` | 小鼓 | Drum |
 | `music_opt_piano` | 小钢琴 | Piano |
 | `music_opt_bell` | 小摇铃 | Bell |
@@ -371,6 +423,19 @@
 | `mix_success_orange` | 太棒啦！红色加黄色变成了橙色！ | Awesome! Red plus Yellow makes Orange! |
 | `mix_success_green` | 太棒啦！蓝色加黄色变成了绿色！ | Awesome! Blue plus Yellow makes Green! |
 | `mix_success_purple` | 太棒啦！红色加蓝色变成了紫色！ | Awesome! Red plus Blue makes Purple! |
+| `paint_opt_red` | 红色 | Red |
+| `paint_opt_yellow` | 黄色 | Yellow |
+| `paint_opt_blue` | 蓝色 | Blue |
+| `paint_opt_pink` | 粉色 | Pink |
+| `color_daily_pink_ch_ch01_title` | 粉色的草莓 | Pink Strawberry |
+| `cm_daily_purple_q1` | 先复习紫色，一串紫莹莹的甜葡萄！ | First review purple, a sweet bunch of purple grapes! |
+| `cm_daily_pink_q1` | 再复习粉色，一颗粉嫩嫩的甜草莓！ | Next review pink, a sweet pink strawberry! |
+| `q_color_purple` | 请找出紫色的葡萄！ | Find the purple grapes! |
+| `q_color_pink` | 请找出粉色的草莓！ | Find the pink strawberry! |
+| `q_color_orange` | 请找出橙色的橘子！ | Find the orange! |
+| `q_color_yellow` | 请找出黄色的香蕉！ | Find the yellow banana! |
+| `q_color_green` | 请找出绿色的小梨！ | Find the green pear! |
+| `q_color_blue` | 请找出蓝色的蓝莓！ | Find the blue blueberry! |
 | `cm_course_red_yellow_review_q1` | 先回想红色！红彤彤的大苹果。 | Remember red! A bright red apple. |
 | `cm_course_red_yellow_review_q2` | 再回想黄色！黄澄澄的弯香蕉。 | Remember yellow! A curved yellow banana. |
 | `cm_course_red_yellow_review_q3` | 小复习！哪一个是红色的苹果？ | Review! Which one is the red apple? |
@@ -393,6 +458,8 @@
 | `cm_daily_orange_fruit_q4` | 大橘子跑到右边啦！按右键移过去，再按确认键！ | The orange moved right! Press Right, then press OK! |
 | `cm_daily_orange_fruit_q5` | 轮到宝宝自己找啦！哪一个是橙色的橘子？ | Your turn! Which one is the orange? |
 | `cm_daily_orange_fruit_q6` | 最后一题！三个果子里，把橙色的橘子找出来吧！ | Last one! Out of the three fruits, find the orange! |
+| `cm_daily_pink_q2` | 戴着绿叶小帽的粉草莓真可爱！再按确认键开始找一找吧！ | Cute pink strawberry with a green leaf cap! Press OK to start! |
+| `cm_daily_purple_q2` | 圆溜溜的紫葡萄真漂亮！再按一下确认键记住紫色吧！ | Round purple grapes look so yummy! Press OK again to remember purple! |
 | `cm_daily_red_apple_q1` | 今天认识红色！看，这是红色，红彤彤的大苹果！ | Today let's meet Red! Look, a bright red apple! |
 | `cm_daily_red_apple_q2` | 比一比：绿小梨不是红色；圆圆的红苹果，才是红色！ | Compare: the green pear is not red — the red apple is red! |
 | `cm_daily_red_apple_q4` | 红苹果跑到右边啦！按右键移过去，再按确认键！ | The red apple moved right! Press Right, then press OK! |
@@ -434,6 +501,9 @@
 | `cm_level2_ch_ch01_title` | 易混色：黄橙 | Yellow vs Orange |
 | `cm_level2_ch_ch02_title` | 易混色：蓝紫粉 | Blue, Purple & Pink |
 | `cm_level2_ch_ch03_title` | 综合巩固 | Final mix |
+| `color_rainbow_seven_ch_ch01_title` | 暖色果园篇 | Warm Orchard |
+| `color_rainbow_seven_ch_ch02_title` | 冷色浆果篇 | Cool Berry Woods |
+| `color_review_purple_pink_ch_ch01_title` | 紫粉甜果篮 | Purple & Pink Basket |
 
 ## 4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER)
 
@@ -592,6 +662,9 @@
 | `sort_tok_item_giant_stool` | 大大木圆凳 | Big Wooden Stool |
 | `sort_tok_item_mini_stool` | 小小木板凳 | Tiny Wooden Stool |
 | `logic_sort_round_prompt` | 帮三只小熊找到合适大小的木椅子坐好吧！ | Help the three bears sit on the right sized wooden chairs! |
+| `logic_sort_place_large` | 选好大熊啦！按左右键找一把最大的大木椅，再按确认键坐下吧！ | Big Bear is ready! Use Left and Right to pick the Big Chair, then press OK! |
+| `logic_sort_place_medium` | 选好中熊啦！按左右键找一把大小正合适的中木椅，按确认键坐下吧！ | Medium Bear is ready! Pick the Medium Chair and press OK! |
+| `logic_sort_place_small` | 选好小熊啦！按左右键找一把最小的小木椅，再按确认键坐下吧！ | Small Bear is ready! Pick the Small Chair and press OK! |
 | `logic_sort_intro_invite` | 房间里有大、中、小三把木椅子！按一下确认键，看看大熊坐哪把椅子呢？ | Look at the Big, Medium, and Small chairs! Press O K to see where Big Bear sits! |
 | `logic_sort_intro_step1` | 哎呀，小椅子太小啦，坐不下！大熊要坐最大的大椅子，刚刚好！再按一下确认键吧！ | Oops, the small chair is too tiny! Big Bear fits right on the Big Chair! Press O K again! |
 | `logic_sort_intro_step2` | 中熊坐中椅子，小熊坐小椅子！大、中、小排得真整齐！ | Medium Bear on the medium chair, Small Bear on the small chair! Big, medium, small! |
@@ -632,7 +705,9 @@
 | `count_conserve_intro` | 上排五颗挤在一起，下排五颗散得很开！按确认键连上线，看看是不是一样多！ | Five tight on top, five spread wide below! Press O K to connect them one by one! |
 | `number_barn_knock_invite` | 小羊躲在小木屋里啦！按一下确认键，叫一只小羊出来吧！ | The sheep are inside the barn! Press O K to call them out one by one! |
 | `number_default_quiz_prompt` | 数一数，草地上有几只小羊呀？ | How many sheep are on the grass? |
+| `number_compare_intro_prompt` | 比一比左右两边，哪一边的小羊更多呀？按左右键选更多的一边，再按确认键吧！ | Compare both sides! Which side has more sheep? Use Left and Right to pick it, then press OK! |
 | `number_compare_round_prompt` | 哪一边的小羊更多呀？ | Which side has more sheep? |
+| `number_compare_tie_prompt` | 看一看左右两边的小羊，两边一样多，选哪边都对哦！ | Look at both sides! They have the same number of sheep, so either side is right! |
 | `hedgehog_round_2_prompt` | 帮小刺猬背上两颗红果子，装够两颗就按绿色小旗子出发吧！ | Give Hedgehog 2 red berries, then press the green flag to go! |
 | `hedgehog_round_3_prompt` | 帮小刺猬背上三颗红果子，装够三颗就按绿色小旗子出发吧！ | Give Hedgehog 3 red berries, then press the green flag to go! |
 | `hedgehog_round_4_prompt` | 帮小刺猬背上四颗红果子，装够四颗就按绿色小旗子出发吧！ | Give Hedgehog 4 red berries, then press the green flag to go! |
@@ -722,6 +797,9 @@
 | `stall_opt_7_pears` | 七颗绿小梨 | 7 Green Pears |
 | `stall_opt_6_pears` | 六颗绿小梨 | 6 Green Pears |
 | `stall_opt_8_apples` | 八颗红苹果 | 8 Red Apples |
+| `num_daily_10_ch_c1_title` | 10 只羊大牧场 | 10 Sheep Meadow |
+| `num_daily_10_q1` | 哇！上排 5 只，下排也满 5 只，两个五合起来就是 10 只小羊！ | Wow! 5 on top and 5 below—two fives make 10 sheep! |
+| `num_daily_10_q2` | 十全十美！两排整整齐齐站满就是数字 10，按确认键开始挑战吧！ | Two full rows of five make number 10! Press OK for the quiz! |
 | `num_daily_1_ch_c1_title` | 认识数字 1 | Meet Number 1 |
 | `num_daily_1_c1_q1` | 今天认识数字 1！草地上有 1 只小羊。 | Today let's meet 1! One little sheep. |
 | `num_daily_1_c1_q2` | 再看一次：1 只小羊，就是数字 1。 | Look again: 1 sheep is the number 1. |
@@ -745,6 +823,10 @@
 | `num_daily_5_c1_q2` | 再数一遍：1、2、3、4、5，还是 5 只小羊。 | Count again: 1, 2, 3, 4, 5. Still 5 sheep. |
 | `num_daily_5_c1_q3` | 跟着小箭头，选数字 5！ | Follow the arrow and pick 5! |
 | `num_daily_5_c1_q4` | 数字 5 跑到右边啦！按右键，再按确认键。 | Number 5 moved right! Press Right, then OK. |
+| `num_daily_6_7_q1` | 看双排牧场！上排满 5 只，下排添 1 只，合起来是 6 只小羊！ | Look at the two rows! 5 on top and 1 below make 6 sheep! |
+| `num_daily_6_7_q2` | 再添一只！上排 5 只加下排 2 只，一共是 7 只小羊！ | One more! 5 on top and 2 below make 7 sheep altogether! |
+| `num_daily_8_9_q1` | 上排站满 5 只，下排站 3 只，5 加 3 一共是 8 只小羊！ | 5 on the top row and 3 below—5 plus 3 makes 8 sheep! |
+| `num_daily_8_9_q2` | 上排 5 只加下排 4 只，离十只只差一只啦，一共 9 只小羊！ | 5 on top and 4 below—just one shy of ten, that is 9 sheep! |
 | `num_review_1_3_c1_q1` | 小复习！草地上有几只小羊？ | Review! How many sheep? |
 | `num_sheep_count_ch_c1_title` | 点数 1~3 | 1–3 |
 | `num_sheep_count_ch_c2_title` | 数一数 1~3 | Count 1–3 |
@@ -832,6 +914,9 @@
 | `boat_b10_q5_prompt` | 十格大船坐了七只小青蛙，还要再上几只凑成十？ | Seven frogs in the ten seat boat, how many more make ten? |
 | `boat_grad_q3_prompt` | 八只小青蛙跳上岸三只，大木船上还剩几只呢？ | Eight frogs, three hopped ashore, how many remain on the boat? |
 | `boat_grad_q4_prompt` | 十格大船已经坐了八只青蛙，还要几只凑满十只？ | Eight frogs in the ten seat boat, how many more make ten? |
+| `boat_sub10_q1_prompt` | 十格大船十只青蛙跳上岸三只，船上还剩几只？ | Ten frogs on the big boat, three hopped ashore, how many stay on the boat? |
+| `boat_sub10_q2_prompt` | 十只小青蛙跳上岸四只，数一数大木船上还剩几只？ | Ten frogs, four hopped ashore, how many frogs remain on the boat? |
+| `boat_sub8_q3_prompt` | 八只小青蛙跳上岸两只，木船上还剩几只小青蛙？ | Eight frogs, two hopped ashore, how many remain in the boat? |
 
 ## 9. 树屋数独、蝴蝶镜像与排除推理 (GRID_SYMMETRY)
 

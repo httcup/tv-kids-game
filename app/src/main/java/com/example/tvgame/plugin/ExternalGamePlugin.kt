@@ -105,14 +105,16 @@ class ExternalGamePlugin(
                 audioManager = audioManager,
                 onLevelCompleted = onLevelCompleted,
                 onBack = onExitToParent,
-                contentManifest = path
+                contentManifest = path,
+                levelTitle = meta.levelTitle
             )
             ExternalGameType.MUSIC_LISTEN -> MusicListenScreen(
                 language = language,
                 audioManager = audioManager,
                 onLevelCompleted = onLevelCompleted,
                 onBackToHome = onExitToParent,
-                contentManifest = path
+                contentManifest = path,
+                levelTitle = meta.levelTitle
             )
         }
     }

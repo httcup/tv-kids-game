@@ -97,7 +97,9 @@ enum class Age4VisualPuzzleMode {
     /** D8：缺失一角的绘本画（2×2 局部与整体拼图延续性） */
     MISSING_CORNER_PUZZLE,
     /** D11：大小×颜色×形状 三合一多维筛选 */
-    TRIPLE_ATTRIBUTE
+    TRIPLE_ATTRIBUTE,
+    /** D18 毕业秀：森林视觉大侦探（补丁 + 剪影 + 缺角拼图 + 三维属性 5 轮综合） */
+    DETECTIVE_MASTER_MIX
 }
 
 data class PatchSpec(
@@ -295,7 +297,8 @@ fun DualAttributePuzzleScreen(
                 audioManager = audioManager,
                 sticker = when (puzzleMode) {
                     Age4VisualPuzzleMode.SHADOW_DETECTIVE,
-                    Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE -> StickerId.FOREST_DETECTIVE
+                    Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE,
+                    Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> StickerId.FOREST_DETECTIVE
                     Age4VisualPuzzleMode.BALLOON_DUAL_PATCH,
                     Age4VisualPuzzleMode.MISSING_CORNER_PUZZLE -> StickerId.SHAPE_CARPENTER
                 },
@@ -582,7 +585,8 @@ private fun VisualPuzzleIntroStage(
                 "这幅彩虹圆环画少了一角！按确认键把颜色对得上的拼块装回去吧！",
                 "This rainbow picture is missing a corner! Press OK to snap the piece in!"
             )
-            Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE -> LocalizedText(
+            Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE,
+            Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> LocalizedText(
                 "这次要同时看大小、颜色和形状三个线索哦！按确认键看示范吧！",
                 "Match all three clues: size, color, and shape! Press OK!"
             )
@@ -601,7 +605,8 @@ private fun VisualPuzzleIntroStage(
             Age4VisualPuzzleMode.BALLOON_DUAL_PATCH -> "puzzle_balloon_intro"
             Age4VisualPuzzleMode.SHADOW_DETECTIVE -> "puzzle_shadow_intro"
             Age4VisualPuzzleMode.MISSING_CORNER_PUZZLE -> "puzzle_corner_intro"
-            Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE -> "puzzle_triple_intro"
+            Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE,
+            Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> "puzzle_triple_intro"
         }
     }
 
@@ -687,7 +692,9 @@ private fun VisualPuzzleIntroStage(
                         RotatingSunburst(color = StarGold, modifier = Modifier.size(230.dp))
                     }
                     when (puzzleMode) {
-                        Age4VisualPuzzleMode.BALLOON_DUAL_PATCH, Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE -> {
+                        Age4VisualPuzzleMode.BALLOON_DUAL_PATCH,
+                        Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE,
+                        Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> {
                             HotAirBalloonTargetCanvas(
                                 balloonColor = Color(0xFFFF9F68),
                                 patch = PatchSpec(Color(0xFF3CAED8), LocalizedText("蓝色", "Blue"), BasicShapeKind.TRIANGLE, true),
@@ -1019,7 +1026,8 @@ fun Age4VisualPuzzleIcon(
             filledRightBottom = false,
             modifier = modifier
         )
-        Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE -> HotAirBalloonTargetCanvas(
+        Age4VisualPuzzleMode.TRIPLE_ATTRIBUTE,
+        Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> HotAirBalloonTargetCanvas(
             balloonColor = Color(0xFF9381FF),
             patch = PatchSpec(Color(0xFFEF5B5B), LocalizedText("红色", "Red"), BasicShapeKind.CIRCLE, isLarge = true),
             patched = true,
@@ -1369,8 +1377,69 @@ internal fun buildVisualPuzzleRounds(
             )
             g to qPool
         }
+
+        Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX -> {
+            val allSilhouettes = SilhouetteCreature.entries
+            fun shadowOpts(target: SilhouetteCreature): List<SilhouetteCreature> =
+                (listOf(target) + allSilhouettes.filter { it != target }.shuffled(rng).take(2)).shuffled(rng)
+
+            val bigRedCircle = PatchSpec(redColor.first, redColor.second, BasicShapeKind.CIRCLE, isLarge = true)
+            val smallBlueSquare = PatchSpec(blueColor.first, blueColor.second, BasicShapeKind.SQUARE, isLarge = false)
+            val bigYellowSquare = PatchSpec(yellowColor.first, yellowColor.second, BasicShapeKind.SQUARE, isLarge = true)
+            val tRedTri = PatchSpec(redColor.first, redColor.second, BasicShapeKind.TRIANGLE)
+
+            val g = VisualPuzzleRound.PatchRound(
+                id = "tr_g1", isGuided = true, includeSize = true, balloonBodyColor = Color(0xFF9381FF),
+                target = bigRedCircle, options = make3DOptions(bigRedCircle),
+                promptTitle = LocalizedText("找：大的 · 红色 · 圆形", "Find: BIG Red Circle"),
+                spokenPrompt = LocalizedText("看清三个线索：要大的、红色的、圆形补丁！", "Find the BIG, RED, CIRCLE patch!")
+            )
+            val qPool = listOf(
+                VisualPuzzleRound.PatchRound(
+                    id = "bp_q5", isGuided = false, includeSize = false, balloonBodyColor = Color(0xFF4CC9F0),
+                    target = tRedTri, options = make2DOptions(tRedTri),
+                    promptTitle = LocalizedText("找补丁：红色的三角形", "Find: Red Triangle Patch"),
+                    spokenPrompt = LocalizedText("找一找，哪一块补丁既是红色、又是尖尖角的三角形？", "Find the patch that is both Red and a Triangle!")
+                ),
+                VisualPuzzleRound.ShadowRound(
+                    id = "sh_q3", isGuided = false,
+                    target = SilhouetteCreature.ELEPHANT,
+                    options = shadowOpts(SilhouetteCreature.ELEPHANT),
+                    promptTitle = LocalizedText("长鼻子配蒲扇大耳朵是谁的影子？", "Whose long-trunk shadow is this?"),
+                    spokenPrompt = LocalizedText("看黑黑的影子，长着弯弯长鼻子和蒲扇大耳朵的是谁？", "Whose shadow has a long curved trunk and big ears?")
+                ),
+                VisualPuzzleRound.CornerPuzzleRound(
+                    id = "cp_q3", isGuided = false,
+                    artTheme = QuadrantArtTheme.WATERMELON_DISC,
+                    optionVariants = listOf(0, 1, 2).shuffled(rng),
+                    promptTitle = LocalizedText("大西瓜圆盘少了一角，选哪一块？", "Which piece finishes the watermelon disc?"),
+                    spokenPrompt = LocalizedText("大西瓜圆盘少了一角，选哪一块能拼回红瓤配绿皮？", "Which piece matches the red watermelon center and green rind?")
+                ),
+                VisualPuzzleRound.CornerPuzzleRound(
+                    id = "cp_q1", isGuided = false,
+                    artTheme = QuadrantArtTheme.FOUR_COLOR_PINWHEEL,
+                    optionVariants = listOf(0, 1, 2).shuffled(rng),
+                    promptTitle = LocalizedText("补全四色风车的白色圆心角", "Complete the Pinwheel Corner"),
+                    spokenPrompt = LocalizedText("中间有一圈白圆心，右下角是绿底配白弧线，选哪一块呢？", "Which green piece completes the white center circle?")
+                ),
+                VisualPuzzleRound.PatchRound(
+                    id = "tr_q1", isGuided = false, includeSize = true, balloonBodyColor = Color(0xFFFF9F68),
+                    target = smallBlueSquare, options = make3DOptions(smallBlueSquare),
+                    promptTitle = LocalizedText("找：小的 · 蓝色 · 正方形", "Find: SMALL Blue Square"),
+                    spokenPrompt = LocalizedText("这次要找：小的、蓝色的、正方形补丁！", "Find the SMALL, BLUE, SQUARE patch!")
+                ),
+                VisualPuzzleRound.PatchRound(
+                    id = "tr_q3", isGuided = false, includeSize = true, balloonBodyColor = Color(0xFF4CC9F0),
+                    target = bigYellowSquare, options = make3DOptions(bigYellowSquare),
+                    promptTitle = LocalizedText("找：大的 · 黄色 · 正方形", "Find: BIG Yellow Square"),
+                    spokenPrompt = LocalizedText("仔细听三个线索：找出大的、黄色的、正方形补丁！", "Find the big, yellow, square patch!")
+                )
+            )
+            g to qPool
+        }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    val takeCount = if (mode == Age4VisualPuzzleMode.DETECTIVE_MASTER_MIX) 4 else 3
+    val sampledQuizzes = quizPool.shuffled(rng).take(takeCount)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

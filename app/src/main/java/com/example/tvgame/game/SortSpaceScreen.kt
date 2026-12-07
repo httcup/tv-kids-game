@@ -93,7 +93,9 @@ enum class SortSpaceMode {
     /** 3岁 D8：树上小鸟屋里狗（理解空间方位词 上面/下面、里面/外面） */
     UP_DOWN_IN_OUT,
     /** 3岁 D11：下雨天穿什么呀（晴天/雨天/雪天情境与雨具衣物配对） */
-    WEATHER_OUTFIT
+    WEATHER_OUTFIT,
+    /** 3岁 D18 毕业秀：生活空间大管家（大小 + 水果玩具分类 + 上下里外 + 天气穿搭 4 合 1） */
+    ALL_AROUND_GALA
 }
 
 enum class SortSpaceVisualToken(val spoken: LocalizedText) {
@@ -208,7 +210,7 @@ fun SortSpaceScreen(
     val introRawKey = remember(mode) {
         when (mode) {
             SortSpaceMode.BIG_SMALL_UMBRELLA -> "sort_umbrella_intro"
-            SortSpaceMode.TOY_FRUIT_SORT -> "sort_toy_fruit_intro"
+            SortSpaceMode.TOY_FRUIT_SORT, SortSpaceMode.ALL_AROUND_GALA -> "sort_toy_fruit_intro"
             SortSpaceMode.UP_DOWN_IN_OUT -> "sort_up_down_intro"
             SortSpaceMode.WEATHER_OUTFIT -> "sort_weather_intro"
         }
@@ -219,7 +221,7 @@ fun SortSpaceScreen(
                 "哗啦啦下雨啦！大象身体大大要撑大雨伞，小老鼠身体小小撑小雨伞！按确认键帮它们撑开伞吧！",
                 "Pitter patter, it is raining! Big Elephant needs the giant umbrella, tiny Mouse needs the mini umbrella! Press OK!"
             )
-            SortSpaceMode.TOY_FRUIT_SORT -> LocalizedText(
+            SortSpaceMode.TOY_FRUIT_SORT, SortSpaceMode.ALL_AROUND_GALA -> LocalizedText(
                 "能吃的水果放果篮，能玩的玩具放木箱！按确认键帮红苹果找对家吧！",
                 "Fruits go in the basket, toys go in the chest! Press OK to sort them!"
             )
@@ -254,7 +256,8 @@ fun SortSpaceScreen(
                 audioManager = audioManager,
                 sticker = when (mode) {
                     SortSpaceMode.BIG_SMALL_UMBRELLA,
-                    SortSpaceMode.TOY_FRUIT_SORT -> StickerId.BEAR_TRIO
+                    SortSpaceMode.TOY_FRUIT_SORT,
+                    SortSpaceMode.ALL_AROUND_GALA -> StickerId.BEAR_TRIO
                     SortSpaceMode.UP_DOWN_IN_OUT -> StickerId.MAZE_EXPLORER
                     SortSpaceMode.WEATHER_OUTFIT -> StickerId.PEEK_BUNNY
                 },
@@ -365,7 +368,7 @@ fun SortSpaceScreen(
                                             SortSpaceTokenCanvas(SortSpaceVisualToken.ANIMAL_TINY_MOUSE, Modifier.size(92.dp))
                                         }
                                     }
-                                    SortSpaceMode.TOY_FRUIT_SORT -> {
+                                    SortSpaceMode.TOY_FRUIT_SORT, SortSpaceMode.ALL_AROUND_GALA -> {
                                         SortSpaceTokenCanvas(SortSpaceVisualToken.ITEM_RED_APPLE, Modifier.size(132.dp))
                                         SortSpaceTokenCanvas(SortSpaceVisualToken.BIN_FRUIT_BASKET, Modifier.size(156.dp))
                                     }
@@ -577,6 +580,7 @@ fun SortSpaceIcon(
         SortSpaceMode.TOY_FRUIT_SORT -> SortSpaceVisualToken.BIN_FRUIT_BASKET
         SortSpaceMode.UP_DOWN_IN_OUT -> SortSpaceVisualToken.SCENE_BIRD_UP_TREE
         SortSpaceMode.WEATHER_OUTFIT -> SortSpaceVisualToken.GEAR_UMBRELLA
+        SortSpaceMode.ALL_AROUND_GALA -> SortSpaceVisualToken.BIN_TOY_CHEST
     }
     SortSpaceTokenCanvas(token = tok, modifier = modifier)
 }
@@ -1338,8 +1342,62 @@ internal fun buildSortSpaceRounds(
             )
             g to qPool
         }
+
+        SortSpaceMode.ALL_AROUND_GALA -> {
+            val bins = listOf(SortSpaceVisualToken.BIN_FRUIT_BASKET, SortSpaceVisualToken.BIN_TOY_CHEST)
+            val g = SortSpaceRound(
+                id = "sf_g1", isGuided = true,
+                centerDisplay = SortSpaceVisualToken.ITEM_YELLOW_BANANA,
+                targetOption = SortSpaceVisualToken.BIN_FRUIT_BASKET,
+                options = bins.shuffled(rng),
+                titlePrompt = LocalizedText("香甜的黄香蕉，该放进哪个箱子？", "Where does the Banana belong?"),
+                spokenPrompt = LocalizedText("香蕉是能吃的水果，跟着小箭头放进水果篮箱吧！", "Banana is a fruit to eat—put it in the Fruit Basket!")
+            )
+            val qPool = listOf(
+                SortSpaceRound(
+                    id = "bs_q2", isGuided = false,
+                    centerDisplay = SortSpaceVisualToken.ANIMAL_BIG_ELEPHANT,
+                    targetOption = SortSpaceVisualToken.ITEM_GIANT_STOOL,
+                    options = listOf(SortSpaceVisualToken.ITEM_MINI_STOOL, SortSpaceVisualToken.ITEM_GIANT_STOOL).shuffled(rng),
+                    titlePrompt = LocalizedText("大象想坐下休息，选哪个【大木凳】？", "Pick the BIG Stool for Elephant!"),
+                    spokenPrompt = LocalizedText("大象走累了想坐下，帮大象选一个大大的木凳子吧！", "Big Elephant wants to sit down! Pick the big wide stool for Elephant!")
+                ),
+                SortSpaceRound(
+                    id = "sf_q5", isGuided = false,
+                    centerDisplay = SortSpaceVisualToken.ITEM_TEDDY_PLUSH,
+                    targetOption = SortSpaceVisualToken.BIN_TOY_CHEST,
+                    options = bins.shuffled(rng),
+                    titlePrompt = LocalizedText("毛绒玩具小熊玩完啦，收进哪里？", "Where does the Plush Teddy go?"),
+                    spokenPrompt = LocalizedText("软乎乎的玩具小熊玩完啦，该收进哪个箱子？", "Playtime is over, where should we put the Plush Teddy Toy?")
+                ),
+                SortSpaceRound(
+                    id = "sp_q4", isGuided = false, centerDisplay = null,
+                    targetOption = SortSpaceVisualToken.SCENE_CAT_ON_TABLE,
+                    options = listOf(SortSpaceVisualToken.SCENE_CAT_ON_TABLE, SortSpaceVisualToken.SCENE_CAT_UNDER_TABLE).shuffled(rng),
+                    titlePrompt = LocalizedText("喵呜！哪只小猫趴在木桌【上面】？", "Which kitty is ON TOP of the table?"),
+                    spokenPrompt = LocalizedText("喵呜！哪只小猫咪趴在木桌【上面】晒太阳？", "Meow! Which kitty is resting ON TOP of the table?")
+                ),
+                SortSpaceRound(
+                    id = "sp_q1", isGuided = false, centerDisplay = null,
+                    targetOption = SortSpaceVisualToken.SCENE_DOG_INSIDE_HOUSE,
+                    options = listOf(SortSpaceVisualToken.SCENE_DOG_OUTSIDE_HOUSE, SortSpaceVisualToken.SCENE_DOG_INSIDE_HOUSE).shuffled(rng),
+                    titlePrompt = LocalizedText("找一找：哪只小狗躲在木屋【里面】？", "Which puppy is INSIDE the doghouse?"),
+                    spokenPrompt = LocalizedText("仔细看，哪一幅图里的小狗躲在木屋门洞里面呢？", "Which picture shows Puppy INSIDE the house?")
+                ),
+                SortSpaceRound(
+                    id = "wo_q3", isGuided = false,
+                    centerDisplay = SortSpaceVisualToken.WEATHER_PUDDLES,
+                    targetOption = SortSpaceVisualToken.GEAR_RAIN_BOOTS,
+                    options = listOf(SortSpaceVisualToken.GEAR_RAIN_BOOTS, SortSpaceVisualToken.GEAR_SUN_HAT, SortSpaceVisualToken.GEAR_WARM_SCARF).shuffled(rng),
+                    titlePrompt = LocalizedText("地上有小水坑，穿什么鞋子踩水？", "Rain puddles! What boots keep feet dry?"),
+                    spokenPrompt = LocalizedText("地上有好多小水坑，穿哪双防水雨靴去踩水最合适？", "Splashy rain puddles outside! Pick the waterproof rain boots!")
+                )
+            )
+            g to qPool
+        }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    val takeCount = if (mode == SortSpaceMode.ALL_AROUND_GALA) 4 else 3
+    val sampledQuizzes = quizPool.shuffled(rng).take(takeCount)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

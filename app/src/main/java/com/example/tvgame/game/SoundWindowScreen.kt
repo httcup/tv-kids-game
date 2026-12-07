@@ -7,22 +7,32 @@ import android.media.AudioTrack
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -33,6 +43,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
@@ -50,6 +61,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,36 +71,44 @@ import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.ui.components.CelebrationConfettiOverlay
+import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.GuidedCardPointer
 import com.example.tvgame.ui.components.GuidedPointerMode
 import com.example.tvgame.ui.components.KidsLevelTopBar
+import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.LocalDailySessionContext
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StickerRewardStage
+import com.example.tvgame.ui.components.StorybookSpeakerWaveIcon
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.TeachStageStep
 import com.example.tvgame.ui.components.TeachStageStrip
 import com.example.tvgame.ui.components.ToyFocusCard
+import com.example.tvgame.ui.components.drawClayOval
+import com.example.tvgame.ui.components.drawClayRoundBlock
 import com.example.tvgame.ui.components.drawClaySphere
+import com.example.tvgame.ui.components.drawPictureBookGroundShadow
+import com.example.tvgame.ui.components.drawProportionalCuteFace
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
+import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.OutlineWarm
 import com.example.tvgame.ui.theme.StarGold
+import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
-import com.example.tvgame.ui.components.drawClayOval
-import com.example.tvgame.ui.components.drawClayRoundBlock
-import com.example.tvgame.ui.components.drawPictureBookGroundShadow
-import com.example.tvgame.ui.components.drawProportionalCuteFace
 
 enum class SoundWindowTheme {
     /** 2岁 D11 主课 & 动物听音屋：谁在敲门汪汪叫（小狗/小猫/小鸭/小羊/小青蛙） */
@@ -102,7 +122,13 @@ enum class SoundWindowTheme {
     /** 3岁 高低音阶辨音甜点（高音清脆小鸟 vs 低音浑厚大熊） */
     PITCH_HIGH_LOW,
     /** 4岁 短节奏型回声模仿甜点（短-短-长 / 长-短-短 / 短-长-短 节奏图谱匹配） */
-    RHYTHM_ECHO
+    RHYTHM_ECHO,
+    /** 2–3岁 热闹农场大合唱（小羊/小青蛙/小鸭/小狗/小猫 4 轮进阶听音） */
+    FARM_CHORUS,
+    /** 2–4岁 风雨车船大巡游（自然风雨雷电 + 火车汽车轮船消防车跨界辨音） */
+    NATURE_VEHICLE_MIX,
+    /** 3–6岁 快慢高低律动音乐会（快慢鼓点 + 高低音阶 + 节奏回声大串烧） */
+    TEMPO_PITCH_MIX
 }
 
 enum class SoundCueToken(
@@ -230,7 +256,8 @@ private val SoundWindowAccent = Color(0xFFF08A5D)
 
 /**
  * 2–4 岁核心听觉专注与声源剧场引擎 `SOUND_WINDOW`（奇妙木窗听音屋 & 快慢高低律动）
- * - 支持多声源变式池按 `sessionSeed` 随机抽题与选项洗牌；按方向键 `▲` 随时重听。
+ * - 多音色特征拟真声学合成（共振峰滑音动物声、雨滴雷鸣微风自然声、和弦蒸汽汽笛与警笛声、鼓皮与木鱼钟琴节奏）；
+ * - 先完整播放特征音效并亮起木窗声波徽章，再播报语音题干；切卡与作答时即时切断声音防重叠。
  */
 @Composable
 fun SoundWindowScreen(
@@ -259,6 +286,7 @@ fun SoundWindowScreen(
     var earnedStars by remember(theme, sessionSeed) { mutableIntStateOf(0) }
     var isComplete by remember(theme, sessionSeed) { mutableStateOf(false) }
     var isTransitioning by remember { mutableStateOf(false) }
+    var isPlayingClue by remember { mutableStateOf(false) }
     var windowRevealed by remember { mutableStateOf(false) }
     var wrongToken by remember { mutableStateOf<SoundCueToken?>(null) }
     var wrongAttempts by remember { mutableIntStateOf(0) }
@@ -281,12 +309,41 @@ fun SoundWindowScreen(
         )
     }
 
+    var activeCueJob by remember { mutableStateOf<Job?>(null) }
+    var activeMotifJob by remember { mutableStateOf<Job?>(null) }
+    DisposableEffect(Unit) {
+        onDispose {
+            activeCueJob?.cancel()
+            activeMotifJob?.cancel()
+            SoundWindowMotifSynth.stopActiveTrack()
+        }
+    }
+
+    fun stopAllClueAudio() {
+        activeCueJob?.cancel()
+        activeMotifJob?.cancel()
+        isPlayingClue = false
+        SoundWindowMotifSynth.stopActiveTrack()
+    }
+
     fun playCueMotifAndVoice(token: SoundCueToken) {
-        playSynthesizedSoundMotif(scope, token)
-        audioManager.speakByKey(token.soundClueVoice.get(language), token.clueRawKey)
+        stopAllClueAudio()
+        audioManager.pauseAudio()
+        activeCueJob = scope.launch {
+            isPlayingClue = true
+            try {
+                val (motifJob, motifMs) = playSynthesizedSoundMotif(this, token)
+                activeMotifJob = motifJob
+                delay(motifMs + 140L)
+            } finally {
+                isPlayingClue = false
+            }
+            audioManager.speakByKey(token.soundClueVoice.get(language), token.clueRawKey)
+        }
     }
 
     BackHandler {
+        stopAllClueAudio()
         audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHome()
     }
@@ -295,14 +352,25 @@ fun SoundWindowScreen(
         if (!isComplete) {
             if (inIntro) {
                 val firstTok = rounds.first().target
-                playSynthesizedSoundMotif(scope, firstTok)
-                audioManager.speakByKey(
-                    LocalizedText(
-                        "竖起小耳朵仔细听！木窗后面是谁在发声呀？按确认键推开窗户看看吧！",
-                        "Listen closely! Who is making sounds behind the wooden window? Press OK to open it!"
-                    ).get(language),
-                    "sound_window_intro"
-                )
+                stopAllClueAudio()
+                audioManager.pauseAudio()
+                activeCueJob = scope.launch {
+                    isPlayingClue = true
+                    try {
+                        val (motifJob, motifMs) = playSynthesizedSoundMotif(this, firstTok)
+                        activeMotifJob = motifJob
+                        delay(motifMs + 140L)
+                    } finally {
+                        isPlayingClue = false
+                    }
+                    audioManager.speakByKey(
+                        LocalizedText(
+                            "竖起小耳朵仔细听！木窗后面是谁在发声呀？按确认键推开窗户看看吧！",
+                            "Listen closely! Who is making sounds behind the wooden window? Press OK to open it!"
+                        ).get(language),
+                        "sound_window_intro"
+                    )
+                }
             } else {
                 windowRevealed = false
                 wrongToken = null
@@ -379,6 +447,7 @@ fun SoundWindowScreen(
                         focusedScale = 1.03f,
                         selectedRingColor = SoundWindowAccent,
                         onSelected = {
+                            stopAllClueAudio()
                             if (!introOpened) {
                                 introOpened = true
                                 audioManager.playSuccessChime()
@@ -406,18 +475,19 @@ fun SoundWindowScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             if (introOpened) {
-                                RotatingSunburst(color = StarGold, modifier = Modifier.size(228.dp))
+                                RotatingSunburst(color = StarGold, modifier = Modifier.size(236.dp))
                             }
                             MysteryShutterWindowCanvas(
                                 token = introToken,
                                 isOpen = introOpened,
-                                modifier = Modifier.size(216.dp)
+                                isPlayingSound = isPlayingClue,
+                                modifier = Modifier.size(218.dp)
                             )
                         }
                     }
                 }
 
-                RemoteGuideBar(hints = listOf("● OK", "▲ 🔊", "↩"))
+                RemoteGuideBar(hints = listOf("● OK", "▲ 🔊 重听", "↩"))
             }
         } else {
             val firstFocus = remember(roundIdx, sessionSeed) { FocusRequester() }
@@ -452,18 +522,25 @@ fun SoundWindowScreen(
                 MascotPromptBubble(
                     title = currentRound.promptTitle.get(language),
                     subtitle = null,
-                    accentColor = SoundWindowAccent
+                    accentColor = SoundWindowAccent,
+                    leadingContent = {
+                        LittleBearAvatar(
+                            cheer = windowRevealed,
+                            modifier = Modifier.size(56.dp)
+                        )
+                    }
                 )
 
                 MysteryShutterWindowCanvas(
                     token = currentRound.target,
                     isOpen = windowRevealed,
-                    modifier = Modifier.size(138.dp)
+                    isPlayingSound = isPlayingClue,
+                    modifier = Modifier.size(132.dp)
                 )
 
                 key(sessionSeed, roundIdx, currentRound.id) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
+                        horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         currentRound.options.forEachIndexed { idx, opt ->
@@ -500,8 +577,8 @@ fun SoundWindowScreen(
                                 )
                                 ToyFocusCard(
                                     modifier = (if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                                        .width(196.dp)
-                                        .height(134.dp)
+                                        .width(204.dp)
+                                        .height(152.dp)
                                         .offset { IntOffset(shakeX.value.roundToInt(), 0) },
                                     baseColor = if (isCelebrating) Color(0xFFFFF8DC) else CreamCard,
                                     depthColor = if (isCelebrating) FocusRingGold else CreamBorder,
@@ -517,12 +594,15 @@ fun SoundWindowScreen(
                                         if (idx == 0 && suppressFirstVoice) {
                                             suppressFirstVoice = false
                                         } else if (!isTransitioning) {
+                                            suppressFirstVoice = false
+                                            stopAllClueAudio()
                                             audioManager.playFocusTick()
                                             audioManager.speakByKey(opt.spokenName.get(language), opt.optionRawKey)
                                         }
                                     },
                                     onSelected = {
                                         if (isTransitioning) return@ToyFocusCard
+                                        stopAllClueAudio()
                                         if (isTarget) {
                                             isTransitioning = true
                                             windowRevealed = true
@@ -557,19 +637,49 @@ fun SoundWindowScreen(
                                         }
                                     }
                                 ) { focusedNow ->
-                                    Box(
+                                    Column(
                                         modifier = Modifier
                                             .fillMaxSize()
-                                            .padding(12.dp)
+                                            .background(
+                                                Brush.verticalGradient(
+                                                    colors = listOf(
+                                                        SoundWindowAccent.copy(alpha = if (focusedNow || isCelebrating) 0.18f else 0.07f),
+                                                        CreamCard
+                                                    )
+                                                )
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 8.dp)
                                             .graphicsLayer {
                                                 alpha = if (focusedNow && dimmed) 0.78f else alphaAnim
                                             },
-                                        contentAlignment = Alignment.Center
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        SoundTokenArtworkCanvas(
-                                            token = opt,
-                                            modifier = Modifier.size(102.dp)
-                                        )
+                                        FloatingJoyBox(active = focusedNow || isCelebrating) {
+                                            SoundTokenArtworkCanvas(
+                                                token = opt,
+                                                modifier = Modifier.size(92.dp)
+                                            )
+                                        }
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(13.dp))
+                                                .background(
+                                                    if (focusedNow) SoundWindowAccent else SoundWindowAccent.copy(alpha = 0.12f)
+                                                )
+                                                .padding(horizontal = 8.dp, vertical = 3.dp),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = opt.spokenName.get(language),
+                                                fontSize = 16.sp,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                color = if (focusedNow) Color.White else TextWarmDark,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -592,11 +702,14 @@ fun SoundWindowIcon(
 ) {
     val tok = when (theme) {
         SoundWindowTheme.ANIMAL_KNOCK -> SoundCueToken.PUPPY_BARK
+        SoundWindowTheme.FARM_CHORUS -> SoundCueToken.SHEEP_BAA
         SoundWindowTheme.NATURE_WEATHER -> SoundCueToken.RAIN_DROP
         SoundWindowTheme.VEHICLES -> SoundCueToken.TRAIN_WHISTLE
+        SoundWindowTheme.NATURE_VEHICLE_MIX -> SoundCueToken.FIRE_TRUCK_SIREN
         SoundWindowTheme.TEMPO_FAST_SLOW -> SoundCueToken.FAST_BUNNY_DRUM
         SoundWindowTheme.PITCH_HIGH_LOW -> SoundCueToken.HIGH_BIRD_NOTE
         SoundWindowTheme.RHYTHM_ECHO -> SoundCueToken.RHYTHM_SHORT_SHORT_LONG
+        SoundWindowTheme.TEMPO_PITCH_MIX -> SoundCueToken.LOW_BEAR_NOTE
     }
     SoundTokenArtworkCanvas(token = tok, modifier = modifier)
 }
@@ -605,8 +718,23 @@ fun SoundWindowIcon(
 private fun MysteryShutterWindowCanvas(
     token: SoundCueToken,
     isOpen: Boolean,
+    isPlayingSound: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    val perf = LocalTvPerformanceProfile.current
+    val pulse = if (isPlayingSound && !isOpen && perf.enableAmbientAnimations) {
+        val inf = rememberInfiniteTransition(label = "window_sound_ripple")
+        val p by inf.animateFloat(
+            initialValue = 0.72f,
+            targetValue = 1.12f,
+            animationSpec = infiniteRepeatable(tween(460, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "ripple_scale"
+        )
+        p
+    } else {
+        1.0f
+    }
+
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
@@ -651,6 +779,15 @@ private fun MysteryShutterWindowCanvas(
                 }
                 drawClaySphere(Offset(w * 0.44f, h * 0.49f), w * 0.038f, StarGold)
                 drawClaySphere(Offset(w * 0.56f, h * 0.49f), w * 0.038f, StarGold)
+
+                if (isPlayingSound) {
+                    drawCircle(
+                        color = StarGold.copy(alpha = 0.48f),
+                        radius = w * 0.27f * pulse,
+                        center = Offset(w * 0.50f, h * 0.49f),
+                        style = Stroke(width = (w * 0.024f).coerceAtLeast(2f))
+                    )
+                }
             }
             drawClayRoundBlock(
                 topLeft = Offset(w * 0.05f, h * 0.84f),
@@ -662,12 +799,28 @@ private fun MysteryShutterWindowCanvas(
         if (isOpen) {
             SoundTokenArtworkCanvas(token = token, modifier = Modifier.fillMaxSize(0.68f))
         } else {
-            Text(
-                text = "♪ 🔊",
-                fontSize = 26.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = Color.White
-            )
+            // 立体暖金声波圆章（彻底替代生硬蓝色 Emoji）
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(0.32f)
+                    .graphicsLayer {
+                        scaleX = pulse
+                        scaleY = pulse
+                    }
+                    .clip(CircleShape)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color(0xFFFFF6D6), Color(0xFFFFDC7A))
+                        )
+                    )
+                    .border(2.5.dp, Color.White, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                StorybookSpeakerWaveIcon(
+                    tint = Color(0xFFC86428),
+                    modifier = Modifier.fillMaxSize(0.64f)
+                )
+            }
         }
     }
 }
@@ -1074,92 +1227,381 @@ fun SoundTokenArtworkCanvas(
     }
 }
 
-private fun playSynthesizedSoundMotif(scope: CoroutineScope, token: SoundCueToken) {
-    val notes: List<Triple<Double, Int, Long>> = when (token) {
-        SoundCueToken.PUPPY_BARK -> listOf(Triple(420.0, 110, 130L), Triple(520.0, 140, 0L))
-        SoundCueToken.KITTEN_MEOW -> listOf(Triple(740.0, 220, 90L), Triple(620.0, 240, 0L))
-        SoundCueToken.DUCK_QUACK -> listOf(Triple(350.0, 95, 95L), Triple(350.0, 95, 95L), Triple(350.0, 95, 0L))
-        SoundCueToken.SHEEP_BAA -> listOf(Triple(494.0, 240, 110L), Triple(440.0, 260, 0L))
-        SoundCueToken.FROG_RIBBIT -> listOf(Triple(280.0, 85, 70L), Triple(390.0, 110, 120L), Triple(280.0, 85, 0L))
-        SoundCueToken.RAIN_DROP -> listOf(Triple(980.0, 70, 80L), Triple(1180.0, 70, 80L), Triple(880.0, 70, 0L))
-        SoundCueToken.THUNDER_CLOUD -> listOf(Triple(130.0, 320, 0L))
-        SoundCueToken.WIND_BREEZE -> listOf(Triple(660.0, 180, 70L), Triple(587.0, 220, 0L))
-        SoundCueToken.TRAIN_WHISTLE -> listOf(Triple(587.0, 220, 100L), Triple(587.0, 280, 0L))
-        SoundCueToken.CAR_BEEP -> listOf(Triple(698.0, 110, 90L), Triple(698.0, 110, 0L))
-        SoundCueToken.FIRE_TRUCK_SIREN -> listOf(Triple(659.0, 160, 60L), Triple(880.0, 160, 60L), Triple(659.0, 160, 0L))
-        SoundCueToken.BOAT_HORN -> listOf(Triple(196.0, 280, 110L), Triple(196.0, 320, 0L))
-        SoundCueToken.FAST_BUNNY_DRUM -> listOf(
-            Triple(320.0, 80, 95L), Triple(320.0, 80, 95L), Triple(320.0, 80, 95L), Triple(320.0, 80, 0L)
-        )
-        SoundCueToken.SLOW_TURTLE_DRUM -> listOf(
-            Triple(220.0, 210, 380L), Triple(220.0, 210, 0L)
-        )
-        SoundCueToken.HIGH_BIRD_NOTE -> listOf(Triple(988.0, 130, 90L), Triple(1174.0, 170, 0L))
-        SoundCueToken.LOW_BEAR_NOTE -> listOf(Triple(174.0, 260, 140L), Triple(146.0, 300, 0L))
-        SoundCueToken.RHYTHM_SHORT_SHORT_LONG -> listOf(
-            Triple(523.0, 90, 120L), Triple(523.0, 90, 120L), Triple(659.0, 340, 0L)
-        )
-        SoundCueToken.RHYTHM_LONG_SHORT_SHORT -> listOf(
-            Triple(659.0, 340, 140L), Triple(523.0, 90, 120L), Triple(523.0, 90, 0L)
-        )
-        SoundCueToken.RHYTHM_SHORT_LONG_SHORT -> listOf(
-            Triple(523.0, 90, 120L), Triple(659.0, 340, 140L), Triple(523.0, 90, 0L)
-        )
+private fun playSynthesizedSoundMotif(scope: CoroutineScope, token: SoundCueToken): Pair<Job, Long> {
+    val samples = SoundWindowMotifSynth.getCachedPcm(token)
+    val totalMs = (samples.size * 1000L) / SoundWindowMotifSynth.SAMPLE_RATE
+    val job = scope.launch(Dispatchers.Default) {
+        SoundWindowMotifSynth.playPcmBlocking(samples)
     }
-    scope.launch {
-        for ((freq, durMs, gapMs) in notes) {
-            playSinglePcmNote(freq, durMs)
-            if (gapMs > 0) delay(gapMs + durMs)
-        }
-    }
+    return job to totalMs
 }
 
-private fun playSinglePcmNote(frequencyHz: Double, durationMs: Int) {
-    val sampleRate = 22050
-    val count = (sampleRate * durationMs / 1000.0).toInt().coerceAtLeast(1)
-    val pcm = ShortArray(count)
-    for (i in 0 until count) {
-        val t = i.toDouble() / sampleRate
-        val env = exp(-5.5 * t)
-        pcm[i] = (sin(2.0 * PI * frequencyHz * t) * env * Short.MAX_VALUE * 0.38).toInt().toShort()
+/**
+ * 预缓存的多音色特征声学合成器：
+ * 将 19 种动物、自然天气、交通工具与音乐节拍渲染为具有真实音色辨识度的单缓冲波形，并支持即时 stop。
+ */
+private object SoundWindowMotifSynth {
+    const val SAMPLE_RATE = 22050
+    private val cache = java.util.concurrent.ConcurrentHashMap<SoundCueToken, ShortArray>()
+    @Volatile
+    private var activeTrack: AudioTrack? = null
+
+    fun getCachedPcm(token: SoundCueToken): ShortArray =
+        cache.getOrPut(token) { synthesize(token) }
+
+    fun stopActiveTrack() {
+        val tr = activeTrack
+        activeTrack = null
+        if (tr != null) {
+            runCatching {
+                if (tr.playState == AudioTrack.PLAYSTATE_PLAYING) tr.stop()
+            }
+            runCatching { tr.release() }
+        }
     }
-    runCatching {
+
+    suspend fun playPcmBlocking(samples: ShortArray) {
+        stopActiveTrack()
+        val minBuf = AudioTrack.getMinBufferSize(
+            SAMPLE_RATE,
+            AudioFormat.CHANNEL_OUT_MONO,
+            AudioFormat.ENCODING_PCM_16BIT
+        ).coerceAtLeast(samples.size * 2)
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
         val format = AudioFormat.Builder()
-            .setSampleRate(sampleRate)
+            .setSampleRate(SAMPLE_RATE)
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
             .build()
-        val minBuf = AudioTrack.getMinBufferSize(
-            sampleRate,
-            AudioFormat.CHANNEL_OUT_MONO,
-            AudioFormat.ENCODING_PCM_16BIT
-        ).coerceAtLeast(pcm.size * 2)
-        val track = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            AudioTrack.Builder()
-                .setAudioAttributes(attrs)
-                .setAudioFormat(format)
-                .setBufferSizeInBytes(minBuf)
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .build()
-        } else {
-            @Suppress("DEPRECATION")
-            AudioTrack(attrs, format, minBuf, AudioTrack.MODE_STATIC, AudioManager.AUDIO_SESSION_ID_GENERATE)
+        val track = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                AudioTrack.Builder()
+                    .setAudioAttributes(attrs)
+                    .setAudioFormat(format)
+                    .setBufferSizeInBytes(minBuf)
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .build()
+            } else {
+                @Suppress("DEPRECATION")
+                AudioTrack(attrs, format, minBuf, AudioTrack.MODE_STATIC, AudioManager.AUDIO_SESSION_ID_GENERATE)
+            }
+        }.getOrNull() ?: return
+
+        if (track.state != AudioTrack.STATE_INITIALIZED) {
+            runCatching { track.release() }
+            return
         }
-        if (track.state == AudioTrack.STATE_INITIALIZED) {
-            track.write(pcm, 0, pcm.size)
+        activeTrack = track
+        try {
+            track.write(samples, 0, samples.size)
             track.play()
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                runCatching {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
+            delay((samples.size * 1000L) / SAMPLE_RATE + 50L)
+        } finally {
+            if (activeTrack === track) activeTrack = null
+            runCatching {
+                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+            }
+            runCatching { track.release() }
+        }
+    }
+
+    private fun synthesize(token: SoundCueToken): ShortArray {
+        val buf: DoubleArray = when (token) {
+            SoundCueToken.PUPPY_BARK -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.68).toInt())
+                addPitchGlideVoice(b, 0.02, 0.22, fStart = 340.0, fPeak = 560.0, fEnd = 290.0, harmonics = doubleArrayOf(1.0, 0.65, 0.32))
+                addPitchGlideVoice(b, 0.34, 0.26, fStart = 360.0, fPeak = 610.0, fEnd = 300.0, harmonics = doubleArrayOf(1.0, 0.65, 0.32))
+                b
+            }
+            SoundCueToken.KITTEN_MEOW -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.88).toInt())
+                addPitchGlideVoice(b, 0.03, 0.36, fStart = 620.0, fPeak = 860.0, fEnd = 560.0, harmonics = doubleArrayOf(1.0, 0.48, 0.24, 0.12))
+                addPitchGlideVoice(b, 0.46, 0.38, fStart = 600.0, fPeak = 830.0, fEnd = 520.0, harmonics = doubleArrayOf(1.0, 0.48, 0.24, 0.12))
+                b
+            }
+            SoundCueToken.DUCK_QUACK -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.78).toInt())
+                val nasals = doubleArrayOf(1.0, 0.85, 0.72, 0.50, 0.30)
+                addPitchGlideVoice(b, 0.02, 0.16, 330.0, 390.0, 290.0, nasals)
+                addPitchGlideVoice(b, 0.26, 0.16, 330.0, 390.0, 290.0, nasals)
+                addPitchGlideVoice(b, 0.50, 0.20, 340.0, 405.0, 280.0, nasals)
+                b
+            }
+            SoundCueToken.SHEEP_BAA -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.92).toInt())
+                addVibratoVoice(b, 0.03, 0.38, f0 = 440.0, vibHz = 26.0, vibDepth = 18.0, harmonics = doubleArrayOf(1.0, 0.72, 0.45, 0.25))
+                addVibratoVoice(b, 0.48, 0.40, f0 = 415.0, vibHz = 26.0, vibDepth = 18.0, harmonics = doubleArrayOf(1.0, 0.72, 0.45, 0.25))
+                b
+            }
+            SoundCueToken.FROG_RIBBIT -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.76).toInt())
+                addVibratoVoice(b, 0.02, 0.16, f0 = 240.0, vibHz = 36.0, vibDepth = 32.0, harmonics = doubleArrayOf(1.0, 0.80, 0.45))
+                addPitchGlideVoice(b, 0.22, 0.20, 260.0, 440.0, 350.0, doubleArrayOf(1.0, 0.60, 0.25))
+                addVibratoVoice(b, 0.50, 0.20, f0 = 245.0, vibHz = 36.0, vibDepth = 32.0, harmonics = doubleArrayOf(1.0, 0.80, 0.45))
+                b
+            }
+            SoundCueToken.RAIN_DROP -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.96).toInt())
+                val rng = Random(101)
+                var lp = 0.0
+                for (i in b.indices) {
+                    val t = i.toDouble() / SAMPLE_RATE
+                    val w = rng.nextDouble(-1.0, 1.0)
+                    lp = 0.78 * lp + 0.22 * w
+                    val env = (t / 0.12).coerceAtMost(1.0) * (((b.size - i).toDouble() / SAMPLE_RATE) / 0.15).coerceAtMost(1.0)
+                    b[i] += (w - lp) * 0.18 * env
                 }
-            }, durationMs.toLong() + 90L)
-        } else {
-            track.release()
+                listOf(0.06 to 1050.0, 0.24 to 1320.0, 0.44 to 940.0, 0.64 to 1460.0, 0.80 to 1160.0).forEach { (on, f) ->
+                    addPitchGlideVoice(b, on, 0.11, f * 0.78, f * 1.18, f, doubleArrayOf(1.0, 0.18))
+                }
+                b
+            }
+            SoundCueToken.THUNDER_CLOUD -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.05).toInt())
+                val rng = Random(202)
+                var lp1 = 0.0
+                var lp2 = 0.0
+                for (i in b.indices) {
+                    val t = i.toDouble() / SAMPLE_RATE
+                    val w = rng.nextDouble(-1.0, 1.0)
+                    lp1 = 0.94 * lp1 + 0.06 * w
+                    lp2 = 0.93 * lp2 + 0.07 * lp1
+                    val crack = if (t < 0.12) exp(-24.0 * t) * w * 0.35 else 0.0
+                    val swell = (0.85 * exp(-2.4 * t) + 0.45 * exp(-5.0 * abs(t - 0.38)))
+                    val sub = sin(2.0 * PI * (62.0 - 18.0 * t.coerceAtMost(1.0)) * t) * 0.35 * exp(-2.2 * t)
+                    b[i] = lp2 * 2.4 * swell + crack + sub
+                }
+                b
+            }
+            SoundCueToken.WIND_BREEZE -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.00).toInt())
+                val rng = Random(303)
+                var lp = 0.0
+                var bp = 0.0
+                for (i in b.indices) {
+                    val t = i.toDouble() / SAMPLE_RATE
+                    val w = rng.nextDouble(-1.0, 1.0)
+                    val mod = 0.82 + 0.12 * sin(2.0 * PI * 1.4 * t)
+                    lp = mod * lp + (1.0 - mod) * w
+                    bp = 0.85 * bp + 0.15 * (lp - bp)
+                    val env = sin(PI * (t / 1.00).coerceIn(0.0, 1.0))
+                    val whistle = sin(2.0 * PI * (520.0 + 90.0 * sin(2.0 * PI * 1.2 * t)) * t) * 0.12
+                    b[i] = (lp * 0.75 + whistle) * env
+                }
+                b
+            }
+            SoundCueToken.TRAIN_WHISTLE -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.96).toInt())
+                listOf(0.03 to 0.34, 0.44 to 0.46).forEach { (on, dur) ->
+                    addChordTone(b, on, dur, doubleArrayOf(440.0, 554.37, 659.25), doubleArrayOf(0.65, 0.55, 0.50))
+                }
+                b
+            }
+            SoundCueToken.CAR_BEEP -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.62).toInt())
+                listOf(0.03 to 0.18, 0.28 to 0.22).forEach { (on, dur) ->
+                    addChordTone(b, on, dur, doubleArrayOf(392.0, 493.88, 784.0), doubleArrayOf(0.65, 0.60, 0.25))
+                }
+                b
+            }
+            SoundCueToken.FIRE_TRUCK_SIREN -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.96).toInt())
+                var phase = 0.0
+                for (i in b.indices) {
+                    val t = i.toDouble() / SAMPLE_RATE
+                    val f = 680.0 + 210.0 * sin(2.0 * PI * 2.1 * t)
+                    phase += 2.0 * PI * f / SAMPLE_RATE
+                    val att = (t / 0.03).coerceAtMost(1.0)
+                    val rel = (((b.size - i).toDouble() / SAMPLE_RATE) / 0.06).coerceAtMost(1.0)
+                    b[i] = (sin(phase) * 0.75 + sin(phase * 2.0) * 0.20) * att * rel
+                }
+                b
+            }
+            SoundCueToken.BOAT_HORN -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.98).toInt())
+                listOf(0.03 to 0.36, 0.46 to 0.46).forEach { (on, dur) ->
+                    addChordTone(b, on, dur, doubleArrayOf(130.81, 196.0, 261.63, 392.0), doubleArrayOf(0.85, 0.55, 0.40, 0.20))
+                }
+                b
+            }
+            SoundCueToken.FAST_BUNNY_DRUM -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.86).toInt())
+                listOf(0.02, 0.18, 0.34, 0.50, 0.66).forEach { on ->
+                    addDrumHit(b, on, f0 = 135.0, decay = 18.0)
+                }
+                b
+            }
+            SoundCueToken.SLOW_TURTLE_DRUM -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.06).toInt())
+                listOf(0.04, 0.56).forEach { on ->
+                    addDrumHit(b, on, f0 = 92.0, decay = 8.5)
+                }
+                b
+            }
+            SoundCueToken.HIGH_BIRD_NOTE -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.78).toInt())
+                addPitchGlideVoice(b, 0.03, 0.16, 1180.0, 1680.0, 1420.0, doubleArrayOf(1.0, 0.18))
+                addPitchGlideVoice(b, 0.24, 0.16, 1260.0, 1760.0, 1500.0, doubleArrayOf(1.0, 0.18))
+                addPitchGlideVoice(b, 0.45, 0.24, 1320.0, 1880.0, 1560.0, doubleArrayOf(1.0, 0.18))
+                b
+            }
+            SoundCueToken.LOW_BEAR_NOTE -> {
+                val b = DoubleArray((SAMPLE_RATE * 0.96).toInt())
+                addChordTone(b, 0.03, 0.38, doubleArrayOf(110.0, 220.0, 330.0, 440.0), doubleArrayOf(0.85, 0.65, 0.38, 0.18))
+                addChordTone(b, 0.48, 0.42, doubleArrayOf(98.0, 196.0, 294.0, 392.0), doubleArrayOf(0.85, 0.65, 0.38, 0.18))
+                b
+            }
+            SoundCueToken.RHYTHM_SHORT_SHORT_LONG -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.02).toInt())
+                addRhythmNote(b, 0.03, 0.13, 587.33)
+                addRhythmNote(b, 0.26, 0.13, 587.33)
+                addRhythmNote(b, 0.50, 0.46, 783.99)
+                b
+            }
+            SoundCueToken.RHYTHM_LONG_SHORT_SHORT -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.02).toInt())
+                addRhythmNote(b, 0.03, 0.46, 783.99)
+                addRhythmNote(b, 0.56, 0.13, 587.33)
+                addRhythmNote(b, 0.79, 0.13, 587.33)
+                b
+            }
+            SoundCueToken.RHYTHM_SHORT_LONG_SHORT -> {
+                val b = DoubleArray((SAMPLE_RATE * 1.04).toInt())
+                addRhythmNote(b, 0.03, 0.13, 587.33)
+                addRhythmNote(b, 0.26, 0.46, 783.99)
+                addRhythmNote(b, 0.80, 0.15, 587.33)
+                b
+            }
+        }
+        return normalize(buf, 0.78)
+    }
+
+    private fun addPitchGlideVoice(
+        dest: DoubleArray,
+        onsetSec: Double,
+        durSec: Double,
+        fStart: Double,
+        fPeak: Double,
+        fEnd: Double,
+        harmonics: DoubleArray
+    ) {
+        val start = (onsetSec * SAMPLE_RATE).toInt()
+        val len = ((durSec * SAMPLE_RATE).toInt()).coerceAtMost(dest.size - start)
+        if (len <= 0) return
+        var phase = 0.0
+        for (i in 0 until len) {
+            val u = i.toDouble() / len
+            val freq = if (u < 0.38) {
+                fStart + (fPeak - fStart) * (u / 0.38)
+            } else {
+                fPeak + (fEnd - fPeak) * ((u - 0.38) / 0.62)
+            }
+            phase += 2.0 * PI * freq / SAMPLE_RATE
+            val env = sin(PI * u.coerceIn(0.0, 1.0))
+            var v = 0.0
+            for (k in harmonics.indices) {
+                v += harmonics[k] * sin(phase * (k + 1))
+            }
+            dest[start + i] += v * env
+        }
+    }
+
+    private fun addVibratoVoice(
+        dest: DoubleArray,
+        onsetSec: Double,
+        durSec: Double,
+        f0: Double,
+        vibHz: Double,
+        vibDepth: Double,
+        harmonics: DoubleArray
+    ) {
+        val start = (onsetSec * SAMPLE_RATE).toInt()
+        val len = ((durSec * SAMPLE_RATE).toInt()).coerceAtMost(dest.size - start)
+        if (len <= 0) return
+        var phase = 0.0
+        for (i in 0 until len) {
+            val t = i.toDouble() / SAMPLE_RATE
+            val u = i.toDouble() / len
+            val freq = f0 + vibDepth * sin(2.0 * PI * vibHz * t)
+            phase += 2.0 * PI * freq / SAMPLE_RATE
+            val att = (u / 0.12).coerceAtMost(1.0)
+            val rel = ((1.0 - u) / 0.18).coerceAtMost(1.0)
+            var v = 0.0
+            for (k in harmonics.indices) {
+                v += harmonics[k] * sin(phase * (k + 1))
+            }
+            dest[start + i] += v * att * rel
+        }
+    }
+
+    private fun addChordTone(
+        dest: DoubleArray,
+        onsetSec: Double,
+        durSec: Double,
+        freqs: DoubleArray,
+        amps: DoubleArray
+    ) {
+        val start = (onsetSec * SAMPLE_RATE).toInt()
+        val len = ((durSec * SAMPLE_RATE).toInt()).coerceAtMost(dest.size - start)
+        if (len <= 0) return
+        for (i in 0 until len) {
+            val t = i.toDouble() / SAMPLE_RATE
+            val u = i.toDouble() / len
+            val att = (u / 0.10).coerceAtMost(1.0)
+            val rel = ((1.0 - u) / 0.16).coerceAtMost(1.0)
+            var v = 0.0
+            for (k in freqs.indices) {
+                v += amps[k] * sin(2.0 * PI * freqs[k] * t)
+            }
+            dest[start + i] += v * att * rel
+        }
+    }
+
+    private fun addDrumHit(dest: DoubleArray, onsetSec: Double, f0: Double, decay: Double) {
+        val start = (onsetSec * SAMPLE_RATE).toInt()
+        val len = ((0.38 * SAMPLE_RATE).toInt()).coerceAtMost(dest.size - start)
+        if (len <= 0) return
+        val rng = Random(909)
+        var phase = 0.0
+        for (i in 0 until len) {
+            val t = i.toDouble() / SAMPLE_RATE
+            val fInst = f0 + 85.0 * exp(-36.0 * t)
+            phase += 2.0 * PI * fInst / SAMPLE_RATE
+            val att = (t / 0.0025).coerceAtMost(1.0)
+            val body = sin(phase) * 0.82 * att * exp(-decay * t)
+            val snap = rng.nextDouble(-1.0, 1.0) * 0.24 * exp(-34.0 * t)
+            dest[start + i] += body + snap
+        }
+    }
+
+    private fun addRhythmNote(dest: DoubleArray, onsetSec: Double, durSec: Double, freq: Double) {
+        val start = (onsetSec * SAMPLE_RATE).toInt()
+        val len = ((durSec * SAMPLE_RATE).toInt()).coerceAtMost(dest.size - start)
+        if (len <= 0) return
+        for (i in 0 until len) {
+            val t = i.toDouble() / SAMPLE_RATE
+            val att = (t / 0.003).coerceAtMost(1.0)
+            val rel = (((len - i).toDouble() / SAMPLE_RATE) / 0.03).coerceAtMost(1.0)
+            val sustain = 0.72 * exp(-3.2 * t) + 0.28
+            val tone = sin(2.0 * PI * freq * t) * 0.78 +
+                sin(2.0 * PI * freq * 2.0 * t) * 0.22 * exp(-10.0 * t)
+            val woodClick = sin(2.0 * PI * 980.0 * t) * 0.16 * exp(-110.0 * t)
+            dest[start + i] += (tone * sustain + woodClick) * att * rel
+        }
+    }
+
+    private fun normalize(buf: DoubleArray, peakTarget: Double): ShortArray {
+        var peak = 0.0
+        for (v in buf) {
+            val a = abs(v)
+            if (a > peak) peak = a
+        }
+        val gain = if (peak > 1e-6) peakTarget / peak else 1.0
+        return ShortArray(buf.size) { i ->
+            (buf[i] * gain * Short.MAX_VALUE).toInt().coerceIn(-32767, 32767).toShort()
         }
     }
 }
@@ -1186,10 +1628,30 @@ internal fun buildSoundWindowRounds(
                 SoundCueToken.FROG_RIBBIT to LocalizedText("听！呱呱唱歌的是哪只小动物？", "Who goes Ribbit on the lily pad?")
             )
             val allTokens = pool.map { it.first }
-            val chosen = pool.shuffled(rng).take(3)
+            val chosen = pool.shuffled(rng).take(4)
             chosen.mapIndexed { idx, (tok, title) ->
                 SoundWindowRound(
                     id = "an_$idx",
+                    isGuided = idx == 0,
+                    target = tok,
+                    options = optionsAround(tok, allTokens, count = 3),
+                    promptTitle = title
+                )
+            }
+        }
+        SoundWindowTheme.FARM_CHORUS -> {
+            val pool = listOf(
+                SoundCueToken.SHEEP_BAA to LocalizedText("听！咩咩叫的是哪只农场动物？", "Who goes Baa-Baa on the farm?"),
+                SoundCueToken.FROG_RIBBIT to LocalizedText("听！荷塘边呱呱唱歌的是谁？", "Who goes Ribbit by the pond?"),
+                SoundCueToken.DUCK_QUACK to LocalizedText("听！嘎嘎嘎走过来的是谁？", "Who goes Quack-Quack?"),
+                SoundCueToken.PUPPY_BARK to LocalizedText("听！守门汪汪叫的是谁？", "Who goes Woof-Woof by the gate?"),
+                SoundCueToken.KITTEN_MEOW to LocalizedText("听！窗台喵喵叫的是谁？", "Who goes Meow on the windowsill?")
+            )
+            val allTokens = pool.map { it.first }
+            val chosen = pool.shuffled(rng).take(5)
+            chosen.mapIndexed { idx, (tok, title) ->
+                SoundWindowRound(
+                    id = "fc_$idx",
                     isGuided = idx == 0,
                     target = tok,
                     options = optionsAround(tok, allTokens, count = 3),
@@ -1204,7 +1666,7 @@ internal fun buildSoundWindowRounds(
                 SoundCueToken.WIND_BREEZE to LocalizedText("呼——沙沙沙！是什么自然声音？", "Whoosh-rustle! What sound is blowing?")
             )
             val allTokens = pool.map { it.first }
-            val chosen = pool.shuffled(rng)
+            val chosen = pool.shuffled(rng) + listOf(pool.random(rng))
             chosen.mapIndexed { idx, (tok, title) ->
                 SoundWindowRound(
                     id = "wt_$idx",
@@ -1223,10 +1685,32 @@ internal fun buildSoundWindowRounds(
                 SoundCueToken.BOAT_HORN to LocalizedText("嘟——嘟——水面上是谁在鸣笛？", "Toot-toot! Which boat is on the water?")
             )
             val allTokens = pool.map { it.first }
-            val chosen = pool.shuffled(rng).take(3)
+            val chosen = pool.shuffled(rng)
             chosen.mapIndexed { idx, (tok, title) ->
                 SoundWindowRound(
                     id = "vh_$idx",
+                    isGuided = idx == 0,
+                    target = tok,
+                    options = optionsAround(tok, allTokens, count = 3),
+                    promptTitle = title
+                )
+            }
+        }
+        SoundWindowTheme.NATURE_VEHICLE_MIX -> {
+            val pool = listOf(
+                SoundCueToken.RAIN_DROP to LocalizedText("滴答滴答，窗外是什么声音？", "Drip-drop! What sound is outside?"),
+                SoundCueToken.THUNDER_CLOUD to LocalizedText("轰隆隆！是谁在天上发声？", "Rumble-boom! What sound is that?"),
+                SoundCueToken.WIND_BREEZE to LocalizedText("呼——沙沙沙！是什么自然声音？", "Whoosh-rustle! What sound is blowing?"),
+                SoundCueToken.TRAIN_WHISTLE to LocalizedText("呜——呜——是谁开过来啦？", "Choo-choo! Which vehicle is coming?"),
+                SoundCueToken.FIRE_TRUCK_SIREN to LocalizedText("哔呜——哔呜——哪辆救援车出发啦？", "Wee-woo! Which rescue truck is coming?"),
+                SoundCueToken.BOAT_HORN to LocalizedText("嘟——嘟——水面上是谁在鸣笛？", "Toot-toot! Which boat is on the water?"),
+                SoundCueToken.CAR_BEEP to LocalizedText("嘀嘀！是谁在按小喇叭？", "Beep-beep! Who is honking?")
+            )
+            val allTokens = pool.map { it.first }
+            val chosen = pool.shuffled(rng).take(5)
+            chosen.mapIndexed { idx, (tok, title) ->
+                SoundWindowRound(
+                    id = "nvm_$idx",
                     isGuided = idx == 0,
                     target = tok,
                     options = optionsAround(tok, allTokens, count = 3),
@@ -1238,20 +1722,24 @@ internal fun buildSoundWindowRounds(
             val pair = listOf(SoundCueToken.FAST_BUNNY_DRUM, SoundCueToken.SLOW_TURTLE_DRUM)
             val qFirst = pair.random(rng)
             val qSecond = pair.first { it != qFirst }
+            val qThird = pair.random(rng)
             listOf(
                 SoundWindowRound("tp_g1", true, pair.random(rng), pair.shuffled(rng), LocalizedText("听鼓点：是快快跑，还是慢慢爬？", "Fast beats or slow beats?")),
                 SoundWindowRound("tp_q1", false, qFirst, pair.shuffled(rng), LocalizedText("仔细听鼓点的速度，选对小鼓吧！", "Listen to the tempo—fast or slow?")),
-                SoundWindowRound("tp_q2", false, qSecond, pair.shuffled(rng), LocalizedText("再听一次鼓点：这次是快还是慢？", "Listen again—fast or slow?"))
+                SoundWindowRound("tp_q2", false, qSecond, pair.shuffled(rng), LocalizedText("再听一次鼓点：这次是快还是慢？", "Listen again—fast or slow?")),
+                SoundWindowRound("tp_q3", false, qThird, pair.shuffled(rng), LocalizedText("最后听一听：快快鼓还是慢慢鼓？", "Final check—fast bunny or slow turtle?"))
             )
         }
         SoundWindowTheme.PITCH_HIGH_LOW -> {
             val pair = listOf(SoundCueToken.HIGH_BIRD_NOTE, SoundCueToken.LOW_BEAR_NOTE)
             val qFirst = pair.random(rng)
             val qSecond = pair.first { it != qFirst }
+            val qThird = pair.random(rng)
             listOf(
                 SoundWindowRound("pt_g1", true, pair.random(rng), pair.shuffled(rng), LocalizedText("听音高：尖尖的高音，还是粗粗的低音？", "High bird note or low bear note?")),
                 SoundWindowRound("pt_q1", false, qFirst, pair.shuffled(rng), LocalizedText("仔细听音高，是谁发出来的声音？", "Listen to the pitch—Bird or Bear?")),
-                SoundWindowRound("pt_q2", false, qSecond, pair.shuffled(rng), LocalizedText("再辨一辨高低音：这次是谁在唱歌？", "High or low note—who is playing?"))
+                SoundWindowRound("pt_q2", false, qSecond, pair.shuffled(rng), LocalizedText("再辨一辨高低音：这次是谁在唱歌？", "High or low note—who is playing?")),
+                SoundWindowRound("pt_q3", false, qThird, pair.shuffled(rng), LocalizedText("压轴听音高：高音小鸟还是低音大熊？", "Final note—high bird or low bear?"))
             )
         }
         SoundWindowTheme.RHYTHM_ECHO -> {
@@ -1261,7 +1749,7 @@ internal fun buildSoundWindowRounds(
                 SoundCueToken.RHYTHM_SHORT_LONG_SHORT to LocalizedText("听节奏选图谱：短·长·短", "Match the rhythm: Short-Long-Short!")
             )
             val allTokens = pool.map { it.first }
-            val chosen = pool.shuffled(rng)
+            val chosen = pool.shuffled(rng) + listOf(pool.random(rng))
             chosen.mapIndexed { idx, (tok, title) ->
                 SoundWindowRound(
                     id = "rh_$idx",
@@ -1271,6 +1759,28 @@ internal fun buildSoundWindowRounds(
                     promptTitle = title
                 )
             }
+        }
+        SoundWindowTheme.TEMPO_PITCH_MIX -> {
+            val tempoPair = listOf(SoundCueToken.FAST_BUNNY_DRUM, SoundCueToken.SLOW_TURTLE_DRUM)
+            val pitchPair = listOf(SoundCueToken.HIGH_BIRD_NOTE, SoundCueToken.LOW_BEAR_NOTE)
+            val rhythmAll = listOf(
+                SoundCueToken.RHYTHM_SHORT_SHORT_LONG,
+                SoundCueToken.RHYTHM_LONG_SHORT_SHORT,
+                SoundCueToken.RHYTHM_SHORT_LONG_SHORT
+            )
+            val guidedTok = tempoPair.random(rng)
+            val rTok1 = rhythmAll.random(rng)
+            val rTok2 = rhythmAll.filter { it != rTok1 }.random(rng)
+            val quizzes = listOf(
+                SoundWindowRound("tpm_q1", false, tempoPair.random(rng), tempoPair.shuffled(rng), LocalizedText("听速度：快快小兔鼓，还是慢慢乌龟鼓？", "Fast drumbeats or slow drumbeats?")),
+                SoundWindowRound("tpm_q2", false, pitchPair.first(), pitchPair.shuffled(rng), LocalizedText("听音高：高音小鸟，还是低音大熊？", "High bird note or low bear tuba?")),
+                SoundWindowRound("tpm_q3", false, pitchPair.last(), pitchPair.shuffled(rng), LocalizedText("再辨音高：尖尖高音，还是粗粗低音？", "High pitch or low pitch?")),
+                SoundWindowRound("tpm_q4", false, rTok1, rhythmAll.shuffled(rng), LocalizedText("听节奏选图谱：哪张节奏卡对得上？", "Which rhythm card matches the beats?")),
+                SoundWindowRound("tpm_q5", false, rTok2, rhythmAll.shuffled(rng), LocalizedText("节奏终极考：选出刚听到的长短节拍！", "Pick the rhythm pattern you just heard!"))
+            ).shuffled(rng).take(4)
+            listOf(
+                SoundWindowRound("tpm_g1", true, guidedTok, tempoPair.shuffled(rng), LocalizedText("音乐会热身：听一听鼓点是快还是慢？", "Concert warm-up: Fast or slow beats?"))
+            ) + quizzes
         }
     }
 

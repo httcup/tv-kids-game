@@ -113,10 +113,10 @@ internal fun buildHedgehogTargetSequence(
 ): List<Int> {
     val rng = Random(seed xor lessonMode.ordinal * 19457)
     val (introGuided, quizPool) = when (lessonMode) {
-        HedgehogLessonMode.CABIN_KNOCK_1_2 -> 2 to listOf(1, 2).shuffled(rng)
-        HedgehogLessonMode.TAKE_UP_TO_3 -> 3 to listOf(1, 2, 3).shuffled(rng).take(2)
-        HedgehogLessonMode.TAKE_UP_TO_4 -> 4 to listOf(2, 3, 4).shuffled(rng).take(2)
-        HedgehogLessonMode.ONE_AND_MANY -> 1 to listOf(1, 1)
+        HedgehogLessonMode.CABIN_KNOCK_1_2 -> 2 to (listOf(1, 2).shuffled(rng) + listOf(if (rng.nextBoolean()) 1 else 2))
+        HedgehogLessonMode.TAKE_UP_TO_3 -> 3 to listOf(1, 2, 3).shuffled(rng)
+        HedgehogLessonMode.TAKE_UP_TO_4 -> 4 to listOf(2, 3, 4).shuffled(rng)
+        HedgehogLessonMode.ONE_AND_MANY -> 1 to listOf(1, 1, 1)
     }
     return if (isQuickReview) quizPool else listOf(introGuided) + quizPool
 }
@@ -287,6 +287,7 @@ fun HedgehogCountStopScreen(
             val goFocus = remember(roundIdx, sessionSeed) { FocusRequester() }
             var addFocused by remember { mutableStateOf(false) }
             var goFocused by remember { mutableStateOf(false) }
+            var suppressInitialAddTick by remember(roundIdx, sessionSeed) { mutableStateOf(true) }
 
             val addShake = remember(roundIdx, sessionSeed) { Animatable(0f) }
             val goShake = remember(roundIdx, sessionSeed) { Animatable(0f) }
@@ -344,7 +345,17 @@ fun HedgehogCountStopScreen(
             }
 
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .onPreviewKeyEvent { ev ->
+                        if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp && !isTransitioning) {
+                            audioManager.playFocusTick()
+                            audioManager.speakByKey(roundVoice, roundRawKey)
+                            true
+                        } else {
+                            false
+                        }
+                    },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
@@ -468,7 +479,9 @@ fun HedgehogCountStopScreen(
                                 selectedRingColor = if (addPointer == GuidedPointerMode.FULL_BOUNCE) dotActiveColor else null,
                                 onFocusStateChanged = { addFocused = it },
                                 onFocused = {
-                                    if (!isTransitioning) {
+                                    if (suppressInitialAddTick) {
+                                        suppressInitialAddTick = false
+                                    } else if (!isTransitioning) {
                                         audioManager.playFocusTick()
                                         if (currentCount > 0) {
                                             val (lbl, key) = when (lessonMode) {
@@ -885,11 +898,11 @@ private fun OneAndManyStarsScreen(
 
     val roundsData = remember(isQuickReview, sessionSeed) {
         val rng = Random(sessionSeed)
-        val quizAsks = listOf(true, false).shuffled(rng)
+        val quizAsks = listOf(true, false, rng.nextBoolean()).shuffled(rng)
         val asks = if (isQuickReview) quizAsks else listOf(rng.nextBoolean()) + quizAsks
         asks.map { askOne -> askOne to rng.nextBoolean() }
     }
-    val totalStars = 2
+    val totalStars = (if (isQuickReview) roundsData.size else (roundsData.size - 1)).coerceAtLeast(1)
 
     var inIntro by remember(isQuickReview) { mutableStateOf(!isQuickReview) }
     var roundIdx by remember(isQuickReview, sessionSeed) { mutableIntStateOf(0) }

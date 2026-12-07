@@ -1,0 +1,171 @@
+{
+  "chapterId": "ch01",
+  "questions": [
+    {
+      "id": 1,
+      "mode": "intro",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "认识粉色",
+        "zh_tw": "認識粉色",
+        "en": "Meet Pink",
+        "ja": "ピンク",
+        "ko": "분홍색"
+      },
+      "spokenPrompt": {
+        "zh": "看，一颗粉嫩嫩的甜草莓！这就是粉色，按确认键认识它吧！",
+        "en": "Look, a sweet pink strawberry! This is pink. Press OK!"
+      },
+      "promptAudioKey": "cm_daily_pink_q1"
+    },
+    {
+      "id": 2,
+      "mode": "intro",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "粉草莓",
+        "zh_tw": "粉草莓",
+        "en": "Pink Strawberry",
+        "ja": "いちご",
+        "ko": "분홍 딸기"
+      },
+      "spokenPrompt": {
+        "zh": "戴着绿叶小帽的粉草莓真可爱！再按确认键开始找一找吧！",
+        "en": "Cute pink strawberry with a green leaf cap! Press OK to start!"
+      },
+      "promptAudioKey": "cm_daily_pink_q2"
+    },
+    {
+      "id": 3,
+      "mode": "practice",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry",
+        "blue_berry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "跟着选粉色",
+        "zh_tw": "跟著選粉色",
+        "en": "Try Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 4,
+      "mode": "practice",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "yellow_banana",
+        "pink_strawberry"
+      ],
+      "showGuideHint": true,
+      "promptText": {
+        "zh": "选粉草莓",
+        "zh_tw": "選粉草莓",
+        "en": "Pick Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "green_pear",
+        "pink_strawberry",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉色",
+        "zh_tw": "找粉色",
+        "en": "Find Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "orange_fruit",
+        "purple_grape",
+        "pink_strawberry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "zh_tw": "找粉草莓",
+        "en": "Pink Strawberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "pink_strawberry",
+        "red_apple",
+        "yellow_banana"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉色",
+        "zh_tw": "找粉色",
+        "en": "Find Pink"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "pink_strawberry",
+      "optionIds": [
+        "blue_berry",
+        "pink_strawberry",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找粉草莓",
+        "zh_tw": "找粉草莓",
+        "en": "Pink Strawberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出粉色的草莓！",
+        "en": "Find the pink strawberry!"
+      },
+      "promptAudioKey": "q_color_pink"
+    }
+  ]
+}

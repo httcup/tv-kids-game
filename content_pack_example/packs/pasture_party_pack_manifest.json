@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "pasture_party_external",
+  "pluginId": "ext_number_pasture_party",
+  "categoryId": "number",
+  "minAge": 3,
+  "maxAge": 6,
+  "title": {
+    "zh": "双排牧场数羊派对（外置包）",
+    "en": "Pasture Sheep Party"
+  },
+  "subtitle": {
+    "zh": "1–10只羊进阶",
+    "en": "1–10 Sheep"
+  },
+  "levelTitle": {
+    "zh": "牧场数羊派对",
+    "en": "Pasture Sheep Party"
+  },
+  "chapters": [
+    {
+      "title": {
+        "zh": "热闹大草场",
+        "en": "Busy Meadow"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "quiz",
+          "sheepCount": 4,
+          "options": [
+            3,
+            4,
+            5
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 2,
+          "mode": "quiz",
+          "sheepCount": 6,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 3,
+          "mode": "quiz",
+          "sheepCount": 7,
+          "options": [
+            6,
+            7,
+            8
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 4,
+          "mode": "quiz",
+          "sheepCount": 8,
+          "options": [
+            7,
+            8,
+            9
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 9,
+          "options": [
+            8,
+            9,
+            10
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 6,
+          "mode": "quiz",
+          "sheepCount": 10,
+          "options": [
+            8,
+            10,
+            9
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        }
+      ]
+    }
+  ]
+}

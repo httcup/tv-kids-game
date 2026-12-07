@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "gameType": "music_listen",
+  "packId": "music_forest_concert",
+  "rounds": [
+    {
+      "id": 1,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 2,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 3,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
+    },
+    {
+      "id": 4,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 5,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
+    },
+    {
+      "id": 6,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 7,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 8,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 9,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
+    }
+  ]
+}

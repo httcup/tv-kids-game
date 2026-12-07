@@ -35,7 +35,7 @@ from pathlib import Path
 VALID_RAW_KEY_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 BASE_VOICE_LINES = [
-    # 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) (211 keys)
+    # 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) (258 keys)
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'home_welcome', '欢迎来到魔法森林！按确认键开启今天的小剧场，或者去好玩的小岛探险吧！', "Welcome to Magic Forest! Press O K for today's stage, or pick a fun island!"),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'island_color', '颜色岛，认识漂亮的色彩与魔法混色！', 'Color Island. Explore bright colors and magic paint mixing!'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'island_number', '数字岛，和小羊、小刺猬一起快乐学数数！', 'Number Island. Count with little sheep, hedgehogs, and river boats!'),
@@ -50,7 +50,7 @@ BASE_VOICE_LINES = [
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'eye_care_sleep', '今天的探险完成啦，小动物要睡觉咯，我们也闭上眼睛休息一下吧！', "Today's adventure is complete! The animals are sleepy, let us rest our eyes too!"),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'exit_confirm', '要休息一下，退出魔法森林吗？', 'Ready to take a break and leave the magic forest?'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'back_to_home', '回到魔法森林首页', 'Back to Magic Forest home.'),
-    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'parent_map_intro', '家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。', 'Parent Curriculum Map: use arrows to inspect daily skills, or press O K to jump to any day.'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'parent_map_intro', '家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。', '18-Day Curriculum Map: inspect skills and press OK to jump to any day.'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'chest_open_invite', '哇，发现一个神秘贴纸宝箱！快按一下确认键，亲手打开宝箱领贴纸吧！', 'Wow, a mystery sticker chest! Press O K to open the treasure chest!'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'sticker_rainbow_basket', '哇！获得彩虹小果篮贴纸啦！红黄蓝绿紫，水果真香甜！', 'Yay! You got the Rainbow Basket sticker! Colorful fruits are so yummy!'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'sticker_magic_cauldron', '咕嘟咕嘟！获得魔法颜料锅贴纸啦！混色魔法真神奇！', 'Bubble bubble! You unlocked the Magic Color Pot sticker!'),
@@ -145,7 +145,7 @@ BASE_VOICE_LINES = [
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'eye_care_unlocked', '验证成功，欢迎回到魔法森林！', 'Unlocked! Welcome back to Magic Forest!'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_select_intro', '现在是谁在玩呀？选一个宝宝头像，或者进入家长中心查看课程进度地图！', 'Who is playing today? Pick a profile or open Parent Center!'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_create_intro', '选一个可爱头像和宝宝年龄，就可以创建新档案啦！', 'Pick a cute avatar and age to add a child!'),
-    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_gate_intro', '请爸爸妈妈算一算，验证通过后进入 12 天课程进度地图与档案管理。', 'Parent check! Solve the sum to open the twelve day curriculum map.'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_gate_intro', '请爸爸妈妈算一算，验证通过后进入 18 天课程进度地图与档案管理。', 'Parent check! Solve the sum to open the 18-day curriculum map.'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_manage_pick_intro', '家长管理模式：请选择要修改年龄或删除的宝宝档案。', 'Parent mode: pick a profile to edit age or delete.'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_manage_edit_intro', '请选择新的年龄保存，或删除该档案。', 'Pick a new age to save, or delete this profile.'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'profile_card_bear_2', '小熊，2岁', 'Bear, Age 2'),
@@ -247,8 +247,55 @@ BASE_VOICE_LINES = [
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_compare_more', '比一比谁更多', 'More or Less'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_music_instrument_quiz', '听音辨乐器', 'Guess the Instrument'),
     ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_ext_summer_colors_example', '夏日色彩示例包', 'Summer Colors Pack'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d13_purple_grape', '紫莹莹的甜葡萄', 'Sweet Purple Grapes'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d14_farm_chorus', '热闹农场合唱窗', 'Happy Farm Chorus'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d15_pink_strawberry', '粉嫩嫩的甜草莓', 'Sweet Pink Strawberry'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d16_forest_treats', '森林野餐小衣橱', 'Forest Picnic & Closet'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d17_purple_pink_basket', '紫粉甜果小果篮', 'Purple & Pink Basket'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age2_d18_wind_car_parade', '风雨车船大巡游', 'Weather & Vehicle Parade'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d13_purple_pink_orchard', '紫葡萄与粉草莓', 'Purple Grape & Pink Berry'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d14_five_sheep_meadow', '5 只小羊站一排', '5 Sheep in a Row'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d15_shape_workshop', '形状木匠大工坊', 'Master Shape Workshop'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d16_tempo_pitch_concert', '快慢高低音乐会', 'Tempo & Pitch Concert'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d17_rainbow_seven_fruits', '七色彩虹大果园', 'Seven-Color Rainbow Orchard'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age3_d18_little_steward_gala', '生活空间大管家', 'Little Space Steward'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d13_sheep_6_7_pasture', '双排牧场 6 与 7', '6 & 7 Sheep Pasture'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d14_master_alchemy_pot', '大魔法师炼金锅', 'Master Alchemy Cauldron'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d15_life_cycle_trilogy', '生命成长三部曲', 'Life Cycle Trilogy'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d16_pasture_compare_plus', '双牧场比多少挑战', 'Pasture More-or-Equal'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d17_fruit_stall_gala', '丰收五格果摊秀', 'Harvest Five-Frame Gala'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age4_d18_detective_grad_show', '森林大侦探毕业秀', 'Forest Detective Finale'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d13_sheep_8_9_meadow', '丰收牧场 8 与 9', '8 & 9 Sheep Meadow'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d14_boat_subtract_10', '十格大船靠岸减法', 'Ten-Seat Boat Subtraction'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d15_ten_sheep_full', '十全十美 10 只羊', 'Full Ten-Sheep Pasture'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d16_pasture_equal_more', '大牧场多少与相等', 'Big Pasture More & Equal'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d17_treehouse_master_cup', '树屋逻辑大师赛', 'Treehouse Logic Master Cup'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_age56_d18_orchestra_grad_gala', '魔法森林毕业盛典', 'Magic Forest Grand Finale'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color', '颜色岛', 'Color Island'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_day6_purple_grape', '紫色的葡萄', 'Purple Grape'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_day7_pink_strawberry', '粉色的小草莓', 'Pink Strawberry'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_match_level1_pack', '双色果园入门包', 'Two-Color Starter Pack'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_match_level2_pack', '多彩果园进阶包', 'Multi-Color Course Pack'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_mix_master', '大师炼金魔法锅', 'Master Paint Cauldron'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_rainbow_seven', '七色彩虹大果园', 'Rainbow Seven Orchard'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_color_review_purple_pink', '紫粉甜果复习', 'Purple & Pink Review'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_ext_color_orchard_feast', '丰收七彩果园（外置包）', 'Harvest Rainbow Orchard'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_ext_music_forest_symphony', '星空森林交响夜（外置包）', 'Starry Forest Symphony'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_ext_number_pasture_party', '双排牧场数羊派对（外置包）', 'Pasture Sheep Party'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_logic', '逻辑岛', 'Logic Island'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_logic_three_bears_full', '三只小熊全集挑战', 'Three Bears Full Pack'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number', '数字岛', 'Number Island'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_compare_challenge', '双排牧场比多少', 'Big Pasture Compare'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_day10_ten', '10 只小羊满牧场', '10 Sheep Meadow'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_day6_7', '6 与 7 只小羊', '6 & 7 Sheep'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_day8_9', '8 与 9 只小羊', '8 & 9 Sheep'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_number_sheep_count_full', '小羊牧场三章闯关', 'Sheep Meadow 3-Chapter'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_sound_farm_chorus', '热闹农场合唱窗', 'Happy Farm Chorus'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_sound_nature_vehicle_mix', '风雨车船听音窗', 'Weather & Vehicle Sounds'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_sound_tempo_pitch_mix', '快慢高低音乐会', 'Tempo & Pitch Concert'),
+    ('0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)', 'plugin_title_music_forest_concert', '森林乐团大合奏', 'Forest Orchestra Concert'),
 
-    # 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR) (33 keys)
+    # 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR) (36 keys)
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_ears_intro', '草丛动呀动，露出一对长耳朵！按一下确认键，拨开草丛看看是谁藏在里面吧！', 'The bush is wiggling with two long ears! Press O K to peek inside!'),
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_tails_intro', '咦，大树后面露出一条蓬松的大尾巴！按确认键看看是谁藏起来啦！', 'Look, a big fluffy tail is peeking out! Press O K to see who is hiding!'),
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_feed_intro', '小兔子的肚子咕噜噜叫啦！按一下确认键，喂它吃香甜的大胡萝卜吧！', 'Little Bunny is hungry! Press O K to feed Bunny a sweet orange carrot!'),
@@ -282,8 +329,11 @@ BASE_VOICE_LINES = [
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_opt_bone', '香香肉骨头', 'Tasty Bone'),
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_opt_pinecone', '香脆小松果', 'Crunchy Pinecone'),
     ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_opt_mittens', '暖和小手套', 'Warm Mittens'),
+    ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_feed_q0_prompt', '小兔子肚子咕咕叫，按确认键喂它吃香脆胡萝卜吧！', 'Feed hungry Bunny the crunchy carrot!'),
+    ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_tails_q0_prompt', '看！蓬松的大尾巴是小松鼠的，按确认键找它出来吧！', "Find the squirrel's big fluffy tail!"),
+    ('1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)', 'peek_wear_q0_prompt', '大太阳出来啦，给小熊头上戴好小黄帽吧！', "Put the sunny hat on Bear's head!"),
 
-    # 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW) (61 keys)
+    # 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW) (63 keys)
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_window_intro', '竖起小耳朵仔细听！木窗后面是谁在发声呀？按确认键推开窗户看看吧！', 'Listen closely! Who is making sounds behind the wooden window? Press O K to open it!'),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_clue_puppy', '汪！汪汪！是谁在门后叫呀？', 'Woof! Woof woof! Who is knocking at the door?'),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_clue_kitten', '喵，喵，是谁在窗边唱歌呀？', 'Meow, meow! Who is singing by the window?'),
@@ -324,6 +374,8 @@ BASE_VOICE_LINES = [
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_open_low_bear_note', '咔嚓推开窗，原来是低音大熊！再按一次确认键开始听音闯关吧！', "Open the shutters, it's Low Bear Tuba! Press O K to play!"),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_open_rhythm_short_short_long', '咔嚓推开窗，原来是哒哒嗒节奏卡！再按一次确认键开始听音闯关吧！', "Open the shutters, it's Ta Ta Taaa! Press O K to play!"),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_open_rhythm_long_short_short', '咔嚓推开窗，原来是嗒哒哒节奏卡！再按一次确认键开始听音闯关吧！', "Open the shutters, it's Taaa Ta Ta! Press O K to play!"),
+    ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'music_quiz_intro_prompt', '仔细听，刚才唱歌的是哪种乐器呀？按左右键选出它，再按确认键吧！', 'Listen closely! Which instrument just sang? Use Left and Right to pick it, then press OK!'),
+    ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'music_quiz_round_prompt', '再听一听，这次是哪种乐器在唱歌呀？', 'Listen again! Which instrument is singing now?'),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'music_opt_drum', '小鼓', 'Drum'),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'music_opt_piano', '小钢琴', 'Piano'),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'music_opt_bell', '小摇铃', 'Bell'),
@@ -346,7 +398,7 @@ BASE_VOICE_LINES = [
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_open_boat_horn', '咔嚓推开窗，原来是大轮船！再按一次确认键开始听音闯关吧！', "Open the shutters, it's Big Steamboat! Press O K to play!"),
     ('2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW)', 'sound_open_rhythm_short_long_short', '咔嚓推开窗，原来是哒嗒哒节奏卡！再按一次确认键开始听音闯关吧！', "Open the shutters, it's Ta Taaa Ta! Press O K to play!"),
 
-    # 3. 果园采摘与魔法混色锅 (COLOR_LAB) (25 keys)
+    # 3. 果园采摘与魔法混色锅 (COLOR_LAB) (29 keys)
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'color_orchard_shake_invite', '小熊来到果园啦！按一下确认键，摇一摇大果树吧！', 'Bear is in the orchard! Press O K to shake the fruit tree!'),
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'item_red_apple', '红色的苹果', 'Red Apple'),
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'item_yellow_banana', '黄色的香蕉', 'Yellow Banana'),
@@ -372,6 +424,10 @@ BASE_VOICE_LINES = [
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'mix_success_orange', '太棒啦！红色加黄色变成了橙色！', 'Awesome! Red plus Yellow makes Orange!'),
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'mix_success_green', '太棒啦！蓝色加黄色变成了绿色！', 'Awesome! Blue plus Yellow makes Green!'),
     ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'mix_success_purple', '太棒啦！红色加蓝色变成了紫色！', 'Awesome! Red plus Blue makes Purple!'),
+    ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'paint_opt_red', '红色', 'Red'),
+    ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'paint_opt_yellow', '黄色', 'Yellow'),
+    ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'paint_opt_blue', '蓝色', 'Blue'),
+    ('3. 果园采摘与魔法混色锅 (COLOR_LAB)', 'paint_opt_pink', '粉色', 'Pink'),
 
     # 4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER) (108 keys)
     ('4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER)', 'shape_circle_intro', '小熊的木推车少了一个圆轮子，走不动啦！按一下确认键，装上圆溜溜的轮子吧！', "Bear's wagon is missing a round wheel! Press O K to snap on the round circle wheel!"),
@@ -483,7 +539,7 @@ BASE_VOICE_LINES = [
     ('4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER)', 'patch_opt_big_green_sq', '大的绿色四四方方的正方形', 'Big Green Four cornered Square'),
     ('4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER)', 'patch_opt_small_green_sq', '小的绿色四四方方的正方形', 'Small Green Four cornered Square'),
 
-    # 5. 用途分类、空间方位与大小排序 (SORT_SPACE) (69 keys)
+    # 5. 用途分类、空间方位与大小排序 (SORT_SPACE) (72 keys)
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_toy_fruit_intro', '能吃的水果放果篮，能玩的玩具放木箱！按确认键帮红苹果找对家吧！', 'Fruits go in the basket, toys go in the chest! Press O K to sort them!'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_up_down_intro', '一起来认上下和里外！按一下确认键，让蓝小鸟飞到大树最上面吧！', 'Let us learn up, down, inside, and out! Press O K to fly Bird up into the tree!'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_weather_intro', '哗啦啦下雨啦，出门要撑小雨伞才不会淋湿哦！按确认键撑开雨伞吧！', 'Pitter patter, it is raining! Press O K to open the bright yellow umbrella!'),
@@ -524,6 +580,9 @@ BASE_VOICE_LINES = [
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_tok_item_giant_stool', '大大木圆凳', 'Big Wooden Stool'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_tok_item_mini_stool', '小小木板凳', 'Tiny Wooden Stool'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_round_prompt', '帮三只小熊找到合适大小的木椅子坐好吧！', 'Help the three bears sit on the right sized wooden chairs!'),
+    ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_place_large', '选好大熊啦！按左右键找一把最大的大木椅，再按确认键坐下吧！', 'Big Bear is ready! Use Left and Right to pick the Big Chair, then press OK!'),
+    ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_place_medium', '选好中熊啦！按左右键找一把大小正合适的中木椅，按确认键坐下吧！', 'Medium Bear is ready! Pick the Medium Chair and press OK!'),
+    ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_place_small', '选好小熊啦！按左右键找一把最小的小木椅，再按确认键坐下吧！', 'Small Bear is ready! Pick the Small Chair and press OK!'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_intro_invite', '房间里有大、中、小三把木椅子！按一下确认键，看看大熊坐哪把椅子呢？', 'Look at the Big, Medium, and Small chairs! Press O K to see where Big Bear sits!'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_intro_step1', '哎呀，小椅子太小啦，坐不下！大熊要坐最大的大椅子，刚刚好！再按一下确认键吧！', 'Oops, the small chair is too tiny! Big Bear fits right on the Big Chair! Press O K again!'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'logic_sort_intro_step2', '中熊坐中椅子，小熊坐小椅子！大、中、小排得真整齐！', 'Medium Bear on the medium chair, Small Bear on the small chair! Big, medium, small!'),
@@ -554,14 +613,16 @@ BASE_VOICE_LINES = [
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_tok_weather_puddles', '雨后小水坑', 'Rainy Puddles'),
     ('5. 用途分类、空间方位与大小排序 (SORT_SPACE)', 'sort_tok_gear_rain_boots', '防水小雨靴', 'Waterproof Rain Boots'),
 
-    # 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP) (96 keys)
+    # 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP) (98 keys)
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'count_one_many_intro', '看夜空里，左边只有一颗大星星，右边有许多小星星！按确认键找一找吧！', 'Look at the night sky! One big star on one side, and many stars on the other! Press O K to play!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'count_hedgehog_intro', '小刺猬肚子饿啦！每按一次确认键就扎一粒果子，装满数字就停手出发哦！', 'Hungry Hedgehog! Press O K to pick one berry at a time, and stop on the target number!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'count_pinecone_intro', '不管松果排成一排还是围成圆圈，总数都不会变哦！按确认键开始数松果吧！', 'Lined up or in a circle, the total count stays the same! Press O K to count pinecones!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'count_conserve_intro', '上排五颗挤在一起，下排五颗散得很开！按确认键连上线，看看是不是一样多！', 'Five tight on top, five spread wide below! Press O K to connect them one by one!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'number_barn_knock_invite', '小羊躲在小木屋里啦！按一下确认键，叫一只小羊出来吧！', 'The sheep are inside the barn! Press O K to call them out one by one!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'number_default_quiz_prompt', '数一数，草地上有几只小羊呀？', 'How many sheep are on the grass?'),
+    ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'number_compare_intro_prompt', '比一比左右两边，哪一边的小羊更多呀？按左右键选更多的一边，再按确认键吧！', 'Compare both sides! Which side has more sheep? Use Left and Right to pick it, then press OK!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'number_compare_round_prompt', '哪一边的小羊更多呀？', 'Which side has more sheep?'),
+    ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'number_compare_tie_prompt', '看一看左右两边的小羊，两边一样多，选哪边都对哦！', 'Look at both sides! They have the same number of sheep, so either side is right!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'hedgehog_round_2_prompt', '帮小刺猬背上两颗红果子，装够两颗就按绿色小旗子出发吧！', 'Give Hedgehog 2 red berries, then press the green flag to go!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'hedgehog_round_3_prompt', '帮小刺猬背上三颗红果子，装够三颗就按绿色小旗子出发吧！', 'Give Hedgehog 3 red berries, then press the green flag to go!'),
     ('6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)', 'hedgehog_round_4_prompt', '帮小刺猬背上四颗红果子，装够四颗就按绿色小旗子出发吧！', 'Give Hedgehog 4 red berries, then press the green flag to go!'),
@@ -695,7 +756,7 @@ BASE_VOICE_LINES = [
     ('7. 规律小火车与故事排序 (PATTERN_TRAIN)', 'train_tok_story_caterpillar_2', '安静的小茧蛹', 'Cozy Chrysalis'),
     ('7. 规律小火车与故事排序 (PATTERN_TRAIN)', 'train_tok_story_caterpillar_3', '美丽花蝴蝶', 'Colorful Butterfly'),
 
-    # 8. 渡河木船数的分合与十格阵 (BOAT_SPLIT) (28 keys)
+    # 8. 渡河木船数的分合与十格阵 (BOAT_SPLIT) (31 keys)
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_make5_intro', '五座小木船已经坐了三只小青蛙，还空着两个座位！按确认键让它们跳上船凑满五只吧！', 'The five seat boat has three frogs and two empty seats! Press O K to fill all five!'),
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_subtract_intro', '船上本来有五只小青蛙，按一下确认键，看两只跳上岸后船上还剩几只！', 'Five frogs are on the boat! Press O K to watch two hop ashore and see how many stay!'),
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_make10_intro', '十格大木船已经坐了七只小青蛙，下排还空三格！按确认键凑满十只出发吧！', 'The ten seat boat has seven frogs and three empty seats! Press O K to make ten!'),
@@ -724,6 +785,9 @@ BASE_VOICE_LINES = [
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_b10_q5_prompt', '十格大船坐了七只小青蛙，还要再上几只凑成十？', 'Seven frogs in the ten seat boat, how many more make ten?'),
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_grad_q3_prompt', '八只小青蛙跳上岸三只，大木船上还剩几只呢？', 'Eight frogs, three hopped ashore, how many remain on the boat?'),
     ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_grad_q4_prompt', '十格大船已经坐了八只青蛙，还要几只凑满十只？', 'Eight frogs in the ten seat boat, how many more make ten?'),
+    ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_sub10_q1_prompt', '十格大船十只青蛙跳上岸三只，船上还剩几只？', 'Ten frogs on the big boat, three hopped ashore, how many stay on the boat?'),
+    ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_sub10_q2_prompt', '十只小青蛙跳上岸四只，数一数大木船上还剩几只？', 'Ten frogs, four hopped ashore, how many frogs remain on the boat?'),
+    ('8. 渡河木船数的分合与十格阵 (BOAT_SPLIT)', 'boat_sub8_q3_prompt', '八只小青蛙跳上岸两只，木船上还剩几只小青蛙？', 'Eight frogs, two hopped ashore, how many remain in the boat?'),
 
     # 9. 树屋数独、蝴蝶镜像与排除推理 (GRID_SYMMETRY) (69 keys)
     ('9. 树屋数独、蝴蝶镜像与排除推理 (GRID_SYMMETRY)', 'grid_sudoku_intro', '动物树屋捉迷藏：每一横排、每一竖列的小动物都不能重复哦！按确认键揭晓问号窗是谁！', 'In the Treehouse Sudoku, each row and column has every friend once! Press O K!'),
@@ -1313,7 +1377,7 @@ class Qwen3LlamaPool:
             self.threads_per_worker = max(2, min(6, cpu_total // self.workers))
         else:
             self.workers = max(1, workers)
-            self.threads_per_worker = max(1, cpu_total // self.workers)
+            self.threads_per_worker = max(2, cpu_total // self.workers)
 
         self.env = dict(os.environ)
         if self.accel_mode == "blas":
@@ -1432,7 +1496,7 @@ class Qwen3LlamaPool:
             *self.device_flags,
             "-t", str(self.threads_per_worker),
             "-tb", str(self.threads_per_worker),
-            "-c", "1536",
+            "-c", "1024",
             "-n", str(max_tokens),
             "--temp", f"{temp:.2f}",
             "--top-k", "50",
@@ -1441,7 +1505,7 @@ class Qwen3LlamaPool:
             "-p", text,
             "-o", str(wav_out),
         ]
-        r = subprocess.run(cmd, capture_output=True, env=self.env, timeout=150)
+        r = subprocess.run(cmd, capture_output=True, env=self.env, timeout=600)
         if r.returncode != 0 and self.accel_mode == "metal":
             err_txt = (r.stderr or b"").decode("utf-8", errors="replace")
             if "command queue" in err_txt or "ggml_metal" in err_txt:
@@ -1656,6 +1720,9 @@ def run_qwen3_pipeline(args, repo_root: Path, all_lines: list, cache: dict, cach
     utt_targets = {}  # (lang, clean_text) -> [Path, ...]
     key_digests = {}  # key -> (digest, zh_path, en_path)
     reused_keys = 0
+    only_keys_set = {
+        k.strip() for k in getattr(args, "only_keys", "").split(",") if k.strip()
+    }
 
     for _, key, zh_text, en_text in all_lines:
         zh_clean = clean_tts_text(zh_text, is_en=False, backend="qwen3")
@@ -1665,13 +1732,20 @@ def run_qwen3_pipeline(args, repo_root: Path, all_lines: list, cache: dict, cach
         en_path = args.out_dir / f"en_{key}.mp3"
         key_digests[key] = (digest, zh_path, en_path)
 
-        if (
-            not args.force
-            and cache.get(key) == digest
-            and zh_path.is_file()
+        has_valid_mp3s = (
+            zh_path.is_file()
             and en_path.is_file()
             and zh_path.stat().st_size > 250
             and en_path.stat().st_size > 250
+        )
+        if only_keys_set and key not in only_keys_set and has_valid_mp3s:
+            reused_keys += 1
+            continue
+
+        if (
+            not args.force
+            and cache.get(key) == digest
+            and has_valid_mp3s
         ):
             reused_keys += 1
             continue
@@ -1755,7 +1829,8 @@ def run_qwen3_pipeline(args, repo_root: Path, all_lines: list, cache: dict, cach
                             if zp.is_file() and ep.is_file() and zp.stat().st_size > 250 and ep.stat().st_size > 250:
                                 cache[k] = dig
                                 completed_keys_check.add(k)
-                        if synthesized_utts % 12 == 0 or synthesized_utts == len(pending_utts):
+                        log_step = 1 if len(pending_utts) <= 32 else 12
+                        if synthesized_utts % log_step == 0 or synthesized_utts == len(pending_utts):
                             elapsed = max(0.01, time.time() - t_start)
                             rate = synthesized_utts / elapsed
                             rem = (len(pending_utts) - synthesized_utts) / max(rate, 1e-6)
@@ -1776,7 +1851,7 @@ def run_qwen3_pipeline(args, repo_root: Path, all_lines: list, cache: dict, cach
         dig, zp, ep = key_digests[key]
         if not zp.is_file() or not ep.is_file() or zp.stat().st_size <= 250 or ep.stat().st_size <= 250:
             raise RuntimeError(f"Missing synthesized MP3 output for key '{key}' ({zp}, {ep})")
-        if cache.get(key) != dig:
+        if (not only_keys_set or key in only_keys_set) and cache.get(key) != dig:
             cache[key] = dig
             newly_ready_keys += 1
         total_bytes += zp.stat().st_size + ep.stat().st_size
@@ -1805,6 +1880,7 @@ def main():
     )
     parser.add_argument("--llama-bin-dir", type=Path, default=Path("/opt/homebrew/bin"))
     parser.add_argument("--cpu-only", action="store_true", help="Bypass Metal GPU probing")
+    parser.add_argument("--only-keys", type=str, default="", help="Comma-separated rawKeys to synthesize incrementally while keeping existing valid MP3s")
     parser.add_argument("--sync-registry-only", action="store_true", help="Flush cached utterances and regenerate VoiceRawResources.kt & docs without running remaining synthesis")
     parser.add_argument(
         "--kokoro-model-dir",

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "gameType": "music_listen",
+  "packId": "forest_symphony_external",
+  "pluginId": "ext_music_forest_symphony",
+  "categoryId": "music",
+  "minAge": 2,
+  "maxAge": 6,
+  "title": {
+    "zh": "星空森林交响夜（外置包）",
+    "en": "Starry Forest Symphony"
+  },
+  "subtitle": {
+    "zh": "8轮乐器辨音",
+    "en": "8 Sound Rounds"
+  },
+  "levelTitle": {
+    "zh": "星空森林交响夜",
+    "en": "Forest Symphony"
+  },
+  "rounds": [
+    {
+      "id": 1,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 2,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 3,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
+    },
+    {
+      "id": 4,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    },
+    {
+      "id": 5,
+      "instrument": "DRUM",
+      "audioKey": "music_opt_drum"
+    },
+    {
+      "id": 6,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 7,
+      "instrument": "PIANO",
+      "audioKey": "music_opt_piano"
+    },
+    {
+      "id": 8,
+      "instrument": "BELL",
+      "audioKey": "music_opt_bell"
+    }
+  ]
+}

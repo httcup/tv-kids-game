@@ -156,10 +156,32 @@
         {
           "id": 6,
           "mode": "quiz",
+          "sheepCount": 2,
+          "options": [
+            1,
+            2,
+            3
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 7,
+          "mode": "quiz",
           "sheepCount": 1,
           "options": [
             3,
+            1,
+            2
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 8,
+          "mode": "quiz",
+          "sheepCount": 3,
+          "options": [
             2,
+            3,
             1
           ],
           "promptAudioKey": "number_default_quiz_prompt"

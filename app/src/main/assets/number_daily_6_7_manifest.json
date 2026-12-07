@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "gameType": "number_count",
+  "packId": "number_daily_6_7",
+  "chapters": [
+    {
+      "title": {
+        "zh": "6 与 7 只小羊",
+        "zh_tw": "6 與 7 隻小羊",
+        "en": "6 & 7 Sheep",
+        "ja": "6ぴきと7ひき",
+        "ko": "양 6·7마리"
+      },
+      "questions": [
+        {
+          "id": 1,
+          "mode": "intro",
+          "sheepCount": 6,
+          "options": [
+            6
+          ],
+          "promptText": {
+            "zh": "6 只小羊",
+            "en": "6 Sheep"
+          },
+          "spokenPrompt": {
+            "zh": "看双排牧场！上排满 5 只，下排添 1 只，合起来是 6 只小羊！",
+            "en": "Look at the two rows! 5 on top and 1 below make 6 sheep!"
+          },
+          "promptAudioKey": "num_daily_6_7_q1"
+        },
+        {
+          "id": 2,
+          "mode": "intro",
+          "sheepCount": 7,
+          "options": [
+            7
+          ],
+          "promptText": {
+            "zh": "7 只小羊",
+            "en": "7 Sheep"
+          },
+          "spokenPrompt": {
+            "zh": "再添一只！上排 5 只加下排 2 只，一共是 7 只小羊！",
+            "en": "One more! 5 on top and 2 below make 7 sheep altogether!"
+          },
+          "promptAudioKey": "num_daily_6_7_q2"
+        },
+        {
+          "id": 3,
+          "mode": "practice",
+          "sheepCount": 6,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 4,
+          "mode": "practice",
+          "sheepCount": 7,
+          "options": [
+            6,
+            7,
+            8
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 5,
+          "mode": "quiz",
+          "sheepCount": 6,
+          "options": [
+            7,
+            6,
+            5
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 6,
+          "mode": "quiz",
+          "sheepCount": 7,
+          "options": [
+            5,
+            8,
+            7
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 7,
+          "mode": "quiz",
+          "sheepCount": 5,
+          "options": [
+            5,
+            6,
+            7
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        },
+        {
+          "id": 8,
+          "mode": "quiz",
+          "sheepCount": 7,
+          "options": [
+            6,
+            7,
+            5
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
+        }
+      ]
+    }
+  ]
+}

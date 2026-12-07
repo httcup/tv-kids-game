@@ -92,7 +92,9 @@ enum class Age56GridMode {
     /** D9：积木翻转拼新形（2 个半圆拼圆、2 个直角三角拼正方、方+三角拼小屋、2 个正方拼长方） */
     SHAPE_COMPOSE,
     /** D10：神秘朋友排除法（双否定视觉线索排除推理） */
-    CLUE_ELIMINATION
+    CLUE_ELIMINATION,
+    /** D17 综合赛：树屋逻辑大师赛（数独 + 蝴蝶对称 + 图形合成 + 线索排除 4 合 1） */
+    GRAND_LOGIC_MIX
 }
 
 enum class TreehouseCritter(val spoken: LocalizedText, val mainColor: Color) {
@@ -295,7 +297,8 @@ fun GridSymmetryScreen(
                 sticker = when (gridMode) {
                     Age56GridMode.SUDOKU_2X2,
                     Age56GridMode.SUDOKU_3X3,
-                    Age56GridMode.CLUE_ELIMINATION -> StickerId.FOREST_DETECTIVE
+                    Age56GridMode.CLUE_ELIMINATION,
+                    Age56GridMode.GRAND_LOGIC_MIX -> StickerId.FOREST_DETECTIVE
                     Age56GridMode.BUTTERFLY_MIRROR,
                     Age56GridMode.SHAPE_COMPOSE -> StickerId.SHAPE_CARPENTER
                 },
@@ -577,7 +580,7 @@ private fun GridSymmetryIntroTheater(
 
     val inviteVoice = remember(gridMode, language) {
         when (gridMode) {
-            Age56GridMode.SUDOKU_2X2, Age56GridMode.SUDOKU_3X3 -> LocalizedText(
+            Age56GridMode.SUDOKU_2X2, Age56GridMode.SUDOKU_3X3, Age56GridMode.GRAND_LOGIC_MIX -> LocalizedText(
                 "动物树屋捉迷藏：每一横排、每一竖列的小动物都不能重复哦！按确认键揭晓问号窗是谁！",
                 "In the Treehouse Sudoku, each row and column has every friend once! Press OK!"
             )
@@ -605,7 +608,7 @@ private fun GridSymmetryIntroTheater(
 
     val inviteRawKey = remember(gridMode) {
         when (gridMode) {
-            Age56GridMode.SUDOKU_2X2, Age56GridMode.SUDOKU_3X3 -> "grid_sudoku_intro"
+            Age56GridMode.SUDOKU_2X2, Age56GridMode.SUDOKU_3X3, Age56GridMode.GRAND_LOGIC_MIX -> "grid_sudoku_intro"
             Age56GridMode.BUTTERFLY_MIRROR -> "grid_mirror_intro"
             Age56GridMode.SHAPE_COMPOSE -> "grid_compose_intro"
             Age56GridMode.CLUE_ELIMINATION -> "grid_clue_intro"
@@ -699,7 +702,7 @@ private fun GridSymmetryIntroTheater(
                             solvedAnswer = if (step >= 1) TreehouseCritter.BUNNY else null,
                             modifier = Modifier.size(204.dp)
                         )
-                        Age56GridMode.SUDOKU_3X3 -> TreehouseSudokuBoardCanvas(
+                        Age56GridMode.SUDOKU_3X3, Age56GridMode.GRAND_LOGIC_MIX -> TreehouseSudokuBoardCanvas(
                             gridSize = 3,
                             cells = listOf(
                                 TreehouseCritter.BUNNY, TreehouseCritter.BEAR, TreehouseCritter.FROG,
@@ -759,7 +762,7 @@ fun Age56GridModeIcon(
             solvedAnswer = null,
             modifier = modifier
         )
-        Age56GridMode.SUDOKU_3X3 -> TreehouseSudokuBoardCanvas(
+        Age56GridMode.SUDOKU_3X3, Age56GridMode.GRAND_LOGIC_MIX -> TreehouseSudokuBoardCanvas(
             gridSize = 3,
             cells = listOf(
                 TreehouseCritter.BUNNY, TreehouseCritter.BEAR, TreehouseCritter.FROG,
@@ -1578,8 +1581,70 @@ internal fun buildGridLogicRounds(
             )
             g to qPool
         }
+
+        Age56GridMode.GRAND_LOGIC_MIX -> {
+            val allBlueprints = ComposeBlueprint.entries
+            fun bpOptions(target: ComposeBlueprint): List<ComposeBlueprint> =
+                (listOf(target) + allBlueprints.filter { it != target }.shuffled(rng).take(2)).shuffled(rng)
+
+            val g = GridLogicRound.SudokuRound(
+                id = "s3_g1", isGuided = true, gridSize = 3,
+                cells = listOf(
+                    TreehouseCritter.BUNNY, TreehouseCritter.BEAR, TreehouseCritter.FROG,
+                    TreehouseCritter.BEAR, TreehouseCritter.FROG, TreehouseCritter.BUNNY,
+                    TreehouseCritter.FROG, TreehouseCritter.BUNNY, null
+                ),
+                answer = TreehouseCritter.BEAR, options = allCritters.shuffled(rng),
+                promptTitle = LocalizedText("3×3 九宫树屋：右下角缺了谁？", "3×3 Sudoku: Who is missing bottom-right?"),
+                spokenPrompt = LocalizedText("最下面一排已经有绿青蛙和小白兔啦，还缺棕小熊！", "Bottom row has Frog and Bunny—so Bear completes it!")
+            )
+            val qPool = listOf(
+                GridLogicRound.SudokuRound(
+                    id = "s3_q2", isGuided = false, gridSize = 3,
+                    cells = listOf(
+                        TreehouseCritter.FROG, TreehouseCritter.BUNNY, TreehouseCritter.BEAR,
+                        TreehouseCritter.BUNNY, null, TreehouseCritter.FROG,
+                        TreehouseCritter.BEAR, TreehouseCritter.FROG, TreehouseCritter.BUNNY
+                    ),
+                    answer = TreehouseCritter.BEAR, options = allCritters.shuffled(rng),
+                    promptTitle = LocalizedText("正中心窗户藏着哪位好朋友？", "Who goes in the very center window?"),
+                    spokenPrompt = LocalizedText("看正中间这一排和这一列，已经有白兔和青蛙，正中心是谁？", "Check the middle row and column—who is missing in the center?")
+                ),
+                makeMirrorRound(
+                    id = "mir_q1", isGuided = false, wingBase = Color(0xFF9381FF),
+                    inner = dotRed, outer = dotYellow, wrongInner = dotBlue, wrongOuter = dotYellow,
+                    title = LocalizedText("别被平移骗到！哪片右翅真正对称？", "Watch the center axis—which wing mirrors it?"),
+                    spoken = LocalizedText("注意看靠近身体中轴的大红点，哪一片右翅膀才是照镜子对称的？", "Red big dot stays closest to the body—which wing mirrors it?")
+                ),
+                GridLogicRound.ComposeRound(
+                    id = "cmp_q2", isGuided = false,
+                    blueprint = ComposeBlueprint.SQUARE_TRIANGLE_TO_HOUSE,
+                    options = bpOptions(ComposeBlueprint.SQUARE_TRIANGLE_TO_HOUSE),
+                    promptTitle = LocalizedText("红三角盖在黄方块上面，拼成了什么？", "Red Triangle + Yellow Square = ?"),
+                    spokenPrompt = LocalizedText("把红三角屋顶盖在黄方块上面，会拼成什么呢？", "Put the red triangle on top of the yellow square!")
+                ),
+                GridLogicRound.ComposeRound(
+                    id = "cmp_q3", isGuided = false,
+                    blueprint = ComposeBlueprint.TWO_SQUARES_TO_RECTANGLE,
+                    options = bpOptions(ComposeBlueprint.TWO_SQUARES_TO_RECTANGLE),
+                    promptTitle = LocalizedText("两块绿正方形并排贴一起，拼成什么？", "2 Green Squares Side by Side = ?"),
+                    spokenPrompt = LocalizedText("两块绿色小正方形并排贴在一起，会拼成什么图形呢？", "Slide two green squares side by side, what shape do they make?")
+                ),
+                makeEliminationRound(
+                    id = "el_q2", isGuided = false,
+                    bannedCritter = TreehouseCritter.FROG, bannedHatColor = yellowHat,
+                    winner = DressedSuspect(TreehouseCritter.BUNNY, blueHat, LocalizedText("蓝帽", "Blue Hat ")),
+                    trapCritter = DressedSuspect(TreehouseCritter.FROG, blueHat, LocalizedText("蓝帽", "Blue Hat ")),
+                    trapHat = DressedSuspect(TreehouseCritter.BUNNY, yellowHat, LocalizedText("黄帽", "Yellow Hat ")),
+                    title = LocalizedText("线索：不是绿青蛙，也没戴黄帽子！", "Clues: NOT Frog, and NOT Yellow Hat!"),
+                    spoken = LocalizedText("排除绿青蛙，再排除黄帽子，找出真正的神秘朋友吧！", "Rule out Frog and Yellow Hat—who is left?")
+                )
+            )
+            g to qPool
+        }
     }
 
-    val sampledQuizzes = quizPool.shuffled(rng).take(2)
+    val takeCount = if (mode == Age56GridMode.GRAND_LOGIC_MIX) 4 else 3
+    val sampledQuizzes = quizPool.shuffled(rng).take(takeCount)
     return if (isQuickReview) sampledQuizzes else listOf(guided) + sampledQuizzes
 }

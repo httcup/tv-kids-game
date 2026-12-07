@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "packId": "color_daily_pink",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "粉色的草莓",
+        "zh_tw": "粉色的草莓",
+        "en": "Pink Strawberry",
+        "ja": "ピンクのいちご",
+        "ko": "분홍 딸기",
+        "es": "Fresa Rosa",
+        "fr": "Fraise Rose"
+      },
+      "questionsAsset": "color_match/daily/pink_strawberry.json"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.data.StickerId
+import com.example.tvgame.game.GameContentIds
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.plugin.GameCategory
@@ -44,6 +45,7 @@ object MusicIslandRegistrar {
         )
 
         GamePluginRegistry.registerPlugin(MusicInstrumentQuizPlugin)
+        GamePluginRegistry.registerPlugin(MusicForestConcertPlugin)
     }
 }
 
@@ -73,6 +75,38 @@ private object MusicInstrumentQuizPlugin : MiniGamePlugin {
             audioManager = audioManager,
             onLevelCompleted = onLevelCompleted,
             onBackToHome = onExitToParent
+        )
+    }
+}
+
+private object MusicForestConcertPlugin : MiniGamePlugin {
+    override val id = "music_forest_concert"
+    override val categoryId = MusicIslandRegistrar.CATEGORY_ID
+    override val title = LocalizedText("森林乐团大合奏", "Forest Orchestra Concert", "もりのコンサート", "숲속 오케스트라 합주", "Concierto del bosque", "Concert de la forêt")
+    override val subtitle = LocalizedText("进阶9曲辨音", "9-Round Concert", "9きょくチャレンジ", "9곡 소리 챌린지")
+    override val ageRange = 3..6
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.MUSIC_DRUM
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        CutePianoIllustration(modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        MusicListenScreen(
+            language = language,
+            audioManager = audioManager,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent,
+            contentManifest = GameContentIds.MUSIC_FOREST_CONCERT,
+            levelTitle = title
         )
     }
 }

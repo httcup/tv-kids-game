@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "packId": "color_rainbow_seven",
+  "itemsAsset": "color_match/items_fruits.json",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": {
+        "zh": "暖色果园篇",
+        "en": "Warm Orchard"
+      },
+      "questionsAsset": "color_match/course/rainbow_seven_ch01.json"
+    },
+    {
+      "id": "ch02",
+      "title": {
+        "zh": "冷色浆果篇",
+        "en": "Cool Berry Woods"
+      },
+      "questionsAsset": "color_match/course/rainbow_seven_ch02.json"
+    }
+  ]
+}

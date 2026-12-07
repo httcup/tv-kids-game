@@ -1,0 +1,85 @@
+{
+  "chapterId": "ch02",
+  "questions": [
+    {
+      "id": 5,
+      "mode": "quiz",
+      "targetItemId": "green_pear",
+      "optionIds": [
+        "yellow_banana",
+        "green_pear",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找绿小梨",
+        "en": "Green Pear"
+      },
+      "spokenPrompt": {
+        "zh": "请找出绿色的小梨！",
+        "en": "Find the green pear!"
+      },
+      "promptAudioKey": "q_color_green"
+    },
+    {
+      "id": 6,
+      "mode": "quiz",
+      "targetItemId": "blue_berry",
+      "optionIds": [
+        "blue_berry",
+        "purple_grape",
+        "green_pear"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找蓝莓",
+        "en": "Blueberry"
+      },
+      "spokenPrompt": {
+        "zh": "请找出蓝色的蓝莓！",
+        "en": "Find the blue blueberry!"
+      },
+      "promptAudioKey": "q_color_blue"
+    },
+    {
+      "id": 7,
+      "mode": "quiz",
+      "targetItemId": "purple_grape",
+      "optionIds": [
+        "blue_berry",
+        "pink_strawberry",
+        "purple_grape"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "找紫葡萄",
+        "en": "Purple Grape"
+      },
+      "spokenPrompt": {
+        "zh": "请找出紫色的葡萄！",
+        "en": "Find the purple grapes!"
+      },
+      "promptAudioKey": "q_color_purple"
+    },
+    {
+      "id": 8,
+      "mode": "quiz",
+      "targetItemId": "orange_fruit",
+      "optionIds": [
+        "purple_grape",
+        "orange_fruit",
+        "blue_berry"
+      ],
+      "showGuideHint": false,
+      "promptText": {
+        "zh": "七色终极考",
+        "en": "Rainbow Final"
+      },
+      "spokenPrompt": {
+        "zh": "请找出橙色的橘子！",
+        "en": "Find the orange!"
+      },
+      "promptAudioKey": "q_color_orange"
+    }
+  ]
+}
