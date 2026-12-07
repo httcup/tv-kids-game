@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>魔法森林探险 · Magic Forest Quest — Motion Promo Showcase</title>
+  <style>
+    :root {
+      --sky-top: #cfeaf7;
+      --sky-mid: #e7f5f2;
+      --sky-bot: #fbf3e2;
+      --cream: #fffbf2;
+      --border: #e2d3b8;
+      --gold: #ffb703;
+      --green: #43b581;
+      --green-dark: #2b875c;
+      --text: #3b2c24;
+      --muted: #776355;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bot) 100%);
+      min-height: 100vh;
+      padding: 40px 24px 72px;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff6dc;
+      border: 2.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #8c5811;
+      box-shadow: 0 4px 10px rgba(59, 44, 36, 0.08);
+    }
+    .brand-pill img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 16px 0 8px;
+      font-weight: 900;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 auto 20px;
+      max-width: 720px;
+      font-weight: 600;
+    }
+    .doc-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .doc-links a {
+      text-decoration: none;
+      background: var(--cream);
+      color: var(--text);
+      border: 2.5px solid var(--border);
+      border-bottom-width: 6px;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .doc-links a:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 38px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 13px;
+      background: var(--green);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .grid-16x9 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+    }
+    .grid-9x16 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 380px));
+      justify-content: center;
+      gap: 28px;
+    }
+    .card {
+      background: var(--cream);
+      border: 3px solid var(--border);
+      border-bottom-width: 9px;
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(59, 44, 36, 0.10);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .spec {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: #e6f7ee;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    video {
+      width: 100%;
+      border-radius: 18px;
+      background: #231915;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand-pill">
+        <img src="../assets/magic-forest-logo.png" alt="Logo" />
+        <span>魔法森林探险 · Magic Forest Quest</span>
+      </div>
+      <h1>3D 绘本风 Motion 宣传视频展映</h1>
+      <p class="lead">60fps 高帧率矢量粘土动效 · 原创马林巴绘本纯音乐配乐与遥控器动作音效 · 横屏 16:9 与竖屏 9:16 双语全套版本</p>
+      <div class="doc-links">
+        <a href="../PRODUCT_INTRO.md">阅读中文产品介绍 (PRODUCT_INTRO.md)</a>
+        <a href="../PRODUCT_INTRO.en.md">Read English Product Intro (PRODUCT_INTRO.en.md)</a>
+      </div>
+    </header>
+
+    <div class="section-title">
+      <span>横屏宣传片 · Landscape 16:9</span>
+      <span class="badge">1920 × 1080 · 60fps</span>
+    </div>
+    <div class="grid-16x9">
+      <div class="card">
+        <div class="card-head">
+          <h3>中文横屏版 (16:9)</h3>
+          <span class="spec">ZH · 1920×1080 · 30s</span>
+        </div>
+        <video controls preload="metadata" src="magic-forest-promo-zh-16x9.mp4"></video>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>English Landscape (16:9)</h3>
+          <span class="spec">EN · 1920×1080 · 30s</span>
+        </div>
+        <video controls preload="metadata" src="magic-forest-promo-en-16x9.mp4"></video>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>竖屏宣传片 · Vertical 9:16</span>
+      <span class="badge">1080 × 1920 · 60fps</span>
+    </div>
+    <div class="grid-9x16">
+      <div class="card">
+        <div class="card-head">
+          <h3>中文竖屏版 (9:16)</h3>
+          <span class="spec">ZH · 1080×1920 · 30s</span>
+        </div>
+        <video controls preload="metadata" src="magic-forest-promo-zh-9x16.mp4"></video>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>English Vertical (9:16)</h3>
+          <span class="spec">EN · 1080×1920 · 30s</span>
+        </div>
+        <video controls preload="metadata" src="magic-forest-promo-en-9x16.mp4"></video>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

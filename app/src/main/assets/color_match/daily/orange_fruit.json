@@ -30,7 +30,8 @@
         "fr": "Aujourd'hui, découvrons l'orange ! Une belle orange.",
         "vi": "Hôm nay mình làm quen màu cam nhé! Quả cam tròn mọng!",
         "pt": "Hoje vamos conhecer o laranja! Uma laranja bem docinha!"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q1"
     },
     {
       "id": 2,
@@ -62,7 +63,8 @@
         "fr": "La banane est jaune ; c'est l'orange ronde qui est orange !",
         "vi": "Chuối màu vàng; quả cam tròn mới là màu cam!",
         "pt": "A banana é amarela; a laranja redonda é que é laranja!"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q2"
     },
     {
       "id": 3,
@@ -94,7 +96,8 @@
         "fr": "Suis la flèche et appuie sur OK sur l'orange !",
         "vi": "Theo mũi tên nhỏ rồi bấm OK chọn quả cam nhé!",
         "pt": "Siga a setinha e aperte OK na laranja!"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q3"
     },
     {
       "id": 4,
@@ -126,7 +129,8 @@
         "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
         "vi": "Quả cam sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "Foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q4"
     },
     {
       "id": 5,
@@ -158,7 +162,8 @@
         "fr": "À toi ! Laquelle est l'orange ?",
         "vi": "Đến lượt bé rồi! Quả nào là quả cam nhỉ?",
         "pt": "Sua vez! Qual é a laranja?"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q5"
     },
     {
       "id": 6,
@@ -191,7 +196,8 @@
         "fr": "Dernière question ! Trouve l'orange parmi les trois.",
         "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả cam!",
         "pt": "Última! Entre as três frutas, ache a laranja!"
-      }
+      },
+      "promptAudioKey": "cm_daily_orange_fruit_q6"
     }
   ]
 }

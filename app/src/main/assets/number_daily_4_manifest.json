@@ -44,7 +44,8 @@
             "fr": "Aujourd'hui, le 4 ! 1, 2, 3, 4 moutons.",
             "vi": "Hôm nay học số 4 nhé! 1, 2, 3, 4 chú cừu!",
             "pt": "Hoje vamos conhecer o 4! 1, 2, 3, 4 ovelhas!"
-          }
+          },
+          "promptAudioKey": "num_daily_4_c1_q1"
         },
         {
           "id": 2,
@@ -75,7 +76,8 @@
             "fr": "Suis la flèche et appuie sur OK sur le 4 !",
             "vi": "Theo mũi tên bấm OK vào số 4 nhé!",
             "pt": "Siga a setinha e aperte OK no 4!"
-          }
+          },
+          "promptAudioKey": "num_daily_4_c1_q2"
         },
         {
           "id": 3,
@@ -106,7 +108,8 @@
             "fr": "Le 4 est à droite ! Va à droite puis OK.",
             "vi": "Số 4 sang phải rồi! Bấm sang phải rồi nhấn OK!",
             "pt": "O 4 foi para a direita! Aperte para a direita e OK!"
-          }
+          },
+          "promptAudioKey": "num_daily_4_c1_q3"
         },
         {
           "id": 4,
@@ -116,7 +119,8 @@
             2,
             4,
             3
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 5,
@@ -126,7 +130,8 @@
             4,
             3,
             2
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         }
       ]
     }

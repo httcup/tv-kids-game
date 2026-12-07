@@ -30,7 +30,8 @@
         "fr": "Aujourd'hui, découvrons le rouge ! Une belle pomme rouge.",
         "vi": "Hôm nay mình làm quen màu đỏ nhé! Quả táo chín đỏ!",
         "pt": "Hoje vamos conhecer o vermelho! Uma maçã vermelhinha!"
-      }
+      },
+      "promptAudioKey": "cm_daily_red_apple_q1"
     },
     {
       "id": 2,
@@ -62,7 +63,8 @@
         "fr": "La poire verte n'est pas rouge ; c'est la pomme qui est rouge !",
         "vi": "Lê xanh không phải màu đỏ; táo tròn mới là màu đỏ!",
         "pt": "A pera verde não é vermelha; a maçã é que é vermelha!"
-      }
+      },
+      "promptAudioKey": "cm_daily_red_apple_q2"
     },
     {
       "id": 3,
@@ -127,7 +129,8 @@
         "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
         "vi": "Táo đỏ sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "Foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_daily_red_apple_q4"
     },
     {
       "id": 5,
@@ -159,7 +162,8 @@
         "fr": "À toi ! Laquelle est la pomme rouge ?",
         "vi": "Đến lượt bé rồi! Quả nào là táo đỏ nhỉ?",
         "pt": "Sua vez! Qual é a maçã vermelha?"
-      }
+      },
+      "promptAudioKey": "cm_daily_red_apple_q5"
     },
     {
       "id": 6,
@@ -192,7 +196,8 @@
         "fr": "Dernière question ! Trouve la pomme rouge parmi les trois.",
         "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả táo đỏ!",
         "pt": "Última! Entre as três frutas, ache a maçã vermelha!"
-      }
+      },
+      "promptAudioKey": "cm_daily_red_apple_q6"
     }
   ]
 }

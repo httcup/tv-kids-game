@@ -1,0 +1,325 @@
+/**
+ * 30.0s Stereo 48kHz Pure Instrumental Storybook Score + Frame-Synced Tactile Motion SFX
+ * Zero TTS / Zero Voiceover — Clean, Warm Acoustic Marimba, Celesta, Felt Piano & Pizzicato Strings
+ */
+
+const fs = require('fs');
+
+const SAMPLE_RATE = 48000;
+const DURATION = 30.0;
+const TOTAL_SAMPLES = Math.floor(SAMPLE_RATE * DURATION);
+
+function midiToFreq(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function addMarimbaNote(L, R, startSec, midi, durSec, amp = 0.145, pan = 0) {
+  const f = midiToFreq(midi);
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(durSec * SAMPLE_RATE);
+  const gainL = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+  const gainR = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const att = Math.min(1, t / 0.0045);
+    const env = att * Math.exp(-5.1 * t);
+    const wood = att * Math.exp(-19.0 * t);
+    const sig =
+      Math.sin(2 * Math.PI * f * t) * env +
+      0.25 * Math.sin(2 * Math.PI * f * 2 * t) * wood +
+      0.09 * Math.sin(2 * Math.PI * f * 4 * t) * wood;
+    L[i0 + i] += sig * gainL;
+    R[i0 + i] += sig * gainR;
+  }
+}
+
+function addFeltPianoNote(L, R, startSec, midi, durSec, amp = 0.075, pan = 0) {
+  const f = midiToFreq(midi);
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(durSec * SAMPLE_RATE);
+  const gainL = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+  const gainR = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const att = Math.min(1, t / 0.012);
+    const fadeOut = Math.min(1, Math.max(0, (durSec - t) / 0.14));
+    const env = att * Math.exp(-2.1 * t) * fadeOut;
+    const h2 = att * Math.exp(-4.5 * t) * fadeOut;
+    const sig =
+      Math.sin(2 * Math.PI * f * t) * env +
+      0.30 * Math.sin(2 * Math.PI * (f * 2.001) * t) * h2 +
+      0.08 * Math.sin(2 * Math.PI * (f * 3.002) * t) * h2;
+    L[i0 + i] += sig * gainL;
+    R[i0 + i] += sig * gainR;
+  }
+}
+
+function addCelestaNote(L, R, startSec, midi, durSec, amp = 0.085, pan = 0.15) {
+  const f = midiToFreq(midi);
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(durSec * SAMPLE_RATE);
+  const gainL = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+  const gainR = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const att = Math.min(1, t / 0.003);
+    const env = att * Math.exp(-3.6 * t);
+    const bell = att * Math.exp(-11.0 * t);
+    const sig =
+      Math.sin(2 * Math.PI * f * t) * env +
+      0.30 * Math.sin(2 * Math.PI * f * 2.0 * t) * bell +
+      0.12 * Math.sin(2 * Math.PI * f * 3.0 * t) * bell;
+    L[i0 + i] += sig * gainL;
+    R[i0 + i] += sig * gainR;
+  }
+}
+
+function addWarmPadChord(L, R, startSec, durSec, midis, amp = 0.046) {
+  const freqs = midis.map(midiToFreq);
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(durSec * SAMPLE_RATE);
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const fadeIn = Math.min(1, t / 0.24);
+    const fadeOut = Math.min(1, Math.max(0, (durSec - t) / 0.32));
+    const env = fadeIn * fadeOut;
+    let sL = 0;
+    let sR = 0;
+    for (let k = 0; k < freqs.length; k++) {
+      const f = freqs[k];
+      const chorus = Math.sin(2 * Math.PI * (f * 1.0018) * t + k);
+      const base = Math.sin(2 * Math.PI * f * t) + 0.18 * Math.sin(2 * Math.PI * f * 2 * t) * 0.5;
+      sL += base * 0.7 + chorus * 0.3;
+      sR += base * 0.3 + chorus * 0.7;
+    }
+    L[i0 + i] += (sL / freqs.length) * amp * env;
+    R[i0 + i] += (sR / freqs.length) * amp * env;
+  }
+}
+
+function addPizzBass(L, R, startSec, midi, amp = 0.155) {
+  const f = midiToFreq(midi);
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(0.52 * SAMPLE_RATE);
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const env = Math.min(1, t / 0.006) * Math.exp(-7.0 * t);
+    const sig =
+      (Math.sin(2 * Math.PI * f * t) + 0.32 * Math.sin(2 * Math.PI * f * 2 * t) * Math.exp(-12 * t)) *
+      env *
+      amp;
+    L[i0 + i] += sig;
+    R[i0 + i] += sig;
+  }
+}
+
+function addSoftWoodShaker(L, R, startSec, amp = 0.018, pan = 0.2) {
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor(0.055 * SAMPLE_RATE);
+  const gainL = amp * Math.cos(((pan + 1) * Math.PI) / 4);
+  const gainR = amp * Math.sin(((pan + 1) * Math.PI) / 4);
+  let seed = 1337 + i0;
+  let prev = 0;
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    seed = (seed * 16807) % 2147483647;
+    const white = (seed / 1073741823.5) - 1.0;
+    const hp = white - prev;
+    prev = white * 0.85;
+    const t = i / SAMPLE_RATE;
+    const env = Math.sin((Math.PI * t) / 0.055) * Math.exp(-24 * t);
+    L[i0 + i] += hp * env * gainL;
+    R[i0 + i] += hp * env * gainR;
+  }
+}
+
+function addDpadClick(L, R, startSec, isOk = false) {
+  const i0 = Math.max(0, Math.floor(startSec * SAMPLE_RATE));
+  const len = Math.floor((isOk ? 0.22 : 0.09) * SAMPLE_RATE);
+  const f1 = isOk ? 1046.5 : 880;
+  const f2 = isOk ? 1567.98 : 1174.66;
+  for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const wood = Math.sin(2 * Math.PI * 320 * t) * Math.exp(-95 * t) * 0.18;
+    const ping =
+      (Math.sin(2 * Math.PI * f1 * t) * Math.exp(-22 * t) +
+        (isOk
+          ? 0.55 * Math.sin(2 * Math.PI * f2 * Math.max(0, t - 0.035)) * Math.exp(-16 * Math.max(0, t - 0.035))
+          : 0)) *
+      (isOk ? 0.13 : 0.085);
+    L[i0 + i] += wood + ping;
+    R[i0 + i] += wood + ping;
+  }
+}
+
+function addBubbleSfx(L, R, startSec) {
+  const notes = [392, 523.25, 659.25, 880.0];
+  notes.forEach((f0, idx) => {
+    const s = startSec + idx * 0.085;
+    const i0 = Math.floor(s * SAMPLE_RATE);
+    const len = Math.floor(0.11 * SAMPLE_RATE);
+    for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
+      const t = i / SAMPLE_RATE;
+      const f = f0 * (1 + 0.65 * (t / 0.11));
+      const env = Math.sin((Math.PI * t) / 0.11) * 0.105;
+      const sig = Math.sin(2 * Math.PI * f * t) * env;
+      L[i0 + i] += sig;
+      R[i0 + i] += sig;
+    }
+  });
+}
+
+function addSparkleSweep(L, R, startSec, baseMidi = 77, count = 6, stepSec = 0.055, amp = 0.095) {
+  const intervals = [0, 4, 7, 12, 16, 19, 24];
+  for (let i = 0; i < count; i++) {
+    addCelestaNote(
+      L,
+      R,
+      startSec + i * stepSec,
+      baseMidi + intervals[i % intervals.length],
+      0.65,
+      amp,
+      -0.4 + (i / count) * 0.8
+    );
+  }
+}
+
+function writeStereoWav(filePath, L, R) {
+  const dataBytes = TOTAL_SAMPLES * 4;
+  const buf = Buffer.alloc(44 + dataBytes);
+  buf.write('RIFF', 0);
+  buf.writeUInt32LE(36 + dataBytes, 4);
+  buf.write('WAVE', 8);
+  buf.write('fmt ', 12);
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(2, 22);
+  buf.writeUInt32LE(SAMPLE_RATE, 24);
+  buf.writeUInt32LE(SAMPLE_RATE * 4, 28);
+  buf.writeUInt16LE(4, 32);
+  buf.writeUInt16LE(16, 34);
+  buf.write('data', 36);
+  buf.writeUInt32LE(dataBytes, 40);
+
+  let offset = 44;
+  for (let i = 0; i < TOTAL_SAMPLES; i++) {
+    const sL = Math.tanh(L[i] * 1.02) * 0.88;
+    const sR = Math.tanh(R[i] * 1.02) * 0.88;
+    buf.writeInt16LE(Math.round(sL * 32767), offset);
+    buf.writeInt16LE(Math.round(sR * 32767), offset + 2);
+    offset += 4;
+  }
+  fs.writeFileSync(filePath, buf);
+}
+
+function generateSoundtrack(_lang, outWavPath) {
+  const musicL = new Float32Array(TOTAL_SAMPLES);
+  const musicR = new Float32Array(TOTAL_SAMPLES);
+  const sfxL = new Float32Array(TOTAL_SAMPLES);
+  const sfxR = new Float32Array(TOTAL_SAMPLES);
+
+  // 112 BPM -> 14 bars = 30.0s exact
+  const beat = 60 / 112;
+  const bar = beat * 4;
+
+  const progression = [
+    { bass: 53, chord: [60, 65, 69, 72], mel: [77, 79, 81, 77] },
+    { bass: 52, chord: [60, 64, 67, 72], mel: [79, 76, 72, 76] },
+    { bass: 50, chord: [57, 62, 65, 69], mel: [74, 77, 81, 79] },
+    { bass: 46, chord: [58, 62, 65, 69], mel: [77, 74, 72, 74] },
+    { bass: 53, chord: [60, 65, 69, 72], mel: [77, 81, 84, 81] },
+    { bass: 55, chord: [60, 64, 67, 70], mel: [79, 76, 74, 76] },
+    { bass: 50, chord: [57, 62, 65, 69], mel: [77, 79, 81, 84] },
+    { bass: 46, chord: [58, 62, 65, 69], mel: [82, 81, 79, 77] },
+    { bass: 53, chord: [60, 65, 69, 72], mel: [77, 79, 81, 84] },
+    { bass: 52, chord: [60, 64, 67, 72], mel: [84, 82, 79, 76] },
+    { bass: 46, chord: [58, 62, 65, 69], mel: [74, 77, 81, 84] },
+    { bass: 55, chord: [60, 64, 67, 70], mel: [84, 86, 88, 84] },
+    { bass: 53, chord: [60, 65, 69, 72], mel: [81, 79, 77, 72] },
+    { bass: 53, chord: [57, 60, 65, 69], mel: [77, 81, 89, null] },
+  ];
+
+  progression.forEach((b, barIdx) => {
+    const tBar = barIdx * bar;
+    const barDur = barIdx === 13 ? bar * 0.94 : bar;
+    addWarmPadChord(musicL, musicR, tBar, barDur, b.chord, barIdx === 13 ? 0.052 : 0.044);
+
+    // Warm felt piano broken chord accompaniment
+    b.chord.forEach((cMidi, cIdx) => {
+      if (barIdx < 13) {
+        addFeltPianoNote(musicL, musicR, tBar + cIdx * (beat * 0.5), cMidi, beat * 1.4, 0.048, -0.25 + cIdx * 0.16);
+      }
+    });
+
+    addPizzBass(musicL, musicR, tBar, b.bass, 0.145);
+    if (barIdx < 13) {
+      addPizzBass(musicL, musicR, tBar + beat * 2, b.bass + 7, 0.115);
+    }
+
+    b.mel.forEach((note, beatIdx) => {
+      const tNote = tBar + beatIdx * beat;
+      if (barIdx >= 2 && barIdx < 12) {
+        addSoftWoodShaker(musicL, musicR, tNote + beat * 0.5, 0.016, beatIdx % 2 === 0 ? 0.25 : -0.25);
+      }
+      if (!note) return;
+      const pan = (beatIdx % 2 === 0 ? -1 : 1) * 0.26;
+      addMarimbaNote(musicL, musicR, tNote, note, beat * 1.15, 0.135, pan);
+      if (barIdx < 13 && beatIdx % 2 === 1) {
+        const arpNote = b.chord[beatIdx % b.chord.length] + 12;
+        addMarimbaNote(musicL, musicR, tNote + beat * 0.5, arpNote, beat * 0.72, 0.072, -pan);
+      }
+      if (beatIdx === 0 && barIdx % 2 === 0) {
+        addCelestaNote(musicL, musicR, tNote, note + 12, beat * 1.6, 0.056, 0.22);
+      }
+    });
+  });
+
+  // Final resolving celesta chord
+  [65, 69, 72, 77, 81, 89].forEach((m, idx) => {
+    addCelestaNote(musicL, musicR, 13 * bar + beat * 1.8 + idx * 0.055, m, 2.2, 0.072, -0.3 + idx * 0.12);
+  });
+
+  // ==================== Frame-Synced Motion UI SFX (Zero TTS!) ====================
+  addSparkleSweep(sfxL, sfxR, 0.30, 77, 5, 0.06, 0.072);
+  addDpadClick(sfxL, sfxR, 2.15, true);
+
+  addDpadClick(sfxL, sfxR, 6.20, false);
+  addDpadClick(sfxL, sfxR, 7.35, false);
+  addDpadClick(sfxL, sfxR, 8.50, false);
+  addDpadClick(sfxL, sfxR, 9.55, true);
+
+  [72, 76, 79, 84].forEach((m, i) => {
+    addCelestaNote(sfxL, sfxR, 10.85 + i * 0.28, m, 0.45, 0.082, -0.3 + i * 0.2);
+  });
+  addDpadClick(sfxL, sfxR, 14.35, true);
+  addSparkleSweep(sfxL, sfxR, 14.40, 81, 4, 0.05, 0.075);
+
+  addBubbleSfx(sfxL, sfxR, 16.95);
+  addSparkleSweep(sfxL, sfxR, 17.32, 79, 5, 0.05, 0.082);
+  addDpadClick(sfxL, sfxR, 18.45, false);
+  addDpadClick(sfxL, sfxR, 19.55, false);
+
+  // Act 5 Treasure Chest Pop Fanfare
+  addDpadClick(sfxL, sfxR, 22.45, true);
+  addSparkleSweep(sfxL, sfxR, 22.52, 77, 7, 0.05, 0.105);
+
+  const masterL = new Float32Array(TOTAL_SAMPLES);
+  const masterR = new Float32Array(TOTAL_SAMPLES);
+  for (let i = 0; i < TOTAL_SAMPLES; i++) {
+    const t = i / SAMPLE_RATE;
+    const masterFade =
+      Math.min(1, t / 0.20) * (t > 29.05 ? Math.max(0, 1 - (t - 29.05) / 0.92) : 1.0);
+    masterL[i] = (musicL[i] + sfxL[i]) * masterFade;
+    masterR[i] = (musicR[i] + sfxR[i]) * masterFade;
+  }
+
+  writeStereoWav(outWavPath, masterL, masterR);
+  return outWavPath;
+}
+
+if (require.main === module) {
+  const out = '/tmp/magic_forest_audio_clean.wav';
+  generateSoundtrack('zh', out);
+  console.log('Generated clean TTS-free soundtrack:', out);
+}
+
+module.exports = { generateSoundtrack };

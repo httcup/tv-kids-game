@@ -31,11 +31,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
@@ -58,7 +60,6 @@ import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyFocusCard
-import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.StarGold
@@ -70,76 +71,165 @@ import kotlinx.coroutines.delay
 fun CategoryHubScreen(
     category: GameCategory,
     plugins: List<MiniGamePlugin>,
+    allPlugins: List<MiniGamePlugin> = plugins,
     progress: KidsProgress,
     audioManager: KidsAudioManager,
     onSelectPlugin: (MiniGamePlugin) -> Unit,
     onBackToHome: () -> Unit
 ) {
     val lang = progress.language
+    val childAge = progress.activeProfile.age
     val strings = AppStringsProvider.get(lang)
+    var showAllLevels by remember(category.id, childAge) { mutableStateOf(false) }
+    val hasExtraCrossAgeLevels = allPlugins.size > plugins.size && plugins.isNotEmpty()
+    val visiblePlugins = if (showAllLevels || plugins.isEmpty()) allPlugins else plugins
+
     val todayPlan = remember(
         progress.completedPlugins,
         progress.lastDailyDate,
         progress.lastDailyPluginId,
-        progress.lastDailyStepsDone
+        progress.lastDailyStepsDone,
+        childAge
     ) {
         progress.todayLessonPlan()
     }
-    val initialFocusIdx = remember(plugins, todayPlan.todayPluginId) {
-        plugins.indexOfFirst { it.id == todayPlan.todayPluginId }.takeIf { it >= 0 } ?: 0
+    val todayEquivalents = remember(todayPlan.todayPluginId) {
+        DailyCurriculum.equivalentPluginIds(todayPlan.todayPluginId)
+    }
+    val initialFocusIdx = remember(visiblePlugins, todayEquivalents) {
+        visiblePlugins.indexOfFirst { it.id in todayEquivalents }.takeIf { it >= 0 } ?: 0
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialFocusIdx)
-    val targetFocus = remember(category.id, initialFocusIdx) { FocusRequester() }
+    val targetFocus = remember(category.id, showAllLevels, initialFocusIdx) { FocusRequester() }
+    val filterPillFocus = remember(category.id) { FocusRequester() }
     var pendingLesson by remember { mutableStateOf<MiniGamePlugin?>(null) }
 
     BackHandler {
         if (pendingLesson != null) {
             pendingLesson = null
         } else {
-            audioManager.speak(strings.backToHomeVoice)
+            audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
             onBackToHome()
         }
     }
 
+    val welcomeCue = remember(category.id) {
+        when (category.id) {
+            "color" -> VoiceCue.COLOR_HUB_WELCOME
+            "number" -> VoiceCue.NUMBER_HUB_WELCOME
+            "logic" -> VoiceCue.LOGIC_HUB_WELCOME
+            "music" -> VoiceCue.MUSIC_HUB_WELCOME
+            else -> category.voiceCue
+        }
+    }
+
     LaunchedEffect(category.id, lang) {
-        val todayInThisIsland = plugins.firstOrNull { it.id == todayPlan.todayPluginId }
-        val prompt = if (todayInThisIsland != null) {
-            LocalizedText(
-                "今天一起认识「${todayInThisIsland.title.get(lang)}」吧！",
-                "Today let's learn ${todayInThisIsland.title.get(lang)}!",
-                "きょうは「${todayInThisIsland.title.get(lang)}」であそぼう！",
-                "오늘은 ${todayInThisIsland.title.get(lang)}를 배워봐요!"
-            ).get(lang)
-        } else {
-            strings.categoryPickPrompt(category.title.get(lang))
-        }
-        val cue = if (todayInThisIsland == null && category.id == "color" && (lang == AppLanguage.ZH || lang == AppLanguage.EN)) {
-            VoiceCue.COLOR_HUB_WELCOME
-        } else {
-            null
-        }
-        audioManager.speak(prompt, cue)
+        val fallbackWelcome = strings.categoryPickPrompt(category.title.get(lang))
+        audioManager.speak(fallbackWelcome, welcomeCue)
         delay(120L)
         runCatching { listState.scrollToItem(initialFocusIdx) }
         runCatching { targetFocus.requestFocus() }
     }
 
-    val completedCount = plugins.count { it.id in progress.completedPlugins }
-    val todayPluginHere = plugins.firstOrNull { it.id == todayPlan.todayPluginId }
+    LaunchedEffect(showAllLevels) {
+        delay(90L)
+        runCatching { listState.scrollToItem(initialFocusIdx) }
+    }
+
+    val completedCount = visiblePlugins.count {
+        DailyCurriculum.isPluginMasteredInSet(it.id, progress.completedPlugins)
+    }
+    val todayPluginHere = visiblePlugins.firstOrNull { it.id in todayEquivalents }
+    val tierShort = remember(childAge, lang) {
+        DailyCurriculum.tierForAge(childAge).shortBadge.get(lang)
+    }
     val bubbleTitle = if (todayPluginHere != null) {
         LocalizedText(
-            "今日认知：${todayPluginHere.title.get(lang)}",
-            "Today: ${todayPluginHere.title.get(lang)}",
+            "今日适龄剧场：${todayPluginHere.title.get(lang)}",
+            "Today's Stage: ${todayPluginHere.title.get(lang)}",
             "きょう：${todayPluginHere.title.get(lang)}",
             "오늘: ${todayPluginHere.title.get(lang)}",
             "Hoy: ${todayPluginHere.title.get(lang)}",
             "Aujourd'hui : ${todayPluginHere.title.get(lang)}",
-            "今日認知：${todayPluginHere.title.get(lang)}",
+            "今日適齡劇場：${todayPluginHere.title.get(lang)}",
             "Hôm nay: ${todayPluginHere.title.get(lang)}",
             "Hoje: ${todayPluginHere.title.get(lang)}"
         ).get(lang)
+    } else if (!showAllLevels && hasExtraCrossAgeLevels) {
+        LocalizedText(
+            "${category.title.get(lang)} · ${tierShort}班精选剧场",
+            "${category.title.get(lang)} · $tierShort Stage Picks",
+            "${category.title.get(lang)} · ${tierShort}おすすめ",
+            "${category.title.get(lang)} · $tierShort 추천"
+        ).get(lang)
     } else {
         category.title.get(lang)
+    }
+
+    val filterToggleCenter: (@Composable () -> Unit)? = if (hasExtraCrossAgeLevels) {
+        {
+            val pillLabel = if (!showAllLevels) {
+                LocalizedText(
+                    "🌱 ${tierShort}精选 (${plugins.size})  ⇄  全部 (${allPlugins.size})",
+                    "🌱 $tierShort Picks (${plugins.size})  ⇄  All (${allPlugins.size})",
+                    "🌱 ${tierShort}おすすめ (${plugins.size})  ⇄  すべて (${allPlugins.size})",
+                    "🌱 $tierShort 추천 (${plugins.size})  ⇄  전체 (${allPlugins.size})"
+                ).get(lang)
+            } else {
+                LocalizedText(
+                    "📚 全部关卡 (${allPlugins.size})  ⇄  回${tierShort}精选 (${plugins.size})",
+                    "📚 All Levels (${allPlugins.size})  ⇄  $tierShort Picks (${plugins.size})",
+                    "📚 すべて (${allPlugins.size})  ⇄  ${tierShort}おすすめ (${plugins.size})",
+                    "📚 전체 (${allPlugins.size})  ⇄  $tierShort 추천 (${plugins.size})"
+                ).get(lang)
+            }
+
+            ToyFocusCard(
+                modifier = Modifier
+                    .focusRequester(filterPillFocus)
+                    .focusProperties { down = targetFocus }
+                    .height(44.dp),
+                baseColor = if (showAllLevels) category.accentColor else CreamCard,
+                depthColor = category.depthColor.copy(alpha = 0.50f),
+                cornerRadius = 22.dp,
+                focusedScale = 1.06f,
+                onFocused = {
+                    audioManager.playFocusTick()
+                    if (!showAllLevels) {
+                        audioManager.speakByKey(
+                            LocalizedText("按确认键展开全部年龄段关卡", "Press O K to show all age levels").get(lang),
+                            "hub_filter_show_all"
+                        )
+                    } else {
+                        audioManager.speakByKey(
+                            LocalizedText("按确认键只看当前年龄段精选课程", "Press O K to show age matched picks").get(lang),
+                            "hub_filter_age_fit"
+                        )
+                    }
+                },
+                onSelected = {
+                    audioManager.playSuccessChime()
+                    showAllLevels = !showAllLevels
+                }
+            ) { isPillFocused ->
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .height(44.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = pillLabel,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (showAllLevels || isPillFocused && showAllLevels) Color.White else TextWarmDark,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    } else {
+        null
     }
 
     StorybookTvScaffold {
@@ -152,7 +242,8 @@ fun CategoryHubScreen(
                 islandTitle = category.title.get(lang),
                 accentColor = category.accentColor,
                 earnedStars = completedCount,
-                totalStars = plugins.size.coerceAtLeast(1)
+                totalStars = visiblePlugins.size.coerceAtLeast(1),
+                centerContent = filterToggleCenter
             )
 
             MascotPromptBubble(
@@ -168,12 +259,11 @@ fun CategoryHubScreen(
                 horizontalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                itemsIndexed(plugins, key = { _, p -> p.id }) { idx, plugin ->
-                    val completed = DailyCurriculum.canonicalId(plugin.id) in progress.completedPlugins.map { DailyCurriculum.canonicalId(it) }
-                    val isToday = plugin.id == todayPlan.todayPluginId
-                    val ahead = DailyCurriculum.isAhead(plugin.id, progress.completedPlugins)
-                    val dailyOrder = DailyCurriculum.ORDERED_LESSONS.indexOf(plugin.id)
-                    val childAge = progress.activeProfile.age
+                itemsIndexed(visiblePlugins, key = { _, p -> p.id }) { idx, plugin ->
+                    val completed = DailyCurriculum.isPluginMasteredInSet(plugin.id, progress.completedPlugins)
+                    val isToday = plugin.id in todayEquivalents
+                    val ahead = DailyCurriculum.isAhead(plugin.id, progress.completedPlugins, childAge = childAge)
+                    val dailyOrder = DailyCurriculum.lessonOrderInTier(plugin.id, childAge = childAge)
                     val ageFit = isChildAgeInRange(childAge, plugin.ageRange)
                     val languageHint = formatLanguageUnsupportedHint(plugin, lang)
                     val supportsLang = languageHint == null
@@ -182,12 +272,19 @@ fun CategoryHubScreen(
                         isToday && todayPlan.completedToday -> LocalizedText("✓ 今日已学", "✓ Today", "✓ きょう", "✓ 오늘", "✓ Hoy", "✓ Fait", "✓ 今日已學", "✓ Đã học", "✓ Hoje").get(lang)
                         isToday -> LocalizedText("★ 今日", "★ Today", "★ きょう", "★ 오늘", "★ Hoy", "★ Aujourd'hui", "★ 今日", "★ Hôm nay", "★ Hoje").get(lang)
                         ahead -> LocalizedText("后面的课", "Later", "あとで", "나중", "Luego", "Plus tard", "後面的課", "Bài sau", "Depois").get(lang)
-                        dailyOrder >= 0 -> LocalizedText("第 ${dailyOrder + 1} 课", "Lesson ${dailyOrder + 1}", "${dailyOrder + 1}かめ", "${dailyOrder + 1}번째", "Lección ${dailyOrder + 1}", "Leçon ${dailyOrder + 1}", "第 ${dailyOrder + 1} 課", "Bài ${dailyOrder + 1}", "Lição ${dailyOrder + 1}").get(lang)
+                        dailyOrder >= 0 -> LocalizedText("第 ${dailyOrder + 1} 课", "Day ${dailyOrder + 1}", "${dailyOrder + 1}かめ", "${dailyOrder + 1}번째", "Día ${dailyOrder + 1}", "Jour ${dailyOrder + 1}", "第 ${dailyOrder + 1} 課", "Bài ${dailyOrder + 1}", "Dia ${dailyOrder + 1}").get(lang)
                         else -> formatAgeBadgeWithHint(childAge, plugin.ageRange, lang)
                     }
 
                     ToyFocusCard(
                         modifier = (if (idx == initialFocusIdx) Modifier.focusRequester(targetFocus) else Modifier)
+                            .let { mod ->
+                                if (hasExtraCrossAgeLevels) {
+                                    mod.focusProperties { up = filterPillFocus }
+                                } else {
+                                    mod
+                                }
+                            }
                             .width(262.dp)
                             .height(256.dp),
                         baseColor = CreamCard,
@@ -197,13 +294,24 @@ fun CategoryHubScreen(
                         selectedRingColor = if (isToday) StarGold else null,
                         onFocused = {
                             audioManager.playFocusTick()
-                            val voice = languageHint ?: plugin.title.get(lang)
-                            audioManager.speak(voice)
+                            if (languageHint != null) {
+                                audioManager.speakByKey(languageHint, "lang_not_supported")
+                            } else {
+                                audioManager.speakByKey(plugin.title.get(lang), plugin.titleAudioKey)
+                            }
                         },
                         onSelected = {
                             when {
-                                !supportsLang -> languageHint?.let { audioManager.speak(it) }
-                                ahead -> pendingLesson = plugin
+                                !supportsLang -> languageHint?.let {
+                                    audioManager.speakByKey(it, "lang_not_supported")
+                                }
+                                ahead -> {
+                                    audioManager.speakByKey(
+                                        LocalizedText("这是后面的课，再按一次确认键也可以提前玩哦！", "This lesson comes later. Press O K again to start anyway!").get(lang),
+                                        "hub_ahead_confirm_prompt"
+                                    )
+                                    pendingLesson = plugin
+                                }
                                 else -> onSelectPlugin(plugin)
                             }
                         }
@@ -316,14 +424,18 @@ fun CategoryHubScreen(
                                         text = plugin.title.get(lang),
                                         fontSize = 20.sp,
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = if (isFocused) Color.White else TextWarmDark
+                                        color = if (isFocused) Color.White else TextWarmDark,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = plugin.subtitle.get(lang),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isFocused) Color.White.copy(alpha = 0.92f) else TextWarmMuted
+                                        color = if (isFocused) Color.White.copy(alpha = 0.92f) else TextWarmMuted,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
@@ -332,7 +444,13 @@ fun CategoryHubScreen(
                 }
             }
 
-            RemoteGuideBar(hints = strings.guidePlayCompact)
+            RemoteGuideBar(
+                hints = if (hasExtraCrossAgeLevels) {
+                    listOf("◀ ▶", "▲ 适龄/全部", "● OK", "↩")
+                } else {
+                    strings.guidePlayCompact
+                }
+            )
         }
 
         pendingLesson?.let { lesson ->

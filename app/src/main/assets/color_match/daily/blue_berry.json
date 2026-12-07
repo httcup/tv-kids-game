@@ -30,7 +30,8 @@
         "fr": "Aujourd'hui, découvrons le bleu ! Une myrtille bleue.",
         "vi": "Hôm nay mình làm quen màu xanh dương nhé! Quả việt quất xanh!",
         "pt": "Hoje vamos conhecer o azul! Um mirtilo azulzinho!"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q1"
     },
     {
       "id": 2,
@@ -62,7 +63,8 @@
         "fr": "La banane n'est pas bleue ; c'est la myrtille qui est bleue !",
         "vi": "Chuối vàng không phải xanh dương; việt quất mới là xanh dương!",
         "pt": "A banana não é azul; o mirtilo é que é azul!"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q2"
     },
     {
       "id": 3,
@@ -94,7 +96,8 @@
         "fr": "Suis la flèche et appuie sur OK sur la myrtille bleue !",
         "vi": "Theo mũi tên nhỏ rồi bấm OK chọn việt quất xanh nhé!",
         "pt": "Siga a setinha e aperte OK no mirtilo azul!"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q3"
     },
     {
       "id": 4,
@@ -126,7 +129,8 @@
         "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
         "vi": "Việt quất sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "Foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q4"
     },
     {
       "id": 5,
@@ -158,7 +162,8 @@
         "fr": "À toi ! Laquelle est la myrtille bleue ?",
         "vi": "Đến lượt bé rồi! Quả nào là việt quất xanh dương?",
         "pt": "Sua vez! Qual é o mirtilo azul?"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q5"
     },
     {
       "id": 6,
@@ -191,7 +196,8 @@
         "fr": "Dernière question ! Trouve la myrtille bleue parmi les trois.",
         "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm việt quất xanh!",
         "pt": "Última! Entre as três frutas, ache o mirtilo azul!"
-      }
+      },
+      "promptAudioKey": "cm_daily_blue_berry_q6"
     }
   ]
 }

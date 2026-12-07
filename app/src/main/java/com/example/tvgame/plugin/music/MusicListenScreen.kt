@@ -53,6 +53,7 @@ import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 private val MusicAccent = Color(0xFFF08A5D)
 
@@ -89,6 +90,7 @@ fun MusicListenScreen(
     contentManifest: String = com.example.tvgame.game.GameContentIds.MUSIC_QUIZ
 ) {
     val strings = AppStringsProvider.get(language)
+    var sessionSeed by remember(contentManifest) { mutableIntStateOf(Random.nextInt()) }
     var roundIndex by remember { mutableIntStateOf(0) }
     var earnedStars by remember { mutableIntStateOf(0) }
     var isComplete by remember { mutableStateOf(false) }
@@ -97,8 +99,14 @@ fun MusicListenScreen(
     var feedbackText by remember { mutableStateOf<String?>(null) }
 
     val context = LocalContext.current
-    val instrumentCatalog = remember(contentManifest) {
+    val rawCatalog = remember(contentManifest) {
         com.example.tvgame.game.GameContentJsonLoader.loadMusicRounds(context, contentManifest)
+    }
+    val instrumentCatalog = remember(rawCatalog, sessionSeed) {
+        rawCatalog.shuffled(Random(sessionSeed))
+    }
+    val optionChoices = remember(rawCatalog, sessionSeed, roundIndex) {
+        rawCatalog.distinctBy { it.type }.shuffled(Random(sessionSeed xor (roundIndex * 7919)))
     }
     val instrumentPlayer = remember { InstrumentSoundPlayer(context) }
     DisposableEffect(Unit) {
@@ -107,10 +115,10 @@ fun MusicListenScreen(
 
     val scope = rememberCoroutineScope()
     val targetInstrument = instrumentCatalog[roundIndex.coerceIn(0, instrumentCatalog.lastIndex.coerceAtLeast(0))]
-    val firstOptionFocus = remember(roundIndex) { FocusRequester() }
+    val firstOptionFocus = remember(roundIndex, sessionSeed) { FocusRequester() }
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHome()
     }
 
@@ -136,6 +144,7 @@ fun MusicListenScreen(
                 onGrantReward = { onLevelCompleted(instrumentCatalog.size) },
                 onBackToHome = onBackToHome,
                 onReplay = {
+                    sessionSeed += 1
                     roundIndex = 0
                     earnedStars = 0
                     isComplete = false
@@ -192,7 +201,7 @@ fun MusicListenScreen(
                     horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    instrumentCatalog.forEachIndexed { idx, option ->
+                    optionChoices.forEachIndexed { idx, option ->
                         val shakeOffset = remember(roundIndex, option.type) { Animatable(0f) }
                         val isShaking = wrongShakeType == option.type
                         LaunchedEffect(isShaking) {
@@ -215,7 +224,7 @@ fun MusicListenScreen(
                             onFocused = {
                                 if (!isTransitioning) {
                                     audioManager.playFocusTick()
-                                    audioManager.speak(option.name.get(language))
+                                    audioManager.speakByKey(option.name.get(language), option.audioKey)
                                 }
                             },
                             onSelected = {

@@ -32,7 +32,8 @@
         "fr": "À toi de jouer tout seul ! Lequel des trois fruits est rouge ?",
         "vi": "Giờ bé tự tìm nhé! Trong ba quả này, quả nào màu đỏ?",
         "pt": "Agora é sua vez! Qual das três frutas é vermelha?"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch03_q9"
     },
     {
       "id": 10,
@@ -65,7 +66,8 @@
         "fr": "Dernière question ! Regarde bien, quel fruit est jaune ?",
         "vi": "Câu cuối cùng! Bé nhìn kỹ xem quả nào màu vàng nhé?",
         "pt": "Última pergunta! Olhe bem, qual fruta é amarela?"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch03_q10"
     }
   ]
 }

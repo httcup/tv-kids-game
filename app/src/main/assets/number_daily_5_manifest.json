@@ -44,7 +44,8 @@
             "fr": "Aujourd'hui, le 5 ! Compte 1, 2, 3, 4, 5.",
             "vi": "Hôm nay học số 5! Đếm 1, 2, 3, 4, 5.",
             "pt": "Hoje o 5! Conte 1, 2, 3, 4, 5."
-          }
+          },
+          "promptAudioKey": "num_daily_5_c1_q1"
         },
         {
           "id": 2,
@@ -74,7 +75,8 @@
             "fr": "Encore : 1, 2, 3, 4, 5.",
             "vi": "Đếm lại: 1, 2, 3, 4, 5.",
             "pt": "Conte de novo: 1, 2, 3, 4, 5."
-          }
+          },
+          "promptAudioKey": "num_daily_5_c1_q2"
         },
         {
           "id": 3,
@@ -105,7 +107,8 @@
             "fr": "Suis la flèche et choisis le 5 !",
             "vi": "Theo mũi tên chọn số 5 nhé!",
             "pt": "Siga a setinha e escolha o 5!"
-          }
+          },
+          "promptAudioKey": "num_daily_5_c1_q3"
         },
         {
           "id": 4,
@@ -136,7 +139,8 @@
             "fr": "Le 5 est à droite ! Va à droite puis OK.",
             "vi": "Số 5 sang phải rồi! Bấm sang phải rồi OK.",
             "pt": "O 5 foi para a direita! Aperte para a direita e OK."
-          }
+          },
+          "promptAudioKey": "num_daily_5_c1_q4"
         },
         {
           "id": 5,
@@ -146,7 +150,8 @@
             4,
             5,
             3
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 6,
@@ -156,7 +161,8 @@
             3,
             4,
             5
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         }
       ]
     }

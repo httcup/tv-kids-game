@@ -88,6 +88,7 @@ import com.example.tvgame.ui.theme.StarGold
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 private enum class NumberGuideBadge {
     NONE,
@@ -116,11 +117,17 @@ fun NumberCountScreen(
 ) {
     val dailyCtx = LocalDailySessionContext.current
     val context = LocalContext.current
+    var sessionSeed by remember(contentManifest) { mutableIntStateOf(Random.nextInt()) }
     val pack = remember(context, contentManifest) {
         NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, contentManifest))
     }
     var skipIntro by remember(dailyCtx?.quickReview) { mutableStateOf(dailyCtx?.quickReview == true) }
-    val questions = remember(pack, skipIntro) { pack.playableQuestions(skipIntro) }
+    val questions = remember(pack, skipIntro, sessionSeed) {
+        enrichNumberQuizQuestions(
+            baseQuestions = pack.playableQuestions(skipIntro),
+            seed = sessionSeed
+        )
+    }
     val totalStars = remember(pack) { pack.scoredQuestionCount.coerceAtLeast(1) }
 
     val strings = AppStringsProvider.get(language)
@@ -167,6 +174,8 @@ fun NumberCountScreen(
     )
     val activePromptTitle = (currentQuestion.promptText ?: defaultVisualQuizPrompt).get(language)
     val activeSpokenPrompt = (currentQuestion.spokenPrompt ?: currentQuestion.promptText ?: defaultSpokenQuizPrompt).get(language)
+    val activePromptRawKey = currentQuestion.promptAudioKey
+        ?: if (currentQuestion.spokenPrompt == null && currentQuestion.promptText == null) "number_default_quiz_prompt" else null
 
     val currentScaffold = remember(questions, questionIndex) {
         numberPracticeScaffoldFor(questions, questionIndex)
@@ -193,7 +202,7 @@ fun NumberCountScreen(
     }
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHome()
     }
 
@@ -208,11 +217,11 @@ fun NumberCountScreen(
             }
             val isChapterStart = questionIndex == 0 || previousChapter?.title != chapter?.title
             if (isChapterStart && questionIndex > 0 && chapter != null) {
-                audioManager.speak(chapter.title.get(language))
+                audioManager.speakByKey(chapter.title.get(language), null)
                 delay(420L)
             }
             if (currentQuestion.mode != NumberQuestionMode.INTRO) {
-                audioManager.speak(activeSpokenPrompt)
+                audioManager.speakByKey(activeSpokenPrompt, activePromptRawKey)
             }
         }
     }
@@ -228,6 +237,7 @@ fun NumberCountScreen(
                 onGrantReward = { onLevelCompleted(totalStars) },
                 onBackToHome = onBackToHome,
                 onReplay = {
+                    sessionSeed += 1
                     skipIntro = false
                     currentIndex = 0
                     earnedStars = 0
@@ -249,6 +259,7 @@ fun NumberCountScreen(
                     stageBadge = stageBadge,
                     sheepCount = currentQuestion.sheepCount,
                     summaryVoice = activeSpokenPrompt,
+                    summaryRawKey = activePromptRawKey,
                     isInputLocked = isTransitioning,
                     onNext = {
                         if (isTransitioning) return@InteractiveBarnSheepIntroStage
@@ -312,7 +323,7 @@ fun NumberCountScreen(
                         isInputLocked = isTransitioning,
                         onNumberFocused = { num ->
                             audioManager.playFocusTick()
-                            audioManager.speak("$num")
+                            audioManager.speakByKey("$num", "num_$num")
                         },
                         onNumberSelected = { num ->
                             if (isTransitioning) return@NumberOptionRow
@@ -346,6 +357,7 @@ fun NumberCountScreen(
                                     scope = scope,
                                     language = language,
                                     questionFallback = activeSpokenPrompt,
+                                    questionRawKey = activePromptRawKey,
                                     extraGentleHint = retryMsg
                                 )
                                 scope.launch {
@@ -383,6 +395,7 @@ private fun InteractiveBarnSheepIntroStage(
     stageBadge: (@Composable () -> Unit)?,
     sheepCount: Int,
     summaryVoice: String,
+    summaryRawKey: String?,
     isInputLocked: Boolean,
     onNext: () -> Unit
 ) {
@@ -413,7 +426,7 @@ private fun InteractiveBarnSheepIntroStage(
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { stageFocus.requestFocus() }
-        audioManager.speak(inviteKnockVoice)
+        audioManager.speakByKey(inviteKnockVoice, "number_barn_knock_invite")
     }
 
     val sheepDrawSize = if (sheepCount <= 3) 94.dp else 80.dp
@@ -424,7 +437,11 @@ private fun InteractiveBarnSheepIntroStage(
             .onPreviewKeyEvent { ev ->
                 if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp) {
                     audioManager.playFocusTick()
-                    audioManager.speak(if (calledCount < sheepCount) inviteKnockVoice else summaryVoice)
+                    if (calledCount < sheepCount) {
+                        audioManager.speakByKey(inviteKnockVoice, "number_barn_knock_invite")
+                    } else {
+                        audioManager.speakByKey(summaryVoice, summaryRawKey)
+                    }
                     true
                 } else {
                     false
@@ -469,11 +486,11 @@ private fun InteractiveBarnSheepIntroStage(
                             barnBounce.animateTo(1.13f, tween(90))
                             barnBounce.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                             if (nextNum < sheepCount) {
-                                audioManager.speak("$nextNum")
+                                audioManager.speakByKey("$nextNum", "num_$nextNum")
                                 delay(220L)
                             } else {
                                 // 最后一只跑出：全体欢跳 + 弹出数字积木卡 + 播报总数总结！
-                                audioManager.speak("$nextNum")
+                                audioManager.speakByKey("$nextNum", "num_$nextNum")
                                 delay(420L)
                                 audioManager.playSuccessChime()
                                 groupHop.animateTo(-14f, tween(120))
@@ -486,7 +503,7 @@ private fun InteractiveBarnSheepIntroStage(
                                         spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow)
                                     }
                                 )
-                                audioManager.speak(summaryVoice)
+                                audioManager.speakByKey(summaryVoice, summaryRawKey)
                             }
                             isAnimating = false
                         }
@@ -901,6 +918,37 @@ private fun NumberOptionRow(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * 为数小羊关卡测验题（[NumberQuestionMode.QUIZ]）注入 1..6 邻数与随机干扰数字组合，
+ * 让孩子重复刷同一节数感课或复习关时，每次都能遇到不同的数字卡片组合与槽位顺序。
+ */
+internal fun enrichNumberQuizQuestions(
+    baseQuestions: List<NumberQuestion>,
+    seed: Int
+): List<NumberQuestion> {
+    val rng = Random(seed xor 0x51E7B3)
+    val fullRange = (1..6).toList()
+
+    return baseQuestions.map { q ->
+        when {
+            q.mode == NumberQuestionMode.INTRO || q.options.size <= 1 -> q
+            q.mode == NumberQuestionMode.PRACTICE -> q.copy(options = q.options.shuffled(rng))
+            else -> {
+                val neededDistractors = (q.options.size - 1).coerceAtLeast(1)
+                val target = q.sheepCount
+                val neighbors = listOf(target - 1, target + 1).filter { it in fullRange && it != target }.shuffled(rng)
+                val others = fullRange.filter { it != target && it !in neighbors }.shuffled(rng)
+                val distractors = if (rng.nextBoolean() && neighbors.isNotEmpty()) {
+                    (neighbors.take(1) + (neighbors.drop(1) + others).shuffled(rng)).take(neededDistractors)
+                } else {
+                    (neighbors + others).shuffled(rng).take(neededDistractors)
+                }
+                q.copy(options = (listOf(target) + distractors).distinct().shuffled(rng))
             }
         }
     }

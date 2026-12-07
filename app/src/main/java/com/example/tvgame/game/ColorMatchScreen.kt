@@ -94,6 +94,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.random.Random
 
 private enum class GuideBadgeStyle {
     NONE,
@@ -123,8 +124,15 @@ fun ColorMatchScreen(
     val pack = remember(context, assetFileName) {
         ColorMatchJsonLoader.loadPack(context, assetFileName)
     }
+    var sessionSeed by remember(assetFileName) { mutableIntStateOf(Random.nextInt()) }
     var skipIntro by remember(dailyCtx?.quickReview) { mutableStateOf(dailyCtx?.quickReview == true) }
-    val questions = remember(pack, skipIntro) { pack.playableQuestions(skipIntro) }
+    val questions = remember(pack, skipIntro, sessionSeed) {
+        enrichColorQuizQuestions(
+            baseQuestions = pack.playableQuestions(skipIntro),
+            shuffleQuizOrder = !pack.hasTutorialStages,
+            seed = sessionSeed
+        )
+    }
     val totalStars = remember(pack) { pack.scoredQuestionCount.coerceAtLeast(1) }
     var currentIndex by remember { mutableIntStateOf(0) }
     val questionIndex = currentIndex.coerceIn(0, questions.lastIndex.coerceAtLeast(0))
@@ -174,7 +182,7 @@ fun ColorMatchScreen(
     }
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHome()
     }
 
@@ -189,7 +197,7 @@ fun ColorMatchScreen(
             }
             val isChapterStart = questionIndex == 0 || previousChapterId != currentChapter?.id
             if (isChapterStart && chapterTitle != null && questionIndex > 0) {
-                audioManager.speak(chapterTitle.get(language))
+                audioManager.speakByKey(chapterTitle.get(language), null)
                 delay(420L)
             }
             // INTRO 场景由交互剧场按动作节拍播报情境语音；跟练/测验在此直接播报
@@ -213,6 +221,7 @@ fun ColorMatchScreen(
                 onGrantReward = { onLevelCompleted(totalStars) },
                 onBackToHome = onBackToHome,
                 onReplay = {
+                    sessionSeed += 1
                     skipIntro = false
                     currentIndex = 0
                     earnedStars = 0
@@ -441,10 +450,16 @@ private fun InteractiveOrchardIntroStage(
         }
     }
 
+    val inviteRawKey = if (lookKind == IntroLookKind.FIRST_MEET || contrastOther == null) {
+        "color_orchard_shake_invite"
+    } else {
+        question.promptAudioKey
+    }
+
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { stageFocus.requestFocus() }
-        audioManager.speak(inviteShakePrompt)
+        audioManager.speakByKey(inviteShakePrompt, inviteRawKey)
     }
 
     val canopySway = if (perf.enableAmbientAnimations) {
@@ -467,7 +482,8 @@ private fun InteractiveOrchardIntroStage(
                 if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp) {
                     audioManager.playFocusTick()
                     val replayLine = if (interactionStep == 0) inviteShakePrompt else question.spokenPrompt.get(language)
-                    audioManager.speak(replayLine)
+                    val replayKey = if (interactionStep == 0) inviteRawKey else question.promptAudioKey
+                    audioManager.speakByKey(replayLine, replayKey)
                     true
                 } else {
                     false
@@ -558,7 +574,7 @@ private fun InteractiveOrchardIntroStage(
                                 )
                                 bearHop.animateTo(-14f, tween(120))
                                 bearHop.animateTo(0f, tween(150))
-                                audioManager.speak(fruit.spokenLabel.get(language))
+                                audioManager.speakByKey(fruit.spokenLabel.get(language), fruit.audioKey)
                                 interactionStep = 1
                                 isAnimating = false
                             }

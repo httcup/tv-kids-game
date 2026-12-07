@@ -7,7 +7,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
-import android.media.SoundPool
+import android.media.MediaPlayer
 import android.media.ToneGenerator
 import android.os.Build
 import android.speech.tts.TextToSpeech
@@ -25,8 +25,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * 标准真人配音音频 Key：
- * 将录制好的配音放入 app/src/main/res/raw/ 并命名为 `<lang>_<rawKey>.mp3`（或 .ogg），
+ * 标准真人/预生成配音音频 Key：
+ * 将配音放入 app/src/main/res/raw/ 并命名为 `<lang>_<rawKey>.mp3`（或 .ogg），
  * 例如 `zh_home_welcome.mp3`、`en_home_welcome.mp3`。
  * 若对应音频文件尚未放入，系统会自动平滑回退到对应语言的 TTS 播报。
  */
@@ -35,8 +35,12 @@ enum class VoiceCue(val rawKey: String) {
     ISLAND_COLOR("island_color"),
     ISLAND_NUMBER("island_number"),
     ISLAND_LOGIC("island_logic"),
+    ISLAND_MUSIC("island_music"),
     ISLAND_HOME("island_home"),
     COLOR_HUB_WELCOME("color_hub_welcome"),
+    NUMBER_HUB_WELCOME("number_hub_welcome"),
+    LOGIC_HUB_WELCOME("logic_hub_welcome"),
+    MUSIC_HUB_WELCOME("music_hub_welcome"),
     MIX_RED_YELLOW("mix_red_yellow"),
     MIX_BLUE_YELLOW("mix_blue_yellow"),
     MIX_RED_BLUE("mix_red_blue"),
@@ -48,8 +52,8 @@ enum class VoiceCue(val rawKey: String) {
 
 /**
  * 双轨音频管理器：
- * 1. SoundPool 预加载/按需加载 res/raw 真人配音，播放零延迟且自动打断上一条语音（防打架）。
- * 2. 缺失真人音频时，若该语言已下载 Piper 语音包，用 sherpa-onnx 合成。
+ * 1. 单实例复用 MediaPlayer 直读 res/raw 预生成语音（openRawResourceFd），无 SoundPool 1MB/5.5秒截断限制与缓存池溢出问题，自动打断上一条语音（防打架）。
+ * 2. 缺失预置音频时，若该语言已下载离线语音包，用 sherpa-onnx 合成。
  * 3. 再回退系统 TTS（QUEUE_FLUSH）。低版本 Android TV 做异常兜底，支持后台即时静音。
  */
 class KidsAudioManager(
@@ -71,11 +75,6 @@ class KidsAudioManager(
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
 
-    private val soundPool: SoundPool = SoundPool.Builder()
-        .setMaxStreams(2)
-        .setAudioAttributes(voiceAttributes)
-        .build()
-
     private val focusRequest: AudioFocusRequest? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
@@ -87,10 +86,8 @@ class KidsAudioManager(
             null
         }
 
-    // key: "${langCode}_${rawKey}" -> soundId
-    private val loadedSoundIds = mutableMapOf<String, Int>()
-    private val readySoundIds = mutableSetOf<Int>()
-    private var activeVoiceStreamId: Int = 0
+    private val playerLock = Any()
+    private var voicePlayer: MediaPlayer? = null
 
     private val piper: EmbeddedPiperSpeaker = piperSpeaker ?: PiperSherpaSpeaker(
         context = appContext,
@@ -102,22 +99,6 @@ class KidsAudioManager(
     }.getOrNull()
 
     init {
-        soundPool.setOnLoadCompleteListener { pool, sampleId, status ->
-            val pending = pendingRawPlayback
-            if (status == 0) {
-                readySoundIds.add(sampleId)
-            } else {
-                Log.w(TAG, "SoundPool load failed sampleId=$sampleId status=$status")
-            }
-            if (pending != null && pending.soundId == sampleId) {
-                pendingRawPlayback = null
-                if (status == 0 && playLoadedStream(pool, sampleId)) {
-                    return@setOnLoadCompleteListener
-                }
-                speakDynamicFallback(pending.fallbackText)
-            }
-        }
-
         tts = runCatching { createTextToSpeech() }.getOrNull()
     }
 
@@ -158,18 +139,10 @@ class KidsAudioManager(
         return preference.firstOrNull { installed.contains(it) } ?: installed.firstOrNull()
     }
 
-    private data class PendingRawPlayback(
-        val fallbackText: String,
-        val soundId: Int
-    )
-
-    private var pendingRawPlayback: PendingRawPlayback? = null
-
     fun setLanguage(language: AppLanguage) {
         if (currentLanguage == language && isTtsReady) return
         currentLanguage = language
         applyTtsLanguage(language)
-        preloadAvailableCues(language)
     }
 
     private fun applyTtsLanguage(language: AppLanguage) {
@@ -211,53 +184,71 @@ class KidsAudioManager(
         }
     }
 
-    private fun preloadAvailableCues(language: AppLanguage) {
-        VoiceCue.entries.forEach { cue ->
-            val resName = "${language.code}_${cue.rawKey}"
-            if (resName in loadedSoundIds) return@forEach
-            val resId = rawResId(resName)
-            if (resId != 0) {
-                loadedSoundIds[resName] = soundPool.load(appContext, resId, 1)
-            }
-        }
-    }
-
     /**
-     * 双轨语音播放：优先播放 res/raw/<lang>_<cue>.mp3 真人配音，不存在则自动回退 TTS
+     * 双轨语音播放：优先播放 res/raw/<lang>_<cue>.mp3 预生成配音，不存在则自动回退 TTS
      */
     fun speak(fallbackText: String, cue: VoiceCue? = null) {
         speakByKey(fallbackText = fallbackText, rawKey = cue?.rawKey)
     }
 
     /**
-     * 动态 Key 语音播放（供 JSON 题库中的 audioKey / promptAudioKey 直接调用，无需改代码加枚举）：
-     * 优先查找 res/raw/<lang>_<rawKey>.mp3（或 .ogg）；没有则用已下载的 Piper 语音包；再回退系统 TTS。
+     * 动态 Key 语音播放（供 JSON 题库中的 audioKey / promptAudioKey 及全界面直接调用）：
+     * 优先通过 MediaPlayer 播放 res/raw/<lang>_<rawKey>.mp3（完整播放长句不截断、不溢出）；
+     * 没有则用已下载的离线语音包；再回退系统 TTS。
      */
     fun speakByKey(fallbackText: String, rawKey: String?) {
         pendingReplayJob?.cancel()
         pendingReplayJob = null
         stopCurrentVoice()
-        if (!rawKey.isNullOrBlank()) {
-            val resName = "${currentLanguage.code}_${rawKey.lowercase()}"
-            val existingId = loadedSoundIds[resName]
-            if (existingId != null && existingId in readySoundIds) {
-                if (playLoadedStream(soundPool, existingId)) return
-            } else {
-                val resId = rawResId(resName)
-                if (resId != 0) {
-                    val id = existingId ?: soundPool.load(appContext, resId, 1).also {
-                        loadedSoundIds[resName] = it
-                    }
-                    if (id in readySoundIds) {
-                        if (playLoadedStream(soundPool, id)) return
-                    } else {
-                        pendingRawPlayback = PendingRawPlayback(fallbackText, id)
-                        return
-                    }
-                }
+        val effectiveKey = rawKey?.takeIf { it.isNotBlank() }
+            ?: VoiceRawResources.rawKeyForText(currentLanguage.code, fallbackText)
+        if (!effectiveKey.isNullOrBlank()) {
+            val resName = "${currentLanguage.code}_${effectiveKey.lowercase()}"
+            val resId = rawResId(resName)
+            if (resId != 0 && playRawResource(resId, resName)) {
+                return
             }
         }
         speakDynamicFallback(fallbackText)
+    }
+
+    private fun playRawResource(resId: Int, resName: String): Boolean {
+        requestVoiceFocus()
+        synchronized(playerLock) {
+            repeat(2) { attempt ->
+                val succeeded = runCatching {
+                    val afd = appContext.resources.openRawResourceFd(resId) ?: return false
+                    afd.use { descriptor ->
+                        val mp = voicePlayer ?: MediaPlayer().also { created ->
+                            created.setOnErrorListener { player, what, extra ->
+                                Log.w(TAG, "MediaPlayer error res=$resName what=$what extra=$extra")
+                                runCatching { player.reset() }
+                                true
+                            }
+                            voicePlayer = created
+                        }
+                        mp.reset()
+                        mp.setAudioAttributes(voiceAttributes)
+                        mp.setDataSource(
+                            descriptor.fileDescriptor,
+                            descriptor.startOffset,
+                            descriptor.length
+                        )
+                        mp.setVolume(1f, 1f)
+                        mp.prepare()
+                        mp.start()
+                    }
+                    true
+                }.getOrElse { err ->
+                    Log.w(TAG, "playRawResource attempt=${attempt + 1} failed for $resName", err)
+                    runCatching { voicePlayer?.release() }
+                    voicePlayer = null
+                    false
+                }
+                if (succeeded) return true
+            }
+        }
+        return false
     }
 
     private fun speakDynamicFallback(fallbackText: String) {
@@ -307,18 +298,6 @@ class KidsAudioManager(
         }
     }
 
-    private fun playLoadedStream(pool: SoundPool, soundId: Int): Boolean {
-        requestVoiceFocus()
-        if (activeVoiceStreamId != 0) {
-            runCatching { pool.stop(activeVoiceStreamId) }
-        }
-        activeVoiceStreamId = runCatching { pool.play(soundId, 1f, 1f, 1, 0, 1f) }.getOrDefault(0)
-        if (activeVoiceStreamId == 0) {
-            Log.w(TAG, "SoundPool.play returned 0 for soundId=$soundId")
-        }
-        return activeVoiceStreamId != 0
-    }
-
     private fun speakTtsOnly(text: String) {
         if (text.isBlank()) return
         if (!isTtsReady) {
@@ -343,9 +322,15 @@ class KidsAudioManager(
     }
 
     private fun stopCurrentVoice() {
-        if (activeVoiceStreamId != 0) {
-            runCatching { soundPool.stop(activeVoiceStreamId) }
-            activeVoiceStreamId = 0
+        synchronized(playerLock) {
+            voicePlayer?.let { mp ->
+                runCatching {
+                    if (mp.isPlaying) {
+                        mp.stop()
+                    }
+                    mp.reset()
+                }
+            }
         }
         piper.stop()
         runCatching { tts?.stop() }
@@ -355,7 +340,6 @@ class KidsAudioManager(
     fun pauseAudio() {
         pendingReplayJob?.cancel()
         pendingReplayJob = null
-        pendingRawPlayback = null
         stopCurrentVoice()
     }
 
@@ -460,13 +444,13 @@ class KidsAudioManager(
         }
     }
 
-    /** 答对：随机温柔鼓励（优先真人 feedback_great，否则 TTS）。 */
+    /** 答对：随机温柔鼓励（优先预置 feedback_great，否则 TTS）。 */
     fun speakEncouragement(language: AppLanguage) {
         speak(KidsVoicePhrases.randomEncouragement(language), VoiceCue.FEEDBACK_GREAT)
     }
 
     /**
-     * 答错：简短安抚 + 间隔后自动重读题目（真人配音或 TTS），连续答错会自动取消上次未执行的重读。
+     * 答错：简短安抚 + 间隔后自动重读题目（预置配音或 TTS），连续答错会自动取消上次未执行的重读。
      */
     fun speakWrongThenReplayQuestion(
         scope: CoroutineScope,
@@ -498,10 +482,13 @@ class KidsAudioManager(
 
     fun release() {
         pauseAudio()
+        synchronized(playerLock) {
+            runCatching { voicePlayer?.release() }
+            voicePlayer = null
+        }
         piper.release()
         runCatching { tts?.shutdown() }
         tts = null
-        runCatching { soundPool.release() }
         runCatching { toneGenerator?.release() }
     }
 

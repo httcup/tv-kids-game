@@ -40,6 +40,7 @@ object GameContentJsonLoader {
                                 ?.let { ColorMatchJsonLoader.parseLocalizedText(it) }
                             val spokenPrompt = q.optJSONObject("spokenPrompt")
                                 ?.let { ColorMatchJsonLoader.parseLocalizedText(it) }
+                            val promptAudioKey = q.optString("promptAudioKey").ifBlank { null }
                             add(
                                 NumberQuestion(
                                     id = q.optInt("id", j + 1),
@@ -47,7 +48,8 @@ object GameContentJsonLoader {
                                     options = parsedOptions,
                                     mode = mode,
                                     promptText = promptText,
-                                    spokenPrompt = spokenPrompt
+                                    spokenPrompt = spokenPrompt,
+                                    promptAudioKey = promptAudioKey
                                 )
                             )
                         }
@@ -128,7 +130,7 @@ object GameContentJsonLoader {
                     val options = buildList {
                         for (k in 0 until optionIds.length()) {
                             paints[optionIds.getString(k)]?.let {
-                                add(PaintChoice(it.id, it.zh, it.en, it.color))
+                                add(PaintChoice(it.id, it.zh, it.en, it.color, audioKey = "paint_opt_${it.id}"))
                             }
                         }
                     }
@@ -168,7 +170,8 @@ object GameContentJsonLoader {
                     } else {
                         defaultInstrumentName(type)
                     }
-                    add(InstrumentOption(type, name))
+                    val audioKey = r.optString("audioKey").ifBlank { "music_opt_${type.name.lowercase()}" }
+                    add(InstrumentOption(type, name, audioKey = audioKey))
                 }
             }
         }.getOrNull()?.takeIf { it.isNotEmpty() } ?: defaultMusicCatalog()

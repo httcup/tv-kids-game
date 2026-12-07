@@ -25,7 +25,8 @@
         "ko": "포도 한 송이예요!",
         "es": "¡Es un racimo de uvas!",
         "fr": "C'est une grappe de raisin !"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch03_q7"
     },
     {
       "id": 8,
@@ -51,7 +52,8 @@
         "ko": "노란 바나나 찾았어요!",
         "es": "¡Plátano amarillo!",
         "fr": "Banane jaune !"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch03_q8"
     }
   ]
 }

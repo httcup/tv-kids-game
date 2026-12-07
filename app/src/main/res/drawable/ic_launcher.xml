@@ -3,38 +3,141 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Paper sky -->
+    <!-- Warm picture-book sky -->
     <path
-        android:fillColor="#FFF5E6"
+        android:fillColor="#FFF7E8"
         android:pathData="M0,0h108v108h-108z" />
-    <!-- Sun -->
     <path
-        android:fillColor="#FFE66D"
-        android:pathData="M22,24m-12,0a12,12 0 1,1 24,0a12,12 0 1,1 -24,0" />
-    <!-- Far hill -->
+        android:fillColor="#EAF6FF"
+        android:pathData="M0,0h108v52Q54,62 0,52Z" />
+
+    <!-- 3D Glowing Sun (halo + shaded base + lit face + specular catchlight) -->
     <path
-        android:fillColor="#B8E0C8"
-        android:pathData="M-8,72 Q54,48 116,72 L116,108 L-8,108 Z" />
-    <!-- Near hill -->
+        android:fillAlpha="0.28"
+        android:fillColor="#FFE066"
+        android:pathData="M23,24m-17,0a17,17 0 1,1 34,0a17,17 0 1,1 -34,0" />
     <path
-        android:fillColor="#8FD4A8"
-        android:pathData="M-8,82 Q54,58 116,82 L116,108 L-8,108 Z" />
-    <!-- Tree trunk -->
+        android:fillColor="#F59E0B"
+        android:pathData="M23,25m-12,0a12,12 0 1,1 24,0a12,12 0 1,1 -24,0" />
     <path
-        android:fillColor="#C4A882"
-        android:pathData="M48,62 L60,62 L58,88 L50,88 Z" />
-    <!-- Tree crown (clay blobs) -->
+        android:fillColor="#FFD166"
+        android:pathData="M22,23.5m-11,0a11,11 0 1,1 22,0a11,11 0 1,1 -22,0" />
     <path
-        android:fillColor="#5CB88A"
-        android:pathData="M54,38m-18,0a18,18 0 1,1 36,0a18,18 0 1,1 -36,0" />
+        android:fillAlpha="0.65"
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,19m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0" />
+
+    <!-- Soft floating 3D cloud -->
     <path
-        android:fillColor="#6BCF9A"
-        android:pathData="M40,48m-12,0a12,12 0 1,1 24,0a12,12 0 1,1 -24,0" />
+        android:fillAlpha="0.35"
+        android:fillColor="#B8D4E8"
+        android:pathData="M78,24m-8,0a8,8 0 1,1 16,0a8,8 0 1,1 -16,0" />
     <path
-        android:fillColor="#6BCF9A"
-        android:pathData="M68,48m-12,0a12,12 0 1,1 24,0a12,12 0 1,1 -24,0" />
-    <!-- Accent star -->
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,23m-6,0a6,6 0 1,1 12,0a6,6 0 1,1 -12,0" />
     <path
-        android:fillColor="#FF6B6B"
-        android:pathData="M84,32 L87,40 L95,40 L88,45 L91,53 L84,48 L77,53 L80,45 L73,40 L81,40 Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,21m-8,0a8,8 0 1,1 16,0a8,8 0 1,1 -16,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M85,23m-5.5,0a5.5,5.5 0 1,1 11,0a5.5,5.5 0 1,1 -11,0" />
+
+    <!-- Far hill with paper depth -->
+    <path
+        android:fillColor="#CBEAD6"
+        android:pathData="M-8,70 Q54,46 116,70 L116,108 L-8,108 Z" />
+    <path
+        android:fillColor="#AEDBBF"
+        android:pathData="M-8,72 Q54,49 116,72 L116,108 L-8,108 Z" />
+
+    <!-- Near hill with paper highlight rim -->
+    <path
+        android:fillColor="#9CE0B4"
+        android:pathData="M-8,81 Q54,57 116,81 L116,108 L-8,108 Z" />
+    <path
+        android:fillColor="#74C69D"
+        android:pathData="M-8,83.5 Q54,60 116,83.5 L116,108 L-8,108 Z" />
+
+    <!-- Tree ground shadow -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#2A3A32"
+        android:pathData="M36,88a18,4.2 0 1,0 36,0a18,4.2 0 1,0 -36,0" />
+
+    <!-- 3D Tree trunk (warm wood + shaded right edge + lit left bark) -->
+    <path
+        android:fillColor="#8D5B38"
+        android:pathData="M48,60 L60,60 L62,88 L46,88 Z" />
+    <path
+        android:fillColor="#B57B52"
+        android:pathData="M48,60 L55,60 L56,88 L46,88 Z" />
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="#FFE5C4"
+        android:pathData="M49.5,62 L52,62 L51.5,86 L48.5,86 Z" />
+
+    <!-- 3D Clay Tree Crown (shadow layer + mid clay puffs + top-left lit puffs + specular dots) -->
+    <path
+        android:fillColor="#3B8F66"
+        android:pathData="M40,50.5m-13,0a13,13 0 1,1 26,0a13,13 0 1,1 -26,0" />
+    <path
+        android:fillColor="#3B8F66"
+        android:pathData="M68,50.5m-13,0a13,13 0 1,1 26,0a13,13 0 1,1 -26,0" />
+    <path
+        android:fillColor="#40916C"
+        android:pathData="M54,40m-18.5,0a18.5,18.5 0 1,1 37,0a18.5,18.5 0 1,1 -37,0" />
+
+    <path
+        android:fillColor="#57B868"
+        android:pathData="M39.5,48m-12.5,0a12.5,12.5 0 1,1 25,0a12.5,12.5 0 1,1 -25,0" />
+    <path
+        android:fillColor="#52B788"
+        android:pathData="M68,48.5m-12.2,0a12.2,12.2 0 1,1 24.4,0a12.2,12.2 0 1,1 -24.4,0" />
+    <path
+        android:fillColor="#67C26F"
+        android:pathData="M53.5,37.5m-17.5,0a17.5,17.5 0 1,1 35,0a17.5,17.5 0 1,1 -35,0" />
+
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,28m-4.2,0a4.2,4.2 0 1,1 8.4,0a4.2,4.2 0 1,1 -8.4,0" />
+    <path
+        android:fillAlpha="0.38"
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,43m-2.8,0a2.8,2.8 0 1,1 5.6,0a2.8,2.8 0 1,1 -5.6,0" />
+
+    <!-- Little 3D Red Clay Apples on the Magic Tree -->
+    <path
+        android:fillColor="#C83E3E"
+        android:pathData="M45,48m-3.6,0a3.6,3.6 0 1,1 7.2,0a3.6,3.6 0 1,1 -7.2,0" />
+    <path
+        android:fillColor="#EF5B5B"
+        android:pathData="M44.6,47.5m-3.3,0a3.3,3.3 0 1,1 6.6,0a3.3,3.3 0 1,1 -6.6,0" />
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="#FFFFFF"
+        android:pathData="M43.5,46.3m-1,0a1,1 0 1,1 2,0a1,1 0 1,1 -2,0" />
+
+    <path
+        android:fillColor="#C83E3E"
+        android:pathData="M63,43m-3.6,0a3.6,3.6 0 1,1 7.2,0a3.6,3.6 0 1,1 -7.2,0" />
+    <path
+        android:fillColor="#EF5B5B"
+        android:pathData="M62.6,42.5m-3.3,0a3.3,3.3 0 1,1 6.6,0a3.3,3.3 0 1,1 -6.6,0" />
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="#FFFFFF"
+        android:pathData="M61.5,41.3m-1,0a1,1 0 1,1 2,0a1,1 0 1,1 -2,0" />
+
+    <!-- 3D Golden Star Emblem (amber depth + gold face + white glint) -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M85,34.5 L88,42.5 L96,42.5 L89,47.5 L92,55.5 L85,50.5 L78,55.5 L81,47.5 L74,42.5 L82,42.5 Z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M85,33 L88,41 L96,41 L89,46 L92,54 L85,49 L78,54 L81,46 L74,41 L82,41 Z" />
+    <path
+        android:fillAlpha="0.65"
+        android:fillColor="#FFFFFF"
+        android:pathData="M83.5,39.5m-1.6,0a1.6,1.6 0 1,1 3.2,0a1.6,1.6 0 1,1 -3.2,0" />
 </vector>

@@ -23,6 +23,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.data.DailySessionStep
 import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.game.CategoryHubScreen
@@ -55,8 +56,6 @@ private sealed interface NavRoute {
     data object StickerHome : NavRoute
     data object EyeCareRest : NavRoute
 }
-
-private const val LEVELS_BEFORE_EYE_CARE = 3
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,6 +110,7 @@ class MainActivity : ComponentActivity() {
             val categories = remember(progress.language, contentPackRevision) {
                 GamePluginRegistry.getCategories(language = progress.language)
             }
+            val ageEyeCareLimit = DailyCurriculum.tierForAge(progress.activeProfile.age).dailyStepCount
 
             Box(modifier = Modifier.fillMaxSize()) {
                 TvKidsEduTheme {
@@ -164,6 +164,10 @@ class MainActivity : ComponentActivity() {
                                 sessionCompletedLevels = 0
                                 currentRoute = NavRoute.Home
                             },
+                            onSwitchActiveProfileInMap = { profile ->
+                                progressStore.selectProfile(profile.id)
+                                sessionCompletedLevels = 0
+                            },
                             onAddProfile = { avatar, age ->
                                 progressStore.addProfile(avatar, age)
                                 sessionCompletedLevels = 0
@@ -176,20 +180,45 @@ class MainActivity : ComponentActivity() {
                                 progressStore.deleteProfile(profileId)
                                 sessionCompletedLevels = 0
                             },
+                            onJumpAndPlayDay = { dayNumber ->
+                                val jumpedPlan = progressStore.assignTodayCurriculumDay(dayNumber)
+                                sessionCompletedLevels = 0
+                                if (jumpedPlan.steps.isNotEmpty()) {
+                                    currentRoute = NavRoute.DailyPlaylist(
+                                        dayNumber = jumpedPlan.dayNumber,
+                                        primaryPluginId = jumpedPlan.todayPluginId,
+                                        steps = jumpedPlan.steps,
+                                        stepIndex = 0
+                                    )
+                                }
+                            },
+                            onPinDayForToday = { dayNumber ->
+                                progressStore.assignTodayCurriculumDay(dayNumber)
+                                currentRoute = NavRoute.Home
+                            },
                             onBack = { currentRoute = NavRoute.Home }
                         )
 
                         is NavRoute.CategoryHub -> {
                             val category = GamePluginRegistry.getCategory(route.categoryId)
-                            val plugins = remember(route.categoryId, progress.language, contentPackRevision) {
-                                GamePluginRegistry.getPluginsByCategory(
-                                    categoryId = route.categoryId
+                            val childAge = progress.activeProfile.age
+                            val curatedPlugins = remember(route.categoryId, childAge, progress.language, contentPackRevision) {
+                                GamePluginRegistry.getCuratedHubPlugins(
+                                    categoryId = route.categoryId,
+                                    childAge = childAge
+                                )
+                            }
+                            val allPlugins = remember(route.categoryId, childAge, progress.language, contentPackRevision) {
+                                GamePluginRegistry.getAllHubPluginsOrdered(
+                                    categoryId = route.categoryId,
+                                    childAge = childAge
                                 )
                             }
                             if (category != null) {
                                 CategoryHubScreen(
                                     category = category,
-                                    plugins = plugins,
+                                    plugins = curatedPlugins,
+                                    allPlugins = allPlugins,
                                     progress = progress,
                                     audioManager = audioManager,
                                     onSelectPlugin = { plugin ->
@@ -248,7 +277,7 @@ class MainActivity : ComponentActivity() {
                                                     starsEarned = stars
                                                 )
                                                 sessionCompletedLevels += 1
-                                                if (isLastStep || sessionCompletedLevels >= LEVELS_BEFORE_EYE_CARE) {
+                                                if (isLastStep || sessionCompletedLevels >= ageEyeCareLimit) {
                                                     needsEyeCareBreak = true
                                                 }
                                             },
@@ -278,7 +307,7 @@ class MainActivity : ComponentActivity() {
                                     onLevelCompleted = { stars ->
                                         progressStore.recordPluginComplete(plugin.id, plugin.rewardSticker, stars)
                                         sessionCompletedLevels += 1
-                                        if (sessionCompletedLevels >= LEVELS_BEFORE_EYE_CARE) {
+                                        if (sessionCompletedLevels >= ageEyeCareLimit) {
                                             needsEyeCareBreak = true
                                         }
                                     },

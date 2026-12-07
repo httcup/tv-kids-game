@@ -30,7 +30,8 @@
         "fr": "Aujourd'hui, découvrons le jaune ! Une banane jaune.",
         "vi": "Hôm nay mình làm quen màu vàng nhé! Quả chuối vàng!",
         "pt": "Hoje vamos conhecer o amarelo! Uma banana amarelinha!"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q1"
     },
     {
       "id": 2,
@@ -62,7 +63,8 @@
         "fr": "La pomme n'est pas jaune ; c'est la banane qui est jaune !",
         "vi": "Táo đỏ không phải màu vàng; chuối cong mới là màu vàng!",
         "pt": "A maçã não é amarela; a banana é que é amarela!"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q2"
     },
     {
       "id": 3,
@@ -94,7 +96,8 @@
         "fr": "Suis la flèche et appuie sur OK sur la banane jaune !",
         "vi": "Theo mũi tên nhỏ rồi bấm OK chọn chuối vàng nhé!",
         "pt": "Siga a setinha e aperte OK na banana amarela!"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q3"
     },
     {
       "id": 4,
@@ -126,7 +129,8 @@
         "fr": "Elle est à droite ! Va à droite puis appuie sur OK.",
         "vi": "Chuối vàng sang phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "Foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q4"
     },
     {
       "id": 5,
@@ -158,7 +162,8 @@
         "fr": "À toi ! Laquelle est la banane jaune ?",
         "vi": "Đến lượt bé rồi! Quả nào là chuối vàng nhỉ?",
         "pt": "Sua vez! Qual é a banana amarela?"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q5"
     },
     {
       "id": 6,
@@ -191,7 +196,8 @@
         "fr": "Dernière question ! Trouve la banane jaune parmi les trois.",
         "vi": "Câu cuối nhé! Trong ba quả, bé hãy tìm quả chuối vàng!",
         "pt": "Última! Entre as três frutas, ache a banana amarela!"
-      }
+      },
+      "promptAudioKey": "cm_daily_yellow_banana_q6"
     }
   ]
 }

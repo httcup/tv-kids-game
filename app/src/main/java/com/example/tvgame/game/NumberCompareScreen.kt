@@ -54,6 +54,7 @@ import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 /**
  * 数字岛 · 哪边更多：左右两群小羊比较数量（平局选任意一边即可），通关立即揭晓咩咩小绵羊贴纸奖励特效。
@@ -75,8 +76,19 @@ fun NumberCompareScreen(
     )
 ) {
     val context = LocalContext.current
-    val compareRounds = remember(contentManifest) {
+    var sessionSeed by remember(contentManifest) { mutableIntStateOf(Random.nextInt()) }
+    val rawCompareRounds = remember(contentManifest) {
         GameContentJsonLoader.loadNumberCompare(context, contentManifest)
+    }
+    val compareRounds = remember(rawCompareRounds, sessionSeed) {
+        val rng = Random(sessionSeed)
+        rawCompareRounds.shuffled(rng).map { r ->
+            if (rng.nextBoolean()) {
+                NumberCompareRound(id = r.id, leftCount = r.rightCount, rightCount = r.leftCount)
+            } else {
+                r
+            }
+        }
     }
     val strings = AppStringsProvider.get(language)
     var roundIndex by remember { mutableIntStateOf(0) }
@@ -98,7 +110,7 @@ fun NumberCompareScreen(
     ).get(language)
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHub()
     }
 
@@ -106,7 +118,7 @@ fun NumberCompareScreen(
         if (!isComplete) {
             feedbackText = null
             wrongShakeSide = null
-            audioManager.speak(promptTitle)
+            audioManager.speakByKey(promptTitle, "number_compare_round_prompt")
         }
     }
 
@@ -121,6 +133,7 @@ fun NumberCompareScreen(
                 onGrantReward = onStageCompleted,
                 onBackToHome = onBackToHub,
                 onReplay = {
+                    sessionSeed += 1
                     roundIndex = 0
                     earnedStars = 0
                     isComplete = false
@@ -284,7 +297,8 @@ private fun handleCompareAnswer(
         audioManager.speakWrongThenReplayQuestion(
             scope = scope,
             language = language,
-            questionFallback = promptTitle
+            questionFallback = promptTitle,
+            questionRawKey = "number_compare_round_prompt"
         )
         scope.launch {
             delay(650L)

@@ -8,7 +8,7 @@
 
 ### 电视上的绘本风低幼学习应用。
 
-**面向 3–5 岁，纯遥控器操作。** 六语语音、四座主题岛，<br>
+**面向 2–6 岁，纯遥控器操作。** 六语语音、四座主题岛，<br>
 题目可用 JSON 外置到电视，不必每次重装 APK。
 
 [![Release](https://img.shields.io/github/v/release/sliiu/tv-kids-game?label=release&color=111111)](https://github.com/sliiu/tv-kids-game/releases/latest) [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
@@ -38,7 +38,7 @@ adb install -r tv-kids-game-v*.apk
 
 - **插件** — 通过 [`GamePluginRegistry`](app/src/main/java/com/example/tvgame/plugin/GamePluginRegistry.kt) 注册分类与小游戏，无需改首页导航。
 - **外置包** — `content/packs/` 下放新 manifest **增加选关卡**；在 `content/` 根目录放与内置同名 manifest **只换题**。
-- **音频** — 优先 `res/raw/` 真人配音，缺失则多语言 TTS（[VOICE_ASSET_GUIDE.zh-CN.md](VOICE_ASSET_GUIDE.zh-CN.md)）。
+- **音频** — `res/raw/` 内置 **1,728 条** 离线中英双语绘本配音（**864 组**双语词条 + **3 条**乐器音效，由开源 **Qwen3-TTS-12Hz-1.7B** 苏瑶 `Serena` 温柔姐姐声线合成，通过 `MediaPlayer` 完整零截断播放），外置动态题包与其余语种平滑回退多语言 TTS（[VOICE_ASSET_GUIDE.zh-CN.md](VOICE_ASSET_GUIDE.zh-CN.md)）。
 - **护眼休息** — 连续完成若干关后，家长简单验证再继续。
 
 绘本 3D 视觉见 [VISUAL_STYLE_3D.zh-CN.md](VISUAL_STYLE_3D.zh-CN.md)；章节对照 [LEVELS_BY_CHAPTER.zh-CN.md](LEVELS_BY_CHAPTER.zh-CN.md)。
@@ -55,7 +55,23 @@ chmod +x gradlew
 ./gradlew :app:testDebugUnitTest
 ```
 
-用 Android Studio 打开工程，在 **Android TV (1080p)** 模拟器运行 `app`。`main` 推送跑 CI；推送 **`v*`** tag 触发 [release 工作流](.github/workflows/release.yml) 并附上 release / debug APK：
+用 Android Studio 打开工程，在 **Android TV (1080p)** 模拟器运行 `app`。修改图标源文件 [`.github/magic-forest-logo.webp`](.github/magic-forest-logo.webp) 后可执行 `./scripts/render_app_icon.sh` 重新渲染启动图标。
+
+### 离线双语绘本语音生成（`llama.cpp` + `Qwen3-TTS-12Hz-1.7B`）
+
+全量 `zh_*` / `en_*` 语音资源（`app/src/main/res/raw/`）、静态注册表 [`VoiceRawResources.kt`](app/src/main/java/com/example/tvgame/audio/VoiceRawResources.kt) 与完整台词表 [`docs/ENGINE_VOICE_LINES.md`](docs/ENGINE_VOICE_LINES.md) 均通过本机 **llama.cpp**（`brew install llama.cpp ffmpeg`）驱动开源模型 [`ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`](https://huggingface.co/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF)（Apache-2.0），结合内置 **苏瑶（`Serena`）** 参考音频（`scripts/voices/serena_suyao_ref.wav`）离线生成：
+
+```bash
+./scripts/generate_voice_raw.sh           # 增量合成 / 断点续跑（自动启用 Apple Silicon Metal GPU + 常驻 Unix 套接字并发池）
+./scripts/generate_voice_raw.sh --force   # 忽略缓存，强制全量重生成全部 1,728 条中英 MP3
+```
+
+本地模型权重与增量缓存统一存放在已加入 `.gitignore` 的 `.models/` 目录下（重启系统不会丢失，中断后重新运行自动跳过已合成词条）：
+
+- `.models/Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf`（`1.7 GB` 主干模型）与 `.models/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf`（`426 MB` 音频编码/声码器权重，若缺失会由 `llama.cpp` 自动拉取）
+- `.models/qwen3_serena_utt_cache/` 与 `.models/qwen3_raw_cache.json`（按文本去重的内容寻址 MP3 缓存与词条校验摘要，详见 [VOICE_ASSET_GUIDE.zh-CN.md](VOICE_ASSET_GUIDE.zh-CN.md)）
+
+`main` 推送跑 CI；推送 **`v*`** tag 触发 [release 工作流](.github/workflows/release.yml) 并附上 release / debug APK：
 
 ```bash
 git tag -a v1.1.0 -m "v1.1.0"

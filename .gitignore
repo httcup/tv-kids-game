@@ -29,3 +29,7 @@ captures/
 # Secrets
 *.keystore
 !debug.keystore
+
+# Local TTS model caches & voice A/B preview outputs
+.models/
+qwen3_voice_samples/

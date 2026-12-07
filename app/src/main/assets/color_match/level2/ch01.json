@@ -25,7 +25,8 @@
         "ko": "노란 바나나는 어느 것일까요?",
         "es": "¿Cuál es el plátano amarillo?",
         "fr": "Quelle banane est jaune ?"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch01_q1"
     },
     {
       "id": 2,
@@ -51,7 +52,8 @@
         "ko": "빨간 사과가 아니에요. 주황 귤을 찾아보세요!",
         "es": "No es la manzana roja. ¡Busca la naranja!",
         "fr": "Ce n'est pas la pomme rouge. Trouve l'orange !"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch01_q2"
     },
     {
       "id": 3,
@@ -77,7 +79,8 @@
         "ko": "블루베리는 파란색이에요. 찾아보세요!",
         "es": "El arándano es azul. ¿Lo ves?",
         "fr": "La myrtille est bleue. Tu la vois ?"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch01_q3"
     }
   ]
 }

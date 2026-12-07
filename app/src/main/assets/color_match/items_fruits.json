@@ -75,7 +75,8 @@
         "fr": "Banane jaune",
         "vi": "Quả chuối màu vàng",
         "pt": "Banana amarela"
-      }
+      },
+      "audioKey": "item_yellow_banana"
     },
     {
       "id": "blue_berry",
@@ -113,7 +114,8 @@
         "fr": "Myrtille bleue",
         "vi": "Quả việt quất xanh dương",
         "pt": "Mirtilo azul"
-      }
+      },
+      "audioKey": "item_blue_berry"
     },
     {
       "id": "green_pear",
@@ -151,7 +153,8 @@
         "fr": "Poire verte",
         "vi": "Quả lê xanh lá",
         "pt": "Pera verde"
-      }
+      },
+      "audioKey": "item_green_pear"
     },
     {
       "id": "orange_fruit",
@@ -189,7 +192,8 @@
         "fr": "Orange",
         "vi": "Quả cam màu cam",
         "pt": "Laranja"
-      }
+      },
+      "audioKey": "item_orange_fruit"
     },
     {
       "id": "purple_grape",
@@ -227,7 +231,8 @@
         "fr": "Raisin violet",
         "vi": "Chùm nho màu tím",
         "pt": "Uva roxa"
-      }
+      },
+      "audioKey": "item_purple_grape"
     },
     {
       "id": "pink_strawberry",

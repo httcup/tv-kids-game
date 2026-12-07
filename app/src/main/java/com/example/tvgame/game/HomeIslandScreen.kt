@@ -38,18 +38,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -72,9 +79,11 @@ import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
+import com.example.tvgame.ui.components.StickerRewardArtwork
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
+import com.example.tvgame.ui.components.stickerThemeColor
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
@@ -85,6 +94,9 @@ import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
 import kotlinx.coroutines.delay
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 private val StageCurtainCoral = Color(0xFFF2735B)
 private val StageCurtainDeep = Color(0xFFD6533D)
@@ -92,6 +104,10 @@ private val StageWarmAmber = Color(0xFFFF8C42)
 private val StageWoodLight = Color(0xFFE9BA82)
 private val StageWoodDark = Color(0xFFC88E55)
 private val StageDoneGreen = Color(0xFF52B788)
+private val MiniChestCrimson = Color(0xFFD64550)
+private val MiniChestCrimsonDark = Color(0xFFA62B35)
+private val MiniChestGold = Color(0xFFF6C445)
+private val MiniChestGoldDeep = Color(0xFFD4941C)
 
 @Composable
 fun HomeIslandScreen(
@@ -122,13 +138,18 @@ fun HomeIslandScreen(
     var showLanguageDropdown by remember { mutableStateOf(false) }
     var voicePackOverlay by remember { mutableStateOf<VoicePackOverlayState>(VoicePackOverlayState.Hidden) }
     var restoreFocusToLang by remember { mutableStateOf(false) }
-    var suppressInitialHeroFocusVoice by remember(lang, progress.activeProfile.id) { mutableStateOf(true) }
+    var suppressInitialHeroFocusVoice by remember(
+        lang,
+        progress.activeProfile.id,
+        progress.activeProfile.age
+    ) { mutableStateOf(true) }
 
     val todayPlan = remember(
         progress.completedPlugins,
         progress.lastDailyDate,
         progress.lastDailyPluginId,
-        progress.lastDailyStepsDone
+        progress.lastDailyStepsDone,
+        progress.activeProfile.age
     ) {
         progress.todayLessonPlan()
     }
@@ -150,44 +171,55 @@ fun HomeIslandScreen(
         }
     }
 
+    val heroFocusRawKey = remember(todayPlan, todayPlugin) {
+        when {
+            todayPlugin == null -> VoiceCue.HOME_WELCOME.rawKey
+            todayPlan.completedToday -> "home_stage_done_${todayPlan.totalSteps.coerceIn(2, 3)}"
+            todayPlan.completedStepsToday > 0 -> "home_stage_continue_${(todayPlan.nextStepIndex + 1).coerceIn(2, 3)}"
+            else -> "home_stage_start_${todayPlan.tier.name.lowercase()}"
+        }
+    }
+
     val heroFocusVoice = remember(lang, todayPlan, todayPlugin, activeStepPlugin) {
+        val total = todayPlan.totalSteps
+        val tierLabel = todayPlan.tier.shortBadge.get(lang)
         when {
             todayPlugin == null -> strings.homeWelcomeVoice
             todayPlan.completedToday -> LocalizedText(
-                "今天 3 节课都完成啦！认识了「${todayPlugin.title.get(lang)}」，按确认键可以再玩一遍。",
-                "All 3 parts done today! You learned ${todayPlugin.title.get(lang)}. Press OK to play again.",
-                "きょうの 3 ステージ完了！「${todayPlugin.title.get(lang)}」もういちどあそぶなら OK！",
-                "오늘 3단계 모두 완료! ${todayPlugin.title.get(lang)}, 다시 놀려면 OK를 눌러요.",
-                "¡Completaste las 3 partes de hoy! Pulsa OK para repetir.",
-                "Les 3 étapes du jour sont finies ! Appuie sur OK pour rejouer.",
-                "今天 3 節課都完成啦！認識了「${todayPlugin.title.get(lang)}」，按確認鍵可以再玩一遍。",
-                "Bé đã xong cả 3 phần hôm nay! Bấm OK để chơi lại nhé.",
-                "As 3 partes de hoje estão prontas! Aperte OK para jogar de novo."
+                "今天 $total 节课都完成啦！按确认键可以再玩一遍哦！",
+                "All $total parts done today! Press OK anytime to play again!",
+                "きょうの $total ステージ完了！もういちどあそぶなら OK！",
+                "오늘 ${total}단계 모두 완료! 다시 놀려면 OK를 눌러요.",
+                "¡Completaste las $total partes de hoy! Pulsa OK para repetir.",
+                "Les $total étapes du jour sont finies ! Appuie sur OK pour rejouer.",
+                "今天 $total 節課都完成啦！按確認鍵可以再玩一遍喔！",
+                "Bé đã xong cả $total phần hôm nay! Bấm OK để chơi lại nhé.",
+                "As $total partes de hoje estão prontas! Aperte OK para jogar de novo."
             ).get(lang)
             todayPlan.completedStepsToday > 0 -> {
-                val nextTitle = activeStepPlugin?.title?.get(lang) ?: todayPlugin.title.get(lang)
+                val nextPart = (todayPlan.nextStepIndex + 1).coerceIn(2, 3)
                 LocalizedText(
-                    "今天已完成 ${todayPlan.completedStepsToday} 节！按确认键继续第 ${todayPlan.nextStepIndex + 1} 节：$nextTitle！",
-                    "Part ${todayPlan.completedStepsToday} done! Press OK for part ${todayPlan.nextStepIndex + 1}: $nextTitle!",
-                    "つぎは ${todayPlan.nextStepIndex + 1} ばんめ「$nextTitle」！OK でつづけよう！",
-                    "다음은 ${todayPlan.nextStepIndex + 1}단계 $nextTitle! OK를 눌러 이어서 해요!",
-                    "¡Pulsa OK para seguir con $nextTitle!",
-                    "Appuie sur OK pour continuer : $nextTitle !",
-                    "今天已完成 ${todayPlan.completedStepsToday} 節！按確認鍵繼續第 ${todayPlan.nextStepIndex + 1} 節：$nextTitle！",
-                    "Bấm OK để học tiếp phần ${todayPlan.nextStepIndex + 1}: $nextTitle!",
-                    "Aperte OK para continuar: $nextTitle!"
+                    "太棒啦！按确认键继续今天的第 $nextPart 小节吧！",
+                    "Awesome! Press OK to continue with part $nextPart!",
+                    "つぎは $nextPart ばんめ！OK でつづけよう！",
+                    "다음은 ${nextPart}단계! OK를 눌러 이어서 해요!",
+                    "¡Pulsa OK para seguir con la parte $nextPart!",
+                    "Appuie sur OK pour la partie $nextPart !",
+                    "太棒啦！按確認鍵繼續今天的第 $nextPart 小節吧！",
+                    "Bấm OK để học tiếp phần $nextPart nhé!",
+                    "Aperte OK para continuar a parte $nextPart!"
                 ).get(lang)
             }
             else -> LocalizedText(
-                "今日小剧场：${todayPlugin.title.get(lang)}，一共 3 小节。按确认键开始吧！",
-                "Today's stage: ${todayPlugin.title.get(lang)}, 3 fun parts! Press OK to start!",
-                "きょうのステージ：${todayPlugin.title.get(lang)}。3つのあそびを OK ではじめよう！",
-                "오늘의 극장: ${todayPlugin.title.get(lang)}, 재미있는 3단계! OK로 시작해요!",
-                "Escenario de hoy: ${todayPlugin.title.get(lang)}. ¡Pulsa OK para empezar!",
-                "Théâtre du jour : ${todayPlugin.title.get(lang)}. Appuie sur OK pour commencer !",
-                "今日小劇場：${todayPlugin.title.get(lang)}，一共 3 小節。按確認鍵開始吧！",
-                "Sân khấu hôm nay: ${todayPlugin.title.get(lang)}, gồm 3 phần vui! Bấm OK để bắt đầu!",
-                "Palco de hoje: ${todayPlugin.title.get(lang)}, 3 partes divertidas! Aperte OK!"
+                "${tierLabel}小剧场开启啦！一共 $total 小节，按确认键开始探险吧！",
+                "$tierLabel stage! $total fun parts today, press OK to start!",
+                "${tierLabel}ステージ！${total}つのあそびを OK ではじめよう！",
+                "$tierLabel 극장! 재미있는 ${total}단계, OK로 시작해요!",
+                "Escenario $tierLabel. ¡Pulsa OK para empezar!",
+                "Théâtre $tierLabel. Appuie sur OK pour commencer !",
+                "${tierLabel}小劇場開啟啦！一共 $total 小節，按確認鍵開始探險吧！",
+                "Sân khấu $tierLabel, gồm $total phần vui! Bấm OK để bắt đầu!",
+                "Palco $tierLabel, $total partes divertidas! Aperte OK!"
             ).get(lang)
         }
     }
@@ -219,7 +251,7 @@ fun HomeIslandScreen(
         }
     }
 
-    LaunchedEffect(lang, progress.activeProfile.id) {
+    LaunchedEffect(lang, progress.activeProfile.id, progress.activeProfile.age) {
         delay(240L)
         if (!showLanguageDropdown && !showExitDialog && voicePackOverlay is VoicePackOverlayState.Hidden) {
             val primaryTarget = if (todayPlugin != null) heroFocus else islandFocuses[0]
@@ -227,10 +259,7 @@ fun HomeIslandScreen(
         }
         delay(80L)
         suppressInitialHeroFocusVoice = false
-        audioManager.speak(
-            heroFocusVoice,
-            if (todayPlugin == null) VoiceCue.HOME_WELCOME else null
-        )
+        audioManager.speakByKey(heroFocusVoice, heroFocusRawKey)
     }
 
     LaunchedEffect(showLanguageDropdown, showExitDialog) {
@@ -255,7 +284,7 @@ fun HomeIslandScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // 顶部精简信息栏：左宝宝头像+年龄圆章 | 右纯图标星星+贴纸屋胶囊 + 语言切换
+            // 顶部精简信息栏：左宝宝头像+年龄·分班圆章 | 右纯图标星星+贴纸屋胶囊 + 语言切换
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -268,7 +297,7 @@ fun HomeIslandScreen(
                             down = primaryDownTarget
                             right = stickerFocus
                         }
-                        .width(214.dp)
+                        .width(234.dp)
                         .height(58.dp),
                     baseColor = CreamCard,
                     depthColor = CreamBorder,
@@ -276,8 +305,9 @@ fun HomeIslandScreen(
                     focusedScale = 1.06f,
                     onFocused = {
                         audioManager.playFocusTick()
-                        audioManager.speak(
-                            LocalizedText("切换宝宝档案", "Switch child profile").get(lang)
+                        audioManager.speakByKey(
+                            LocalizedText("切换宝宝档案或年龄段课程", "Switch child profile or age path").get(lang),
+                            "home_switch_profile"
                         )
                     },
                     onSelected = onOpenProfilePicker
@@ -291,13 +321,13 @@ fun HomeIslandScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(9.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             ProfileAvatarArt(progress.activeProfile.avatar, modifier = Modifier.size(38.dp))
                             Text(
                                 text = progress.activeProfile.name,
-                                fontSize = 18.sp,
+                                fontSize = 17.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = TextWarmDark,
                                 maxLines = 1,
@@ -306,17 +336,18 @@ fun HomeIslandScreen(
                         }
                         Box(
                             modifier = Modifier
-                                .size(28.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(14.dp))
                                 .background(IslandHomeMain.copy(alpha = 0.18f))
-                                .border(1.5.dp, IslandHomeMain.copy(alpha = 0.55f), CircleShape),
+                                .border(1.5.dp, IslandHomeMain.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+                                .padding(horizontal = 8.dp, vertical = 3.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "${progress.activeProfile.age}",
-                                fontSize = 14.sp,
+                                text = "${progress.activeProfile.age} · ${todayPlan.tier.shortBadge.get(lang)}",
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = IslandHomeMain
+                                color = IslandHomeMain,
+                                maxLines = 1
                             )
                         }
                     }
@@ -435,19 +466,23 @@ fun HomeIslandScreen(
                 }
             }
 
-            // 中央双区同屏舞台：左「今日 3 节连播小剧场」 + 右「四岛 2×2 同屏网格」
+            // 中央双区同屏舞台：左「分龄今日连播小剧场」 + 右「四岛 2×2 同屏网格」
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (todayPlugin != null) {
+                    val todayRewardSticker = todayPlugin.rewardSticker
+                    val isTodayStickerCollected = todayRewardSticker in progress.unlockedStickers
                     TodayStorybookStageCard(
                         todayPlan = todayPlan,
                         todayPlugin = todayPlugin,
                         spotlightPlugin = activeStepPlugin ?: todayPlugin,
                         stepPlugins = stepPlugins,
                         tomorrowPlugin = tomorrowPlugin,
+                        rewardSticker = todayRewardSticker,
+                        isStickerCollected = isTodayStickerCollected,
                         language = lang,
                         modifier = Modifier
                             .focusRequester(heroFocus)
@@ -460,7 +495,7 @@ fun HomeIslandScreen(
                         onFocused = {
                             if (!suppressInitialHeroFocusVoice) {
                                 audioManager.playFocusTick()
-                                audioManager.speak(heroFocusVoice)
+                                audioManager.speakByKey(heroFocusVoice, heroFocusRawKey)
                             }
                         },
                         onSelected = onStartTodayLesson
@@ -522,10 +557,9 @@ fun HomeIslandScreen(
 }
 
 /**
- * 左侧主视觉：每日 3 小节连播「绘本交互小剧场」大舞台卡
- * - 中央聚光展示当前待学小节主角插画（默认展示今日主新知，中途续学时自动切到待续小节插画）；
- * - 底部自带纯图画 **「3 节小火车图标条」**（如 `[🍎] ▸ [🍌] ▸ [🧪]`），每完成 1 节自动亮绿钩 ✓！
- * - 右上角保留「明天主新知」迷你插画预告窗。
+ * 左侧主视觉：分龄专属每日连播「绘本交互小剧场」大舞台卡
+ * - 2–3 岁萌芽班自动显示 2 节连播图标条（2/2）；4 岁探索班与 5–6 岁思维班显示 3 节连播图标条（3/3）
+ * - 右上角实时展示「今日通关百宝箱贴纸」：未解锁时呈现迷你百宝箱 + 模切神秘贴纸剪影（?），已解锁时点亮全彩模切贴纸徽章
  */
 @Composable
 private fun TodayStorybookStageCard(
@@ -534,60 +568,73 @@ private fun TodayStorybookStageCard(
     spotlightPlugin: MiniGamePlugin,
     stepPlugins: List<MiniGamePlugin>,
     tomorrowPlugin: MiniGamePlugin?,
+    rewardSticker: StickerId,
+    isStickerCollected: Boolean,
     language: AppLanguage,
     modifier: Modifier = Modifier,
     onFocused: () -> Unit,
     onSelected: () -> Unit
 ) {
     val perf = LocalTvPerformanceProfile.current
-    val playPulse = if (perf.enableAmbientAnimations) {
-        val inf = rememberInfiniteTransition(label = "hero_play_pulse")
+    val playPulse: Float
+    val chestWiggleDeg: Float
+    val chestSparklePulse: Float
+    if (perf.enableAmbientAnimations) {
+        val inf = rememberInfiniteTransition(label = "hero_stage_ambient")
         val s by inf.animateFloat(
             initialValue = 0.96f,
             targetValue = 1.07f,
             animationSpec = infiniteRepeatable(tween(760, easing = FastOutSlowInEasing), RepeatMode.Reverse),
             label = "play_scale"
         )
-        s
+        val rock by inf.animateFloat(
+            initialValue = -3.6f,
+            targetValue = 3.6f,
+            animationSpec = infiniteRepeatable(tween(880, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "mini_chest_rock"
+        )
+        val twinkle by inf.animateFloat(
+            initialValue = 0.55f,
+            targetValue = 1.0f,
+            animationSpec = infiniteRepeatable(tween(940, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "mini_chest_twinkle"
+        )
+        playPulse = s
+        chestWiggleDeg = rock
+        chestSparklePulse = twinkle
     } else {
-        1f
+        playPulse = 1f
+        chestWiggleDeg = 0f
+        chestSparklePulse = 0.9f
     }
 
     val stageAccent = if (todayPlan.completedToday) StageDoneGreen else StageWarmAmber
+    val total = todayPlan.totalSteps
+    val tierBadge = todayPlan.tier.shortBadge.get(language)
     val todayPillText = when {
         todayPlan.completedToday -> LocalizedText(
-            "✓ 今日 3/3",
-            "✓ 3/3 Done",
-            "✓ 3/3 完了",
-            "✓ 3/3 완료",
-            "✓ 3/3 Hoy",
-            "✓ 3/3 Fait",
-            "✓ 今日 3/3",
-            "✓ 3/3 Xong",
-            "✓ 3/3 Hoje"
+            "✓ 今日 $total/$total",
+            "✓ $total/$total Done",
+            "✓ $total/$total 完了",
+            "✓ $total/$total 완료",
+            "✓ $total/$total Hoy",
+            "✓ $total/$total Fait",
+            "✓ 今日 $total/$total",
+            "✓ $total/$total Xong",
+            "✓ $total/$total Hoje"
         ).get(language)
         todayPlan.completedStepsToday > 0 -> LocalizedText(
-            "▶ 继续 ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ 繼續 ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}",
-            "▶ ${todayPlan.completedStepsToday}/${todayPlan.totalSteps}"
+            "▶ 继续 ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ 繼續 ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total",
+            "▶ ${todayPlan.completedStepsToday}/$total"
         ).get(language)
-        else -> LocalizedText(
-            "★ 今日 · ${todayPlan.dayNumber}",
-            "★ Day ${todayPlan.dayNumber}",
-            "★ ${todayPlan.dayNumber}にちめ",
-            "★ ${todayPlan.dayNumber}일째",
-            "★ Día ${todayPlan.dayNumber}",
-            "★ Jour ${todayPlan.dayNumber}",
-            "★ 今日 · ${todayPlan.dayNumber}",
-            "★ Ngày ${todayPlan.dayNumber}",
-            "★ Dia ${todayPlan.dayNumber}"
-        ).get(language)
+        else -> "★ $tierBadge · ${todayPlan.dayNumber}"
     }
 
     val tomorrowHintLabel = LocalizedText(
@@ -601,6 +648,10 @@ private fun TodayStorybookStageCard(
         "Mai",
         "Amanhã"
     ).get(language)
+
+    val showTomorrowTeaser = todayPlan.completedToday &&
+        tomorrowPlugin != null &&
+        tomorrowPlugin.id != todayPlugin.id
 
     ToyFocusCard(
         modifier = modifier
@@ -667,7 +718,6 @@ private fun TodayStorybookStageCard(
                     .padding(bottom = 30.dp)
             )
 
-            // 左上：今日进度胶囊（★ 今日 · 1 / ▶ 继续 1/3 / ✓ 今日 3/3）
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -686,40 +736,49 @@ private fun TodayStorybookStageCard(
                 )
             }
 
-            // 右上：可视化的「明日主新知预告小窗」
-            if (tomorrowPlugin != null && tomorrowPlugin.id != todayPlugin.id) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 14.dp, top = 14.dp)
-                        .graphicsLayer { alpha = if (todayPlan.completedToday) 1f else 0.86f }
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Color.White.copy(alpha = 0.92f))
-                        .border(
-                            width = if (todayPlan.completedToday) 2.dp else 1.5.dp,
-                            color = if (todayPlan.completedToday) StarGold else CreamBorder,
-                            shape = RoundedCornerShape(18.dp)
-                        )
-                        .padding(horizontal = 9.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = tomorrowHintLabel,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = TextWarmMuted
-                    )
-                    Box(
-                        modifier = Modifier.size(28.dp),
-                        contentAlignment = Alignment.Center
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(end = 13.dp, top = 11.dp)
+            ) {
+                TodayChestRewardBadge(
+                    rewardSticker = rewardSticker,
+                    isStickerCollected = isStickerCollected,
+                    completedToday = todayPlan.completedToday,
+                    compactMode = showTomorrowTeaser,
+                    chestWiggleDeg = chestWiggleDeg,
+                    sparklePulse = chestSparklePulse,
+                    language = language
+                )
+
+                if (showTomorrowTeaser && tomorrowPlugin != null) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(Color.White.copy(alpha = 0.94f))
+                            .border(2.dp, StarGold, RoundedCornerShape(18.dp))
+                            .padding(horizontal = 8.dp, vertical = 5.dp)
                     ) {
-                        tomorrowPlugin.Icon(modifier = Modifier.fillMaxSize())
+                        Text(
+                            text = tomorrowHintLabel,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = TextWarmMuted
+                        )
+                        Box(
+                            modifier = Modifier.size(24.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            tomorrowPlugin.Icon(modifier = Modifier.fillMaxSize())
+                        }
                     }
                 }
             }
 
-            // 舞台中央：左报幕小熊 + 中巨幅插画 + 右大号圆形 ▶ 启动键
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -769,7 +828,6 @@ private fun TodayStorybookStageCard(
                 }
             }
 
-            // 底部剧场铭牌：左今日主课名 + 右可视化「三节连播小火车图标条」（[主课] ▸ [闪回] ▸ [甜点]）
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -802,9 +860,6 @@ private fun TodayStorybookStageCard(
     }
 }
 
-/**
- * 纯图画「每日 3 小节连播预览条」：不识字的幼儿一眼看见今天要闯哪 3 个小游戏，以及已经点亮了几颗绿钩 ✓
- */
 @Composable
 private fun MiniPlaylistIconsStrip(
     stepPlugins: List<MiniGamePlugin>,
@@ -882,6 +937,360 @@ private fun MiniPlaylistIconsStrip(
     }
 }
 
+/**
+ * 首页今日主卡右上角「百宝箱贴纸」视觉奖励胶囊：
+ * - 未收集（`!isStickerCollected`）：迷你红金百宝箱 + 虚线金圈模切神秘贴纸剪影 + 闪烁金问号 `?`，零识字门槛激发通关开箱动力；
+ * - 已收集（`isStickerCollected`）：14 瓣立体白边模切全彩贴纸徽章 + 主题色金边星芒 + `★`/`✓` 收集印章。
+ */
+@Composable
+private fun TodayChestRewardBadge(
+    rewardSticker: StickerId,
+    isStickerCollected: Boolean,
+    completedToday: Boolean,
+    compactMode: Boolean,
+    chestWiggleDeg: Float,
+    sparklePulse: Float,
+    language: AppLanguage,
+    modifier: Modifier = Modifier
+) {
+    val themeAccent = remember(rewardSticker) { stickerThemeColor(rewardSticker) }
+
+    if (!isStickerCollected) {
+        val mysteryCaption = remember(language) {
+            LocalizedText(
+                zh = "神秘贴纸",
+                en = "Mystery",
+                ja = "ひみつ",
+                ko = "신비 스티커",
+                es = "Misterio",
+                fr = "Mystère",
+                zhTw = "神秘貼紙",
+                vi = "Bí ẩn",
+                pt = "Mistério"
+            ).get(language)
+        }
+        val silhouetteTop = remember(themeAccent) { lerp(themeAccent, Color(0xFF4A3528), 0.72f) }
+        val silhouetteBottom = Color(0xFF332219)
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            modifier = modifier
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(Color(0xFFFFF8E3), Color(0xFFFFECB8))
+                    )
+                )
+                .border(2.dp, StarGold, RoundedCornerShape(24.dp))
+                .padding(start = 9.dp, end = 5.dp, top = 3.dp, bottom = 3.dp)
+        ) {
+            MiniTreasureChestGlyph(
+                sparklePulse = sparklePulse,
+                modifier = Modifier
+                    .size(width = 24.dp, height = 22.dp)
+                    .graphicsLayer { rotationZ = chestWiggleDeg }
+            )
+
+            if (!compactMode) {
+                Text(
+                    text = mysteryCaption,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color(0xFF8A5416),
+                    maxLines = 1
+                )
+            }
+
+            Box(
+                modifier = Modifier.size(44.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    drawMiniScallopedStickerSeal(
+                        fillColor = Color(0xFFF3E6CA),
+                        ringColor = MiniChestGoldDeep.copy(alpha = 0.72f),
+                        dashed = true
+                    )
+                }
+
+                StickerSilhouetteArtwork(
+                    sticker = rewardSticker,
+                    topTint = silhouetteTop,
+                    bottomTint = silhouetteBottom,
+                    modifier = Modifier.size(31.dp)
+                )
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(StarGold)
+                        .border(1.2.dp, Color.White, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "?",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White
+                    )
+                }
+            }
+        }
+    } else {
+        val collectedCaption = remember(language, compactMode) {
+            if (compactMode) {
+                LocalizedText(
+                    zh = "★ 已收集",
+                    en = "★ Won",
+                    ja = "★ 獲得",
+                    ko = "★ 획득",
+                    es = "★ Logro",
+                    fr = "★ Gagné",
+                    zhTw = "★ 已收集",
+                    vi = "★ Đã có",
+                    pt = "★ Ganho"
+                ).get(language)
+            } else {
+                LocalizedText(
+                    zh = "★ 已获徽章",
+                    en = "★ Collected",
+                    ja = "★ ゲット済",
+                    ko = "★ 배지 획득",
+                    es = "★ Insignia",
+                    fr = "★ Badge",
+                    zhTw = "★ 已獲徽章",
+                    vi = "★ Huy hiệu",
+                    pt = "★ Insígnia"
+                ).get(language)
+            }
+        }
+        val badgeBorder = remember(themeAccent) { lerp(themeAccent, StarGold, 0.48f) }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            modifier = modifier
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.97f),
+                            lerp(themeAccent, Color.White, 0.84f)
+                        )
+                    )
+                )
+                .border(2.dp, badgeBorder, RoundedCornerShape(24.dp))
+                .padding(start = 5.dp, end = 9.dp, top = 3.dp, bottom = 3.dp)
+        ) {
+            Box(
+                modifier = Modifier.size(44.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    drawMiniScallopedStickerSeal(
+                        fillColor = Color(0xFFFFFEFA),
+                        ringColor = themeAccent.copy(alpha = 0.78f),
+                        dashed = false
+                    )
+                    drawMiniFourPointSparkle(
+                        center = Offset(size.width * 0.14f, size.height * 0.18f),
+                        radius = 4.6f * sparklePulse,
+                        color = StarGold
+                    )
+                }
+
+                StickerRewardArtwork(
+                    sticker = rewardSticker,
+                    modifier = Modifier.size(31.dp)
+                )
+
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(if (completedToday) StageDoneGreen else StarGold)
+                        .border(1.2.dp, Color.White, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (completedToday) "✓" else "★",
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White
+                    )
+                }
+            }
+
+            Text(
+                text = collectedCaption,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = if (completedToday) StageDoneGreen else lerp(themeAccent, TextWarmDark, 0.45f),
+                maxLines = 1
+            )
+        }
+    }
+}
+
+/**
+ * 利用离屏混合层（`CompositingStrategy.Offscreen` + `BlendMode.SrcIn`）将任意多色矢量贴纸插画
+ * 实时渲染为边缘锐利、轮廓分明的纯剪影（如小兔长耳、蒸汽火车头、侦探放大镜、青蛙小木船）。
+ */
+@Composable
+private fun StickerSilhouetteArtwork(
+    sticker: StickerId,
+    topTint: Color,
+    bottomTint: Color,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(
+                    brush = Brush.verticalGradient(colors = listOf(topTint, bottomTint)),
+                    blendMode = BlendMode.SrcIn
+                )
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        StickerRewardArtwork(
+            sticker = sticker,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Composable
+private fun MiniTreasureChestGlyph(
+    sparklePulse: Float,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+
+        // 宝箱下半部箱体
+        val baseTop = h * 0.46f
+        val baseH = h * 0.44f
+        drawRoundRect(
+            brush = Brush.verticalGradient(listOf(MiniChestCrimson, MiniChestCrimsonDark)),
+            topLeft = Offset(w * 0.12f, baseTop),
+            size = Size(w * 0.76f, baseH),
+            cornerRadius = CornerRadius(5f, 5f)
+        )
+        drawRoundRect(
+            color = MiniChestGold,
+            topLeft = Offset(w * 0.12f, baseTop),
+            size = Size(w * 0.76f, baseH),
+            cornerRadius = CornerRadius(5f, 5f),
+            style = Stroke(width = 2.2f)
+        )
+        listOf(w * 0.30f, w * 0.63f).forEach { sx ->
+            drawRect(
+                color = MiniChestGold,
+                topLeft = Offset(sx, baseTop),
+                size = Size(w * 0.07f, baseH)
+            )
+        }
+
+        // 拱形宝箱上盖
+        val lidTop = h * 0.16f
+        val lidH = h * 0.32f
+        drawRoundRect(
+            brush = Brush.verticalGradient(listOf(Color(0xFFEF646E), MiniChestCrimson)),
+            topLeft = Offset(w * 0.09f, lidTop),
+            size = Size(w * 0.82f, lidH),
+            cornerRadius = CornerRadius(8f, 8f)
+        )
+        drawRoundRect(
+            color = MiniChestGold,
+            topLeft = Offset(w * 0.09f, lidTop),
+            size = Size(w * 0.82f, lidH),
+            cornerRadius = CornerRadius(8f, 8f),
+            style = Stroke(width = 2.2f)
+        )
+
+        // 中央小金锁
+        drawRoundRect(
+            color = Color(0xFFFFE169),
+            topLeft = Offset(w * 0.40f, h * 0.39f),
+            size = Size(w * 0.20f, h * 0.22f),
+            cornerRadius = CornerRadius(3.5f, 3.5f)
+        )
+        drawCircle(
+            color = MiniChestGoldDeep,
+            radius = w * 0.04f,
+            center = Offset(w * 0.50f, h * 0.50f)
+        )
+
+        drawMiniFourPointSparkle(
+            center = Offset(w * 0.88f, h * 0.16f),
+            radius = 3.8f * sparklePulse,
+            color = StarGold
+        )
+    }
+}
+
+private fun DrawScope.drawMiniScallopedStickerSeal(
+    fillColor: Color,
+    ringColor: Color,
+    dashed: Boolean
+) {
+    val cx = size.width * 0.5f
+    val cy = size.height * 0.5f
+    val baseR = size.minDimension * 0.395f
+    val lobeR = size.minDimension * 0.095f
+    val count = 14
+
+    drawCircle(
+        color = Color(0xFF3A2A1E).copy(alpha = 0.12f),
+        radius = baseR + lobeR * 0.48f,
+        center = Offset(cx, cy + 2f)
+    )
+    drawCircle(color = fillColor, radius = baseR + lobeR * 0.34f, center = Offset(cx, cy))
+    for (i in 0 until count) {
+        val a = (i * 360.0 / count) * PI / 180.0
+        val lx = cx + (baseR * cos(a)).toFloat()
+        val ly = cy + (baseR * sin(a)).toFloat()
+        drawCircle(color = fillColor, radius = lobeR, center = Offset(lx, ly))
+    }
+    drawCircle(
+        color = ringColor,
+        radius = baseR * 0.88f,
+        center = Offset(cx, cy),
+        style = Stroke(
+            width = if (dashed) 1.7f else 2.2f,
+            pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(5f, 4f), 0f) else null
+        )
+    )
+}
+
+private fun DrawScope.drawMiniFourPointSparkle(
+    center: Offset,
+    radius: Float,
+    color: Color
+) {
+    val waist = radius * 0.28f
+    val path = Path().apply {
+        moveTo(center.x, center.y - radius)
+        lineTo(center.x + waist, center.y - waist)
+        lineTo(center.x + radius, center.y)
+        lineTo(center.x + waist, center.y + waist)
+        lineTo(center.x, center.y + radius)
+        lineTo(center.x - waist, center.y + waist)
+        lineTo(center.x - radius, center.y)
+        lineTo(center.x - waist, center.y - waist)
+        close()
+    }
+    drawPath(path, color = color)
+}
+
 @Composable
 private fun PlayTriangleGlyph(
     tint: Color,
@@ -920,9 +1329,7 @@ private fun CompactIslandGrid(
     if (categories.isEmpty()) return
 
     val columns = categories.chunked(2)
-    val canonicalDone = remember(progress.completedPlugins) {
-        progress.completedPlugins.map { DailyCurriculum.canonicalId(it) }.toSet()
-    }
+    val childAge = progress.activeProfile.age
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -935,9 +1342,13 @@ private fun CompactIslandGrid(
             ) {
                 colItems.forEachIndexed { rowIdx, category ->
                     val flatIdx = colIdx * 2 + rowIdx
-                    val catPlugins = GamePluginRegistry.getPluginsByCategory(category.id, language = language)
+                    val catPlugins = GamePluginRegistry.getCuratedHubPlugins(
+                        categoryId = category.id,
+                        childAge = childAge,
+                        language = language
+                    )
                     val doneCount = catPlugins.count {
-                        DailyCurriculum.canonicalId(it.id) in canonicalDone
+                        DailyCurriculum.isPluginMasteredInSet(it.id, progress.completedPlugins)
                     }
                     val totalCount = catPlugins.size
                     val isAllDone = totalCount > 0 && doneCount >= totalCount

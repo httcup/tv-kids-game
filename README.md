@@ -8,7 +8,7 @@
 
 ### A picture-book learning forest on Android TV.
 
-**Remote-only play for ages 3–5.** Six languages, four themed islands,<br>
+**Remote-only play for ages 2–6.** Six languages, four themed islands,<br>
 and new questions from JSON on the device—no APK reinstall every time.
 
 [![Release](https://img.shields.io/github/v/release/sliiu/tv-kids-game?label=release&color=111111)](https://github.com/sliiu/tv-kids-game/releases/latest) [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)<br>
@@ -38,7 +38,7 @@ Built-in hubs cover **color**, **number**, **logic**, and **music**, plus a **st
 
 - **Plugins** — register categories and mini-games with [`GamePluginRegistry`](app/src/main/java/com/example/tvgame/plugin/GamePluginRegistry.kt); home navigation stays unchanged.
 - **External packs** — drop manifests under `content/packs/` for a **new card**, or replace built-in manifests at the `content/` root to **swap questions only**.
-- **Audio** — recorded cues in `res/raw/` when present, else multilingual TTS ([VOICE_ASSET_GUIDE.md](VOICE_ASSET_GUIDE.md)).
+- **Audio** — **1,728** bundled Chinese/English storybook voice cues (**864** bilingual keys + **3** instrument samples in `res/raw/`, played via `MediaPlayer` with zero truncation) pre-generated offline with **Qwen3-TTS-12Hz-1.7B** (`Serena` / 苏瑶 voice, Apache-2.0), plus on-demand TTS fallback for external packs ([VOICE_ASSET_GUIDE.md](VOICE_ASSET_GUIDE.md)).
 - **Eye-care break** — after enough levels, a parent gate before play continues.
 
 Picture-book 3D styling is documented in [VISUAL_STYLE_3D.md](VISUAL_STYLE_3D.md); chapter ↔ file mapping in [LEVELS_BY_CHAPTER.md](LEVELS_BY_CHAPTER.md).
@@ -60,6 +60,18 @@ Open the repo in **Android Studio**, run the `app` module on an **Android TV (10
 ```bash
 ./scripts/render_app_icon.sh
 ```
+
+### Regenerating offline storybook voices (`Qwen3-TTS-12Hz-1.7B`)
+
+Bundled `zh_*` / `en_*` voice cues (`app/src/main/res/raw/`), [`VoiceRawResources.kt`](app/src/main/java/com/example/tvgame/audio/VoiceRawResources.kt), and [`docs/ENGINE_VOICE_LINES.md`](docs/ENGINE_VOICE_LINES.md) are generated locally via **llama.cpp** (`brew install llama.cpp ffmpeg`) using [`ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`](https://huggingface.co/ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF) (Apache-2.0) and the bundled `Serena` (苏瑶) reference voice (`scripts/voices/serena_suyao_ref.wav`):
+
+```bash
+./scripts/generate_voice_raw.sh           # Incremental synthesis (Metal GPU + persistent Unix-socket workers)
+./scripts/generate_voice_raw.sh --force   # Force full regeneration of all 1,728 bilingual MP3s
+```
+
+Local GGUF weights (`Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf` + `mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf`) and incremental utterance caches (`qwen3_serena_utt_cache/` + `qwen3_raw_cache.json`) live under git-ignored `.models/` so runs survive reboots and resume cleanly after interruption. See [VOICE_ASSET_GUIDE.md](VOICE_ASSET_GUIDE.md) for details.
+
 CI on `main` runs unit tests; pushing a **`v*`** tag builds release + debug APKs via [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
 ```bash

@@ -30,7 +30,8 @@
         "fr": "Regarde, c'est le jaune ! Une belle banane jaune.",
         "vi": "Nhìn kìa, màu vàng đấy! Quả chuối vàng cong cong.",
         "pt": "Olha, é o amarelo! Uma banana bem amarelinha."
-      }
+      },
+      "promptAudioKey": "cm_level1_ch02_q5"
     },
     {
       "id": 6,
@@ -62,7 +63,8 @@
         "fr": "Compare : la pomme rouge n'est pas jaune ; c'est la banane qui est jaune !",
         "vi": "So sánh nhé: táo đỏ không phải màu vàng; chuối cong mới là màu vàng!",
         "pt": "Compare: a maçã vermelha não é amarela; a banana é que é amarela!"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch02_q6"
     },
     {
       "id": 7,
@@ -94,7 +96,8 @@
         "fr": "Suis la petite flèche et appuie sur OK pour mettre la banane jaune dans le panier !",
         "vi": "Theo mũi tên nhỏ rồi bấm OK để bỏ chuối vàng vào giỏ nhé!",
         "pt": "Siga a setinha e aperte OK para colocar a banana amarela na cesta!"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch02_q7"
     },
     {
       "id": 8,
@@ -126,7 +129,8 @@
         "fr": "La banane est à droite ! Va à droite puis appuie sur OK.",
         "vi": "Chuối vàng sang bên phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "A banana foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch02_q8"
     }
   ]
 }

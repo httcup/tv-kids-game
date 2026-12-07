@@ -44,7 +44,8 @@
             "fr": "Compte avec moi : 1, 2 ! Il y a 2 moutons en tout.",
             "vi": "Đếm cùng Gấu nhé: 1, 2! Tất cả có 2 chú cừu.",
             "pt": "Conte comigo: 1, 2! São 2 ovelhas ao todo."
-          }
+          },
+          "promptAudioKey": "num_sheep_count_c1_q1"
         },
         {
           "id": 2,
@@ -74,7 +75,8 @@
             "fr": "Encore : 1, 2, 3 ! Ça fait 3 moutons en tout !",
             "vi": "Đếm thêm lần nữa: 1, 2, 3! Tất cả là 3 chú cừu!",
             "pt": "Mais uma vez: 1, 2, 3! São 3 ovelhas ao todo!"
-          }
+          },
+          "promptAudioKey": "num_sheep_count_c1_q2"
         },
         {
           "id": 3,
@@ -105,7 +107,8 @@
             "fr": "Il y a 2 moutons ! Suis la flèche et appuie sur OK sur le 2.",
             "vi": "Có 2 chú cừu! Theo mũi tên nhỏ rồi bấm OK vào số 2 nhé!",
             "pt": "Tem 2 ovelhas! Siga a setinha e aperte OK no número 2!"
-          }
+          },
+          "promptAudioKey": "num_sheep_count_c1_q3"
         },
         {
           "id": 4,
@@ -136,7 +139,8 @@
             "fr": "Il y a 3 moutons ! Va à droite sur le 3 puis appuie sur OK.",
             "vi": "Có 3 chú cừu! Bấm sang phải đến số 3 rồi nhấn OK nhé!",
             "pt": "São 3 ovelhas! Aperte para a direita até o 3 e depois OK!"
-          }
+          },
+          "promptAudioKey": "num_sheep_count_c1_q4"
         }
       ]
     },
@@ -161,7 +165,8 @@
             3,
             1,
             2
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 6,
@@ -171,7 +176,8 @@
             1,
             3,
             2
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 7,
@@ -181,7 +187,8 @@
             2,
             3,
             1
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         }
       ]
     },
@@ -206,7 +213,8 @@
             2,
             4,
             5
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 9,
@@ -216,7 +224,8 @@
             3,
             5,
             4
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         },
         {
           "id": 10,
@@ -226,7 +235,8 @@
             3,
             4,
             6
-          ]
+          ],
+          "promptAudioKey": "number_default_quiz_prompt"
         }
       ]
     }

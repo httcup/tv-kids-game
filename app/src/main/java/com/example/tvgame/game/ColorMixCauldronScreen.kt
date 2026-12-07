@@ -91,6 +91,7 @@ import com.example.tvgame.ui.theme.TextWarmDark
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlin.random.Random
 
 /**
  * 颜色岛 · 颜料魔法锅三幕式交互剧场（认 → 跟 → 测）：
@@ -107,11 +108,21 @@ fun ColorMixCauldronScreen(
     contentManifest: String = GameContentIds.COLOR_MIX
 ) {
     val context = LocalContext.current
-    val colorMixRounds = remember(contentManifest) {
+    var sessionSeed by remember(contentManifest) { mutableIntStateOf(Random.nextInt()) }
+    val rawMixRounds = remember(contentManifest) {
         GameContentJsonLoader.loadColorMix(context, contentManifest)
     }
-    val introRecipes = remember(colorMixRounds) {
-        colorMixRounds.distinctBy { it.resultId }
+    val colorMixRounds = remember(rawMixRounds, sessionSeed) {
+        val rng = Random(sessionSeed)
+        val ordered = if (rawMixRounds.size > 2) {
+            rawMixRounds.take(2) + rawMixRounds.drop(2).shuffled(rng)
+        } else {
+            rawMixRounds.shuffled(rng)
+        }
+        ordered.map { r -> r.copy(options = r.options.shuffled(rng)) }
+    }
+    val introRecipes = remember(rawMixRounds) {
+        rawMixRounds.distinctBy { it.resultId }
     }
     val strings = AppStringsProvider.get(language)
     val dailyCtx = LocalDailySessionContext.current
@@ -172,7 +183,7 @@ fun ColorMixCauldronScreen(
     )
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBack()
     }
 
@@ -202,6 +213,7 @@ fun ColorMixCauldronScreen(
                 onGrantReward = { onLevelCompleted(colorMixRounds.size) },
                 onBackToHome = onBack,
                 onReplay = {
+                    sessionSeed += 1
                     inIntroStage = true
                     introIndex = 0
                     roundIndex = 0
@@ -386,7 +398,7 @@ fun ColorMixCauldronScreen(
                                     } else if (!isTransitioning) {
                                         suppressInitialFocusSpeech = false
                                         audioManager.playFocusTick()
-                                        audioManager.speak(choice.name(language))
+                                        audioManager.speakByKey(choice.name(language), choice.audioKey ?: "paint_opt_${choice.id}")
                                     }
                                 },
                                 onSelected = {
@@ -396,12 +408,13 @@ fun ColorMixCauldronScreen(
                                         isMixedSuccess = true
                                         earnedStars = (roundIndex + 1).coerceAtMost(colorMixRounds.size)
                                         audioManager.playSuccessChime()
-                                        audioManager.speak(
+                                        audioManager.speakByKey(
                                             strings.mixSuccessVoice(
                                                 currentRound.leftName(language),
                                                 currentRound.rightName(language),
                                                 choice.name(language)
-                                            )
+                                            ),
+                                            "mix_success_${choice.id}"
                                         )
                                         scope.launch {
                                             delay(1450L)
@@ -528,10 +541,14 @@ private fun InteractiveCauldronPourStage(
         ).get(language)
     }
 
+    val firstPourKey = if (recipe.resultId == "green") "mix_pour_blue_1" else "mix_pour_red_1"
+    val secondPourKey = if (recipe.resultId == "purple") "mix_pour_blue_2" else "mix_pour_yellow_2"
+    val mixSuccessKey = "mix_success_${recipe.resultId}"
+
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { stageFocus.requestFocus() }
-        audioManager.speak(inviteFirstPour)
+        audioManager.speakByKey(inviteFirstPour, firstPourKey)
     }
 
     val liquidTarget = when (pourStep) {
@@ -551,12 +568,12 @@ private fun InteractiveCauldronPourStage(
             .onPreviewKeyEvent { ev ->
                 if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp) {
                     audioManager.playFocusTick()
-                    val line = when (pourStep) {
-                        0 -> inviteFirstPour
-                        1 -> inviteSecondPour
-                        else -> strings.mixSuccessVoice(recipe.leftName(language), recipe.rightName(language), resultName)
+                    val (line, key) = when (pourStep) {
+                        0 -> inviteFirstPour to firstPourKey
+                        1 -> inviteSecondPour to secondPourKey
+                        else -> strings.mixSuccessVoice(recipe.leftName(language), recipe.rightName(language), resultName) to mixSuccessKey
                     }
-                    audioManager.speak(line)
+                    audioManager.speakByKey(line, key)
                     true
                 } else {
                     false
@@ -607,7 +624,7 @@ private fun InteractiveCauldronPourStage(
                                 delay(360L)
                                 leftStream.animateTo(0f, tween(160))
                                 leftTilt.animateTo(0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
-                                audioManager.speak(inviteSecondPour)
+                                audioManager.speakByKey(inviteSecondPour, secondPourKey)
                                 isAnimating = false
                             }
                         }
@@ -631,12 +648,13 @@ private fun InteractiveCauldronPourStage(
                                 )
                                 bearHop.animateTo(-16f, tween(120))
                                 bearHop.animateTo(0f, tween(150))
-                                audioManager.speak(
+                                audioManager.speakByKey(
                                     strings.mixSuccessVoice(
                                         recipe.leftName(language),
                                         recipe.rightName(language),
                                         resultName
-                                    )
+                                    ),
+                                    mixSuccessKey
                                 )
                                 isAnimating = false
                             }

@@ -30,7 +30,8 @@
         "fr": "Regarde, c'est le rouge ! Une belle pomme rouge.",
         "vi": "Nhìn kìa, màu đỏ đấy! Quả táo chín đỏ tròn xoe.",
         "pt": "Olha, é o vermelho! Uma maçã bem vermelhinha."
-      }
+      },
+      "promptAudioKey": "cm_repo_q1"
     },
     {
       "id": 2,
@@ -62,7 +63,8 @@
         "fr": "Compare : la poire verte n'est pas rouge ; c'est la pomme qui est rouge !",
         "vi": "So sánh nhé: quả lê xanh không phải màu đỏ; quả táo tròn mới là màu đỏ!",
         "pt": "Compare: a pera verde não é vermelha; a maçã redonda é que é vermelha!"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch01_q2"
     },
     {
       "id": 3,
@@ -127,7 +129,8 @@
         "fr": "Elle est à droite maintenant ! Va à droite puis appuie sur OK.",
         "vi": "Táo đỏ sang bên phải rồi! Bấm sang phải rồi nhấn OK nhé!",
         "pt": "Agora a maçã foi para a direita! Aperte para a direita e depois OK!"
-      }
+      },
+      "promptAudioKey": "cm_level1_ch01_q4"
     }
   ]
 }

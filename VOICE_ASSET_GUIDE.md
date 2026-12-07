@@ -1,48 +1,53 @@
-# Recorded voice file naming (`app/src/main/res/raw/`)
+# Offline Qwen3-TTS Voice Asset Guide (`app/src/main/res/raw/`)
 
 **[简体中文](VOICE_ASSET_GUIDE.zh-CN.md)**
 
-`KidsAudioManager` uses **dual-track audio**:
-- Drop `.mp3` or `.ogg` under `app/src/main/res/raw/` and the game plays them via `SoundPool` with low latency.
-- Missing files fall back to multilingual `TextToSpeech` (`QUEUE_FLUSH` to avoid overlap) — fine for development.
+`KidsAudioManager` uses a **3-tier offline speech pipeline**:
+- **Tier 1 (Bundled `Qwen3-TTS-12Hz-1.7B` `res/raw/` MP3s via `MediaPlayer`)**: All **864 bilingual (`zh` + `en`) cues (1,728 MP3s)** across Home, all 4 Island Hubs, 78+ level card titles, Family Profiles, all 10 Interactive Theater Engines, JSON packs, and the 12-sticker Treasure Chest are pre-synthesized offline with open-source **Qwen3-TTS-12Hz-1.7B** (`ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`, Apache-2.0) in the gentle **`Serena` (苏瑶)** voice (`scripts/voices/serena_suyao_ref.wav`), statically registered in [`VoiceRawResources.kt`](app/src/main/java/com/example/tvgame/audio/VoiceRawResources.kt), and played via a reusable `MediaPlayer` (`openRawResourceFd`) with zero long-clip truncation and zero cache eviction. See [`docs/ENGINE_VOICE_LINES.md`](docs/ENGINE_VOICE_LINES.md) for the complete 864-key catalog.
+- **Tier 2 (On-demand Piper ONNX packs via `PiperSherpaSpeaker`)**: Unbundled dynamic prompts from external `/sdcard/.../content/` JSON packs use downloadable `tts_zh_v1.zip` / `tts_en_v1.zip` models (`assets/tts/voice_packs.json`; see [`docs/EMBEDDED_TTS.md`](docs/EMBEDDED_TTS.md)).
+- **Tier 3 (System `TextToSpeech` fallback)**: Used automatically for additional languages or when dynamic packs are not yet downloaded (`QUEUE_FLUSH`).
 
-For **natural multi-language offline** dynamic speech (not system TTS), see [`docs/EMBEDDED_TTS.md`](docs/EMBEDDED_TTS.md) (Piper + Sherpa-ONNX per `AppLanguage`).
+## 1. Local Voice Generation (`llama.cpp` + `.models/`)
 
-## Naming: `<lang>_<VoiceCue.rawKey>.mp3`
+Prerequisites on macOS:
 
-| VoiceCue | Chinese file (`zh`) | English file (`en`) | Suggested line (gentle, slow) |
-|----------|---------------------|---------------------|------------------------------|
-| `HOME_WELCOME` | `zh_home_welcome.mp3` | `en_home_welcome.mp3` | Welcome to the magic forest! Use left/right to pick an island! |
-| `ISLAND_COLOR` | `zh_island_color.mp3` | `en_island_color.mp3` | Color island — match fruits and the magic cauldron |
-| `ISLAND_NUMBER` | `zh_island_number.mp3` | `en_island_number.mp3` | Number island — count the sheep on the grass |
-| `ISLAND_LOGIC` | `zh_island_logic.mp3` | `en_island_logic.mp3` | Logic island — help bears line up big, medium, small |
-| `ISLAND_HOME` | `zh_island_home.mp3` | `en_island_home.mp3` | Sticker home — see collected animal stickers |
-| `COLOR_HUB_WELCOME` | `zh_color_hub_welcome.mp3` | `en_color_hub_welcome.mp3` | Welcome to Color island! Match fruits or try the cauldron? |
-| `MIX_RED_YELLOW` | `zh_mix_red_yellow.mp3` | `en_mix_red_yellow.mp3` | Bubble bubble! Red and yellow — what color do we get? |
-| `MIX_BLUE_YELLOW` | `zh_mix_blue_yellow.mp3` | `en_mix_blue_yellow.mp3` | Bubble bubble! Blue and yellow — what color do we get? |
-| `MIX_RED_BLUE` | `zh_mix_red_blue.mp3` | `en_mix_red_blue.mp3` | Bubble bubble! Red and blue — what color do we get? |
-| `FEEDBACK_GREAT` | `zh_feedback_great.mp3` | `en_feedback_great.mp3` | Great job! You're so clever! |
-| `FEEDBACK_RETRY` | `zh_feedback_retry.mp3` | `en_feedback_retry.mp3` | That's okay — let's try again! |
-| `EYE_CARE_SLEEP` | `zh_eye_care_sleep.mp3` | `en_eye_care_sleep.mp3` | The animals are sleepy — let's rest our eyes too! |
-| `EXIT_CONFIRM` | `zh_exit_confirm.mp3` | `en_exit_confirm.mp3` | Take a break and leave the magic forest? |
+```bash
+brew install llama.cpp ffmpeg
+```
 
-## TTS fallback (no raw file)
+Generate or incrementally update all 1,728 voice MP3s + 3 instrument samples:
 
-- **Rate / pitch**: zh/ja/ko slightly slower (~0.86), pitch slightly lower (~1.04) to sound less robotic.
-- **Correct**: random encouragement from `KidsVoicePhrases` — does not read full option names.
-- **Wrong**: comfort line, then **re-read the question** (color: `spokenPrompt` + `promptAudioKey`; mix/count/logic/music per screen prompts).
-- After adding `zh_feedback_great.mp3` / `zh_feedback_retry.mp3`, SoundPool still wins for praise/retry.
+```bash
+./scripts/generate_voice_raw.sh                      # Incremental / crash-safe resume (default: --backend qwen3)
+./scripts/generate_voice_raw.sh --force              # Force full regeneration of all 1,728 MP3s
+python3 scripts/generate_piper_voice_raw.py --sync-registry-only  # Sync cached MP3s & regenerate VoiceRawResources.kt / docs
+```
 
-## Music island samples (optional, `res/raw/`, language-independent)
+### `.models/` Directory Layout (Git-Ignored)
+
+- `.models/Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf` (`1.7 GB`) & `.models/mmproj-Qwen3-TTS-12Hz-1.7B-Base-Q8_0.gguf` (`426 MB`): Local GGUF weights discovered automatically before falling back to `-hf ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`.
+- `.models/qwen3_serena_utt_cache/`: Content-addressed `(lang, clean_text)` MP3 cache (deduplicating 1,728 target files into 1,702 unique utterances and flushing every 12 clips).
+- `.models/qwen3_raw_cache.json`: Per-`rawKey` digest index for instant incremental runs.
+- Hardware acceleration: Automatically enables **Apple Silicon Metal GPU (`-ngl 99`)** + persistent `llama-server` Unix-socket workers in macOS Terminal, with automatic fallback to Apple Accelerate `BLAS` / `llama-tts` in restricted environments. Optional legacy backends remain available via `--backend kokoro` or `--backend piper`.
+
+## 2. Resource Naming: `<lang>_<rawKey>.mp3`
+
+| Example `rawKey` | Chinese file (`zh`) | English file (`en`) | Module |
+|------------------|---------------------|---------------------|--------|
+| `home_welcome` | `zh_home_welcome.mp3` | `en_home_welcome.mp3` | Global & Home Stage |
+| `color_hub_welcome` | `zh_color_hub_welcome.mp3` | `en_color_hub_welcome.mp3` | Color Island Hub |
+| `peek_ears_intro` | `zh_peek_ears_intro.mp3` | `en_peek_ears_intro.mp3` | `PEEK_PAIR` Engine |
+| `sound_window_intro` | `zh_sound_window_intro.mp3` | `en_sound_window_intro.mp3` | `SOUND_WINDOW` Engine |
+| `stall_78_intro` | `zh_stall_78_intro.mp3` | `en_stall_78_intro.mp3` | `COUNT_STOP` Engine |
+| `sticker_rainbow_basket` | `zh_sticker_rainbow_basket.mp3` | `en_sticker_rainbow_basket.mp3` | Treasure Chest Stickers |
+
+## 3. Music Island Samples (`res/raw/`, language-independent)
 
 | File | Use |
 |------|-----|
-| `instrument_drum.ogg` | Drum preview |
-| `instrument_piano.ogg` | Piano preview |
-| `instrument_bell.ogg` | Bell preview |
+| `instrument_drum.mp3` | Drum preview |
+| `instrument_piano.mp3` | Piano preview |
+| `instrument_bell.mp3` | Bell preview |
 
-Without files, built-in synth sounds play; TTS is **not** used for onomatopoeia.
-
-## Recording tips
-
-- 44.1 kHz, mono, normalize to about **-14 LUFS**; **1.5–4 s** per cue (`SoundPool` is for short clips; longer lines may need `MediaPlayer` later).
+## 4. Encoding Profile
+- Synthesized at `24 kHz` with **Qwen3-TTS-12Hz-1.7B** (`Serena` reference voice), loudness-normalized via `ffmpeg` (`loudnorm=I=-16:TP=-1.5:LRA=11`) with `70 ms` tail silence padding (`apad=pad_dur=0.07`), mono `48 kbps` MP3 (~`33 MB` total across 1,731 `res/raw/` files).

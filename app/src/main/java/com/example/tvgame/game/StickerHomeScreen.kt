@@ -13,23 +13,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -49,41 +45,41 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.data.KidsProgress
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppStringsProvider
-import com.example.tvgame.plugin.music.CuteDrumIllustration
-import com.example.tvgame.ui.components.CuteBearDollIllustration
-import com.example.tvgame.ui.components.CuteSheepIllustration
+import com.example.tvgame.ui.components.CelebrationConfettiOverlay
 import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.KidsLevelTopBar
-import com.example.tvgame.ui.components.MagicCauldronIllustration
+import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.MascotPromptBubble
-import com.example.tvgame.ui.components.RainbowBasketIllustration
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
+import com.example.tvgame.ui.components.StickerRewardArtwork
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyFocusCard
+import com.example.tvgame.ui.components.stickerThemeColor
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
-import com.example.tvgame.ui.theme.FocusRingGold
-import com.example.tvgame.ui.theme.IslandColorMain
 import com.example.tvgame.ui.theme.IslandHomeMain
-import com.example.tvgame.ui.theme.IslandLogicMain
-import com.example.tvgame.ui.theme.IslandNumberMain
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
- * 绘本贴纸收集册（贴纸家园）：
- * - 已解锁贴纸：专属主题柔和渐变舞台 + 旋转阳光光环 + 立体白色模切贴纸底座 + 点击跳跃摇摆欢呼与星星烟花动效
- * - 未解锁贴纸：金色虚线贴纸册空位 + 神秘剪影 + 探索解锁提示
+ * 12 枚全主题绘本贴纸图鉴墙（贴纸家园 · 6×2 电视一屏全览网格）：
+ * - 适配 960×540dp（864×488dp 安全区）非触屏 Android TV，两行六列一屏尽览 12 枚贴纸，零隐藏滚动；
+ * - 支持遥控器 ▲ ▼ ◀ ▶ 二维方向键直达与首尾平滑换行，以及 100% 预生成 Piper 零延迟双语语音互动；
+ * - 已解锁贴纸：专属主题渐变 + 旋转阳光光环 + 立体白色模切底座 + 按 OK 欢快弹跳摇摆与礼花庆祝；
+ * - 未解锁贴纸：绘本虚线贴纸空位 + 神秘剪影 + 温柔百宝箱收集指引。
  */
 @Composable
 fun StickerHomeScreen(
@@ -93,110 +89,174 @@ fun StickerHomeScreen(
 ) {
     val lang = progress.language
     val strings = AppStringsProvider.get(lang)
-    val firstFocus = remember { FocusRequester() }
+    val allStickers = StickerId.entries
+    val focusRequesters = remember(allStickers.size) { List(allStickers.size) { FocusRequester() } }
+
+    var focusedSticker by remember { mutableStateOf(allStickers.first()) }
     var dancingSticker by remember { mutableStateOf<StickerId?>(null) }
+    var confettiBurstKey by remember { mutableIntStateOf(0) }
     var bubbleText by remember(lang) { mutableStateOf(strings.stickerDefaultBubble) }
+    var suppressInitialFocusVoice by remember(lang) { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
 
     BackHandler {
-        audioManager.speak(strings.backToHomeVoice)
+        audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
         onBackToHome()
     }
 
     LaunchedEffect(lang) {
-        val count = progress.unlockedStickers.size
-        val intro = if (count == 0) strings.stickerIntroEmpty else strings.stickerIntroHas(count)
-        audioManager.speak(intro)
-        delay(120L)
-        runCatching { firstFocus.requestFocus() }
+        val count = progress.unlockedStickers.size.coerceIn(0, allStickers.size)
+        val introText = if (count == 0) strings.stickerIntroEmpty else strings.stickerIntroHas(count)
+        audioManager.speakByKey(introText, "sticker_home_intro_$count")
+        delay(110L)
+        runCatching { focusRequesters.first().requestFocus() }
     }
 
     StorybookTvScaffold {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            KidsLevelTopBar(
-                islandTitle = strings.stickerHomeTitle,
-                accentColor = IslandHomeMain,
-                earnedStars = progress.unlockedStickers.size,
-                totalStars = StickerId.entries.size
-            )
-
-            MascotPromptBubble(
-                title = strings.stickerSummary(
-                    progress.unlockedStickers.size,
-                    StickerId.entries.size,
-                    progress.totalStars
-                ),
-                subtitle = bubbleText,
-                accentColor = IslandHomeMain
-            )
-
-            LazyRow(
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 42.dp, vertical = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically
+        Box(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
-                itemsIndexed(StickerId.entries, key = { _, s -> s.name }) { idx, sticker ->
-                    val unlocked = sticker in progress.unlockedStickers
-                    val isDancing = dancingSticker == sticker
-                    val themeAccent = stickerThemeColor(sticker)
+                KidsLevelTopBar(
+                    islandTitle = strings.stickerHomeTitle,
+                    accentColor = IslandHomeMain,
+                    earnedStars = progress.unlockedStickers.size,
+                    totalStars = allStickers.size
+                )
 
-                    StickerShowcaseCard(
-                        sticker = sticker,
-                        unlocked = unlocked,
-                        isDancing = isDancing,
-                        accentColor = themeAccent,
-                        title = sticker.title(lang),
-                        subtitle = if (unlocked) strings.stickerTapHint else sticker.unlockHint(lang),
-                        badgeText = if (unlocked) strings.unlockedBadge else "🔒 ${strings.lockedBadge}",
-                        modifier = if (idx == 0) Modifier.focusRequester(firstFocus) else Modifier,
-                        onFocused = {
-                            audioManager.playFocusTick()
-                            if (unlocked) {
-                                bubbleText = "${sticker.title(lang)} · ${strings.stickerTapHint}"
-                                audioManager.speak(sticker.title(lang))
-                            } else {
-                                bubbleText = sticker.unlockHint(lang)
-                                audioManager.speak(sticker.unlockHint(lang))
+                val focusedUnlocked = focusedSticker in progress.unlockedStickers
+                MascotPromptBubble(
+                    title = strings.stickerSummary(
+                        progress.unlockedStickers.size,
+                        allStickers.size,
+                        progress.totalStars
+                    ),
+                    subtitle = bubbleText,
+                    accentColor = stickerThemeColor(focusedSticker),
+                    leadingContent = {
+                        if (focusedUnlocked) {
+                            Box(
+                                modifier = Modifier
+                                    .size(54.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White)
+                                    .border(2.5.dp, stickerThemeColor(focusedSticker), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                StickerRewardArtwork(
+                                    sticker = focusedSticker,
+                                    modifier = Modifier.size(42.dp)
+                                )
                             }
-                        },
-                        onSelected = {
-                            if (unlocked) {
-                                dancingSticker = sticker
-                                bubbleText = sticker.voiceLine(lang)
-                                audioManager.playSuccessChime()
-                                audioManager.speak(sticker.voiceLine(lang))
-                                scope.launch {
-                                    delay(1050L)
-                                    if (dancingSticker == sticker) dancingSticker = null
-                                }
-                            } else {
-                                audioManager.playGentleRetry()
-                                audioManager.speak(strings.stickerLockedVoice(sticker.islandName(lang)))
+                        } else {
+                            LittleBearAvatar(modifier = Modifier.size(54.dp))
+                        }
+                    }
+                )
+
+                // 6×2 绘本贴纸图鉴双排展示墙（一屏容纳全部 12 枚贴纸，零遮挡零溢出）
+                val cols = 6
+                val rows = (allStickers.size + cols - 1) / cols
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    for (rowIdx in 0 until rows) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            for (colIdx in 0 until cols) {
+                                val idx = rowIdx * cols + colIdx
+                                if (idx >= allStickers.size) continue
+                                val sticker = allStickers[idx]
+                                val unlocked = sticker in progress.unlockedStickers
+                                val isDancing = dancingSticker == sticker
+                                val themeAccent = stickerThemeColor(sticker)
+
+                                StickerAlbumGridCard(
+                                    sticker = sticker,
+                                    unlocked = unlocked,
+                                    isDancing = isDancing,
+                                    accentColor = themeAccent,
+                                    title = sticker.title(lang),
+                                    statusBadge = if (unlocked) "★" else "🔒",
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(144.dp)
+                                        .focusRequester(focusRequesters[idx])
+                                        .focusProperties {
+                                            if (idx > 0) left = focusRequesters[idx - 1]
+                                            if (idx + 1 < allStickers.size) right = focusRequesters[idx + 1]
+                                            if (rowIdx > 0) up = focusRequesters[idx - cols]
+                                            if (idx + cols < allStickers.size) down = focusRequesters[idx + cols]
+                                        },
+                                    onFocused = {
+                                        focusedSticker = sticker
+                                        if (idx == 0 && suppressInitialFocusVoice) {
+                                            suppressInitialFocusVoice = false
+                                            bubbleText = if (unlocked) {
+                                                "${sticker.title(lang)} · ${strings.stickerTapHint}"
+                                            } else {
+                                                "${sticker.title(lang)} · ${sticker.unlockHint(lang)}"
+                                            }
+                                        } else {
+                                            audioManager.playFocusTick()
+                                            if (unlocked) {
+                                                bubbleText = "${sticker.title(lang)} · ${strings.stickerTapHint}"
+                                                audioManager.speakByKey(sticker.title(lang), sticker.titleRawKey)
+                                            } else {
+                                                bubbleText = "${sticker.title(lang)} · ${sticker.unlockHint(lang)}"
+                                                audioManager.speakByKey(sticker.unlockHint(lang), sticker.hintRawKey)
+                                            }
+                                        }
+                                    },
+                                    onSelected = {
+                                        focusedSticker = sticker
+                                        if (unlocked) {
+                                            dancingSticker = sticker
+                                            confettiBurstKey += 1
+                                            bubbleText = sticker.voiceLine(lang)
+                                            audioManager.playSuccessChime()
+                                            audioManager.speakByKey(sticker.voiceLine(lang), sticker.voiceRawKey)
+                                            scope.launch {
+                                                delay(1050L)
+                                                if (dancingSticker == sticker) dancingSticker = null
+                                            }
+                                        } else {
+                                            bubbleText = sticker.lockedVoice(lang)
+                                            audioManager.playGentleRetry()
+                                            audioManager.speakByKey(sticker.lockedVoice(lang), sticker.lockedRawKey)
+                                        }
+                                    }
+                                )
                             }
                         }
-                    )
+                    }
                 }
+
+                RemoteGuideBar(hints = strings.guideSticker)
             }
 
-            RemoteGuideBar(hints = strings.guideSticker)
+            CelebrationConfettiOverlay(
+                burstKey = confettiBurstKey,
+                grandCelebration = false
+            )
         }
     }
 }
 
 @Composable
-private fun StickerShowcaseCard(
+private fun StickerAlbumGridCard(
     sticker: StickerId,
     unlocked: Boolean,
     isDancing: Boolean,
     accentColor: Color,
     title: String,
-    subtitle: String,
-    badgeText: String,
+    statusBadge: String,
     modifier: Modifier = Modifier,
     onFocused: () -> Unit,
     onSelected: () -> Unit
@@ -205,7 +265,7 @@ private fun StickerShowcaseCard(
     LaunchedEffect(isDancing) {
         if (isDancing) {
             listOf(-12f, 12f, -9f, 9f, -4f, 0f).forEach { angle ->
-                danceWiggle.animateTo(angle, animationSpec = tween(110))
+                danceWiggle.animateTo(angle, animationSpec = tween(100))
             }
         } else {
             danceWiggle.snapTo(0f)
@@ -213,24 +273,23 @@ private fun StickerShowcaseCard(
     }
 
     val danceScale by animateFloatAsState(
-        targetValue = if (isDancing) 1.24f else 1.0f,
+        targetValue = if (isDancing) 1.22f else 1.0f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
-        label = "sticker_dance_scale"
+        label = "sticker_album_dance_scale"
     )
     val danceJumpY by animateDpAsState(
-        targetValue = if (isDancing) (-16).dp else 0.dp,
+        targetValue = if (isDancing) (-10).dp else 0.dp,
         animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy),
-        label = "sticker_dance_jump"
+        label = "sticker_album_dance_jump"
     )
 
     ToyFocusCard(
-        modifier = modifier
-            .width(214.dp)
-            .height(276.dp),
+        modifier = modifier,
         baseColor = if (unlocked) CreamCard else Color(0xFFF3ECE0),
-        depthColor = if (unlocked) accentColor.copy(alpha = 0.52f) else CreamBorder,
-        cornerRadius = 36.dp,
-        focusedScale = 1.11f,
+        depthColor = if (unlocked) accentColor.copy(alpha = 0.58f) else CreamBorder,
+        cornerRadius = 24.dp,
+        focusedScale = 1.08f,
+        selectedRingColor = if (isDancing) StarGold else null,
         onFocused = onFocused,
         onSelected = onSelected
     ) { isFocused ->
@@ -241,8 +300,8 @@ private fun StickerShowcaseCard(
                     if (unlocked) {
                         Brush.verticalGradient(
                             colors = listOf(
-                                accentColor.copy(alpha = if (isFocused) 0.28f else 0.16f),
-                                Color(0xFFFFFDF7),
+                                accentColor.copy(alpha = if (isFocused) 0.28f else 0.15f),
+                                Color(0xFFFFFDF8),
                                 accentColor.copy(alpha = 0.10f)
                             )
                         )
@@ -253,144 +312,115 @@ private fun StickerShowcaseCard(
                     }
                 )
         ) {
-            // 未解锁时绘制精致的绘本贴纸册虚线框
+            // 未解锁时绘制绘本贴纸册虚线空位框
             if (!unlocked) {
-                Canvas(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(7.dp)
+                ) {
                     drawRoundRect(
                         color = CreamBorder,
-                        cornerRadius = CornerRadius(26.dp.toPx(), 26.dp.toPx()),
+                        cornerRadius = CornerRadius(18.dp.toPx(), 18.dp.toPx()),
                         style = Stroke(
-                            width = 3.dp.toPx(),
-                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f)
+                            width = 2.2.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
                         )
                     )
                 }
             }
 
-            // 已解锁贴纸聚焦或互动时，背后亮起旋转金色光芒
+            // 已解锁贴纸聚焦或欢呼时亮起旋转阳光星芒
             if (unlocked && (isFocused || isDancing)) {
                 RotatingSunburst(
                     color = if (isDancing) StarGold else accentColor.copy(alpha = 0.55f),
                     modifier = Modifier
-                        .size(174.dp)
-                        .align(Alignment.Center)
-                        .offset(y = (-12).dp)
+                        .size(112.dp)
+                        .align(Alignment.TopCenter)
+                        .offset(y = 2.dp)
                 )
             }
 
-            // 互动庆祝星星粒子
-            if (isDancing) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val w = size.width
-                    val h = size.height
-                    listOf(
-                        Offset(w * 0.18f, h * 0.24f) to StarGold,
-                        Offset(w * 0.82f, h * 0.22f) to accentColor,
-                        Offset(w * 0.15f, h * 0.56f) to accentColor,
-                        Offset(w * 0.86f, h * 0.54f) to StarGold
-                    ).forEach { (pt, c) ->
-                        drawCircle(color = c, radius = 9f, center = pt)
-                    }
-                }
+            // 右上角收集状态小徽章
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 6.dp, end = 7.dp)
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(if (unlocked) StarGold else Color(0xFFDCD2BF)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = statusBadge,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (unlocked) Color.White else TextWarmMuted
+                )
             }
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 14.dp, vertical = 14.dp),
+                    .padding(horizontal = 7.dp, vertical = 7.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // 顶部状态胶囊
-                Text(
-                    text = badgeText,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = if (unlocked) Color.White else TextWarmMuted,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (unlocked) StarGold else Color(0xFFDCD2BF))
-                        .padding(horizontal = 12.dp, vertical = 4.dp)
-                )
-
-                // 中央模切贴纸圆盘舞台（白色粗边 + 轻盈浮动 + 点击跳跃摇摆）
+                // 中央模切白边贴纸圆章
                 FloatingJoyBox(
                     active = unlocked && isFocused && !isDancing,
                     modifier = Modifier
+                        .padding(top = 4.dp)
                         .offset(y = danceJumpY)
                         .scale(danceScale)
                         .rotate(danceWiggle.value)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(132.dp)
+                            .size(84.dp)
                             .clip(CircleShape)
-                            .background(if (unlocked) Color.White else Color(0xFFE6DEC8).copy(alpha = 0.7f))
+                            .background(if (unlocked) Color.White else Color(0xFFE6DEC8).copy(alpha = 0.72f))
                             .border(
-                                width = if (unlocked) 5.dp else 2.dp,
-                                color = if (unlocked) accentColor.copy(alpha = 0.65f) else CreamBorder,
+                                width = if (unlocked) 3.8.dp else 1.8.dp,
+                                color = if (unlocked) accentColor.copy(alpha = 0.72f) else CreamBorder,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(modifier = Modifier.alpha(if (unlocked) 1f else 0.22f)) {
-                            when (sticker) {
-                                StickerId.RAINBOW_BASKET -> RainbowBasketIllustration(modifier = Modifier.size(106.dp))
-                                StickerId.MAGIC_CAULDRON -> MagicCauldronIllustration(
-                                    liquidColor = Color(0xFFFF8C42),
-                                    bubbleLift = 6f,
-                                    modifier = Modifier.size(108.dp)
-                                )
-                                StickerId.FLUFFY_SHEEP -> CuteSheepIllustration(modifier = Modifier.size(108.dp))
-                                StickerId.BEAR_TRIO -> CuteBearDollIllustration(
-                                    bodyColor = Color(0xFF8C6FD1),
-                                    bellyColor = Color(0xFFF0E9FF),
-                                    modifier = Modifier.size(104.dp)
-                                )
-                                StickerId.MUSIC_DRUM -> CuteDrumIllustration(modifier = Modifier.size(106.dp))
-                            }
+                            StickerRewardArtwork(
+                                sticker = sticker,
+                                modifier = Modifier.size(68.dp)
+                            )
                         }
                     }
                 }
 
-                // 底部主题铭牌绶带
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                // 底部单行紧凑主题铭牌
+                Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(
                             when {
                                 unlocked && isFocused -> accentColor
-                                unlocked -> accentColor.copy(alpha = 0.14f)
+                                unlocked -> accentColor.copy(alpha = 0.15f)
                                 else -> Color(0xFFE5DCC9)
                             }
                         )
-                        .padding(horizontal = 10.dp, vertical = 7.dp)
+                        .padding(horizontal = 6.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = title,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (unlocked && isFocused) Color.White else TextWarmDark
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (unlocked && isFocused) Color.White.copy(alpha = 0.92f) else TextWarmMuted
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (unlocked && isFocused) Color.White else TextWarmDark,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
         }
     }
-}
-
-private fun stickerThemeColor(sticker: StickerId): Color = when (sticker) {
-    StickerId.RAINBOW_BASKET -> IslandColorMain
-    StickerId.MAGIC_CAULDRON -> Color(0xFFFF8C42)
-    StickerId.FLUFFY_SHEEP -> IslandNumberMain
-    StickerId.BEAR_TRIO -> IslandLogicMain
-    StickerId.MUSIC_DRUM -> Color(0xFFF08A5D)
 }

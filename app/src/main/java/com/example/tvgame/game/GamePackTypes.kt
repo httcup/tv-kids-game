@@ -21,7 +21,8 @@ data class NumberQuestion(
     val options: List<Int>,
     val mode: NumberQuestionMode = NumberQuestionMode.QUIZ,
     val promptText: LocalizedText? = null,
-    val spokenPrompt: LocalizedText? = null
+    val spokenPrompt: LocalizedText? = null,
+    val promptAudioKey: String? = null
 ) {
     val awardsStar: Boolean get() = mode != NumberQuestionMode.INTRO
 }
@@ -44,22 +45,30 @@ data class NumberCompareRound(
 enum class BearSize(
     val label: LocalizedText,
     val slotLabel: LocalizedText,
-    val dollSize: Dp
+    val dollSize: Dp,
+    val bearAudioKey: String,
+    val slotAudioKey: String
 ) {
     LARGE(
         LocalizedText("大熊", "Big Bear", "おおきいくま", "큰 곰", "Oso grande", "Grand ours"),
         LocalizedText("大位置", "Big", "だい", "큰 자리", "Grande", "Grand"),
-        104.dp
+        104.dp,
+        bearAudioKey = "logic_opt_bear_large",
+        slotAudioKey = "logic_opt_slot_large"
     ),
     MEDIUM(
         LocalizedText("中熊", "Medium Bear", "ちゅうくらいのくま", "중간 곰", "Oso mediano", "Ours moyen"),
         LocalizedText("中位置", "Medium", "ちゅう", "중간 자리", "Mediano", "Moyen"),
-        82.dp
+        82.dp,
+        bearAudioKey = "logic_opt_bear_medium",
+        slotAudioKey = "logic_opt_slot_medium"
     ),
     SMALL(
         LocalizedText("小熊", "Small Bear", "ちいさいくま", "작은 곰", "Oso pequeño", "Petit ours"),
         LocalizedText("小位置", "Small", "しょう", "작은 자리", "Pequeño", "Petit"),
-        62.dp
+        62.dp,
+        bearAudioKey = "logic_opt_bear_small",
+        slotAudioKey = "logic_opt_slot_small"
     )
 }
 
@@ -74,7 +83,8 @@ data class PaintChoice(
     val id: String,
     val nameZh: String,
     val nameEn: String,
-    val color: Color
+    val color: Color,
+    val audioKey: String? = null
 ) {
     fun name(lang: com.example.tvgame.i18n.AppLanguage): String =
         if (lang == com.example.tvgame.i18n.AppLanguage.ZH) nameZh else nameEn

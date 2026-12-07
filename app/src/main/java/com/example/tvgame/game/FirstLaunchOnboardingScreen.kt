@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
 import com.example.tvgame.audio.tts.TtsVoicePackDownloader
-import androidx.compose.foundation.layout.size
+import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.plugin.formatAgeRange
 import com.example.tvgame.ui.components.LittleBearAvatar
@@ -266,9 +266,10 @@ fun FirstLaunchOnboardingScreen(
                                 }
                             }
                             Text(
-                                text = uiStrings.ageHint(formatAgeRange(selectedAge..selectedAge, selectedLanguage)),
+                                text = DailyCurriculum.tierForAge(selectedAge).parentSummary.get(selectedLanguage),
                                 fontSize = 16.sp,
-                                color = TextWarmMuted,
+                                fontWeight = FontWeight.Bold,
+                                color = IslandHomeMain,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(top = 8.dp)
                             )

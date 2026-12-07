@@ -219,12 +219,12 @@ object AppStringsProvider {
         eyeCareGuide = listOf("◀ ▶ 家长选择正确得数", "● OK 键解锁继续玩", "护眼模式：每 3 关自动提醒"),
         stickerHomeTitle = "我的贴纸家园",
         stickerSummary = { u, t, s -> "已收集 $u / $t 枚贴纸（累计 $s ★）" },
-        stickerDefaultBubble = "用左右键选一枚贴纸，按 OK 键和它打招呼吧！",
+        stickerDefaultBubble = "用方向键选一枚贴纸，按 OK 键和它打招呼吧！",
         stickerTapHint = "按 OK 键听它说话",
-        stickerLockedVoice = { island -> "去$island 闯关就能获得这枚贴纸啦！" },
-        stickerIntroEmpty = "欢迎来到贴纸家园！去各个小岛闯关就能收集可爱贴纸哦！",
+        stickerLockedVoice = { island -> "去$island 闯关开启百宝箱，就能获得这枚贴纸啦！" },
+        stickerIntroEmpty = "欢迎来到贴纸家园！去各个小岛闯关开启百宝箱，就能收集可爱贴纸哦！",
         stickerIntroHas = { c -> "欢迎来到贴纸家园！你已经收集了 $c 枚贴纸，按确认键听听它们说话吧！" },
-        guideSticker = listOf("◀ ▶ 浏览我的贴纸", "● OK 键与贴纸互动", "↩ 返回魔法森林首页")
+        guideSticker = listOf("▲ ▼ ◀ ▶ 浏览 12 枚贴纸", "● OK 键与贴纸互动", "↩ 返回魔法森林首页")
     )
 
     private val zhTwStrings = AppStrings(
@@ -287,12 +287,12 @@ object AppStringsProvider {
         eyeCareGuide = listOf("◀ ▶ 家長選擇正確答案", "● OK 鍵解鎖繼續玩", "護眼模式：每 3 關自動提醒"),
         stickerHomeTitle = "我的貼紙家園",
         stickerSummary = { u, t, s -> "已收集 $u / $t 枚貼紙（累計 $s ★）" },
-        stickerDefaultBubble = "用左右鍵選一枚貼紙，按 OK 鍵和它打招呼吧！",
+        stickerDefaultBubble = "用方向鍵選一枚貼紙，按 OK 鍵和它打招呼吧！",
         stickerTapHint = "按 OK 鍵聽它說話",
-        stickerLockedVoice = { island -> "去$island 闖關就能獲得這枚貼紙啦！" },
-        stickerIntroEmpty = "歡迎來到貼紙家園！去各個小島闖關就能收集可愛貼紙喔！",
+        stickerLockedVoice = { island -> "去$island 闖關開啟百寶箱，就能獲得這枚貼紙啦！" },
+        stickerIntroEmpty = "歡迎來到貼紙家園！去各個小島闖關開啟百寶箱，就能收集可愛貼紙喔！",
         stickerIntroHas = { c -> "歡迎來到貼紙家園！你已經收集了 $c 枚貼紙，按確認鍵聽聽它們說話吧！" },
-        guideSticker = listOf("◀ ▶ 瀏覽我的貼紙", "● OK 鍵與貼紙互動", "↩ 返回魔法森林首頁")
+        guideSticker = listOf("▲ ▼ ◀ ▶ 瀏覽 12 枚貼紙", "● OK 鍵與貼紙互動", "↩ 返回魔法森林首頁")
     )
 
     private val enStrings = AppStrings(
@@ -355,12 +355,12 @@ object AppStringsProvider {
         eyeCareGuide = listOf("◀ ▶ Parent picks answer", "● OK to continue", "Eye Care: Every 3 levels"),
         stickerHomeTitle = "My Sticker Home",
         stickerSummary = { u, t, s -> "$u / $t Stickers ($s ★)" },
-        stickerDefaultBubble = "Pick a sticker with ◀ ▶ and press OK to say hi!",
+        stickerDefaultBubble = "Use ▲ ▼ ◀ ▶ to pick a sticker and press OK to say hi!",
         stickerTapHint = "Press OK to say hi",
-        stickerLockedVoice = { island -> "Finish $island to unlock this sticker!" },
-        stickerIntroEmpty = "Welcome to Sticker Home! Play the islands to collect cute stickers.",
+        stickerLockedVoice = { island -> "Open the treasure chest in $island to unlock this sticker!" },
+        stickerIntroEmpty = "Welcome to Sticker Home! Open treasure chests on the islands to collect cute stickers!",
         stickerIntroHas = { c -> "Welcome to Sticker Home! You have $c stickers. Press OK to play!" },
-        guideSticker = listOf("◀ ▶ Browse Stickers", "● OK to Interact", "↩ Back to Home")
+        guideSticker = listOf("▲ ▼ ◀ ▶ Browse 12 Stickers", "● OK to Interact", "↩ Back to Home")
     )
 
     private val jaStrings = enStrings.copy(

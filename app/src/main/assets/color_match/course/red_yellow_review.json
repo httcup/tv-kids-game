@@ -30,7 +30,8 @@
         "fr": "Rappelle-toi le rouge. Une pomme rouge.",
         "vi": "Nhớ màu đỏ nhé. Quả táo đỏ.",
         "pt": "Lembre o vermelho. Uma maçã vermelha."
-      }
+      },
+      "promptAudioKey": "cm_course_red_yellow_review_q1"
     },
     {
       "id": 2,
@@ -61,7 +62,8 @@
         "fr": "Rappelle-toi le jaune. Une banane jaune.",
         "vi": "Nhớ màu vàng nhé. Quả chuối vàng.",
         "pt": "Lembre o amarelo. Uma banana amarela."
-      }
+      },
+      "promptAudioKey": "cm_course_red_yellow_review_q2"
     },
     {
       "id": 3,
@@ -94,7 +96,8 @@
         "fr": "Révision ! Quelle pomme est rouge ?",
         "vi": "Ôn lại nhé! Quả nào là táo đỏ?",
         "pt": "Revisão! Qual é a maçã vermelha?"
-      }
+      },
+      "promptAudioKey": "cm_course_red_yellow_review_q3"
     },
     {
       "id": 4,
@@ -127,7 +130,8 @@
         "fr": "Maintenant le jaune ! Quelle banane est jaune ?",
         "vi": "Đến màu vàng! Quả nào là chuối vàng?",
         "pt": "Agora o amarelo! Qual é a banana amarela?"
-      }
+      },
+      "promptAudioKey": "cm_course_red_yellow_review_q4"
     }
   ]
 }

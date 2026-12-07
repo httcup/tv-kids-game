@@ -25,7 +25,8 @@
         "ko": "분홍 딸기는 어디 있을까요?",
         "es": "¿Dónde está la fresa rosa?",
         "fr": "Où est la fraise rose ?"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch02_q4"
     },
     {
       "id": 5,
@@ -51,7 +52,8 @@
         "ko": "마지막! 초록 배를 찾아요!",
         "es": "¡Última! ¿Pera verde?",
         "fr": "Dernier : la poire verte !"
-      }
+      },
+      "promptAudioKey": "cm_level2_ch02_q5"
     },
     {
       "id": 6,
@@ -77,7 +79,8 @@
         "ko": "딸기는 분홍, 사과는 빨강!",
         "es": "Fresa rosa, manzana roja.",
         "fr": "Fraise rose, pomme rouge."
-      }
+      },
+      "promptAudioKey": "cm_level2_ch02_q6"
     }
   ]
 }

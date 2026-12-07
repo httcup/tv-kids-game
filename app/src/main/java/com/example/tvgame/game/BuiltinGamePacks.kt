@@ -24,25 +24,29 @@ internal fun defaultNumberChapters(): List<NumberCountChapter> = listOf(
                 id = 1,
                 sheepCount = 2,
                 options = listOf(2),
-                mode = NumberQuestionMode.INTRO
+                mode = NumberQuestionMode.INTRO,
+                promptAudioKey = "number_default_quiz_prompt"
             ),
             NumberQuestion(
                 id = 2,
                 sheepCount = 3,
                 options = listOf(3),
-                mode = NumberQuestionMode.INTRO
+                mode = NumberQuestionMode.INTRO,
+                promptAudioKey = "number_default_quiz_prompt"
             ),
             NumberQuestion(
                 id = 3,
                 sheepCount = 2,
                 options = listOf(2, 1),
-                mode = NumberQuestionMode.PRACTICE
+                mode = NumberQuestionMode.PRACTICE,
+                promptAudioKey = "number_default_quiz_prompt"
             ),
             NumberQuestion(
                 id = 4,
                 sheepCount = 3,
                 options = listOf(2, 3),
-                mode = NumberQuestionMode.PRACTICE
+                mode = NumberQuestionMode.PRACTICE,
+                promptAudioKey = "number_default_quiz_prompt"
             )
         )
     ),
@@ -59,9 +63,9 @@ internal fun defaultNumberChapters(): List<NumberCountChapter> = listOf(
             "Cap.2 Desafio 1–3"
         ),
         listOf(
-            NumberQuestion(5, 1, listOf(3, 1, 2), mode = NumberQuestionMode.QUIZ),
-            NumberQuestion(6, 2, listOf(1, 3, 2), mode = NumberQuestionMode.QUIZ),
-            NumberQuestion(7, 3, listOf(2, 3, 1), mode = NumberQuestionMode.QUIZ)
+            NumberQuestion(5, 1, listOf(3, 1, 2), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt"),
+            NumberQuestion(6, 2, listOf(1, 3, 2), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt"),
+            NumberQuestion(7, 3, listOf(2, 3, 1), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt")
         )
     ),
     NumberCountChapter(
@@ -77,9 +81,9 @@ internal fun defaultNumberChapters(): List<NumberCountChapter> = listOf(
             "Cap.3 Conte 4–5"
         ),
         listOf(
-            NumberQuestion(8, 4, listOf(2, 4, 5), mode = NumberQuestionMode.QUIZ),
-            NumberQuestion(9, 5, listOf(3, 5, 4), mode = NumberQuestionMode.QUIZ),
-            NumberQuestion(10, 4, listOf(3, 4, 6), mode = NumberQuestionMode.QUIZ)
+            NumberQuestion(8, 4, listOf(2, 4, 5), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt"),
+            NumberQuestion(9, 5, listOf(3, 5, 4), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt"),
+            NumberQuestion(10, 4, listOf(3, 4, 6), mode = NumberQuestionMode.QUIZ, promptAudioKey = "number_default_quiz_prompt")
         )
     )
 )
@@ -120,7 +124,9 @@ internal fun defaultPaints(): Map<String, PaintDef> = mapOf(
 
 internal fun defaultColorMixRounds(): List<ColorMixRound> {
     val paints = defaultPaints()
-    fun p(id: String) = paints.getValue(id).let { PaintChoice(it.id, it.zh, it.en, it.color) }
+    fun p(id: String) = paints.getValue(id).let {
+        PaintChoice(it.id, it.zh, it.en, it.color, audioKey = "paint_opt_${it.id}")
+    }
     return listOf(
         ColorMixRound(1, "红色", "Red", Color(0xFFEF5B5B), "黄色", "Yellow", Color(0xFFF6C65B), "orange", Color(0xFFFF8C42), VoiceCue.MIX_RED_YELLOW, listOf(p("orange"), p("green"), p("purple"))),
         ColorMixRound(2, "蓝色", "Blue", Color(0xFF3CAED8), "黄色", "Yellow", Color(0xFFF6C65B), "green", Color(0xFF6AB04C), VoiceCue.MIX_BLUE_YELLOW, listOf(p("purple"), p("green"), p("orange"))),
@@ -144,4 +150,10 @@ internal fun defaultMusicCatalog(): List<InstrumentOption> = listOf(
     InstrumentType.PIANO,
     InstrumentType.BELL,
     InstrumentType.DRUM
-).map { InstrumentOption(it, defaultInstrumentName(it)) }
+).map {
+    InstrumentOption(
+        type = it,
+        name = defaultInstrumentName(it),
+        audioKey = "music_opt_${it.name.lowercase()}"
+    )
+}

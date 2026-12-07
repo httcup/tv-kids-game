@@ -80,6 +80,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.random.Random
 
 private enum class SortStep { PICK_DOLL, PLACE_SLOT }
 
@@ -114,13 +115,22 @@ fun LogicSortScreen(
     )
 ) {
     val context = LocalContext.current
+    var sessionSeed by remember(contentManifest, roundRange) { mutableIntStateOf(Random.nextInt()) }
     val loaded = remember(contentManifest) {
         GameContentJsonLoader.loadLogicSort(context, contentManifest)
     }
-    val logicRounds = remember(loaded, roundRange) {
+    val logicRounds = remember(loaded, roundRange, sessionSeed) {
+        val rng = Random(sessionSeed)
         val rounds = loaded.first
         val range = roundRange ?: rounds.indices
-        rounds.slice(range.intersect(rounds.indices)).ifEmpty { rounds }
+        val base = rounds.slice(range.intersect(rounds.indices)).ifEmpty { rounds }
+        base.shuffled(rng).map { r ->
+            var shuffledOrder = BearSize.entries.shuffled(rng)
+            if (shuffledOrder == BearSize.entries) {
+                shuffledOrder = listOf(BearSize.MEDIUM, BearSize.SMALL, BearSize.LARGE)
+            }
+            r.copy(initialOrder = shuffledOrder)
+        }
     }
     val dailyCtx = LocalDailySessionContext.current
     val strings = AppStringsProvider.get(language)
@@ -180,7 +190,7 @@ fun LogicSortScreen(
             heldBear = null
             currentStep = SortStep.PICK_DOLL
         } else {
-            audioManager.speak(strings.backToHomeVoice)
+            audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
             onBackToHome()
         }
     }
@@ -208,7 +218,7 @@ fun LogicSortScreen(
     LaunchedEffect(inIntroStage, roundIndex, isLevelComplete, language) {
         if (!isLevelComplete && !inIntroStage) {
             wrongAttemptsOnSlot = 0
-            audioManager.speak(sortRoundVoice.get(language))
+            audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
         }
     }
 
@@ -223,6 +233,7 @@ fun LogicSortScreen(
                 onGrantReward = { onLevelCompleted(logicRounds.size) },
                 onBackToHome = onBackToHome,
                 onReplay = {
+                    sessionSeed += 1
                     inIntroStage = true
                     roundIndex = 0
                     earnedStars = 0
@@ -324,7 +335,7 @@ fun LogicSortScreen(
                                 onFocused = {
                                     if (currentStep == SortStep.PLACE_SLOT && !isTransitioning) {
                                         audioManager.playFocusTick()
-                                        audioManager.speak(slotSize.slotLabel.get(language))
+                                        audioManager.speakByKey(slotSize.slotLabel.get(language), slotSize.slotAudioKey)
                                     }
                                 },
                                 onSelected = {
@@ -378,6 +389,7 @@ fun LogicSortScreen(
                                             scope = scope,
                                             language = language,
                                             questionFallback = sortRoundVoice.get(language),
+                                            questionRawKey = "logic_sort_round_prompt",
                                             extraGentleHint = gentleSizeHint
                                         )
                                         scope.launch {
@@ -463,7 +475,7 @@ fun LogicSortScreen(
                                 onFocused = {
                                     if (!isPlaced && currentStep == SortStep.PICK_DOLL && !isTransitioning) {
                                         audioManager.playFocusTick()
-                                        audioManager.speak(bearSize.label.get(language))
+                                        audioManager.speakByKey(bearSize.label.get(language), bearSize.bearAudioKey)
                                     }
                                 },
                                 onSelected = {
@@ -472,7 +484,7 @@ fun LogicSortScreen(
                                     wrongAttemptsOnSlot = 0
                                     currentStep = SortStep.PLACE_SLOT
                                     audioManager.playFocusTick()
-                                    audioManager.speak(bearSize.label.get(language))
+                                    audioManager.speakByKey(bearSize.label.get(language), bearSize.bearAudioKey)
                                 }
                             ) {
                                 Box(
@@ -580,7 +592,7 @@ private fun InteractiveBearChairsIntroStage(
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { stageFocus.requestFocus() }
-        audioManager.speak(inviteVoice)
+        audioManager.speakByKey(inviteVoice, "logic_sort_intro_invite")
     }
 
     Column(
@@ -589,12 +601,12 @@ private fun InteractiveBearChairsIntroStage(
             .onPreviewKeyEvent { ev ->
                 if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp) {
                     audioManager.playFocusTick()
-                    val replay = when (sceneStep) {
-                        0 -> inviteVoice
-                        1 -> wrongThenBigVoice
-                        else -> allSeatedVoice
+                    val (replay, key) = when (sceneStep) {
+                        0 -> inviteVoice to "logic_sort_intro_invite"
+                        1 -> wrongThenBigVoice to "logic_sort_intro_step1"
+                        else -> allSeatedVoice to "logic_sort_intro_step2"
                     }
-                    audioManager.speak(replay)
+                    audioManager.speakByKey(replay, key)
                     true
                 } else {
                     false
@@ -635,7 +647,7 @@ private fun InteractiveBearChairsIntroStage(
                             isAnimating = true
                             scope.launch {
                                 audioManager.playFocusTick()
-                                audioManager.speak(wrongThenBigVoice)
+                                audioManager.speakByKey(wrongThenBigVoice, "logic_sort_intro_step1")
                                 // 1. 大熊先凑到右边小椅子试坐 -> 小椅子滑稽摇晃打 ✕
                                 bigBearTryWrong.animateTo(1f, tween(280, easing = FastOutSlowInEasing))
                                 showWrongMarkOnSmall = true
@@ -671,7 +683,7 @@ private fun InteractiveBearChairsIntroStage(
                                 )
                                 allHop.animateTo(-12f, tween(120))
                                 allHop.animateTo(0f, tween(150))
-                                audioManager.speak(allSeatedVoice)
+                                audioManager.speakByKey(allSeatedVoice, "logic_sort_intro_step2")
                                 sceneStep = 2
                                 isAnimating = false
                             }

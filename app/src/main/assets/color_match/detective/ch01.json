@@ -17,7 +17,8 @@
       "spokenPrompt": {
         "zh": "四种颜色里，只有蓝莓是蓝色的！",
         "en": "Only the blueberry is blue!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch01_q1"
     },
     {
       "id": 2,
@@ -35,7 +36,8 @@
       "spokenPrompt": {
         "zh": "橘子在中间：比红浅、比黄深！",
         "en": "Orange is between red and yellow!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch01_q2"
     },
     {
       "id": 3,
@@ -53,7 +55,8 @@
       "spokenPrompt": {
         "zh": "草莓尖尖的，颜色是可爱的粉色！",
         "en": "Strawberries are pointy and pink!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch01_q3"
     }
   ]
 }

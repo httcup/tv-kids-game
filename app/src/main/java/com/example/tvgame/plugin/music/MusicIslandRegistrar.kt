@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.VoiceCue
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.LocalizedText
@@ -35,6 +36,7 @@ object MusicIslandRegistrar {
                     "Isla Música. Escucha y adivina el instrumento.",
                     "Île Musique. Écoute et devine l'instrument."
                 ),
+                voiceCue = VoiceCue.ISLAND_MUSIC,
                 accentColor = Color(0xFFF08A5D),
                 depthColor = Color(0xFFC9683E),
                 icon = { CuteDrumIllustration(modifier = Modifier.size(104.dp)) }

@@ -17,7 +17,8 @@
       "spokenPrompt": {
         "zh": "小梨绿绿的，像小树丛！",
         "en": "The pear is green like leaves!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch02_q4"
     },
     {
       "id": 5,
@@ -35,7 +36,8 @@
       "spokenPrompt": {
         "zh": "好多小圆球连在一起的是葡萄！",
         "en": "Many purple balls—that's grapes!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch02_q5"
     },
     {
       "id": 6,
@@ -53,7 +55,8 @@
       "spokenPrompt": {
         "zh": "弯弯亮亮黄色，就是香蕉！",
         "en": "Curvy bright yellow—banana!"
-      }
+      },
+      "promptAudioKey": "cm_detective_ch02_q6"
     }
   ]
 }
