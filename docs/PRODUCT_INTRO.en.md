@@ -1,6 +1,6 @@
 # Magic Forest Quest · Product Introduction
 
-> **Turn your living-room TV into a 3D clay picture-book learning theater for ages 2–6.**  
+> **Turn your living-room TV into a tactile 2.5D picture-book learning theater for ages 2–6.**  
 > Eye-friendly 10-foot viewing · Pure TV remote control · 9 built-in islands + external hot-expansion · 4-tier 120-day (330-part) spiral curriculum · 2,967 offline bilingual neural voice cues
 
 ---
@@ -9,7 +9,7 @@
 
 Young children aged 2 to 6 thrive on wonder and hands-on discovery, yet close-up phone and tablet screens often bring eye strain and solo-screen fatigue. The living-room television offers a naturally healthier **10-foot viewing distance**, calmer pacing, and a warm shared space for families.
 
-**Magic Forest Quest** is a **3D clay picture-book early-learning app** purpose-built from the ground up for Android TV and streaming boxes. Instead of porting touch-and-drag mobile mechanics or text-heavy menus onto a big screen, every interaction is crafted around **a standard TV remote (`▲ ▼ ◀ ▶` D-pad, `OK`, and `Back`)**. Pre-readers follow warm, zero-latency spoken guidance across **9 themed floating islands** (plus zero-reinstall external islands like **Space Island**) and **15 interactive theater engines**—shaking rainbow orchard trees, mixing bubbling cauldron paints, coupling pattern trains, hatching spotted dinosaur eggs, dispatching rescue trucks, and exploring four-season rainbow science in joyful 5-to-10-minute daily sessions.
+**Magic Forest Quest** is a **tactile 2.5D picture-book early-learning app** purpose-built from the ground up for Android TV and streaming boxes. Instead of porting touch-and-drag mobile mechanics or text-heavy menus onto a big screen, every interaction is crafted around **a standard TV remote (`▲ ▼ ◀ ▶` D-pad, `OK`, and `Back`)**. Pre-readers follow warm, zero-latency spoken guidance across **9 themed floating islands** (plus zero-reinstall external islands like **Space Island**) and **15 interactive theater engines**—shaking rainbow orchard trees, mixing bubbling cauldron paints, coupling pattern trains, hatching spotted dinosaur eggs, dispatching rescue trucks, and exploring four-season rainbow science in joyful 5-to-10-minute daily sessions.
 
 ### At a Glance
 
@@ -20,7 +20,7 @@ Young children aged 2 to 6 thrive on wonder and hands-on discovery, yet close-up
 | **Curriculum Scope** | **4 Age Tiers × 30 Days = 120 Spiral Daily Blueprints (330 daily playlist parts total)** with mid-session resume |
 | **Island World** | **9 Built-in Islands** on a zero-scroll **`3×3` Home Grid** (Color, Number, Logic, Animal, Vehicle, Dino, Garden, Weather, Music) + **External 10th+ Island Paging (`Space Island`)** |
 | **Theater Engines** | **15 Native TV Interactive Engines** spanning math, logic, spatial coding, music rhythm, and 5 three-act nature/science worlds |
-| **Visual Craft** | **Upgraded 2.5D/3D Clay Picture-Book Artwork** with warm cream cards, top-left volumetric lighting, dual-catchlight characters, and soft ground shadows |
+| **Visual Craft** | **Tactile 2.5D Picture-Book Toy-Block Artwork** (vector-drawn with warm cream cards, top-left volumetric lighting, dual-catchlight characters, and soft ground shadows) |
 | **Voice & Languages** | **9 UI Languages**, **2,967 offline bilingual neural MP3 cues** (`Qwen3-TTS` *Serena* voice) with `O(1)` memory lookup + **Piper ONNX dynamic offline TTS** |
 | **APK Editions** | **`Lite` On-Demand APK (~25–26 MiB per ABI, 580 starter cues + dual-CDN raced packs)** and **`Full` Air-Gapped Offline APK (~81–82 MiB, all 2,967 cues built in)** |
 | **Rewards & Care** | **2-Stage Manual Treasure Chest**, **17 Talking Die-Cut Stickers (`9×2` Album)**, **`3×10` 30-Day Parent Skill Map**, **Multi-Child Profiles**, and **Starry Eye-Care Gate** |
@@ -29,8 +29,8 @@ Young children aged 2 to 6 thrive on wonder and hands-on discovery, yet close-up
 
 ## 2. Why Native to the Living-Room Big Screen?
 
-1. **Healthy Viewing Distance & Unified 3D Clay Picture-Book Craft**  
-   Children sit comfortably back on the couch instead of hunching inches from glass. Every screen uses low-glare warm cream cards (`#FFFBF2`), layered sage hills, and soft sky gradients (`#CFEAF7 → #FBF3E2`). Every character, animal, dinosaur, vehicle, fruit cross-section, weather prop, and die-cut medal is rendered with tactile 3D clay shading, unified top-left warm lighting, and crisp readability at 10 feet.
+1. **Healthy Viewing Distance & Unified Tactile Picture-Book Craft**  
+   Children sit comfortably back on the couch instead of squinting at handheld glass. Every screen uses low-glare warm cream cards (`#FFFBF2`), layered sage hills, and soft sky gradients (`#CFEAF7 → #FBF3E2`). Every character, animal, dinosaur, vehicle, fruit cross-section, weather prop, and die-cut medal is vector-drawn with tactile toy-block shading, unified top-left warm lighting, and crisp readability at 10 feet.
 2. **Tactile D-Pad Mechanics Matched to Motor Development**  
    Remote complexity scales naturally with age: 2-year-olds delight in single-press `OK` cause-and-effect reveals (parting bushes, cracking dino eggs, shaking fruit trees); 3- and 4-year-olds practice `◀ ▶` multi-attribute choices and active count-and-stop inhibitory control; 5- to 6-year-olds steer 4-way D-pad forest mazes, solve `3×3` animal treehouse sudoku, and pre-program 3-step coding routes.
 3. **Frustration-Free Montessori Watch → Follow → Quiz Scaffolding**  
@@ -58,13 +58,13 @@ The home screen pairs **Today's 3-Part Stage** on the left with a zero-scroll **
 1. **🍎 Color Island**: Seven vibrant fruit colors (red, yellow, blue, green, orange, purple grape, pink strawberry), Rainbow Seven Orchard, Magic Color Mixing Pot, 7-bottle Master Paint Cauldron, and multi-attribute color puzzles.
 2. **🐑 Number Island**: One & Many Stars, `1–10` two-row five-frame Sheep Meadow, Hungry Hedgehog count-and-stop, Piagetian pinecone conservation, five-frame fruit stalls, and Make-5 / Make-8 / Make-10 & subtraction river boats.
 3. **🧩 Logic Island**: Peek & Pair, Master Shape Workshop, Three Bears Size Order, Dual/Triple Balloon Patches, Shadow Detective, `AB/AABB/ABC` Pattern Trains, Life-Cycle Trilogy, `2×2 & 3×3` Treehouse Sudoku, Butterfly Mirror, Clue Elimination, D-Pad Forest Maze, Squirrel Shop Memory, and 3-Step Coding Bear.
-4. **🦁 Animal Island**: 35 sculpted 3D clay tokens across 6 modes—Farm Friends, Animal Baby & Mom, Favorite Foods, Cozy Animal Homes, Coats & Pawprints, and Animal Super Skills.
-5. **🚒 Vehicle Island**: 29 sculpted 3D clay vehicles across 6 modes—Busy Road Vehicles, Land/Sea/Sky, City Rescue Squad, Mighty Builder Trucks, Traffic Light Safety, and Rocket & Sub Fleet.
-6. **🦕 Dino Island**: 28 prehistoric 3D clay tokens across 6 modes—Gentle Dino Giants (Brachiosaurus), Horns & Armor (Triceratops, Stegosaurus, Ankylosaurus), Sky & Sea Reptiles, Dino Eggs & Babies, Dino Diets & T-Rex, and Dino Fossil Diggers.
-7. **🥕 Garden Island**: 28 botanical 3D clay tokens across 6 modes—Crunchy Veggies, Sweet Fruits, Soil/Vine/Tree Growth, Inside Fruit Slices (apple star core, watermelon, kiwi, pea pod), Rainbow Healthy Plate, and From Farm to Table.
-8. **🌈 Weather Island**: 28 atmospheric 3D clay tokens across 6 modes—Sun/Rain/Wind/Snow Sky, Four Seasons Wheel, Dress for Weather, Rainbow & Water Cycle Science, Four-Season Outdoor Fun, and Little Weather Host.
+4. **🦁 Animal Island**: 35 picture-book animal tokens across 6 modes—Farm Friends, Animal Baby & Mom, Favorite Foods, Cozy Animal Homes, Coats & Pawprints, and Animal Super Skills.
+5. **🚒 Vehicle Island**: 29 picture-book vehicles across 6 modes—Busy Road Vehicles, Land/Sea/Sky, City Rescue Squad, Mighty Builder Trucks, Traffic Light Safety, and Rocket & Sub Fleet.
+6. **🦕 Dino Island**: 28 prehistoric picture-book tokens across 6 modes—Gentle Dino Giants (Brachiosaurus), Horns & Armor (Triceratops, Stegosaurus, Ankylosaurus), Sky & Sea Reptiles, Dino Eggs & Babies, Dino Diets & T-Rex, and Dino Fossil Diggers.
+7. **🥕 Garden Island**: 28 botanical picture-book tokens across 6 modes—Crunchy Veggies, Sweet Fruits, Soil/Vine/Tree Growth, Inside Fruit Slices (apple star core, watermelon, kiwi, pea pod), Rainbow Healthy Plate, and From Farm to Table.
+8. **🌈 Weather Island**: 28 atmospheric picture-book tokens across 6 modes—Sun/Rain/Wind/Snow Sky, Four Seasons Wheel, Dress for Weather, Rainbow & Water Cycle Science, Four-Season Outdoor Fun, and Little Weather Host.
 9. **🥁 Music Island**: Wooden Sound Window (barking puppy, happy farm chorus, rain & thunder, weather & vehicle parade, fast/slow drumbeats, high bird & low bear pitch, rhythm echo, tempo & pitch concert) plus Drum, Piano, and Bell stage play.
-10. **🚀 Hot-Swappable 10th+ External Islands (Official Example: `Space Island`)**: Without rebuilding or reinstalling the APK, educators and parents can sideload JSON manifests, custom `256×256` `.png`/`.webp` 3D clay illustrations (decoded safely with `<=512px` downsampling and a `16 MB LruCache`), and external MP3 voice lines into `/sdcard/Android/data/com.example.tvgame/files/content/` to add whole new islands like **Space Island** (*Rocket Launchpad*, *Solar Sky Station*, *Astronaut Planet Explorer*) plus 13 official expansion packs.
+10. **🚀 Hot-Swappable 10th+ External Islands (Official Example: `Space Island`)**: Without rebuilding or reinstalling the APK, educators and parents can sideload JSON manifests, custom `256×256` `.png`/`.webp` illustrations (decoded safely with `<=512px` downsampling and a `16 MB LruCache`), and external MP3 voice lines into `/sdcard/Android/data/com.example.tvgame/files/content/` to add whole new islands like **Space Island** (*Rocket Launchpad*, *Solar Sky Station*, *Astronaut Planet Explorer*) plus 13 official expansion packs.
 
 ---
 

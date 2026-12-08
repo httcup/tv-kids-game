@@ -12,12 +12,12 @@ window.TVGAME_LOCALES = {
     zh: {
       title: "魔法森林探险 · Android TV 3D 绘本早教剧场（2–6 岁）",
       description:
-        "专为客厅电视打造的 3D 黏土绘本早教应用：九大主题岛+外置太空岛热扩展、四阶 120 天（330 节）螺旋课程、15 套互动剧场、2,967 条离线双语配音、配套音频合成与 AI 一键装电视。",
+        "专为客厅电视打造的 2.5D 立体绘本早教应用：九大主题岛+外置太空岛热扩展、四阶 120 天（330 节）螺旋课程、15 套互动剧场、2,967 条离线双语配音与 Agent 一键装电视。",
     },
     en: {
-      title: "Magic Forest Quest · 3D Clay Picture-Book Android TV Learning (Ages 2–6)",
+      title: "Magic Forest Quest · Tactile Picture-Book Android TV Learning (Ages 2–6)",
       description:
-        "3D clay picture-book Android TV learning app for ages 2–6: 9 built-in islands + external Space Island expansion, 120-day (330-part) spiral curriculum, 15 TV engines, 17 talking stickers, and 2,967 offline neural voice cues.",
+        "Tactile 2.5D picture-book Android TV learning app for ages 2–6: 9 built-in islands + external Space Island expansion, 120-day (330-part) spiral curriculum, 15 TV engines, 17 talking stickers, and 2,967 offline neural voice cues.",
     },
     ja: {
       title: "魔法の森ぼうけん · Android TV 3D絵本知育（2〜6歳）",
@@ -46,13 +46,13 @@ window.TVGAME_LOCALES = {
       brandName: "魔法森林|探险",
       github: "在 GitHub 查看源码",
       heroBadge: "Android TV · 2–6 岁 · 纯遥控器操控",
-      heroTitle: "把客厅电视大屏，变成 3D 黏土早教森林",
+      heroTitle: "把客厅电视大屏，变成立体绘本早教森林",
       heroLead:
-        "专为 2–6 岁远距护眼设计的 3D 绘本风互动早教剧场：九大内置主题岛 + 外置「太空岛」热扩展、四阶 120 天（330 节）螺旋课、15 套遥控器交互引擎、9 语界面与 2,967 条离线双语自然配音。",
+        "专为 2–6 岁远距护眼设计的 2.5D 立体绘本风互动早教剧场：九大内置主题岛 + 外置「太空岛」热扩展、四阶 120 天（330 节）螺旋课、15 套遥控器交互引擎、9 语界面与 2,967 条离线双语自然配音。",
       ctaAgent: "复制到 Agent（自动装电视）",
       ctaPromo: "观看 60fps 宣传片",
       ctaDocs: "外置热扩展文档",
-      promoEyebrow: "60FPS 3D 黏土绘本宣传片",
+      promoEyebrow: "60FPS 立体绘本宣传片",
       promoTitle: "30 秒看懂客厅大屏早教森林",
       promoIntro:
         "原创马林巴与钢片琴纯器乐配乐 + 帧同步遥控器与开箱音效（零 TTS 语音干扰），完整呈现 3×3 九岛同屏网格、外置太空岛翻页、120 天螺旋课程、15 套交互剧场与 17 枚有声贴纸。",
@@ -70,7 +70,7 @@ window.TVGAME_LOCALES = {
       islandLogic: "逻辑岛",
       islandLogicDesc: "拨草躲猫猫、图形木匠、AB/AABB 火车、3×3 树屋数独、镜像与三步编程",
       islandAnimal: "动物岛",
-      islandAnimalDesc: "35 款 3D 黏土动物：农场朋友、动物找妈妈、食性、栖息地、脚印与本领",
+      islandAnimalDesc: "35 款立体绘本动物：农场朋友、动物找妈妈、食性、栖息地、脚印与本领",
       islandVehicle: "交通岛",
       islandVehicleDesc: "29 款海陆空载具：马路车、城市救援车队、工程车、红绿灯交警与火箭潜艇",
       islandDino: "恐龙岛",
@@ -83,7 +83,7 @@ window.TVGAME_LOCALES = {
       islandMusicDesc: "奇妙声音木窗（动物、风雨车船、快慢鼓、高低音、节奏回声）与乐器舞台",
       islandSpaceTitle: "◀ 岛屿 1/2 ▶ 外置第 10+ 座新岛热扩展（官方示例：太空岛）",
       islandSpaceDesc:
-        "无需重装 APK，通过 ADB 推送 JSON、透明 PNG/WebP 3D 黏土插画与 MP3 即可新增完整岛屿（如「星际火箭发射台」「云端空间站」「宇航员探秘」）及 13 套官方示例课包。",
+        "无需重装 APK，通过 ADB 推送 JSON、透明 PNG/WebP 立体绘本插画与 MP3 即可新增完整岛屿（如「星际火箭发射台」「云端空间站」「宇航员探秘」）及 13 套官方示例课包。",
       islandStickerPill: "9×2 图鉴墙 · 17 枚有声模切贴纸",
       currEyebrow: "儿童认知与百科发展里程碑 · 蒙氏渐隐引导",
       currTitle: "2–6 岁四阶 120 天螺旋课程（共 330 节）",
@@ -255,7 +255,7 @@ window.TVGAME_LOCALES = {
       installExample: "./scripts/push_example_content_pack.sh --restart",
       installVoice: "./scripts/generate_voice_raw.sh && python3 scripts/split_serena_voice_packs.py",
       footer:
-        "MIT 开源 Android TV 3D 黏土绘本早教应用 · 9 大内置岛 + 外置热扩展 · 四阶 120 天（330 节）螺旋课程",
+        "MIT 开源 Android TV 立体绘本早教应用 · 9 大内置岛 + 外置热扩展 · 四阶 120 天（330 节）螺旋课程",
       footerIntroZh: "中文产品介绍",
       footerIntroEn: "English Product Intro",
       footerPromo: "60fps 宣传片展映页",
@@ -286,13 +286,13 @@ window.TVGAME_LOCALES = {
       brandName: "Magic Forest| Quest",
       github: "View source on GitHub",
       heroBadge: "Android TV · Ages 2–6 · Pure Remote Control",
-      heroTitle: "Turn Your Family TV Into a 3D Clay Forest",
+      heroTitle: "Turn Your Family TV Into a Picture-Book Forest",
       heroLead:
-        "An eye-friendly 3D clay picture-book learning theater built natively for Android TV: 9 built-in islands + external Space Island hot-expansion, a 4-tier 120-day (330-part) spiral curriculum, 15 D-pad engines, 9 UI languages, and 2,967 offline neural voice cues.",
+        "An eye-friendly, tactile 2.5D picture-book learning theater built natively for Android TV: 9 built-in islands + external Space Island hot-expansion, a 4-tier 120-day (330-part) spiral curriculum, 15 D-pad engines, 9 UI languages, and 2,967 offline neural voice cues.",
       ctaAgent: "Copy Prompt for Agent",
       ctaPromo: "Watch 60fps Promo",
       ctaDocs: "External Expansion Guide",
-      promoEyebrow: "60FPS 3D CLAY MOTION PROMO",
+      promoEyebrow: "60FPS PICTURE-BOOK MOTION PROMO",
       promoTitle: "See Magic Forest Quest in 30 Seconds",
       promoIntro:
         "Original acoustic marimba & celesta score with frame-synced D-pad and treasure-chest SFX (zero TTS voiceover clutter)—showcasing the 3×3 nine-island grid, Space Island paging, 120-day spiral path, 15 interactive stages, and 17 talking stickers.",
@@ -310,9 +310,9 @@ window.TVGAME_LOCALES = {
       islandLogic: "Logic Island",
       islandLogicDesc: "Peek-a-boo, shapes, AB/AABB trains, 3×3 Treehouse Sudoku, mirror wings & 3-step coding",
       islandAnimal: "Animal Island",
-      islandAnimalDesc: "35 3D clay tokens: farm friends, baby & mom, diets, cozy habitats, pawprints & skills",
+      islandAnimalDesc: "35 storybook tokens: farm friends, baby & mom, diets, cozy habitats, pawprints & skills",
       islandVehicle: "Vehicle Island",
-      islandVehicleDesc: "29 3D clay vehicles: road cars, land/sea/sky, rescue squad, builders, traffic lights & rockets",
+      islandVehicleDesc: "29 storybook vehicles: road cars, land/sea/sky, rescue squad, builders, traffic lights & rockets",
       islandDino: "Dino Island",
       islandDinoDesc: "28 prehistoric tokens: Brachiosaurus, Triceratops armor, Pterosaurs, hatching eggs & fossils",
       islandGarden: "Garden Island",
@@ -323,7 +323,7 @@ window.TVGAME_LOCALES = {
       islandMusicDesc: "Wooden Sound Window (animals, weather, tempo, pitch & rhythm echo) plus instrument stage",
       islandSpaceTitle: "◀ Islands 1/2 ▶ External 10th+ Island Hot-Expansion (Official Example: Space Island)",
       islandSpaceDesc:
-        "Add whole new islands (Rocket Launchpad, Solar Sky Station, Astronaut Planet Explorer) with custom 256×256 PNG/WebP 3D clay art, 13 example packs, and MP3 voice cues via ADB—no APK rebuild needed.",
+        "Add whole new islands (Rocket Launchpad, Solar Sky Station, Astronaut Planet Explorer) with custom 256×256 PNG/WebP illustrations, 13 example packs, and MP3 voice cues via ADB—no APK rebuild needed.",
       islandStickerPill: "9×2 Album Wall · 17 Talking Die-Cut Stickers",
       currEyebrow: "DEVELOPMENTAL MILESTONES · MONTESSORI SCAFFOLDING",
       currTitle: "4 Age Tiers · 120-Day Spiral Curriculum (330 Parts)",
@@ -495,7 +495,7 @@ window.TVGAME_LOCALES = {
       installExample: "./scripts/push_example_content_pack.sh --restart",
       installVoice: "./scripts/generate_voice_raw.sh && python3 scripts/split_serena_voice_packs.py",
       footer:
-        "MIT Open-Source Android TV 3D Clay Picture-Book Learning · 9+ Islands · 4-Tier 120-Day (330-Part) Curriculum",
+        "MIT Open-Source Android TV Picture-Book Learning · 9+ Islands · 4-Tier 120-Day (330-Part) Curriculum",
       footerIntroZh: "中文产品介绍",
       footerIntroEn: "English Product Intro",
       footerPromo: "60fps Promo Showcase",
