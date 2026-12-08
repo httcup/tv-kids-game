@@ -76,7 +76,10 @@ data class SortRound(
     val id: Int,
     val bodyColor: Color,
     val bellyColor: Color,
-    val initialOrder: List<BearSize>
+    val initialOrder: List<BearSize>,
+    val promptTitle: LocalizedText? = null,
+    val spokenPrompt: LocalizedText? = null,
+    val promptAudioKey: String? = null
 )
 
 data class PaintChoice(

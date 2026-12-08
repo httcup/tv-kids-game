@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "gameType": "veggie_garden",
+  "packId": "garden_harvest_external",
+  "mode": "FARM_TO_TABLE",
+  "plugin": {
+    "id": "ext_garden_harvest_feast",
+    "gameType": "veggie_garden",
+    "categoryId": "garden",
+    "ageMin": 2,
+    "ageMax": 6,
+    "title": {
+      "zh": "田园丰收美食节（外置包）",
+      "en": "Garden Harvest Food Fest"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "蔬果岛 · 田园丰收美食节",
+      "en": "Garden Island · Harvest Food Fest"
+    }
+  },
+  "intro": {
+    "showcaseArt": "PINEAPPLE",
+    "companionArt": "FOOD_FRUIT_JUICE",
+    "inviteVoice": {
+      "zh": "欢迎来到田园丰收外置美食节！按一下确认键，拨开翠绿果叶采摘今日特选大水果吧！",
+      "en": "Welcome to the Garden Harvest Food Fest! Press OK to part the leaves and pick today's special fruit!"
+    },
+    "inviteAudioKey": "ext_garden_feast_intro",
+    "revealVoice": {
+      "zh": "好香甜呀！头戴绿叶小皇冠的金菠萝摘下来啦！再按确认键开启丰收美食挑战吧！",
+      "en": "So sweet! Golden Pineapple wearing its leafy green crown is ready! Press OK to start!"
+    },
+    "revealAudioKey": "ext_garden_feast_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_feast_g1",
+      "isGuided": true,
+      "badgeArt": "PINEAPPLE",
+      "promptTitle": {
+        "zh": "跟着选：摘下头戴绿叶皇冠的金菠萝",
+        "en": "Follow: Pick golden Pineapple with a leafy crown"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，摘下头顶绿叶皇冠、身披金黄菱格花纹的金菠萝吧！",
+        "en": "Follow the arrow and pick golden Pineapple wearing a spiky green leaf crown!"
+      },
+      "promptAudioKey": "garden_ext_feast_g1_prompt",
+      "options": [
+        "PINEAPPLE",
+        "BROCCOLI"
+      ],
+      "correctArt": "PINEAPPLE"
+    },
+    {
+      "id": "ext_feast_q1",
+      "isGuided": false,
+      "badgeArt": "APPLE",
+      "promptTitle": {
+        "zh": "把红苹果横着切开，果核正中间藏着哪颗五角小星星？",
+        "en": "Slice a red apple across — which slice shows a star?"
+      },
+      "spokenPrompt": {
+        "zh": "红苹果横着切一刀，白白果肉正中间的苹果籽会排成小星星，快找出来吧！",
+        "en": "Cut a red apple across the middle and its seeds make a star! Pick the star apple core!"
+      },
+      "promptAudioKey": "garden_ext_feast_q1_prompt",
+      "options": [
+        "SLICE_APPLE_STAR",
+        "SLICE_WATERMELON",
+        "SLICE_ORANGE"
+      ],
+      "correctArt": "SLICE_APPLE_STAR"
+    },
+    {
+      "id": "ext_feast_q2",
+      "isGuided": false,
+      "badgeArt": "KIWI",
+      "promptTitle": {
+        "zh": "毛茸茸的棕色猕猴桃切开后，里面是哪块翡翠绿果肉？",
+        "en": "What emerald-green slice hides inside fuzzy brown Kiwi?"
+      },
+      "spokenPrompt": {
+        "zh": "猕猴桃外皮棕毛茸茸，切开却是翠绿果肉围着一圈小黑籽，选出绿心猕猴桃吧！",
+        "en": "Fuzzy brown outside and bright green with tiny black seeds inside — pick the sliced kiwi!"
+      },
+      "promptAudioKey": "garden_ext_feast_q2_prompt",
+      "options": [
+        "SLICE_KIWI",
+        "SLICE_ORANGE",
+        "PEA_POD"
+      ],
+      "correctArt": "SLICE_KIWI"
+    },
+    {
+      "id": "ext_feast_q3",
+      "isGuided": false,
+      "badgeArt": "GROW_UNDERGROUND",
+      "promptTitle": {
+        "zh": "挖开松软的泥土地下，哪一种圆滚滚的蔬菜藏在土里长大？",
+        "en": "Dig into the soil! Which round veggie grows underground?"
+      },
+      "spokenPrompt": {
+        "zh": "红苹果长在树上、紫葡萄挂在藤架上，哪一颗圆土豆是藏在泥土地下长大的？",
+        "en": "Apples grow on trees and grapes on vines — pick the round potato that grows underground!"
+      },
+      "promptAudioKey": "garden_ext_feast_q3_prompt",
+      "options": [
+        "POTATO",
+        "APPLE",
+        "GRAPES"
+      ],
+      "correctArt": "POTATO"
+    },
+    {
+      "id": "ext_feast_q4",
+      "isGuided": false,
+      "badgeArt": "CORN",
+      "promptTitle": {
+        "zh": "农田里的金黄玉米粒放进锅里加热，砰的一声会变成什么美食？",
+        "en": "Heat golden corn kernels and pop! What treat do they make?"
+      },
+      "spokenPrompt": {
+        "zh": "金黄玉米粒受热砰砰开花，会变成哪一桶电影院里香香脆脆的爆米花？",
+        "en": "Warm up golden corn kernels until they pop into a red-striped bucket of crunchy popcorn!"
+      },
+      "promptAudioKey": "garden_ext_feast_q4_prompt",
+      "options": [
+        "FOOD_POPCORN",
+        "FOOD_TOMATO_SAUCE",
+        "EGGPLANT"
+      ],
+      "correctArt": "FOOD_POPCORN"
+    },
+    {
+      "id": "ext_feast_q5",
+      "isGuided": false,
+      "badgeArt": "STRAWBERRY",
+      "promptTitle": {
+        "zh": "新鲜甜草莓洗干净放进料理杯，能榨出哪杯插吸管的饮品？",
+        "en": "Blend fresh sweet strawberries to make which pink drink?"
+      },
+      "spokenPrompt": {
+        "zh": "丰收美食节压轴题！新鲜甜草莓榨一榨，会变成哪一杯酸甜好喝的鲜榨果汁？",
+        "en": "Final harvest treat! Blend ripe sweet strawberries to make which cup of fresh fruit juice?"
+      },
+      "promptAudioKey": "garden_ext_feast_q5_prompt",
+      "options": [
+        "FOOD_FRUIT_JUICE",
+        "FOOD_TOMATO_SAUCE",
+        "WHITE_RADISH"
+      ],
+      "correctArt": "FOOD_FRUIT_JUICE"
+    }
+  ]
+}

@@ -68,6 +68,7 @@ import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.ui.components.CelebrationConfettiOverlay
 import com.example.tvgame.ui.components.CuteFruitIllustration
+import com.example.tvgame.ui.components.ExternalBitmapArtwork
 import com.example.tvgame.ui.components.FloatingJoyBox
 import com.example.tvgame.ui.components.GuidedCardPointer
 import com.example.tvgame.ui.components.GuidedPointerMode
@@ -313,9 +314,8 @@ fun ColorMatchScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (pickedCorrectFruit != null) {
-                                    CuteFruitIllustration(
-                                        fruitType = pickedCorrectFruit.fruitType,
-                                        color = pickedCorrectFruit.color,
+                                    ColorOptionArtwork(
+                                        option = pickedCorrectFruit,
                                         modifier = Modifier
                                             .size(34.dp)
                                             .offset(y = (-11).dp)
@@ -357,10 +357,10 @@ fun ColorMatchScreen(
                                 audioManager.playSuccessChime()
                                 if (awardsStar) {
                                     earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
-                                    audioManager.speakEncouragement(language)
                                 }
+                                audioManager.speakEncouragement(language)
                                 scope.launch {
-                                    delay(1220L)
+                                    audioManager.awaitVoiceAndToddlerBuffer()
                                     if (currentIndex + 1 < questions.size) {
                                         currentIndex += 1
                                     } else {
@@ -729,9 +729,8 @@ private fun InteractiveOrchardIntroStage(
                             }
 
                             FloatingJoyBox(active = interactionStep == 0 && !perf.isLowPowerDevice) {
-                                CuteFruitIllustration(
-                                    fruitType = fruit.fruitType,
-                                    color = fruit.color,
+                                ColorOptionArtwork(
+                                    option = fruit,
                                     modifier = Modifier
                                         .size(122.dp)
                                         .graphicsLayer {
@@ -788,9 +787,8 @@ private fun InteractiveOrchardIntroStage(
                                 .offset(x = 166.dp, y = 52.dp)
                                 .size(118.dp)
                         ) {
-                            CuteFruitIllustration(
-                                fruitType = contrastOther.fruitType,
-                                color = contrastOther.color,
+                            ColorOptionArtwork(
+                                option = contrastOther,
                                 modifier = Modifier
                                     .size(98.dp)
                                     .graphicsLayer {
@@ -856,9 +854,8 @@ private fun InteractiveOrchardIntroStage(
                                 )
                             }
                             FloatingJoyBox(active = !perf.isLowPowerDevice) {
-                                CuteFruitIllustration(
-                                    fruitType = fruit.fruitType,
-                                    color = fruit.color,
+                                ColorOptionArtwork(
+                                    option = fruit,
                                     modifier = Modifier
                                         .size(114.dp)
                                         .graphicsLayer {
@@ -1234,12 +1231,37 @@ private fun FruitToyCard(
                     },
                 contentAlignment = Alignment.Center
             ) {
-                CuteFruitIllustration(
-                    fruitType = option.fruitType,
-                    color = option.color,
+                ColorOptionArtwork(
+                    option = option,
                     modifier = Modifier.size(138.dp)
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ColorOptionArtwork(
+    option: ColorOption,
+    modifier: Modifier = Modifier
+) {
+    if (!option.imageToken.isNullOrBlank()) {
+        ExternalBitmapArtwork(
+            tokenOrPath = option.imageToken,
+            modifier = modifier,
+            fallback = {
+                CuteFruitIllustration(
+                    fruitType = option.fruitType,
+                    color = option.color,
+                    modifier = modifier
+                )
+            }
+        )
+    } else {
+        CuteFruitIllustration(
+            fruitType = option.fruitType,
+            color = option.color,
+            modifier = modifier
+        )
     }
 }

@@ -20,6 +20,15 @@ interface EmbeddedPiperSpeaker {
         onFailure: (() -> Unit)? = null
     ): Boolean
 
+    /** Whether this implementation accurately tracks synthesis and PCM playback state. */
+    fun tracksPlaybackState(): Boolean = false
+
+    /** True while neural synthesis is queued/running or synthesized PCM is still playing. */
+    fun isSpeaking(): Boolean = false
+
+    /** Remaining PCM playback time in milliseconds if known, or 0L when idle. */
+    fun remainingPlaybackMs(): Long = 0L
+
     fun stop() {}
     fun release() {}
 }

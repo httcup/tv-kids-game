@@ -1,5 +1,8 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
+import com.example.tvgame.ui.components.StorybookStarGlyph
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -120,14 +123,23 @@ fun CategoryHubScreen(
             "number" -> VoiceCue.NUMBER_HUB_WELCOME
             "logic" -> VoiceCue.LOGIC_HUB_WELCOME
             "music" -> VoiceCue.MUSIC_HUB_WELCOME
+            "animal" -> VoiceCue.ANIMAL_HUB_WELCOME
+            "vehicle" -> VoiceCue.VEHICLE_HUB_WELCOME
+            "dino" -> VoiceCue.DINO_HUB_WELCOME
+            "garden" -> VoiceCue.GARDEN_HUB_WELCOME
+            "weather" -> VoiceCue.WEATHER_HUB_WELCOME
             else -> category.voiceCue
         }
     }
 
     LaunchedEffect(category.id, lang) {
         suppressInitialFocusVoice = true
-        val fallbackWelcome = strings.categoryPickPrompt(category.title.get(lang))
-        audioManager.speak(fallbackWelcome, welcomeCue)
+        val welcomeText = category.hubWelcomeVoice?.get(lang)
+            ?: strings.categoryPickPrompt(category.title.get(lang))
+        val welcomeRawKey = category.hubWelcomeRawKey
+            ?: welcomeCue?.rawKey
+            ?: "${category.id.lowercase()}_hub_welcome"
+        audioManager.speakByKey(welcomeText, welcomeRawKey)
         delay(120L)
         runCatching { listState.scrollToItem(initialFocusIdx) }
         runCatching { targetFocus.requestFocus() }
@@ -216,11 +228,11 @@ fun CategoryHubScreen(
             ) { isPillFocused ->
                 Box(
                     modifier = Modifier
-                        .padding(horizontal = 16.dp)
-                        .height(44.dp),
+                        .fillMaxHeight()
+                        .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
+                    StorybookSymbolText(
                         text = pillLabel,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -359,13 +371,11 @@ fun CategoryHubScreen(
                                 modifier = Modifier
                                     .align(Alignment.TopStart)
                                     .padding(12.dp),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = topTag,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = if (isToday) Color.White else if (ageFit) TextWarmDark else TextWarmMuted,
+                                Box(
+                                    contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(
@@ -380,7 +390,14 @@ fun CategoryHubScreen(
                                             RoundedCornerShape(12.dp)
                                         )
                                         .padding(horizontal = 10.dp, vertical = 4.dp)
-                                )
+                                ) {
+                                    StorybookSymbolText(
+                                        text = topTag,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = if (isToday) Color.White else if (ageFit) TextWarmDark else TextWarmMuted
+                                    )
+                                }
                             }
 
                             if (completed) {
@@ -394,7 +411,10 @@ fun CategoryHubScreen(
                                         .border(2.dp, Color.White, CircleShape),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(text = "★", fontSize = 16.sp, color = Color.White)
+                                    StorybookStarGlyph(
+                                        tint = Color.White,
+                                        modifier = Modifier.size(17.dp)
+                                    )
                                 }
                             }
 

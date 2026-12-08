@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Version tag label for artifact names (e.g. v1.1.0)"
+        description: "Version tag label for artifact names (e.g. v1.3.0)"
         required: true
         default: v0.0.0-manual
 
@@ -27,8 +27,8 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Grant execute permission for gradlew & scripts
+        run: chmod +x gradlew scripts/check_apk_voice_raw.sh scripts/split_serena_voice_packs.py
 
       - name: Resolve release tag
         id: meta
@@ -39,55 +39,54 @@ jobs:
             echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Run unit tests
+      - name: Run unit tests (lite & full)
         run: >
-          ./gradlew :app:testDebugUnitTest
+          ./gradlew :app:testLiteDebugUnitTest :app:testFullDebugUnitTest
           -x lint
           --no-daemon
 
-      - name: Build release APK (TV sideload, debug-signed)
+      - name: Build Lite & Full release APKs (ABI splits, debug-signed for TV sideload)
         run: >
-          ./gradlew :app:assembleRelease
+          ./gradlew :app:assembleLiteRelease :app:assembleFullRelease
           -Ptvgame.signReleaseWithDebugKey=true
-          -x lintVitalAnalyzeRelease
-          -x lintVitalReportRelease
-          -x lintVitalRelease
+          -x lintVitalAnalyzeLiteRelease
+          -x lintVitalReportLiteRelease
+          -x lintVitalLiteRelease
+          -x lintVitalAnalyzeFullRelease
+          -x lintVitalReportFullRelease
+          -x lintVitalFullRelease
           -x lint
           --no-daemon
 
-      - name: Rename APK
+      - name: Build deterministic Serena on-demand ZIP packs
+        run: python3 scripts/split_serena_voice_packs.py
+
+      - name: Stage Lite & Full release APKs
+        id: apk
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
-          SRC="app/build/outputs/apk/release/app-release.apk"
-          if [[ ! -f "$SRC" ]]; then
-            SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
-          fi
-          if [[ ! -f "$SRC" ]]; then
-            echo "No release APK found" >&2
-            ls -laR app/build/outputs/apk/ || true
-            exit 1
-          fi
-          DEST="tv-kids-game-${TAG}.apk"
-          cp "$SRC" "$DEST"
-          echo "apk=$DEST" >> "$GITHUB_OUTPUT"
-          echo "bytes=$(wc -c < "$DEST")" >> "$GITHUB_OUTPUT"
-        id: apk
+          cp app/build/outputs/apk/lite/release/app-lite-armeabi-v7a-release.apk "tv-kids-game-${TAG}-lite-armeabi-v7a.apk"
+          cp app/build/outputs/apk/lite/release/app-lite-arm64-v8a-release.apk "tv-kids-game-${TAG}-lite-arm64-v8a.apk"
+          cp app/build/outputs/apk/lite/release/app-lite-universal-release.apk "tv-kids-game-${TAG}.apk"
+          cp app/build/outputs/apk/full/release/app-full-armeabi-v7a-release.apk "tv-kids-game-${TAG}-full-armeabi-v7a.apk"
+          cp app/build/outputs/apk/full/release/app-full-arm64-v8a-release.apk "tv-kids-game-${TAG}-full-arm64-v8a.apk"
+          cp app/build/outputs/apk/full/release/app-full-universal-release.apk "tv-kids-game-${TAG}-full-universal.apk"
+          ./scripts/check_apk_voice_raw.sh "tv-kids-game-${TAG}-lite-armeabi-v7a.apk" 500
+          ./scripts/check_apk_voice_raw.sh "tv-kids-game-${TAG}-lite-arm64-v8a.apk" 500
+          ./scripts/check_apk_voice_raw.sh "tv-kids-game-${TAG}-full-armeabi-v7a.apk" 2967
+          ./scripts/check_apk_voice_raw.sh "tv-kids-game-${TAG}-full-arm64-v8a.apk" 2967
+          echo "apk=tv-kids-game-${TAG}.apk" >> "$GITHUB_OUTPUT"
 
-      - name: Require bundled VoiceCue mp3s in the release APK
-        run: |
-          chmod +x scripts/check_apk_voice_raw.sh
-          ./scripts/check_apk_voice_raw.sh "${{ steps.apk.outputs.apk }}"
-
-      - name: Build debug APK
+      - name: Build Lite debug APK
         run: >
-          ./gradlew :app:assembleDebug
+          ./gradlew :app:assembleLiteDebug
           -x lint
           --no-daemon
 
       - name: Stage debug artifact
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
-          cp app/build/outputs/apk/debug/app-debug.apk "tv-kids-game-${TAG}-debug.apk"
+          cp app/build/outputs/apk/lite/debug/app-lite-universal-debug.apk "tv-kids-game-${TAG}-debug.apk"
 
       - name: Read app version from Gradle
         id: ver
@@ -105,21 +104,31 @@ jobs:
           name: ${{ steps.meta.outputs.tag }} (versionName ${{ steps.ver.outputs.name }})
           generate_release_notes: true
           body: |
-            ## Android TV install
+            ## Android TV install (Lite On-Demand & Full Offline Flavors)
 
-            - **Recommended:** `${{ steps.apk.outputs.apk }}` — `release` build (minified), signed for sideload with the standard debug key (`adb install -r`).
-            - **Alternative:** `tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk` — faster iteration, matches `./scripts/install_debug_apk.sh`.
+            - **Recommended Smart TV (32-bit `armeabi-v7a`):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-armeabi-v7a.apk`
+            - **Recommended 4K TV Box (64-bit `arm64-v8a`):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-arm64-v8a.apk`
+            - **Lite Universal (`armeabi-v7a` + `arm64-v8a` + `x86_64`, safe fallback):** `tv-kids-game-${{ steps.meta.outputs.tag }}.apk`
+            - **100% Offline All-in-One (`full` flavor, all 2,967 Serena MP3s bundled):**
+              - 32-bit Smart TV (`armeabi-v7a`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-armeabi-v7a.apk`
+              - 64-bit TV Box (`arm64-v8a`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-arm64-v8a.apk`
+              - Universal (`armeabi-v7a` + `arm64-v8a` + `x86_64`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-universal.apk`
 
-            **Voice:** welcome / island / feedback lines are **bundled `res/raw` MP3s** (no system TTS, no Piper pack). Optional Piper packs only cover **dynamic** question text.
-
-            ```bash
-            adb install -r tv-kids-game-${{ steps.meta.outputs.tag }}.apk
-            ```
-
-            External content: `/sdcard/Android/data/com.example.tvgame/files/content/`
+            **Serena Voice Packs (`lite` auto-fetches over Wi-Fi via OSS + GitHub 32KB racing, or manage in Parent Center -> Offline Voice Packs):**
+            - `serena-zh-courses-v1.zip` (945 MP3s)
+            - `serena-en-core-v1.zip` (497 MP3s)
+            - `serena-en-courses-v1.zip` (945 MP3s)
           files: |
-            ${{ steps.apk.outputs.apk }}
+            tv-kids-game-${{ steps.meta.outputs.tag }}-lite-armeabi-v7a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-lite-arm64-v8a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-armeabi-v7a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-arm64-v8a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-universal.apk
             tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk
+            build/serena_voice_packs/serena-zh-courses-v1.zip
+            build/serena_voice_packs/serena-en-core-v1.zip
+            build/serena_voice_packs/serena-en-courses-v1.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -129,5 +138,11 @@ jobs:
         with:
           name: apk-${{ steps.meta.outputs.tag }}
           path: |
+            tv-kids-game-${{ steps.meta.outputs.tag }}-lite-armeabi-v7a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-lite-arm64-v8a.apk
             tv-kids-game-${{ steps.meta.outputs.tag }}.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-armeabi-v7a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-arm64-v8a.apk
+            tv-kids-game-${{ steps.meta.outputs.tag }}-full-universal.apk
             tv-kids-game-${{ steps.meta.outputs.tag }}-debug.apk
+            build/serena_voice_packs/*.zip

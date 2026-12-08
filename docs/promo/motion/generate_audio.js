@@ -243,7 +243,6 @@ function generateSoundtrack(_lang, outWavPath) {
     const barDur = barIdx === 13 ? bar * 0.94 : bar;
     addWarmPadChord(musicL, musicR, tBar, barDur, b.chord, barIdx === 13 ? 0.052 : 0.044);
 
-    // Warm felt piano broken chord accompaniment
     b.chord.forEach((cMidi, cIdx) => {
       if (barIdx < 13) {
         addFeltPianoNote(musicL, musicR, tBar + cIdx * (beat * 0.5), cMidi, beat * 1.4, 0.048, -0.25 + cIdx * 0.16);
@@ -273,7 +272,6 @@ function generateSoundtrack(_lang, outWavPath) {
     });
   });
 
-  // Final resolving celesta chord
   [65, 69, 72, 77, 81, 89].forEach((m, idx) => {
     addCelestaNote(musicL, musicR, 13 * bar + beat * 1.8 + idx * 0.055, m, 2.2, 0.072, -0.3 + idx * 0.12);
   });
@@ -282,23 +280,29 @@ function generateSoundtrack(_lang, outWavPath) {
   addSparkleSweep(sfxL, sfxR, 0.30, 77, 5, 0.06, 0.072);
   addDpadClick(sfxL, sfxR, 2.15, true);
 
-  addDpadClick(sfxL, sfxR, 6.20, false);
-  addDpadClick(sfxL, sfxR, 7.35, false);
-  addDpadClick(sfxL, sfxR, 8.50, false);
-  addDpadClick(sfxL, sfxR, 9.55, true);
+  // Act 2: D-Pad hops across Today's Stage -> Color -> Animal -> Dino -> Weather -> Space Island Pager
+  addDpadClick(sfxL, sfxR, 5.35, true);
+  addDpadClick(sfxL, sfxR, 6.15, false);
+  addDpadClick(sfxL, sfxR, 7.05, false);
+  addDpadClick(sfxL, sfxR, 7.95, false);
+  addDpadClick(sfxL, sfxR, 8.80, false);
+  addDpadClick(sfxL, sfxR, 9.65, true);
 
+  // Act 3: 4-tier cascade & Montessori Quiz solve
   [72, 76, 79, 84].forEach((m, i) => {
-    addCelestaNote(sfxL, sfxR, 10.85 + i * 0.28, m, 0.45, 0.082, -0.3 + i * 0.2);
+    addCelestaNote(sfxL, sfxR, 10.75 + i * 0.24, m, 0.45, 0.082, -0.3 + i * 0.2);
   });
   addDpadClick(sfxL, sfxR, 14.35, true);
   addSparkleSweep(sfxL, sfxR, 14.40, 81, 4, 0.05, 0.075);
 
-  addBubbleSfx(sfxL, sfxR, 16.95);
-  addSparkleSweep(sfxL, sfxR, 17.32, 79, 5, 0.05, 0.082);
-  addDpadClick(sfxL, sfxR, 18.45, false);
-  addDpadClick(sfxL, sfxR, 19.55, false);
+  // Act 4: Paint cauldron bubble, Make-10 boat snap, Dino egg crack & Rocket sparkle
+  addBubbleSfx(sfxL, sfxR, 16.85);
+  addSparkleSweep(sfxL, sfxR, 17.22, 79, 5, 0.05, 0.082);
+  addDpadClick(sfxL, sfxR, 17.90, false);
+  addDpadClick(sfxL, sfxR, 18.75, true);
+  addSparkleSweep(sfxL, sfxR, 19.60, 81, 4, 0.05, 0.072);
 
-  // Act 5 Treasure Chest Pop Fanfare
+  // Act 5: Treasure Chest Pop Fanfare
   addDpadClick(sfxL, sfxR, 22.45, true);
   addSparkleSweep(sfxL, sfxR, 22.52, 77, 7, 0.05, 0.105);
 

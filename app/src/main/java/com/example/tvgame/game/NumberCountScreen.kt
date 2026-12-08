@@ -346,7 +346,7 @@ fun NumberCountScreen(
                                 audioManager.playSuccessChime()
                                 audioManager.speakEncouragement(language)
                                 scope.launch {
-                                    delay(1240L)
+                                    audioManager.awaitVoiceAndToddlerBuffer()
                                     if (currentIndex + 1 < questions.size) {
                                         currentIndex += 1
                                     } else {

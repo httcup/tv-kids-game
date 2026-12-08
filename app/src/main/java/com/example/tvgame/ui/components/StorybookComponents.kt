@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -423,7 +425,7 @@ fun ToyFocusCard(
         }
     }
 
-    val scale by animateFloatAsState(
+    val scaleState = animateFloatAsState(
         targetValue = if (isFocused) focusedScale else 1.0f,
         animationSpec = if (perf.isLowPowerDevice) {
             tween(durationMillis = 120, easing = FastOutSlowInEasing)
@@ -435,7 +437,7 @@ fun ToyFocusCard(
         },
         label = "toy_card_scale"
     )
-    val liftPx by animateFloatAsState(
+    val liftPxState = animateFloatAsState(
         targetValue = if (isFocused) with(density) { (-6).dp.toPx() } else 0f,
         animationSpec = if (perf.isLowPowerDevice) {
             tween(durationMillis = 120, easing = FastOutSlowInEasing)
@@ -445,18 +447,17 @@ fun ToyFocusCard(
         label = "toy_card_lift"
     )
 
-    // 仅在卡片处于聚焦态且高配模式时运行细腻呼吸高光，未聚焦卡片零空转开销
-    val haloAlpha = if (isFocused && perf.enableFocusPulse) {
+    // 仅在卡片处于聚焦态且高配模式时运行细腻呼吸高光，且将状态读取下沉到绘制阶段，零 60fps 重组
+    val haloAlphaState: State<Float>? = if (isFocused && perf.enableFocusPulse) {
         val pulseTransition = rememberInfiniteTransition(label = "focus_halo_pulse")
-        val anim by pulseTransition.animateFloat(
+        pulseTransition.animateFloat(
             initialValue = 0.80f,
             targetValue = 1.0f,
             animationSpec = infiniteRepeatable(tween(920, easing = FastOutSlowInEasing), RepeatMode.Reverse),
             label = "halo_alpha"
         )
-        anim
     } else {
-        0.96f
+        null
     }
 
     val shape = remember(cornerRadius) { RoundedCornerShape(cornerRadius) }
@@ -467,9 +468,10 @@ fun ToyFocusCard(
         modifier = modifier
             .zIndex(if (isFocused) 1f else 0f)
             .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                translationY = liftPx
+                val s = scaleState.value
+                scaleX = s
+                scaleY = s
+                translationY = liftPxState.value
                 this.shape = shape
                 clip = true
             }
@@ -497,7 +499,8 @@ fun ToyFocusCard(
             .focusable()
             .clickable { triggerSelect() }
     ) {
-        // 积木 3D 底部厚度（聚焦时同步泛起柔和琥珀金底座深度）
+        // 积木 3D 底部厚度（小高度胶囊自动收窄底座厚度，防止挤压文字垂直居中空间）
+        val depthOffset = if (cornerRadius <= 18.dp) 4.dp else 7.dp
         val activeBaseDepth = if (isFocused) {
             lerp(depthColor, FocusRingGold, 0.55f)
         } else {
@@ -506,7 +509,7 @@ fun ToyFocusCard(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .padding(top = 7.dp)
+                .padding(top = depthOffset)
                 .clip(shape)
                 .background(activeBaseDepth)
         )
@@ -518,10 +521,16 @@ fun ToyFocusCard(
         }
 
         // 卡片本体与双层绘本高光焦点框
+        val resolvedBorderColor = when {
+            isFocused -> (selectedRingColor ?: focusBorderColor)
+            selectedRingColor != null -> selectedRingColor
+            else -> depthColor.copy(alpha = 0.50f)
+        }
+        val borderWidthDp = if (isFocused) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .padding(bottom = 7.dp)
+                .padding(bottom = depthOffset)
                 .shadow(
                     elevation = faceShadowElevation,
                     shape = shape,
@@ -531,15 +540,20 @@ fun ToyFocusCard(
                 )
                 .clip(shape)
                 .background(baseColor)
-                .border(
-                    width = if (isFocused) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp,
-                    color = when {
-                        isFocused -> (selectedRingColor ?: focusBorderColor).copy(alpha = haloAlpha)
-                        selectedRingColor != null -> selectedRingColor
-                        else -> depthColor.copy(alpha = 0.50f)
-                    },
-                    shape = shape
-                )
+                .drawWithContent {
+                    drawContent()
+                    val strokePx = borderWidthDp.toPx()
+                    val halfStroke = strokePx / 2f
+                    val radiusPx = (cornerRadius.toPx() - halfStroke).coerceAtLeast(0f)
+                    val borderAlpha = if (isFocused) (haloAlphaState?.value ?: 0.96f) else 1f
+                    drawRoundRect(
+                        color = resolvedBorderColor.copy(alpha = resolvedBorderColor.alpha * borderAlpha),
+                        topLeft = Offset(halfStroke, halfStroke),
+                        size = Size(size.width - strokePx, size.height - strokePx),
+                        cornerRadius = CornerRadius(radiusPx, radiusPx),
+                        style = Stroke(width = strokePx)
+                    )
+                }
         ) {
             Box(
                 modifier = Modifier
@@ -562,7 +576,8 @@ fun ToyFocusCard(
                                 alpha = if (isFocused) 0.38f else 0.24f
                             )
                         }
-                    }
+                    },
+                contentAlignment = Alignment.Center
             ) {
                 content(isFocused)
             }
@@ -606,7 +621,7 @@ fun ToyActionButton(
                 .padding(horizontal = 16.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(
+            StorybookSymbolText(
                 text = text,
                 fontSize = fontSize,
                 fontWeight = FontWeight.ExtraBold,
@@ -625,22 +640,22 @@ fun FloatingJoyBox(
     content: @Composable BoxScope.() -> Unit
 ) {
     val enableAmbient = LocalTvPerformanceProfile.current.enableAmbientAnimations
-    val density = LocalDensity.current
-    val bobPx = if (active && enableAmbient) {
+    val bobDpState: State<Float>? = if (active && enableAmbient) {
         val infinite = rememberInfiniteTransition(label = "joy_bob")
-        val bobDp by infinite.animateFloat(
+        infinite.animateFloat(
             initialValue = 0f,
             targetValue = -6f,
             animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
             label = "bob_y"
         )
-        with(density) { bobDp.dp.toPx() }
     } else {
-        0f
+        null
     }
 
     Box(
-        modifier = modifier.graphicsLayer { translationY = bobPx },
+        modifier = modifier.graphicsLayer {
+            translationY = if (bobDpState != null) bobDpState.value.dp.toPx() else 0f
+        },
         contentAlignment = Alignment.Center,
         content = content
     )
@@ -767,15 +782,24 @@ fun LevelStarBadge(
         modifier = modifier
     ) {
         if (total == 0 || total > 10) {
-            Text(
-                text = "★ $earned",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = StarGold,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
                     .border(2.dp, CreamBorder, RoundedCornerShape(28.dp))
                     .padding(horizontal = 18.dp, vertical = 10.dp)
-            )
+            ) {
+                StorybookStarGlyph(
+                    tint = StarGold,
+                    modifier = Modifier.size(20.dp)
+                )
+                Text(
+                    text = "$earned",
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = StarGold
+                )
+            }
         } else {
             val dot = if (total <= 5) 32.dp else 28.dp
             val gap = if (total <= 5) 7.dp else 6.dp
@@ -788,7 +812,10 @@ fun LevelStarBadge(
                     .padding(horizontal = 12.dp, vertical = 7.dp)
             ) {
                 for (rowStart in 0 until total step perRow) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(gap),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         for (idx in rowStart until minOf(rowStart + perRow, total)) {
                             StarDot(filled = idx < earned, size = dot, lowPower = lowPower)
                         }
@@ -820,10 +847,9 @@ private fun StarDot(filled: Boolean, size: Dp, lowPower: Boolean) {
             },
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = "★",
-            fontSize = (size.value * 0.55f).sp,
-            color = if (filled) Color.White else Color(0xFFB5AA98)
+        StorybookStarGlyph(
+            tint = if (filled) Color.White else Color(0xFFB5AA98),
+            modifier = Modifier.size(size * 0.56f)
         )
     }
 }
@@ -855,8 +881,8 @@ fun MascotPromptBubble(
                 LittleBearAvatar(modifier = Modifier.size(56.dp))
             }
 
-            Column {
-                Text(
+            Column(verticalArrangement = Arrangement.Center) {
+                StorybookSymbolText(
                     text = title,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -864,9 +890,9 @@ fun MascotPromptBubble(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (hasSubtitle && subtitle != null) {
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
+                if (!subtitle.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(3.dp))
+                    StorybookSymbolText(
                         text = subtitle,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -1319,11 +1345,13 @@ fun GuidedCardPointer(
 private val KeycapPrefixes = listOf(
     "◀ ▶ ▲ ▼",
     "▲ ▼ ◀ ▶",
+    "● OK ▶",
     "◀ ▶",
     "▲ ▼",
     "▲▼",
     "● OK",
     "OK",
+    "●",
     "▲",
     "▼",
     "◀",
@@ -1333,11 +1361,20 @@ private val KeycapPrefixes = listOf(
 
 /**
  * 绘本键帽式底部遥控器操作提示栏：
- * - 自动将按键符号（`▲`、`◀ ▶`、`● OK`、`↩`）渲染为立体暖石键帽，与说明文字形成清晰层次；
+ * - 全部按键符号（`▲`、`▼`、`◀`、`▶`、`● OK`、`↩`、`↻`）统一使用自绘几何居中 Canvas 矢量图标渲染在等高键帽胶囊内，
+ *   彻底杜绝不同 Android TV 固件符号字体基线下沉、`↩` 底部被裁断或图标与文字不在同一水平中线的问题；
  * - 自动将系统蓝色 `🔊` Emoji 替换为绘本暖色矢量小喇叭 [StorybookSpeakerWaveIcon]，整体色调温暖统一。
  */
 @Composable
 fun RemoteGuideBar(hints: List<String>) {
+    val normalizedHints = remember(hints) {
+        hints
+            .flatMap { raw -> raw.split("·") }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+    }
+    if (normalizedHints.isEmpty()) return
+
     Surface(
         color = CreamCard.copy(alpha = 0.94f),
         shape = RoundedCornerShape(24.dp),
@@ -1350,9 +1387,9 @@ fun RemoteGuideBar(hints: List<String>) {
                 .border(1.8.dp, CreamBorder, RoundedCornerShape(24.dp))
                 .padding(horizontal = 16.dp, vertical = 5.dp)
         ) {
-            hints.forEachIndexed { idx, rawHint ->
-                RemoteKeycapHintItem(rawHint = rawHint.trim())
-                if (idx < hints.lastIndex) {
+            normalizedHints.forEachIndexed { idx, hint ->
+                RemoteKeycapHintItem(rawHint = hint)
+                if (idx < normalizedHints.lastIndex) {
                     Box(
                         modifier = Modifier
                             .size(4.dp)
@@ -1368,34 +1405,30 @@ fun RemoteGuideBar(hints: List<String>) {
 @Composable
 private fun RemoteKeycapHintItem(rawHint: String) {
     val hasSpeaker = rawHint.contains("🔊")
-    val cleaned = rawHint.replace("🔊", "").replace(Regex("\\s+"), " ").trim()
+    val hasReplay = rawHint.contains("↻")
+    val cleaned = rawHint
+        .replace("\uFE0F", "")
+        .replace("\uFE0E", "")
+        .replace("🔊", "")
+        .replace("↻", "")
+        .replace(Regex("\\s+"), " ")
+        .trim()
     val matchedKey = KeycapPrefixes.firstOrNull { prefix ->
         cleaned == prefix || cleaned.startsWith("$prefix ")
     }
-    val keyLabel = matchedKey ?: cleaned
-    val descLabel = if (matchedKey != null) cleaned.removePrefix(matchedKey).trim() else ""
+    val keyLabel = matchedKey.orEmpty()
+    val descLabel = if (matchedKey != null) {
+        cleaned.removePrefix(matchedKey).trim()
+    } else {
+        cleaned
+    }
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         if (keyLabel.isNotEmpty()) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFF3E9D7))
-                    .border(1.2.dp, Color(0xFFD8C8AF), RoundedCornerShape(10.dp))
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = keyLabel,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = TextWarmDark,
-                    maxLines = 1
-                )
-            }
+            RemoteKeycapPill(keyLabel = keyLabel)
         }
         if (hasSpeaker) {
             StorybookSpeakerWaveIcon(
@@ -1403,14 +1436,60 @@ private fun RemoteKeycapHintItem(rawHint: String) {
                 modifier = Modifier.size(16.dp)
             )
         }
+        if (hasReplay) {
+            RemoteKeyGlyphIcon(
+                glyph = RemoteKeyGlyph.REPLAY,
+                tint = TextWarmDark,
+                modifier = Modifier.size(14.dp)
+            )
+        }
         if (descLabel.isNotEmpty()) {
-            Text(
+            StorybookSymbolText(
                 text = descLabel,
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextWarmMuted,
                 maxLines = 1
             )
+        }
+    }
+}
+
+@Composable
+private fun RemoteKeycapPill(keyLabel: String) {
+    val tokens = remember(keyLabel) {
+        if (keyLabel == "▲▼") listOf("▲", "▼") else keyLabel.split(" ").filter { it.isNotEmpty() }
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+        modifier = Modifier
+            .height(24.dp)
+            .defaultMinSize(minWidth = 28.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFFF3E9D7))
+            .border(1.2.dp, Color(0xFFD8C8AF), RoundedCornerShape(10.dp))
+            .padding(horizontal = 8.dp)
+    ) {
+        tokens.forEach { token ->
+            when (token) {
+                "▲" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.UP, TextWarmDark, Modifier.size(10.5.dp))
+                "▼" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.DOWN, TextWarmDark, Modifier.size(10.5.dp))
+                "◀" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.LEFT, TextWarmDark, Modifier.size(10.5.dp))
+                "▶" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.RIGHT, TextWarmDark, Modifier.size(10.5.dp))
+                "●" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.DOT, TextWarmDark, Modifier.size(7.dp))
+                "↩" -> RemoteKeyGlyphIcon(RemoteKeyGlyph.RETURN, TextWarmDark, Modifier.size(13.5.dp))
+                else -> Text(
+                    text = token,
+                    style = TvCenteredSingleLineStyle.copy(
+                        fontSize = 12.5.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    ),
+                    color = TextWarmDark,
+                    maxLines = 1
+                )
+            }
         }
     }
 }

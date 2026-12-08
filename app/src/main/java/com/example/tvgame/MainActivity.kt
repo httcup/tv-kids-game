@@ -1,5 +1,6 @@
 package com.example.tvgame
 
+import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -23,10 +24,12 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.serena.SerenaAudioPackManager
 import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.data.DailySessionStep
 import com.example.tvgame.data.KidsProgressStore
 import com.example.tvgame.game.CategoryHubScreen
+import com.example.tvgame.game.ExternalContentStorage
 import com.example.tvgame.game.EyeCareRestScreen
 import com.example.tvgame.game.FirstLaunchOnboardingScreen
 import com.example.tvgame.game.HomeIslandScreen
@@ -35,6 +38,7 @@ import com.example.tvgame.game.StickerHomeScreen
 import com.example.tvgame.plugin.GamePluginRegistry
 import com.example.tvgame.plugin.music.MusicIslandRegistrar
 import com.example.tvgame.ui.components.DailySessionUiContext
+import com.example.tvgame.ui.components.ExternalImageLoader
 import com.example.tvgame.ui.components.LocalDailySessionContext
 import com.example.tvgame.ui.splash.AppLaunchSplash
 import com.example.tvgame.ui.theme.TvKidsEduTheme
@@ -86,6 +90,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 val started = System.currentTimeMillis()
                 withContext(Dispatchers.IO) {
+                    runCatching { ExternalContentStorage.rebuildAudioIndex(applicationContext) }
                     runCatching { GamePluginRegistry.registerExternalContentPacks(applicationContext) }
                 }
                 contentPackRevision += 1
@@ -102,6 +107,14 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(progress.language) {
                 audioManager.setLanguage(progress.language)
             }
+            LaunchedEffect(progress.language, showOnboarding) {
+                if (!showOnboarding) {
+                    withContext(Dispatchers.IO) {
+                        SerenaAudioPackManager.getInstance(applicationContext)
+                            .ensureLanguagePacksSilently(progress.language)
+                    }
+                }
+            }
 
             var currentRoute by remember { mutableStateOf<NavRoute>(NavRoute.Home) }
             var sessionCompletedLevels by remember { mutableIntStateOf(0) }
@@ -117,6 +130,7 @@ class MainActivity : ComponentActivity() {
                     if (showOnboarding) {
                         FirstLaunchOnboardingScreen(
                             audioManager = audioManager,
+                            splashVisible = showLaunchSplash,
                             onFinished = { language, age ->
                                 progressStore.completeFirstLaunch(language, age)
                                 audioManager.setLanguage(language)
@@ -128,6 +142,7 @@ class MainActivity : ComponentActivity() {
                             categories = categories,
                             progress = progress,
                             audioManager = audioManager,
+                            splashVisible = showLaunchSplash,
                             onStartTodayLesson = {
                                 val plan = progress.todayLessonPlan()
                                 if (plan.steps.isNotEmpty()) {
@@ -241,21 +256,32 @@ class MainActivity : ComponentActivity() {
                             if (step != null && plugin != null) {
                                 key(route.stepIndex, step.pluginId) {
                                     var stepCompleted by remember { mutableStateOf(false) }
-                                    val uiCtx = DailySessionUiContext(
-                                        dayNumber = route.dayNumber,
-                                        stepNumber = route.stepIndex + 1,
-                                        totalSteps = route.steps.size,
-                                        role = step.role,
-                                        quickReview = step.quickReview,
-                                        primaryRewardSticker = primaryPlugin?.rewardSticker ?: plugin.rewardSticker,
-                                        nextStepRole = nextStep?.role,
-                                        nextStepTitle = nextPlugin?.title,
-                                        nextStepIcon = if (nextPlugin != null) {
-                                            { mod -> nextPlugin.Icon(modifier = mod) }
-                                        } else {
-                                            null
-                                        }
-                                    )
+                                    val uiCtx = remember(
+                                        route.dayNumber,
+                                        route.stepIndex,
+                                        route.steps.size,
+                                        step,
+                                        primaryPlugin?.id,
+                                        plugin.id,
+                                        nextStep,
+                                        nextPlugin?.id
+                                    ) {
+                                        DailySessionUiContext(
+                                            dayNumber = route.dayNumber,
+                                            stepNumber = route.stepIndex + 1,
+                                            totalSteps = route.steps.size,
+                                            role = step.role,
+                                            quickReview = step.quickReview,
+                                            primaryRewardSticker = primaryPlugin?.rewardSticker ?: plugin.rewardSticker,
+                                            nextStepRole = nextStep?.role,
+                                            nextStepTitle = nextPlugin?.title,
+                                            nextStepIcon = if (nextPlugin != null) {
+                                                { mod -> nextPlugin.Icon(modifier = mod) }
+                                            } else {
+                                                null
+                                            }
+                                        )
+                                    }
                                     CompositionLocalProvider(LocalDailySessionContext provides uiCtx) {
                                         plugin.Content(
                                             language = progress.language,
@@ -343,6 +369,16 @@ class MainActivity : ComponentActivity() {
                 }
                 AppLaunchSplash(visible = showLaunchSplash)
             }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW ||
+            level == ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN
+        ) {
+            ExternalImageLoader.clearCache()
         }
     }
 

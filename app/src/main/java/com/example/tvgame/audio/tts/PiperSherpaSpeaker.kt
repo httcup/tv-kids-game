@@ -36,12 +36,33 @@ class PiperSherpaSpeaker(
 
     private val requestSeq = AtomicLong(0L)
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val trackLock = Any()
     private var loadedLanguage: AppLanguage? = null
     private var engine: OfflineTts? = null
+    @Volatile
     private var activeTrack: AudioTrack? = null
+
+    @Volatile
+    private var activeSynthesisSeq: Long = 0L
+
+    @Volatile
+    private var trackPlaybackEndMonoMs: Long = 0L
 
     override fun isReady(language: AppLanguage): Boolean =
         storage.modelDirectory(language, catalog) != null
+
+    override fun tracksPlaybackState(): Boolean = true
+
+    override fun remainingPlaybackMs(): Long {
+        val rem = trackPlaybackEndMonoMs - nowMonoMs()
+        return if (rem > 0L) rem else 0L
+    }
+
+    override fun isSpeaking(): Boolean {
+        val curSeq = requestSeq.get()
+        if (curSeq != 0L && activeSynthesisSeq == curSeq) return true
+        return remainingPlaybackMs() > 0L
+    }
 
     override fun speak(
         text: String,
@@ -51,8 +72,12 @@ class PiperSherpaSpeaker(
         if (text.isBlank() || !isReady(language)) return false
         val seq = requestSeq.incrementAndGet()
         stopActiveTrack()
+        activeSynthesisSeq = seq
         executor.execute {
-            if (seq != requestSeq.get()) return@execute
+            if (seq != requestSeq.get()) {
+                if (activeSynthesisSeq == seq) activeSynthesisSeq = 0L
+                return@execute
+            }
             val produced = runCatching {
                 val tts = engineFor(language) ?: return@runCatching false
                 if (seq != requestSeq.get()) return@runCatching true
@@ -74,7 +99,19 @@ class PiperSherpaSpeaker(
                 false
             }
             if (!produced && seq == requestSeq.get() && onFailure != null) {
-                mainHandler.post(onFailure)
+                mainHandler.post {
+                    try {
+                        if (seq == requestSeq.get()) {
+                            onFailure()
+                        }
+                    } finally {
+                        if (activeSynthesisSeq == seq) {
+                            activeSynthesisSeq = 0L
+                        }
+                    }
+                }
+            } else if (activeSynthesisSeq == seq) {
+                activeSynthesisSeq = 0L
             }
         }
         return true
@@ -82,23 +119,43 @@ class PiperSherpaSpeaker(
 
     override fun stop() {
         requestSeq.incrementAndGet()
+        activeSynthesisSeq = 0L
         stopActiveTrack()
     }
 
     private fun stopActiveTrack() {
-        runCatching {
+        trackPlaybackEndMonoMs = 0L
+        synchronized(trackLock) {
             val track = activeTrack
             activeTrack = null
-            if (track != null && track.playState == AudioTrack.PLAYSTATE_PLAYING) {
-                track.pause()
-                track.flush()
+            if (track != null) {
+                runCatching {
+                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                        track.pause()
+                        track.flush()
+                    }
+                    track.release()
+                }
             }
-            track?.release()
+        }
+    }
+
+    private fun releaseTrackIfMatches(track: AudioTrack) {
+        synchronized(trackLock) {
+            if (activeTrack === track) {
+                trackPlaybackEndMonoMs = 0L
+                activeTrack = null
+                runCatching {
+                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                    track.release()
+                }
+            }
         }
     }
 
     override fun release() {
         stop()
+        mainHandler.removeCallbacksAndMessages(null)
         executor.execute {
             runCatching { engine?.release() }
             engine = null
@@ -212,18 +269,32 @@ class PiperSherpaSpeaker(
             track.release()
             return true
         }
-        activeTrack = track
-        track.play()
+        val playStartMonoMs = nowMonoMs()
+        synchronized(trackLock) {
+            if (seq != requestSeq.get()) {
+                track.release()
+                return true
+            }
+            trackPlaybackEndMonoMs = playStartMonoMs + (shorts.size * 1000L) / sampleRate + 200L
+            activeTrack = track
+            track.play()
+        }
         var offset = 0
         while (offset < shorts.size && seq == requestSeq.get()) {
-            val wrote = track.write(shorts, offset, shorts.size - offset)
+            val chunkLen = minOf(shorts.size - offset, 2048)
+            val wrote = synchronized(trackLock) {
+                if (activeTrack !== track || seq != requestSeq.get()) {
+                    -1000
+                } else {
+                    track.write(shorts, offset, chunkLen)
+                }
+            }
+            if (wrote == -1000) {
+                return true
+            }
             if (wrote < 0) {
                 Log.w(TAG, "AudioTrack.write failed at offset=$offset wrote=$wrote")
-                runCatching {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
-                }
-                if (activeTrack === track) activeTrack = null
+                releaseTrackIfMatches(track)
                 return offset > 0
             }
             if (wrote == 0) {
@@ -233,33 +304,23 @@ class PiperSherpaSpeaker(
             offset += wrote
         }
         if (seq != requestSeq.get()) {
-            runCatching {
-                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                track.release()
-            }
-            if (activeTrack === track) activeTrack = null
+            releaseTrackIfMatches(track)
             return true
         }
         if (offset == 0) {
-            runCatching {
-                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                track.release()
-            }
-            if (activeTrack === track) activeTrack = null
+            releaseTrackIfMatches(track)
             return false
         }
-        val durationMs = (offset * 1000L) / sampleRate + 200L
+        val exactEndMonoMs = playStartMonoMs + (offset * 1000L) / sampleRate + 180L
+        trackPlaybackEndMonoMs = exactEndMonoMs
+        val cleanupDelayMs = (exactEndMonoMs - nowMonoMs()).coerceAtLeast(120L)
         mainHandler.postDelayed({
-            if (activeTrack === track) {
-                runCatching {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
-                }
-                activeTrack = null
-            }
-        }, durationMs)
+            releaseTrackIfMatches(track)
+        }, cleanupDelayMs)
         return true
     }
+
+    private fun nowMonoMs(): Long = System.nanoTime() / 1_000_000L
 
     companion object {
         private const val TAG = "PiperSherpa"

@@ -1,5 +1,8 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
+import com.example.tvgame.ui.components.StorybookStarGlyph
+import com.example.tvgame.ui.components.StorybookCheckGlyph
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -61,9 +64,9 @@ private val MapCurrentGold = Color(0xFFF59E0B)
 private val MapTrailLine = Color(0xFFDCC9AF)
 
 /**
- * 家长中心 · 可视化「本阶段 18 天课程进度地图」（适配 960×540dp Android TV 视口，零滚动一屏全览）：
- * - 顶部：当前宝宝分龄阶段概览 + 已掌握课数进度条 + 「切换宝宝/改年龄」快捷按钮；
- * - 中部：3×6 蜿蜒石板路 18 天课程节点（绿色✓已掌握 / 金星★今日正在学 / 浅米○待解锁），按遥控器方向键切换焦点；
+ * 家长中心 · 可视化「本阶段 30 天课程进度地图」（适配 960×540dp Android TV 视口，零滚动一屏全览）：
+ * - 顶部：当前宝宝分龄阶段概览 + 已掌握课数进度条 + 「切换宝宝 / 离线语音包 / 年龄与档案」快捷按钮；
+ * - 中部：3×10 蜿蜒石板路 30 天课程节点（绿色✓已掌握 / 金星★今日正在学 / 浅米○待解锁），按遥控器方向键切换焦点；
  * - 底部：实时能力详情与操作台（展示该天连播小节构成、培养的核心认知能力，支持「▶ 立即跳选开播」与「📌 设为首页今日课」）。
  */
 @Composable
@@ -73,14 +76,21 @@ fun ParentCurriculumMapPanel(
     onJumpAndPlayDay: (dayNumber: Int) -> Unit,
     onPinAsTodayOnly: (dayNumber: Int) -> Unit,
     onOpenManageProfiles: () -> Unit,
-    onCycleActiveChild: () -> Unit
+    onCycleActiveChild: () -> Unit,
+    onOpenVoicePacks: () -> Unit = {}
 ) {
     val lang = progress.language
     val activeChild = progress.activeProfile
     val tier = DailyCurriculum.tierForAge(activeChild.age)
     val syllabus = remember(tier) { DailyCurriculum.syllabusForTier(tier) }
     val totalDays = syllabus.size
-    val cols = 6
+    val cols = when {
+        totalDays > 24 -> 10
+        totalDays > 18 -> 8
+        else -> 6
+    }
+    val compactNodes = cols >= 8
+    val denseNodes = cols >= 10
     val rows = (totalDays + cols - 1) / cols
     val todayPlan = remember(
         progress.completedPlugins,
@@ -113,8 +123,9 @@ fun ParentCurriculumMapPanel(
             .distinct()
     }
 
-    // 焦点矩阵：顶栏按钮 + 18 个课程节点 + 底栏 2 个操作按钮
+    // 焦点矩阵：顶栏按钮 + 30 个课程节点 + 底栏 2 个操作按钮
     val switchChildFocus = remember { FocusRequester() }
+    val voicePacksFocus = remember { FocusRequester() }
     val editAgeFocus = remember { FocusRequester() }
     val nodeFocuses = remember(tier, totalDays) { List(totalDays) { FocusRequester() } }
     val playNowBtnFocus = remember { FocusRequester() }
@@ -202,7 +213,7 @@ fun ParentCurriculumMapPanel(
                 }
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (progress.profiles.size > 1) {
@@ -210,11 +221,11 @@ fun ParentCurriculumMapPanel(
                             modifier = Modifier
                                 .focusRequester(switchChildFocus)
                                 .focusProperties {
-                                    down = nodeFocuses[4.coerceAtMost(totalDays - 1)]
-                                    right = editAgeFocus
+                                    down = nodeFocuses[(cols - 3).coerceIn(0, totalDays - 1)]
+                                    right = voicePacksFocus
                                 }
                                 .height(38.dp)
-                                .width(120.dp),
+                                .width(110.dp),
                             baseColor = Color(0xFFF3EFE3),
                             depthColor = CreamBorder,
                             cornerRadius = 15.dp,
@@ -226,9 +237,9 @@ fun ParentCurriculumMapPanel(
                             }
                         ) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Text(
+                                StorybookSymbolText(
                                     text = LocalizedText("⇄ 切换宝宝", "⇄ Switch Child").get(lang),
-                                    fontSize = 12.5.sp,
+                                    fontSize = 12.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = TextWarmDark
                                 )
@@ -238,13 +249,44 @@ fun ParentCurriculumMapPanel(
 
                     ToyFocusCard(
                         modifier = Modifier
-                            .focusRequester(editAgeFocus)
+                            .focusRequester(voicePacksFocus)
                             .focusProperties {
-                                down = nodeFocuses[5.coerceAtMost(totalDays - 1)]
+                                down = nodeFocuses[(cols - 2).coerceIn(0, totalDays - 1)]
                                 if (progress.profiles.size > 1) left = switchChildFocus
+                                right = editAgeFocus
                             }
                             .height(38.dp)
-                            .width(146.dp),
+                            .width(126.dp),
+                        baseColor = Color(0xFFEAF6F0),
+                        depthColor = IslandHomeMain.copy(alpha = 0.55f),
+                        cornerRadius = 15.dp,
+                        focusedScale = 1.06f,
+                        onFocused = { audioManager.playFocusTick() },
+                        onSelected = {
+                            audioManager.playFocusTick()
+                            onOpenVoicePacks()
+                        }
+                    ) {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            StorybookSymbolText(
+                                text = LocalizedText("🔊 离线语音包", "🔊 Voice Packs").get(lang),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = IslandHomeMain,
+                                speakerTint = IslandHomeMain
+                            )
+                        }
+                    }
+
+                    ToyFocusCard(
+                        modifier = Modifier
+                            .focusRequester(editAgeFocus)
+                            .focusProperties {
+                                down = nodeFocuses[(cols - 1).coerceAtMost(totalDays - 1)]
+                                left = voicePacksFocus
+                            }
+                            .height(38.dp)
+                            .width(136.dp),
                         baseColor = Color(0xFFFFF4E0),
                         depthColor = FocusRingGold.copy(alpha = 0.55f),
                         cornerRadius = 15.dp,
@@ -256,9 +298,9 @@ fun ParentCurriculumMapPanel(
                         }
                     ) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
-                                text = LocalizedText("⚙ 年龄与档案管理", "⚙ Edit Age / Profiles").get(lang),
-                                fontSize = 12.5.sp,
+                            StorybookSymbolText(
+                                text = LocalizedText("⚙ 年龄与档案", "⚙ Profiles").get(lang),
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = TextWarmDark
                             )
@@ -268,7 +310,7 @@ fun ParentCurriculumMapPanel(
             }
         }
 
-        // 2. 中部：18 天蜿蜒探险石板地图（3 行 × 6 列，一屏全览无裁剪，高 232dp）
+        // 2. 中部：30 天蜿蜒探险石板地图（3 行 × 10 列，一屏全览无裁剪，高 232dp）
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -280,17 +322,17 @@ fun ParentCurriculumMapPanel(
                     )
                 )
                 .border(2.dp, CreamBorder, RoundedCornerShape(22.dp))
-                .padding(horizontal = 12.dp, vertical = 6.dp)
+                .padding(horizontal = if (denseNodes) 8.dp else if (compactNodes) 10.dp else 12.dp, vertical = 6.dp)
         ) {
-            // 底层连接虚线路径（D1→D6、D7→D12、D13→D18 三排蜿蜒石板路）
+            // 底层连接虚线路径（D1→D10、D11→D20、D21→D30 三排蜿蜒石板路）
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val dash = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
                 val rowYs = listOf(size.height * 0.17f, size.height * 0.50f, size.height * 0.83f)
                 rowYs.forEach { y ->
                     drawLine(
                         color = MapTrailLine,
-                        start = Offset(size.width * 0.07f, y),
-                        end = Offset(size.width * 0.93f, y),
+                        start = Offset(size.width * 0.05f, y),
+                        end = Offset(size.width * 0.95f, y),
                         strokeWidth = 4.5f,
                         pathEffect = dash,
                         cap = StrokeCap.Round
@@ -298,16 +340,16 @@ fun ParentCurriculumMapPanel(
                 }
                 drawLine(
                     color = MapTrailLine,
-                    start = Offset(size.width * 0.93f, rowYs[0]),
-                    end = Offset(size.width * 0.93f, rowYs[1]),
+                    start = Offset(size.width * 0.95f, rowYs[0]),
+                    end = Offset(size.width * 0.95f, rowYs[1]),
                     strokeWidth = 4.5f,
                     pathEffect = dash,
                     cap = StrokeCap.Round
                 )
                 drawLine(
                     color = MapTrailLine,
-                    start = Offset(size.width * 0.07f, rowYs[1]),
-                    end = Offset(size.width * 0.07f, rowYs[2]),
+                    start = Offset(size.width * 0.05f, rowYs[1]),
+                    end = Offset(size.width * 0.05f, rowYs[2]),
                     strokeWidth = 4.5f,
                     pathEffect = dash,
                     cap = StrokeCap.Round
@@ -321,7 +363,7 @@ fun ParentCurriculumMapPanel(
                 for (rowIdx in 0 until rows) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
+                        horizontalArrangement = Arrangement.spacedBy(if (denseNodes) 5.dp else if (compactNodes) 6.dp else 9.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         for (colIdx in 0 until cols) {
@@ -340,6 +382,8 @@ fun ParentCurriculumMapPanel(
                                 isMastered = isMastered,
                                 isToday = isToday,
                                 isInspected = isInspected,
+                                compact = compactNodes,
+                                dense = denseNodes,
                                 pluginIcon = { mod -> plugin?.Icon(modifier = mod) },
                                 modifier = Modifier
                                     .weight(1f)
@@ -350,10 +394,10 @@ fun ParentCurriculumMapPanel(
                                         if (colIdx < cols - 1 && idx + 1 < totalDays) right = nodeFocuses[idx + 1]
                                         when {
                                             rowIdx == 0 -> {
-                                                up = if (colIdx == 4 && progress.profiles.size > 1) {
-                                                    switchChildFocus
-                                                } else {
-                                                    editAgeFocus
+                                                up = when {
+                                                    colIdx <= cols - 3 && progress.profiles.size > 1 -> switchChildFocus
+                                                    colIdx <= cols - 2 -> voicePacksFocus
+                                                    else -> editAgeFocus
                                                 }
                                                 if (idx + cols < totalDays) down = nodeFocuses[idx + cols]
                                             }
@@ -361,7 +405,7 @@ fun ParentCurriculumMapPanel(
                                                 up = nodeFocuses[idx - cols]
                                                 down = if (idx + cols < totalDays) {
                                                     nodeFocuses[idx + cols]
-                                                } else if (colIdx <= 3) {
+                                                } else if (colIdx <= cols / 2) {
                                                     playNowBtnFocus
                                                 } else {
                                                     pinTodayBtnFocus
@@ -369,7 +413,7 @@ fun ParentCurriculumMapPanel(
                                             }
                                             else -> {
                                                 up = nodeFocuses[idx - cols]
-                                                down = if (colIdx <= 3) playNowBtnFocus else pinTodayBtnFocus
+                                                down = if (colIdx <= cols / 2) playNowBtnFocus else pinTodayBtnFocus
                                             }
                                         }
                                     },
@@ -461,7 +505,7 @@ fun ParentCurriculumMapPanel(
                             isInspectedToday -> LocalizedText("★ 今日课程", "★ Today").get(lang) to MapCurrentGold
                             else -> LocalizedText("待学习", "Upcoming").get(lang) to TextWarmMuted
                         }
-                        Text(
+                        StorybookSymbolText(
                             text = statusTag.first,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.ExtraBold,
@@ -524,7 +568,7 @@ fun ParentCurriculumMapPanel(
                         }
                     ) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
+                            StorybookSymbolText(
                                 text = LocalizedText(
                                     "▶ 跳选并开播 D${inspectedBp.dayNumber}",
                                     "▶ Play Day ${inspectedBp.dayNumber} Now"
@@ -555,7 +599,7 @@ fun ParentCurriculumMapPanel(
                         }
                     ) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(
+                            StorybookSymbolText(
                                 text = if (isInspectedToday) {
                                     LocalizedText("✓ 已是首页今日课", "✓ Pinned for Today").get(lang)
                                 } else {
@@ -580,6 +624,8 @@ private fun CurriculumDayMapNode(
     isMastered: Boolean,
     isToday: Boolean,
     isInspected: Boolean,
+    compact: Boolean = false,
+    dense: Boolean = false,
     pluginIcon: @Composable (Modifier) -> Unit,
     modifier: Modifier = Modifier,
     onFocused: () -> Unit,
@@ -601,7 +647,7 @@ private fun CurriculumDayMapNode(
         modifier = modifier,
         baseColor = bg,
         depthColor = borderCol,
-        cornerRadius = 16.dp,
+        cornerRadius = if (dense) 12.dp else if (compact) 14.dp else 16.dp,
         focusedScale = 1.07f,
         selectedRingColor = when {
             isToday -> StarGold
@@ -614,7 +660,7 @@ private fun CurriculumDayMapNode(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 5.dp, vertical = 4.dp),
+                .padding(horizontal = if (dense) 3.dp else if (compact) 4.dp else 5.dp, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -625,14 +671,14 @@ private fun CurriculumDayMapNode(
             ) {
                 Text(
                     text = "D$dayNumber",
-                    fontSize = 10.sp,
+                    fontSize = if (dense) 9.sp else if (compact) 9.5.sp else 10.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = if (isToday) MapCurrentGold else TextWarmMuted
                 )
 
                 Box(
                     modifier = Modifier
-                        .size(14.dp)
+                        .size(if (dense) 12.dp else if (compact) 13.dp else 14.dp)
                         .clip(CircleShape)
                         .background(
                             when {
@@ -643,21 +689,28 @@ private fun CurriculumDayMapNode(
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = when {
-                            isMastered -> "✓"
-                            isToday -> "★"
-                            else -> "·"
-                        },
-                        fontSize = 8.5.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = if (isMastered || isToday) Color.White else TextWarmMuted
-                    )
+                    val nodeGlyphSize = if (dense) 7.5.dp else 8.5.dp
+                    when {
+                        isMastered -> StorybookCheckGlyph(
+                            tint = Color.White,
+                            modifier = Modifier.size(nodeGlyphSize)
+                        )
+                        isToday -> StorybookStarGlyph(
+                            tint = Color.White,
+                            modifier = Modifier.size(nodeGlyphSize)
+                        )
+                        else -> Box(
+                            modifier = Modifier
+                                .size(3.dp)
+                                .clip(CircleShape)
+                                .background(TextWarmMuted)
+                        )
+                    }
                 }
             }
 
             Box(
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(if (dense) 24.dp else if (compact) 26.dp else 28.dp),
                 contentAlignment = Alignment.Center
             ) {
                 pluginIcon(Modifier.fillMaxSize())
@@ -665,7 +718,7 @@ private fun CurriculumDayMapNode(
 
             Text(
                 text = title,
-                fontSize = 10.5.sp,
+                fontSize = if (dense) 8.8.sp else if (compact) 9.5.sp else 10.5.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = TextWarmDark,
                 maxLines = 1,

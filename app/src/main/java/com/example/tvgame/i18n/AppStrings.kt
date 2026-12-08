@@ -224,7 +224,7 @@ object AppStringsProvider {
         stickerLockedVoice = { island -> "去$island 闯关开启百宝箱，就能获得这枚贴纸啦！" },
         stickerIntroEmpty = "欢迎来到贴纸家园！去各个小岛闯关开启百宝箱，就能收集可爱贴纸哦！",
         stickerIntroHas = { c -> "欢迎来到贴纸家园！你已经收集了 $c 枚贴纸，按确认键听听它们说话吧！" },
-        guideSticker = listOf("▲ ▼ ◀ ▶ 浏览 12 枚贴纸", "● OK 键与贴纸互动", "↩ 返回魔法森林首页")
+        guideSticker = listOf("▲ ▼ ◀ ▶ 浏览 17 枚贴纸", "● OK 键与贴纸互动", "↩ 返回魔法森林首页")
     )
 
     private val zhTwStrings = AppStrings(
@@ -292,7 +292,7 @@ object AppStringsProvider {
         stickerLockedVoice = { island -> "去$island 闖關開啟百寶箱，就能獲得這枚貼紙啦！" },
         stickerIntroEmpty = "歡迎來到貼紙家園！去各個小島闖關開啟百寶箱，就能收集可愛貼紙喔！",
         stickerIntroHas = { c -> "歡迎來到貼紙家園！你已經收集了 $c 枚貼紙，按確認鍵聽聽它們說話吧！" },
-        guideSticker = listOf("▲ ▼ ◀ ▶ 瀏覽 12 枚貼紙", "● OK 鍵與貼紙互動", "↩ 返回魔法森林首頁")
+        guideSticker = listOf("▲ ▼ ◀ ▶ 瀏覽 17 枚貼紙", "● OK 鍵與貼紙互動", "↩ 返回魔法森林首頁")
     )
 
     private val enStrings = AppStrings(
@@ -360,7 +360,7 @@ object AppStringsProvider {
         stickerLockedVoice = { island -> "Open the treasure chest in $island to unlock this sticker!" },
         stickerIntroEmpty = "Welcome to Sticker Home! Open treasure chests on the islands to collect cute stickers!",
         stickerIntroHas = { c -> "Welcome to Sticker Home! You have $c stickers. Press OK to play!" },
-        guideSticker = listOf("▲ ▼ ◀ ▶ Browse 12 Stickers", "● OK to Interact", "↩ Back to Home")
+        guideSticker = listOf("▲ ▼ ◀ ▶ Browse 17 Stickers", "● OK to Interact", "↩ Back to Home")
     )
 
     private val jaStrings = enStrings.copy(

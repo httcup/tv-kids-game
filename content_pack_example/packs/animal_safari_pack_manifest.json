@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "gameType": "animal_world",
+  "packId": "animal_safari_external",
+  "mode": "ANIMAL_SUPER_SKILLS",
+  "plugin": {
+    "id": "ext_animal_safari_ranger",
+    "gameType": "animal_world",
+    "categoryId": "animal",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "奇妙生态巡护营（外置包）",
+      "en": "Animal Ranger Camp"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "动物岛 · 奇妙生态巡护营",
+      "en": "Animal Island · Ranger Camp"
+    }
+  },
+  "intro": {
+    "showcaseArt": "GIRAFFE",
+    "companionArt": "CLUE_GIRAFFE_SPOTS",
+    "inviteVoice": {
+      "zh": "欢迎来到动物岛奇妙生态巡护营！按一下确认键，拨开绿草丛，认识草原上的高个子朋友吧！",
+      "en": "Welcome to the Animal Ranger Camp! Press OK to part the tall grass and meet our tall savanna friend!"
+    },
+    "inviteAudioKey": "ext_animal_camp_intro",
+    "revealVoice": {
+      "zh": "哇！长着长脖子、穿着棕黄斑纹花衣的长颈鹿出来打招呼啦！再按确认键，开启六轮动物巡护闯关吧！",
+      "en": "Wow! Long-necked Tall Giraffe with golden brown spots says hello! Press OK to start our animal ranger quest!"
+    },
+    "revealAudioKey": "ext_animal_camp_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_ranger_g1",
+      "isGuided": true,
+      "badgeArt": "CLUE_GIRAFFE_SPOTS",
+      "promptTitle": {
+        "zh": "跟着选：找出穿棕黄斑纹衣、脖子长长的长颈鹿",
+        "en": "Follow: Pick Tall Giraffe with a long spotted neck"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出穿着棕黄斑纹花衣、伸长脖子吃树叶的长颈鹿吧！",
+        "en": "Follow the arrow and pick Tall Giraffe with golden brown spots and a long neck!"
+      },
+      "promptAudioKey": "animal_ext_ranger_g1_prompt",
+      "options": [
+        "GIRAFFE",
+        "COW"
+      ],
+      "correctArt": "GIRAFFE"
+    },
+    {
+      "id": "ext_ranger_q1",
+      "isGuided": false,
+      "badgeArt": "PANDA",
+      "promptTitle": {
+        "zh": "圆滚滚的大熊猫肚子饿了，它最爱嚼哪种清脆美食？",
+        "en": "Giant Panda is hungry! What is its favorite crunchy snack?"
+      },
+      "spokenPrompt": {
+        "zh": "圆滚滚的黑白大熊猫开饭啦，快帮它挑出最爱吃的清脆翠绿竹子吧！",
+        "en": "Black and white Giant Panda is ready for lunch! Pick the crunchy green bamboo!"
+      },
+      "promptAudioKey": "animal_ext_ranger_q1_prompt",
+      "options": [
+        "FOOD_BAMBOO",
+        "FOOD_BONE",
+        "FOOD_FISH"
+      ],
+      "correctArt": "FOOD_BAMBOO"
+    },
+    {
+      "id": "ext_ranger_q2",
+      "isGuided": false,
+      "badgeArt": "BEE",
+      "promptTitle": {
+        "zh": "嗡嗡采蜜的小蜜蜂飞累了，哪座金色小屋是它的家？",
+        "en": "Busy Bee finished gathering nectar! Where is its home?"
+      },
+      "spokenPrompt": {
+        "zh": "勤劳的小蜜蜂采满花蜜要回家酿蜜啦，快找出甜甜的金色蜂巢吧！",
+        "en": "Busy Honey Bee is flying home with sweet nectar! Pick the golden honeycomb hive!"
+      },
+      "promptAudioKey": "animal_ext_ranger_q2_prompt",
+      "options": [
+        "HOME_HIVE",
+        "HOME_OCEAN",
+        "HOME_POND"
+      ],
+      "correctArt": "HOME_HIVE"
+    },
+    {
+      "id": "ext_ranger_q3",
+      "isGuided": false,
+      "badgeArt": "TADPOLE",
+      "promptTitle": {
+        "zh": "池塘里甩尾巴的小蝌蚪长出四条腿，它的妈妈是谁？",
+        "en": "Little Tadpole grows four legs! Who is its Mommy?"
+      },
+      "spokenPrompt": {
+        "zh": "小蝌蚪慢慢长出四条腿、收起小尾巴，哪只绿衣裳动物是青蛙妈妈？",
+        "en": "Little Tadpole grows legs in the lotus pond! Pick its Mommy, Green Frog!"
+      },
+      "promptAudioKey": "animal_ext_ranger_q3_prompt",
+      "options": [
+        "FROG",
+        "HEN",
+        "SHEEP"
+      ],
+      "correctArt": "FROG"
+    },
+    {
+      "id": "ext_ranger_q4",
+      "isGuided": false,
+      "badgeArt": "DUCK",
+      "promptTitle": {
+        "zh": "黄小鸭刚从泥岸边走过，留下了哪个像小扇子的脚印？",
+        "en": "Yellow Duck walked by! Which webbed footprint did it leave?"
+      },
+      "spokenPrompt": {
+        "zh": "嘎嘎叫的黄小鸭脚趾间连着蹼，快找出像小扇子一样的小鸭脚印吧！",
+        "en": "Quacking Yellow Duck has webbed feet for swimming! Find the fan-shaped webbed footprint!"
+      },
+      "promptAudioKey": "animal_ext_ranger_q4_prompt",
+      "options": [
+        "CLUE_DUCK_FOOTPRINT",
+        "CLUE_CAT_PAW",
+        "CLUE_LADYBUG_DOTS"
+      ],
+      "correctArt": "CLUE_DUCK_FOOTPRINT"
+    },
+    {
+      "id": "ext_ranger_q5",
+      "isGuided": false,
+      "badgeArt": "HOME_OCEAN",
+      "promptTitle": {
+        "zh": "谁住在辽阔蔚蓝大海里，头顶还会喷出高高的水柱？",
+        "en": "Who lives in the wide blue ocean and spouts water on top?"
+      },
+      "spokenPrompt": {
+        "zh": "巡护营最后一关！住在浪花朵朵的蔚蓝大海里，头顶喷水柱的是哪只大鲸鱼？",
+        "en": "Final ranger challenge! Who swims in the wide blue ocean and spouts a water fountain?"
+      },
+      "promptAudioKey": "animal_ext_ranger_q5_prompt",
+      "options": [
+        "WHALE",
+        "OWL",
+        "MONKEY"
+      ],
+      "correctArt": "WHALE"
+    }
+  ]
+}

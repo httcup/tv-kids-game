@@ -1,5 +1,7 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookStarGlyph
+import com.example.tvgame.ui.components.StorybookLockGlyph
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -156,8 +158,14 @@ fun StickerHomeScreen(
                     }
                 )
 
-                // 6×2 绘本贴纸图鉴双排展示墙（一屏容纳全部 12 枚贴纸，零遮挡零溢出）
-                val cols = 6
+                // 9×2 绘本贴纸图鉴双排展示墙（一屏容纳全部 17 枚贴纸，零遮挡零溢出）
+                val cols = when {
+                    allStickers.size > 14 -> 9
+                    allStickers.size > 12 -> 7
+                    else -> 6
+                }
+                val compactGrid = cols >= 7
+                val ultraCompact = cols >= 9
                 val rows = (allStickers.size + cols - 1) / cols
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -166,12 +174,26 @@ fun StickerHomeScreen(
                     for (rowIdx in 0 until rows) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                            horizontalArrangement = Arrangement.spacedBy(
+                                when {
+                                    ultraCompact -> 6.dp
+                                    compactGrid -> 8.dp
+                                    else -> 10.dp
+                                },
+                                Alignment.CenterHorizontally
+                            ),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             for (colIdx in 0 until cols) {
                                 val idx = rowIdx * cols + colIdx
-                                if (idx >= allStickers.size) continue
+                                if (idx >= allStickers.size) {
+                                    androidx.compose.foundation.layout.Spacer(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(144.dp)
+                                    )
+                                    continue
+                                }
                                 val sticker = allStickers[idx]
                                 val unlocked = sticker in progress.unlockedStickers
                                 val isDancing = dancingSticker == sticker
@@ -181,6 +203,8 @@ fun StickerHomeScreen(
                                     sticker = sticker,
                                     unlocked = unlocked,
                                     isDancing = isDancing,
+                                    compact = compactGrid,
+                                    ultraCompact = ultraCompact,
                                     accentColor = themeAccent,
                                     title = sticker.title(lang),
                                     statusBadge = if (unlocked) "★" else "🔒",
@@ -192,7 +216,10 @@ fun StickerHomeScreen(
                                             if (idx > 0) left = focusRequesters[idx - 1]
                                             if (idx + 1 < allStickers.size) right = focusRequesters[idx + 1]
                                             if (rowIdx > 0) up = focusRequesters[idx - cols]
-                                            if (idx + cols < allStickers.size) down = focusRequesters[idx + cols]
+                                            if (rowIdx + 1 < rows) {
+                                                val downIdx = (idx + cols).coerceAtMost(allStickers.lastIndex)
+                                                down = focusRequesters[downIdx]
+                                            }
                                         },
                                     onFocused = {
                                         focusedSticker = sticker
@@ -254,6 +281,8 @@ private fun StickerAlbumGridCard(
     sticker: StickerId,
     unlocked: Boolean,
     isDancing: Boolean,
+    compact: Boolean = false,
+    ultraCompact: Boolean = false,
     accentColor: Color,
     title: String,
     statusBadge: String,
@@ -287,7 +316,7 @@ private fun StickerAlbumGridCard(
         modifier = modifier,
         baseColor = if (unlocked) CreamCard else Color(0xFFF3ECE0),
         depthColor = if (unlocked) accentColor.copy(alpha = 0.58f) else CreamBorder,
-        cornerRadius = 24.dp,
+        cornerRadius = if (ultraCompact) 20.dp else 24.dp,
         focusedScale = 1.08f,
         selectedRingColor = if (isDancing) StarGold else null,
         onFocused = onFocused,
@@ -317,13 +346,13 @@ private fun StickerAlbumGridCard(
                 Canvas(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(7.dp)
+                        .padding(if (ultraCompact) 5.dp else 7.dp)
                 ) {
                     drawRoundRect(
                         color = CreamBorder,
-                        cornerRadius = CornerRadius(18.dp.toPx(), 18.dp.toPx()),
+                        cornerRadius = CornerRadius(15.dp.toPx(), 15.dp.toPx()),
                         style = Stroke(
-                            width = 2.2.dp.toPx(),
+                            width = 2.0.dp.toPx(),
                             pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
                         )
                     )
@@ -335,53 +364,69 @@ private fun StickerAlbumGridCard(
                 RotatingSunburst(
                     color = if (isDancing) StarGold else accentColor.copy(alpha = 0.55f),
                     modifier = Modifier
-                        .size(112.dp)
+                        .size(if (ultraCompact) 92.dp else 112.dp)
                         .align(Alignment.TopCenter)
                         .offset(y = 2.dp)
                 )
             }
 
-            // 右上角收集状态小徽章
+            // 右上角收集状态小徽章（使用自绘几何居中矢量星标/小圆锁，避免小圆内字体偏移）
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(top = 6.dp, end = 7.dp)
-                    .size(22.dp)
+                    .padding(top = 5.dp, end = 5.dp)
+                    .size(if (ultraCompact) 19.dp else 22.dp)
                     .clip(CircleShape)
                     .background(if (unlocked) StarGold else Color(0xFFDCD2BF)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = statusBadge,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = if (unlocked) Color.White else TextWarmMuted
-                )
+                val glyphSize = if (ultraCompact) 11.dp else 12.5.dp
+                if (unlocked) {
+                    StorybookStarGlyph(
+                        tint = Color.White,
+                        modifier = Modifier.size(glyphSize)
+                    )
+                } else if (statusBadge.isNotEmpty()) {
+                    StorybookLockGlyph(
+                        tint = TextWarmMuted,
+                        modifier = Modifier.size(glyphSize)
+                    )
+                }
             }
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 7.dp, vertical = 7.dp),
+                    .padding(horizontal = if (ultraCompact) 4.dp else 7.dp, vertical = if (ultraCompact) 6.dp else 7.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 // 中央模切白边贴纸圆章
+                val circleSize = when {
+                    ultraCompact -> 66.dp
+                    compact -> 78.dp
+                    else -> 84.dp
+                }
+                val artSize = when {
+                    ultraCompact -> 52.dp
+                    compact -> 62.dp
+                    else -> 68.dp
+                }
                 FloatingJoyBox(
                     active = unlocked && isFocused && !isDancing,
                     modifier = Modifier
-                        .padding(top = 4.dp)
+                        .padding(top = if (ultraCompact) 6.dp else 4.dp)
                         .offset(y = danceJumpY)
                         .scale(danceScale)
                         .rotate(danceWiggle.value)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(84.dp)
+                            .size(circleSize)
                             .clip(CircleShape)
                             .background(if (unlocked) Color.White else Color(0xFFE6DEC8).copy(alpha = 0.72f))
                             .border(
-                                width = if (unlocked) 3.8.dp else 1.8.dp,
+                                width = if (unlocked) 3.2.dp else 1.8.dp,
                                 color = if (unlocked) accentColor.copy(alpha = 0.72f) else CreamBorder,
                                 shape = CircleShape
                             ),
@@ -390,7 +435,7 @@ private fun StickerAlbumGridCard(
                         Box(modifier = Modifier.alpha(if (unlocked) 1f else 0.22f)) {
                             StickerRewardArtwork(
                                 sticker = sticker,
-                                modifier = Modifier.size(68.dp)
+                                modifier = Modifier.size(artSize)
                             )
                         }
                     }
@@ -401,7 +446,7 @@ private fun StickerAlbumGridCard(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(
                             when {
                                 unlocked && isFocused -> accentColor
@@ -409,11 +454,15 @@ private fun StickerAlbumGridCard(
                                 else -> Color(0xFFE5DCC9)
                             }
                         )
-                        .padding(horizontal = 6.dp, vertical = 4.dp)
+                        .padding(horizontal = if (ultraCompact) 2.dp else if (compact) 4.dp else 6.dp, vertical = 4.dp)
                 ) {
                     Text(
                         text = title,
-                        fontSize = 13.sp,
+                        fontSize = when {
+                            ultraCompact -> 11.sp
+                            compact -> 12.sp
+                            else -> 13.sp
+                        },
                         fontWeight = FontWeight.ExtraBold,
                         color = if (unlocked && isFocused) Color.White else TextWarmDark,
                         maxLines = 1,

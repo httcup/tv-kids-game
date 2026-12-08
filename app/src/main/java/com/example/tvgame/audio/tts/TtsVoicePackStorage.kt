@@ -11,7 +11,7 @@ import java.util.zip.ZipInputStream
  * Voice packs live under: getExternalFilesDir()/tts/<languageCode>/v<version>/
  */
 class TtsVoicePackStorage(context: Context) {
-    private val root = File(context.getExternalFilesDir(null), "tts")
+    private val root = File(context.getExternalFilesDir(null) ?: context.filesDir, "tts")
 
     fun packDir(entry: TtsVoicePackEntry): File =
         File(root, "${entry.languageCode}/v${entry.version}")

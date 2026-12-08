@@ -1,26 +1,31 @@
-# 十大交互剧场引擎、四岛选关与百宝箱全量预生成语音脚本表 (`res/raw/`)
+# 十五大交互剧场引擎、九岛选关与百宝箱全量预生成语音脚本表 (`res/raw/`)
 
-- **双语预生成语音条数**：`949` 组双语词条（共 `1898` 个 MP3 文件，`zh_*.mp3` + `en_*.mp3`，总计约 `40.29 MB`）
+- **双语预生成语音条数**：`1482` 组双语词条（共 `2964` 个 MP3 文件，`zh_*.mp3` + `en_*.mp3`，总计约 `66.79 MB`）
 - **合成模型**：开源 **Qwen3-TTS-12Hz-1.7B (`ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF:Q8_0`, Apache-2.0)** 多语言大模型语音合成（本机 `llama.cpp` 离线推理，**苏瑶 `Serena`** 温柔姐姐参考音色 `scripts/voices/serena_suyao_ref.wav`，24 kHz 采样率，`-16 LUFS` 响度均衡，48 kbps 单声道 MP3 + 70 ms 防截断尾静音）
-- **播放链路**：覆盖首页剧场、四大岛屿选关、78+ 关卡卡片标题、家庭档案、过场桥接、百宝箱与十大交互引擎全量题库，全部绑定 `audioManager.speakByKey(..., rawKey)` 并静态注册至 `VoiceRawResources.kt`，通过 `KidsAudioManager` 内置 `MediaPlayer`（`openRawResourceFd`）实现 **零长句截断、零缓存溢出、零系统机械 TTS 泄漏**。
+- **播放链路**：覆盖首页剧场、九大岛屿选关、197+ 关卡卡片标题、家庭档案、过场桥接、百宝箱与十五大交互引擎全量题库，全部绑定 `audioManager.speakByKey(..., rawKey)` 并静态注册至 `VoiceRawResources.kt`，通过 `KidsAudioManager` 内置 `MediaPlayer`（`openRawResourceFd`）实现 **零长句截断、零缓存溢出、零系统机械 TTS 泄漏**。
 - **一键重生成命令**：`./scripts/generate_voice_raw.sh`（底层调用 `scripts/generate_piper_voice_raw.py --backend qwen3`）
 
 ## 分模块统计总览
 
 | 模块 / 引擎分类 | 双语 Key 数量 | 生成 MP3 文件数 |
 | :--- | :---: | :---: |
-| 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) | 258 | 516 |
+| 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest) | 383 | 766 |
 | 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR) | 36 | 72 |
 | 2. 奇妙木窗听音与快慢高低律动 (SOUND_WINDOW) | 63 | 126 |
 | 3. 果园采摘与魔法混色锅 (COLOR_LAB) | 106 | 212 |
 | 4. 森林修理铺与多维图形侦探 (SHAPE_BUILDER) | 108 | 216 |
-| 5. 用途分类、空间方位与大小排序 (SORT_SPACE) | 72 | 144 |
+| 5. 用途分类、空间方位与大小排序 (SORT_SPACE) | 81 | 162 |
 | 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP) | 136 | 272 |
 | 7. 规律小火车与故事排序 (PATTERN_TRAIN) | 41 | 82 |
 | 8. 渡河木船数的分合与十格阵 (BOAT_SPLIT) | 31 | 62 |
 | 9. 树屋数独、蝴蝶镜像与排除推理 (GRID_SYMMETRY) | 69 | 138 |
 | 10. 方向键迷宫、超市记忆与三步编程 (MAZE_MEMORY) | 29 | 58 |
-| **合计** | **949** | **1898** |
+| 11. 动物岛生态小剧场 (ANIMAL_WORLD) | 86 | 172 |
+| 12. 交通岛车船与安全剧场 (VEHICLE_TOWN) | 79 | 158 |
+| 13. 恐龙岛史前百科剧场 (DINO_WORLD) | 78 | 156 |
+| 14. 蔬果岛田园百科剧场 (VEGGIE_GARDEN) | 78 | 156 |
+| 15. 天气岛四季气象剧场 (WEATHER_SEASONS) | 78 | 156 |
+| **合计** | **1482** | **2964** |
 
 ## 0. 全局导览与百宝箱贴纸奖励 (Global & Treasure Chest)
 
@@ -40,7 +45,7 @@
 | `eye_care_sleep` | 今天的探险完成啦，小动物要睡觉咯，我们也闭上眼睛休息一下吧！ | Today's adventure is complete! The animals are sleepy, let us rest our eyes too! |
 | `exit_confirm` | 要休息一下，退出魔法森林吗？ | Ready to take a break and leave the magic forest? |
 | `back_to_home` | 回到魔法森林首页 | Back to Magic Forest home. |
-| `parent_map_intro` | 家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。 | 18-Day Curriculum Map: inspect skills and press OK to jump to any day. |
+| `parent_map_intro` | 家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。 | 30-Day Curriculum Map: inspect skills and press OK to jump to any day. |
 | `chest_open_invite` | 哇，发现一个神秘贴纸宝箱！快按一下确认键，亲手打开宝箱领贴纸吧！ | Wow, a mystery sticker chest! Press O K to open the treasure chest! |
 | `sticker_rainbow_basket` | 哇！获得彩虹小果篮贴纸啦！红黄蓝绿紫，水果真香甜！ | Yay! You got the Rainbow Basket sticker! Colorful fruits are so yummy! |
 | `sticker_magic_cauldron` | 咕嘟咕嘟！获得魔法颜料锅贴纸啦！混色魔法真神奇！ | Bubble bubble! You unlocked the Magic Color Pot sticker! |
@@ -65,8 +70,8 @@
 | `sticker_home_intro_8` | 欢迎来到贴纸家园！你已经收集了 8 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 8 stickers. Press O K to play! |
 | `sticker_home_intro_9` | 欢迎来到贴纸家园！你已经收集了 9 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 9 stickers. Press O K to play! |
 | `sticker_home_intro_10` | 欢迎来到贴纸家园！你已经收集了 10 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 10 stickers. Press O K to play! |
-| `sticker_home_intro_11` | 欢迎来到贴纸家园！你已经收集了 11 枚贴纸，马上就要集齐啦！ | Welcome to Sticker Home! You have 11 stickers, almost the full collection! |
-| `sticker_home_intro_12` | 欢迎来到贴纸家园！太厉害啦，你已经集齐全部 12 枚魔法森林贴纸啦！ | Welcome to Sticker Home! Amazing, you collected all 12 Magic Forest stickers! |
+| `sticker_home_intro_11` | 欢迎来到贴纸家园！你已经收集了 11 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 11 stickers. Press O K to play! |
+| `sticker_home_intro_12` | 欢迎来到贴纸家园！你已经收集了 12 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 12 stickers. Press O K to play! |
 | `sticker_title_rainbow_basket` | 彩虹小果篮 | Rainbow Basket |
 | `sticker_title_magic_cauldron` | 魔法颜料锅 | Magic Color Pot |
 | `sticker_title_fluffy_sheep` | 咩咩小绵羊 | Fluffy Sheep |
@@ -135,7 +140,7 @@
 | `eye_care_unlocked` | 验证成功，欢迎回到魔法森林！ | Unlocked! Welcome back to Magic Forest! |
 | `profile_select_intro` | 现在是谁在玩呀？选一个宝宝头像，或者进入家长中心查看课程进度地图！ | Who is playing today? Pick a profile or open Parent Center! |
 | `profile_create_intro` | 选一个可爱头像和宝宝年龄，就可以创建新档案啦！ | Pick a cute avatar and age to add a child! |
-| `profile_gate_intro` | 请爸爸妈妈算一算，验证通过后进入 18 天课程进度地图与档案管理。 | Parent check! Solve the sum to open the 18-day curriculum map. |
+| `profile_gate_intro` | 请爸爸妈妈算一算，验证通过后进入 30 天课程进度地图与档案管理。 | Parent check! Solve the sum to open the 30-day curriculum map. |
 | `profile_manage_pick_intro` | 家长管理模式：请选择要修改年龄或删除的宝宝档案。 | Parent mode: pick a profile to edit age or delete. |
 | `profile_manage_edit_intro` | 请选择新的年龄保存，或删除该档案。 | Pick a new age to save, or delete this profile. |
 | `profile_card_bear_2` | 小熊，2岁 | Bear, Age 2 |
@@ -284,6 +289,131 @@
 | `plugin_title_sound_nature_vehicle_mix` | 风雨车船听音窗 | Weather & Vehicle Sounds |
 | `plugin_title_sound_tempo_pitch_mix` | 快慢高低音乐会 | Tempo & Pitch Concert |
 | `plugin_title_music_forest_concert` | 森林乐团大合奏 | Forest Orchestra Concert |
+| `island_animal` | 动物岛，认识农场朋友、动物宝宝和自然家园吧！ | Animal Island. Meet farm friends, animal babies, and cozy habitats! |
+| `island_vehicle` | 交通岛，开消防车、大飞机、工程车，学红绿灯安全吧！ | Vehicle Island. Explore rescue trucks, planes, builders, and road safety! |
+| `animal_hub_welcome` | 欢迎来到动物岛！选一节可爱的动物生态课开始探险吧！ | Welcome to Animal Island! Pick a cute animal lesson to start exploring! |
+| `vehicle_hub_welcome` | 欢迎来到交通岛！选一节酷酷的车船交通课出发吧！ | Welcome to Vehicle Island! Pick an awesome vehicle lesson and roll out! |
+| `sticker_home_intro_13` | 欢迎来到贴纸家园！你已经收集了 13 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 13 stickers. Press O K to play! |
+| `sticker_home_intro_14` | 欢迎来到贴纸家园！你已经收集了 14 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 14 stickers. Press O K to play! |
+| `sticker_safari_lion` | 嗷呜真神气！获得动物小博士贴纸啦！农场森林和大海的动物好朋友全都认识你咯！ | Roar hooray! You unlocked the Animal Ranger sticker! Every farm, forest, and ocean friend loves you! |
+| `sticker_rescue_firetruck` | 哔呜哔呜出发啦！获得救援小车长贴纸啦！陆海空车队随时听候你的指挥！ | Wee-oo wee-oo! You unlocked the Rescue Captain sticker! Land, sea, and sky vehicles are ready to roll! |
+| `sticker_title_safari_lion` | 动物小博士 | Animal Ranger |
+| `sticker_title_rescue_firetruck` | 救援小车长 | Rescue Captain |
+| `sticker_hint_safari_lion` | 动物岛认识小动物解锁 | Explore Animal Island |
+| `sticker_hint_rescue_firetruck` | 交通岛认识车船飞机解锁 | Explore Vehicle Island |
+| `sticker_locked_safari_lion` | 去动物岛认识可爱的小动物、找妈妈和动物家园，打开百宝箱就能获得动物小博士贴纸啦！ | Meet cute animals, find animal moms, and explore homes on Animal Island to unlock Animal Ranger! |
+| `sticker_locked_rescue_firetruck` | 去交通岛认识消防车、工程车、轮船和大飞机，打开百宝箱就能获得救援小车长贴纸啦！ | Drive fire trucks, diggers, boats, and airplanes on Vehicle Island to unlock Rescue Captain! |
+| `plugin_title_animal` | 动物岛 | Animal Island |
+| `plugin_title_vehicle` | 交通岛 | Vehicle Island |
+| `plugin_title_music` | 音乐岛 | Music Island |
+| `plugin_title_animal_farm_friends` | 农场动物好朋友 | Farm Animal Friends |
+| `plugin_title_animal_baby_mom` | 动物宝宝找妈妈 | Animal Baby & Mom |
+| `plugin_title_animal_favorite_food` | 小动物爱吃啥 | Animal Favorite Foods |
+| `plugin_title_animal_homes_habitats` | 动物温暖的家 | Cozy Animal Homes |
+| `plugin_title_animal_coats_footprints` | 花纹与小脚印 | Coats & Pawprints |
+| `plugin_title_animal_super_skills` | 神奇动物本领 | Animal Super Skills |
+| `plugin_title_vehicle_everyday_wheels` | 马路车车总动员 | Busy Road Vehicles |
+| `plugin_title_vehicle_land_sea_air` | 陆海空大出发 | Land, Sea & Sky |
+| `plugin_title_vehicle_rescue_squad` | 城市救援车队 | City Rescue Squad |
+| `plugin_title_vehicle_builder_team` | 大力工程车队 | Mighty Builder Trucks |
+| `plugin_title_vehicle_traffic_safety` | 红绿灯小交警 | Traffic Light Safety |
+| `plugin_title_vehicle_special_dispatch` | 火箭潜艇探险队 | Rocket & Sub Fleet |
+| `plugin_title_age2_d19_farm_friends` | 农场动物好朋友 | Farm Animal Friends |
+| `plugin_title_age2_d20_everyday_wheels` | 马路车车总动员 | Busy Road Vehicles |
+| `plugin_title_age2_d21_baby_find_mom` | 小蝌蚪找妈妈 | Baby Finds Mommy |
+| `plugin_title_age2_d22_land_sea_air` | 汽车轮船大飞机 | Car, Boat & Airplane |
+| `plugin_title_age2_d23_panda_bamboo` | 大熊猫吃翠竹子 | Panda Loves Bamboo |
+| `plugin_title_age2_d24_rescue_sirens` | 消防车出动啦 | Fire Truck to the Rescue |
+| `plugin_title_age3_d19_animal_menu` | 小动物美食家 | Animal Favorite Foods |
+| `plugin_title_age3_d20_sky_sea_road` | 陆海空大出发 | Land, Sea & Sky Trip |
+| `plugin_title_age3_d21_animal_homes` | 小动物住哪里 | Where Animals Live |
+| `plugin_title_age3_d22_rescue_heroes` | 城市救援英雄车 | City Rescue Squad |
+| `plugin_title_age3_d23_baby_mom_party` | 动物母子团圆会 | Baby & Mom Reunion |
+| `plugin_title_age3_d24_builder_trucks` | 工程车大建造 | Mighty Builder Trucks |
+| `plugin_title_age4_d19_habitat_explorer` | 森林海洋栖息地 | Forest & Ocean Homes |
+| `plugin_title_age4_d20_dig_and_lift` | 挖掘机与大吊车 | Excavator & Big Crane |
+| `plugin_title_age4_d21_stripes_footprints` | 花纹脚印大侦探 | Stripes & Pawprints |
+| `plugin_title_age4_d22_traffic_safety` | 红绿灯安全卫士 | Traffic Light Safety |
+| `plugin_title_age4_d23_animal_superpowers` | 动物本领大百科 | Animal Super Skills |
+| `plugin_title_age4_d24_rescue_captain` | 救援车队总动员 | Rescue Fleet Captain |
+| `plugin_title_age56_d19_footprint_tracker` | 脚印纹理追踪师 | Pawprint & Coat Tracker |
+| `plugin_title_age56_d20_road_safety_pro` | 交通安全小交警 | Little Traffic Officer |
+| `plugin_title_age56_d21_nature_encyclopedia` | 奇妙动物生态秀 | Amazing Animal Science |
+| `plugin_title_age56_d22_mega_construction` | 超级工程建造师 | Mega Construction Team |
+| `plugin_title_age56_d23_habitat_guardian` | 地球家园守护官 | Earth Habitat Guardian |
+| `plugin_title_age56_d24_world_captain_finale` | 火箭潜艇总指挥 | Space & Sea Commander |
+| `island_dino` | 恐龙岛，孵化恐龙蛋，认识霸王龙、三角龙和神奇化石吧！ | Dinosaur Island. Hatch dino eggs, meet T-Rex and Triceratops, and dig fossils! |
+| `island_garden` | 蔬果岛，采摘新鲜蔬菜香甜水果，发现植物生长的秘密吧！ | Garden Island. Harvest crunchy veggies, sweet fruits, and explore how plants grow! |
+| `island_weather` | 天气岛，观察晴雨风雪与七彩彩虹，体验春夏秋冬四季变化吧！ | Weather Island. Discover sun, rain, rainbows, and the four seasons! |
+| `dino_hub_welcome` | 欢迎来到恐龙岛！选一节神奇的恐龙与化石课开始探险吧！ | Welcome to Dinosaur Island! Pick an awesome dino lesson to start exploring! |
+| `garden_hub_welcome` | 欢迎来到蔬果岛！选一节新鲜的田园蔬果课开始采摘吧！ | Welcome to Garden Island! Pick a fresh veggie or fruit lesson to start harvesting! |
+| `weather_hub_welcome` | 欢迎来到天气岛！选一节奇妙的四季气象课开始观察吧！ | Welcome to Weather Island! Pick a fun weather or seasons lesson to begin! |
+| `sticker_home_intro_15` | 欢迎来到贴纸家园！你已经收集了 15 枚贴纸，按确认键听听它们说话吧！ | Welcome to Sticker Home! You have 15 stickers. Press O K to play! |
+| `sticker_home_intro_16` | 欢迎来到贴纸家园！你已经收集了 16 枚贴纸，马上就要集齐啦！ | Welcome to Sticker Home! You have 16 stickers, almost the full collection! |
+| `sticker_home_intro_17` | 欢迎来到贴纸家园！太厉害啦，你已经集齐全部 17 枚魔法森林贴纸啦！ | Welcome to Sticker Home! Amazing, you collected all 17 Magic Forest stickers! |
+| `sticker_dino_explorer` | 咔嚓破壳啦！获得恐龙小专家贴纸啦！长脖子腕龙、三角龙和霸王龙都和你做好朋友咯！ | Crack roar! You unlocked the Dino Explorer sticker! Brachiosaurus, Triceratops, and T-Rex are your dino buddies! |
+| `sticker_veggie_gardener` | 大丰收啦！获得蔬果小园丁贴纸啦！红番茄、甜玉米、脆西兰花，不挑食身体棒！ | Harvest hooray! You unlocked the Garden Chef sticker! Fresh veggies and sweet fruits help you grow strong! |
+| `sticker_weather_wizard` | 阳光彩虹出现啦！获得气象小博士贴纸啦！春夏秋冬晴雨风雪，大自然的秘密你都懂咯！ | Sunshine and rainbows! You unlocked the Weather Wizard sticker! Sun, rain, snow, and four seasons are your playground! |
+| `sticker_title_dino_explorer` | 恐龙小专家 | Dino Explorer |
+| `sticker_title_veggie_gardener` | 蔬果小园丁 | Garden Chef |
+| `sticker_title_weather_wizard` | 气象小博士 | Weather Wizard |
+| `sticker_hint_dino_explorer` | 恐龙岛认识恐龙与化石解锁 | Explore Dinosaur Island |
+| `sticker_hint_veggie_gardener` | 蔬果岛采摘蔬菜水果解锁 | Explore Garden Island |
+| `sticker_hint_weather_wizard` | 天气岛探索四季与彩虹解锁 | Explore Weather Island |
+| `sticker_locked_dino_explorer` | 去恐龙岛孵化恐龙蛋、认识霸王龙三角龙和恐龙化石，打开百宝箱就能获得恐龙小专家贴纸啦！ | Hatch dino eggs, meet T-Rex and Triceratops, and dig fossils on Dinosaur Island to unlock Dino Explorer! |
+| `sticker_locked_veggie_gardener` | 去蔬果岛认识新鲜蔬菜、香甜水果和植物生长的秘密，打开百宝箱就能获得蔬果小园丁贴纸啦！ | Harvest crunchy veggies and sweet fruits on Garden Island to unlock Garden Chef! |
+| `sticker_locked_weather_wizard` | 去天气岛观察晴雨风雪、春夏秋冬和彩虹科学，打开百宝箱就能获得气象小博士贴纸啦！ | Discover sunny skies, raindrops, rainbows, and the four seasons on Weather Island to unlock Weather Wizard! |
+| `plugin_title_dino` | 恐龙岛 | Dino Island |
+| `plugin_title_garden` | 蔬果岛 | Garden Island |
+| `plugin_title_weather` | 天气岛 | Weather Island |
+| `plugin_title_dino_gentle_giants` | 温柔长颈大恐龙 | Gentle Dino Giants |
+| `plugin_title_dino_horns_armor` | 尖角铠甲恐龙队 | Horns & Dino Armor |
+| `plugin_title_dino_sky_sea` | 飞天翼龙与海龙 | Sky & Sea Reptiles |
+| `plugin_title_dino_egg_babies` | 恐龙蛋与龙宝宝 | Dino Eggs & Babies |
+| `plugin_title_dino_diets_teeth` | 食草龙与霸王龙 | Dino Diets & T-Rex |
+| `plugin_title_dino_fossil_diggers` | 恐龙化石小考古 | Dino Fossil Diggers |
+| `plugin_title_garden_crunchy_veggies` | 菜园新鲜大蔬菜 | Crunchy Garden Veggies |
+| `plugin_title_garden_sweet_fruits` | 果园香甜水果篮 | Sweet Orchard Fruits |
+| `plugin_title_garden_where_grow` | 地上地下哪儿长 | Soil, Vine & Tree |
+| `plugin_title_garden_sliced_secrets` | 切开果肉看秘密 | Inside Fruit Slices |
+| `plugin_title_garden_rainbow_nutrition` | 彩虹蔬果营养盘 | Rainbow Healthy Plate |
+| `plugin_title_garden_farm_table` | 从农田到小餐桌 | From Farm to Table |
+| `plugin_title_weather_sky_symbols` | 晴雨风雪小天空 | Sun, Rain, Wind & Snow |
+| `plugin_title_weather_four_seasons` | 春夏秋冬四季歌 | Four Seasons Wheel |
+| `plugin_title_weather_dress_gear` | 看天气穿衣带伞 | Dress for Weather |
+| `plugin_title_weather_rainbow_science` | 彩虹水滴小科学 | Rainbow & Water Cycle |
+| `plugin_title_weather_season_play` | 四季踏青与雪人 | Four-Season Fun |
+| `plugin_title_weather_forecaster` | 小小气象播报员 | Little Weather Host |
+| `plugin_title_age2_d25_gentle_brachio` | 长脖子大腕龙 | Tall Brachiosaurus |
+| `plugin_title_age2_d26_crunchy_veggies` | 红番茄与甜玉米 | Red Tomato & Corn |
+| `plugin_title_age2_d27_sun_rain_snow` | 大太阳与下雨云 | Sunny & Rainy Sky |
+| `plugin_title_age2_d28_hatch_dino_egg` | 咔嚓恐龙蛋破壳 | Hatching Dino Egg |
+| `plugin_title_age2_d29_sweet_fruit_pick` | 大西瓜与甜草莓 | Watermelon & Berry |
+| `plugin_title_age2_d30_umbrella_rain_gear` | 下雨撑起小黄伞 | Yellow Rain Umbrella |
+| `plugin_title_age3_d25_triceratops_armor` | 三角龙与背板龙 | Triceratops & Armor |
+| `plugin_title_age3_d26_soil_tree_vine` | 拔萝卜与摘苹果 | Pull Carrots & Apples |
+| `plugin_title_age3_d27_four_seasons_wheel` | 春夏秋冬四季窗 | Four Seasons Window |
+| `plugin_title_age3_d28_dino_mom_nest` | 慈母龙找蛋宝宝 | Dino Mom & Babies |
+| `plugin_title_age3_d29_fruit_slice_star` | 西瓜瓤与苹果星 | Watermelon & Apple Star |
+| `plugin_title_age3_d30_season_outdoor_fun` | 放风筝与堆雪人 | Fly Kites & Snowman |
+| `plugin_title_age4_d25_pterosaur_sea_dino` | 飞天翼龙与海龙 | Pterosaur & Sea Dino |
+| `plugin_title_age4_d26_rainbow_veggie_plate` | 彩虹蔬果不挑食 | Rainbow Healthy Plate |
+| `plugin_title_age4_d27_rainbow_after_rain` | 雨后彩虹小科学 | Rainbow Water Science |
+| `plugin_title_age4_d28_trex_plant_diets` | 霸王龙与食草龙 | T-Rex & Plant Eaters |
+| `plugin_title_age4_d29_popcorn_farm_kitchen` | 玉米变出爆米花 | Corn to Popcorn |
+| `plugin_title_age4_d30_weather_dress_smart` | 晴雨冬夏巧穿搭 | Smart Weather Outfits |
+| `plugin_title_age56_d25_dino_fossil_hunter` | 恐龙化石考古队 | Dino Fossil Expedition |
+| `plugin_title_age56_d26_farm_table_chef` | 农田餐桌营养师 | Farm-to-Table Master |
+| `plugin_title_age56_d27_water_cycle_master` | 水循环与冰晶谜 | Water Cycle Explorer |
+| `plugin_title_age56_d28_prehistoric_ecology` | 史前恐龙大百科 | Prehistoric Dino Atlas |
+| `plugin_title_age56_d29_botany_slice_lab` | 植物果实解剖室 | Botany Fruit Lab |
+| `plugin_title_age56_d30_junior_meteorologist` | 首席气象小博士 | Chief Weather Wizard |
+| `plugin_title_ext_dino_jurassic_camp` | 琥珀火山寻宝营（外置包） | Amber Volcano Dino Camp |
+| `plugin_title_ext_garden_harvest_feast` | 田园丰收美食节（外置包） | Garden Harvest Food Fest |
+| `plugin_title_ext_weather_sky_station` | 彩虹云端观象台（外置包） | Rainbow Sky Observatory |
+| `plugin_title_ext_animal_safari_ranger` | 奇妙生态巡护营（外置包） | Animal Ranger Camp |
+| `plugin_title_ext_vehicle_fleet_dispatch` | 海陆空救援调度站（外置包） | Fleet Dispatch Station |
+| `plugin_title_ext_logic_bear_cabin_party` | 森林木屋小熊茶会（外置包） | Bear Cabin Tea Party |
 
 ## 1. 拨草躲猫猫与喂食配对 (PEEK_PAIR)
 
@@ -694,6 +824,15 @@
 | `sort_tok_scene_cat_under_table` | 木桌下面的小猫 | Kitty under the Table |
 | `sort_tok_weather_puddles` | 雨后小水坑 | Rainy Puddles |
 | `sort_tok_gear_rain_boots` | 防水小雨靴 | Waterproof Rain Boots |
+| `ext_logic_cabin_intro_invite` | 欢迎来到森林木屋小熊茶会！桌边摆着大、中、小三把木椅，按一下确认键，看看蜂蜜大熊坐哪把椅子吧！ | Welcome to the Bear Cabin Tea Party! Look at the Big, Medium, and Small chairs — press OK to see where Honey Big Bear sits! |
+| `ext_logic_cabin_intro_step1` | 哎呀，小木椅太窄啦，咯吱咯吱坐不下！蜂蜜大熊跳上左边最大的大木椅，稳稳当当！再按确认键吧！ | Oops, the tiny chair wobbles — too small! Honey Big Bear hops onto the Big Chair and fits just right! Press OK again! |
+| `ext_logic_cabin_intro_step2` | 太棒啦！中熊坐中木椅，小熊坐小木椅，大、中、小排成整齐茶会队形！再按确认键开始帮忙排座位吧！ | Hooray! Medium Bear sits on the medium chair and Small Bear on the small chair! Press OK to start seating our bear guests! |
+| `logic_ext_cabin_g1_prompt` | 蜂蜜熊一家来喝下午茶啦！跟着小箭头先抱起小熊，再帮它们坐上大小正合适的木椅子吧！ | The Honey Bear family is here for tea! Follow the arrow to pick each bear and match the right-sized wooden chair! |
+| `logic_ext_cabin_q1_prompt` | 穿蓝莓紫绒毛衣的三只小熊来啦！仔细比一比谁大谁小，帮它们坐上对应的木椅子吧！ | Here come the three Blueberry Purple Bears! Compare their sizes and seat each bear on the matching chair! |
+| `logic_ext_cabin_q2_prompt` | 松林里的薄荷绿小熊蹦蹦跳跳进屋啦！快帮大熊、中熊和小熊找到各自的木椅坐好吧！ | The Pine Mint Bears hopped into the cabin! Help Big Bear, Medium Bear, and Small Bear find their own chairs! |
+| `logic_ext_cabin_q3_prompt` | 暖洋洋的杏子橙小熊一家排排站！看看椅背的高矮宽窄，帮三只小熊稳稳坐下吧！ | The Sunshine Apricot Bears are waiting! Look at the tall and small chair backs and seat all three bears! |
+| `logic_ext_cabin_q4_prompt` | 冰川天蓝小熊来做客啦！大熊坐大椅、小熊坐小椅，把三把木椅子都坐得满满当当吧！ | Our Glacier Sky Bear guests arrived! Big Bear on the big chair, Small Bear on the small chair — fill all three seats! |
+| `logic_ext_cabin_q5_prompt` | 森林茶会最后一桌客人是草莓粉小熊！快帮大、中、小三只小熊全部找对座位开茶会吧！ | Final table of the tea party! Help the Strawberry Pink Bears match Big, Medium, and Small chairs to start the party! |
 
 ## 6. 小羊数数、刺猬取物与数量守恒 (COUNT_STOP)
 
@@ -1025,3 +1164,427 @@
 | `maze_tray_apple_banana` | 红苹果、黄香蕉 | Apple, Banana |
 | `maze_tray_carrot_milk` | 胡萝卜、蓝牛奶 | Carrot, Milk |
 | `maze_tray_banana_carrot_apple` | 黄香蕉、胡萝卜、红苹果 | Banana, Carrot, Apple |
+
+## 11. 动物岛生态小剧场 (ANIMAL_WORLD)
+
+| `rawKey` | 中文语音 (`zh_<rawKey>.mp3`) | 英文语音 (`en_<rawKey>.mp3`) |
+| :--- | :--- | :--- |
+| `animal_farm_intro` | 欢迎来到阳光小农场！小动物藏在红木谷仓里啦，按一下确认键，敲开门认识它们吧！ | Welcome to Sunny Farm! Press OK to open the red barn door and meet our animal friends! |
+| `animal_farm_reveal` | 哞哞哞！黑白花斑的花奶牛出来打招呼啦！再按确认键，一起认识更多农场朋友吧！ | Moo moo! Spotted Cow came out to say hello! Press OK to meet more farm friends! |
+| `animal_baby_intro` | 池塘边的小蝌蚪正在找妈妈呢！按一下确认键，看看它长大后会变成谁吧！ | Little Tadpole is looking for Mommy by the pond! Press OK to see who Mommy is! |
+| `animal_baby_reveal` | 呱呱呱！小蝌蚪长出四条腿，妈妈就是绿衣裳大眼睛的青蛙妈妈！再按确认键帮宝宝找妈妈吧！ | Ribbit ribbit! Tadpole grows up to look just like Green Frog Mommy! Press OK! |
+| `animal_food_intro` | 动物餐厅开饭啦！小动物肚子咕咕叫，按一下确认键，看看大熊猫最爱吃什么吧！ | Animal Cafe is open! Press OK to see Giant Panda's favorite crunchy snack! |
+| `animal_food_reveal` | 咔嚓咔嚓！圆滚滚的大熊猫最爱吃翠绿竹子啦！再按确认键，给小动物们喂美食吧！ | Crunch crunch! Giant Panda loves fresh green bamboo! Press OK to feed our animal friends! |
+| `animal_home_intro` | 每种小动物都有温暖的家！按一下确认键，看看喷水的大鲸鱼住在哪里吧！ | Every animal has a cozy home! Press OK to see where the big spouting whale lives! |
+| `animal_home_reveal` | 哗啦啦！大鲸鱼住在浪花朵朵的蔚蓝大海里！再按确认键，送小动物们回各自的家吧！ | Splash! Blue Whale lives in the wide blue ocean! Press OK to match animal homes! |
+| `animal_coat_intro` | 森林小侦探出发！小动物留下了漂亮花纹和脚印，按一下确认键，揭开条纹花衣的主人吧！ | Animal Detective time! Press OK to reveal who wears the black-and-white striped coat! |
+| `animal_coat_reveal` | 找到啦！穿黑白条纹漂亮衣服的就是小斑马！再按确认键，继续追踪花纹和脚印吧！ | Found it! Little Zebra wears the black-and-white stripes! Press OK to track more clues! |
+| `animal_skill_intro` | 动物世界藏着许多神奇本领！按一下确认键，看看夜里睁大眼睛守护森林的是谁吧！ | Animals have amazing super skills! Press OK to meet the big-eyed night guardian! |
+| `animal_skill_reveal` | 咕咕咕！猫头鹰夜里眼睛亮晶晶，本领真高强！再按确认键，探索更多动物本领吧！ | Hoot hoot! Night Owl sees clearly in the dark! Press OK to discover more animal skills! |
+| `animal_farm_g1_prompt` | 跟着小箭头，找出哞哞叫的黑白花奶牛吧！ | Follow the arrow and pick the mooing spotted cow! |
+| `animal_farm_q1_prompt` | 呼噜噜，顶着圆圆粉鼻子的是哪只粉小猪呀？ | Oink oink! Which friend is the pink piggy with a round snout? |
+| `animal_farm_q2_prompt` | 嘎嘎嘎，长着橙色扁嘴巴、爱游水的是哪只黄小鸭？ | Quack quack! Who has an orange bill and loves to swim? |
+| `animal_farm_q3_prompt` | 咩咩咩，像白云一样披着蓬松卷毛的是哪只小绵羊？ | Baa baa! Which animal wears fluffy white wool like a cloud? |
+| `animal_farm_q4_prompt` | 喵喵喵，长着尖尖耳朵和翘胡须的是哪只小猫咪？ | Meow meow! Who has pointy ears and cute whiskers? |
+| `animal_farm_q5_prompt` | 汪汪汪，摇着尾巴吐着粉舌头的是哪只小狗狗？ | Woof woof! Which friend is the happy puppy with floppy ears? |
+| `animal_baby_g1_prompt` | 小蝌蚪游呀游，跟着小箭头，帮它找到绿衣裳的青蛙妈妈吧！ | Little Tadpole is swimming! Follow the arrow to find Green Frog Mommy! |
+| `animal_baby_q1_prompt` | 黄绒毛小鸡叽叽叫，快帮小鸡宝宝找到头戴红冠的母鸡妈妈吧！ | Peep peep! Help fluffy Baby Chick find Mother Hen with a red comb! |
+| `animal_baby_q2_prompt` | 小羊羔想妈妈啦，哪一位是披着厚厚白卷毛的绵羊妈妈？ | Little Lamb misses Mommy! Which one is fluffy Mother Sheep? |
+| `animal_baby_q3_prompt` | 青蛙妈妈在荷叶边呼唤，哪个在水里甩尾巴的是它的宝宝呀？ | Frog Mommy is calling by the pond! Which swimming baby is hers? |
+| `animal_baby_q4_prompt` | 母鸡妈妈张开温暖的翅膀，哪只黄绒毛宝宝是它的孩子呀？ | Mother Hen opens her warm wings! Which yellow baby belongs to her? |
+| `animal_food_g1_prompt` | 大熊猫饿啦，跟着小箭头，喂它吃清脆的翠绿竹子吧！ | Giant Panda is hungry! Follow the arrow to feed Panda green bamboo! |
+| `animal_food_q1_prompt` | 长耳朵小白兔蹦蹦跳，哪一样是它最爱吃的甜胡萝卜？ | Hop hop! Which yummy food is White Bunny's favorite sweet carrot? |
+| `animal_food_q2_prompt` | 小猫咪喵喵叫，快给小猫咪挑一条鲜美的小鱼吧！ | Meow meow! Pick the yummy little fish for Little Kitty! |
+| `animal_food_q3_prompt` | 小猴子爬上树梢，哪一样是它最爱吃的弯弯黄香蕉？ | Little Monkey climbed up high! Which snack is the curved yellow banana? |
+| `animal_food_q4_prompt` | 小狗狗摇着尾巴跑来啦，哪一样是它最爱啃的香骨头？ | Happy Puppy is wagging its tail! Which treat is the crunchy bone? |
+| `animal_home_g1_prompt` | 跟着小箭头，把喷水的大鲸鱼送回浪花朵朵的蔚蓝大海吧！ | Follow the arrow and send Blue Whale home to the sparkling ocean! |
+| `animal_home_q1_prompt` | 小蜜蜂采满花粉要回家酿蜜啦，哪一个是金色蜂巢小屋？ | Busy Bee is flying home to make honey! Which home is the golden hive? |
+| `animal_home_q2_prompt` | 天快黑啦，快送唱歌小鸟回树枝编成的温暖鸟窝吧！ | Evening is coming! Help Songbird fly back to its cozy twig nest! |
+| `animal_home_q3_prompt` | 绿青蛙最爱跳上大荷叶唱歌，哪一个是荷叶池塘家园？ | Green Frog loves singing on lily pads! Which home is the lotus pond? |
+| `animal_home_q4_prompt` | 浪花翻滚的蔚蓝大海，是下面哪位动物朋友的家呀？ | The wide blue ocean is home to which animal friend below? |
+| `animal_coat_g1_prompt` | 跟着小箭头，找出穿黑白相间条纹衣服的小斑马吧！ | Follow the arrow to find Little Zebra wearing black-and-white stripes! |
+| `animal_coat_q1_prompt` | 仔细看这块暖黄底棕色斑纹，它是哪位高个子朋友的衣裳？ | Look at the golden coat with brown spots! Which tall friend wears it? |
+| `animal_coat_q2_prompt` | 红彤彤的外壳上点缀着小黑圆点，这是哪只小昆虫呀？ | A shiny red shell with black polka dots belongs to which little bug? |
+| `animal_coat_q3_prompt` | 泥地上留下了像小扇子一样的连蹼脚印，是谁走过去啦？ | Fan-shaped webbed footprints on the sand! Who walked by here? |
+| `animal_coat_q4_prompt` | 地板上有几朵像小梅花一样的肉垫脚印，是哪只小动物留下的？ | Cute plum-blossom pawprints on the floor! Which furry friend left them? |
+| `animal_skill_g1_prompt` | 跟着小箭头，找出飞在花丛里采花粉、酿香甜蜂蜜的小能手吧！ | Follow the arrow to pick the little flyer that gathers pollen and makes honey! |
+| `animal_skill_q1_prompt` | 天黑以后大家睡着了，谁睁着大眼睛在夜里巡逻捉害兽？ | When night falls, who stays awake with big bright eyes to guard the woods? |
+| `animal_skill_q2_prompt` | 大树顶上的嫩叶子好高呀，谁伸长脖子就能轻松吃到？ | The tender leaves are way up high! Who has a long neck to reach them? |
+| `animal_skill_q3_prompt` | 在大海深处游泳，浮出水面时头顶喷出高高水柱的是谁呀？ | Who swims deep in the sea and spouts a tall water fountain on top? |
+| `animal_skill_q4_prompt` | 荷花池塘里，谁蹲在绿荷叶上呱呱叫，帮农夫捉害虫？ | Sitting on a green lily pad, who hops and catches pesky bugs? |
+| `animal_opt_cow` | 花奶牛 | Spotted Cow |
+| `animal_opt_piggy` | 粉小猪 | Pink Piggy |
+| `animal_opt_duck` | 黄小鸭 | Yellow Duck |
+| `animal_opt_sheep` | 小绵羊 | Fluffy Sheep |
+| `animal_opt_kitty` | 小猫咪 | Little Kitty |
+| `animal_opt_puppy` | 小狗狗 | Happy Puppy |
+| `animal_opt_hen` | 母鸡妈妈 | Mother Hen |
+| `animal_opt_chick` | 小鸡宝宝 | Baby Chick |
+| `animal_opt_frog` | 青蛙妈妈 | Green Frog |
+| `animal_opt_tadpole` | 小蝌蚪 | Little Tadpole |
+| `animal_opt_lamb` | 小羊羔 | Baby Lamb |
+| `animal_opt_panda` | 大熊猫 | Giant Panda |
+| `animal_opt_bunny` | 小白兔 | White Bunny |
+| `animal_opt_monkey` | 小猴子 | Little Monkey |
+| `animal_opt_whale` | 大鲸鱼 | Blue Whale |
+| `animal_opt_bee` | 小蜜蜂 | Busy Bee |
+| `animal_opt_bird` | 唱歌小鸟 | Songbird |
+| `animal_opt_owl` | 猫头鹰 | Night Owl |
+| `animal_opt_zebra` | 小斑马 | Striped Zebra |
+| `animal_opt_giraffe` | 长颈鹿 | Tall Giraffe |
+| `animal_opt_ladybug` | 七星瓢虫 | Red Ladybug |
+| `animal_opt_food_bamboo` | 翠绿竹子 | Green Bamboo |
+| `animal_opt_food_fish` | 美味小鱼 | Little Fish |
+| `animal_opt_food_carrot` | 甜胡萝卜 | Sweet Carrot |
+| `animal_opt_food_banana` | 黄香蕉 | Yellow Banana |
+| `animal_opt_food_bone` | 香骨头 | Yummy Bone |
+| `animal_opt_home_ocean` | 蔚蓝大海 | Blue Ocean |
+| `animal_opt_home_hive` | 金色蜂巢 | Honeycomb Hive |
+| `animal_opt_home_nest` | 树枝鸟窝 | Cozy Bird Nest |
+| `animal_opt_home_pond` | 荷叶池塘 | Lotus Pond |
+| `animal_opt_clue_zebra_stripes` | 黑白条纹 | Striped Coat |
+| `animal_opt_clue_giraffe_spots` | 棕黄斑纹 | Giraffe Spots |
+| `animal_opt_clue_ladybug_dots` | 红底黑点 | Polka Shell |
+| `animal_opt_clue_duck_footprint` | 小鸭脚印 | Webbed Footprint |
+| `animal_opt_clue_cat_paw` | 梅花脚印 | Plum Pawprint |
+| `ext_animal_camp_intro` | 欢迎来到动物岛奇妙生态巡护营！按一下确认键，拨开绿草丛，认识草原上的高个子朋友吧！ | Welcome to the Animal Ranger Camp! Press OK to part the tall grass and meet our tall savanna friend! |
+| `ext_animal_camp_reveal` | 哇！长着长脖子、穿着棕黄斑纹花衣的长颈鹿出来打招呼啦！再按确认键，开启六轮动物巡护闯关吧！ | Wow! Long-necked Tall Giraffe with golden brown spots says hello! Press OK to start our animal ranger quest! |
+| `animal_ext_ranger_g1_prompt` | 跟着小箭头，找出穿着棕黄斑纹花衣、伸长脖子吃树叶的长颈鹿吧！ | Follow the arrow and pick Tall Giraffe with golden brown spots and a long neck! |
+| `animal_ext_ranger_q1_prompt` | 圆滚滚的黑白大熊猫开饭啦，快帮它挑出最爱吃的清脆翠绿竹子吧！ | Black and white Giant Panda is ready for lunch! Pick the crunchy green bamboo! |
+| `animal_ext_ranger_q2_prompt` | 勤劳的小蜜蜂采满花蜜要回家酿蜜啦，快找出甜甜的金色蜂巢吧！ | Busy Honey Bee is flying home with sweet nectar! Pick the golden honeycomb hive! |
+| `animal_ext_ranger_q3_prompt` | 小蝌蚪慢慢长出四条腿、收起小尾巴，哪只绿衣裳动物是青蛙妈妈？ | Little Tadpole grows legs in the lotus pond! Pick its Mommy, Green Frog! |
+| `animal_ext_ranger_q4_prompt` | 嘎嘎叫的黄小鸭脚趾间连着蹼，快找出像小扇子一样的小鸭脚印吧！ | Quacking Yellow Duck has webbed feet for swimming! Find the fan-shaped webbed footprint! |
+| `animal_ext_ranger_q5_prompt` | 巡护营最后一关！住在浪花朵朵的蔚蓝大海里，头顶喷水柱的是哪只大鲸鱼？ | Final ranger challenge! Who swims in the wide blue ocean and spouts a water fountain? |
+
+## 12. 交通岛车船与安全剧场 (VEHICLE_TOWN)
+
+| `rawKey` | 中文语音 (`zh_<rawKey>.mp3`) | 英文语音 (`en_<rawKey>.mp3`) |
+| :--- | :--- | :--- |
+| `vehicle_road_intro` | 滴滴叭叭！小镇车库准备发车啦！按一下确认键，打开车库门认识马路上的车车吧！ | Beep beep! Town Garage is ready! Press OK to open the door and meet road vehicles! |
+| `vehicle_road_reveal` | 嘟嘟出发！黄色大巴士有许多座位，接送小朋友最稳当！再按确认键认识更多车车吧！ | Honk honk! Big Yellow Bus carries lots of kids safely! Press OK to meet more vehicles! |
+| `vehicle_lsa_intro` | 陆地、大海和蓝天都有交通工具！按一下确认键，看大飞机张开翅膀飞上蓝天吧！ | Vehicles travel on land, sea, and sky! Press OK to watch Airplane soar into the clouds! |
+| `vehicle_lsa_reveal` | 呼——飞起来啦！大飞机在蓝天飞，轮船在大海游，汽车在马路跑！再按确认键开始配对吧！ | Whoosh! Airplanes fly in the sky, boats sail at sea, and cars roll on roads! Press OK! |
+| `vehicle_rescue_intro` | 城市救援站响起铃声啦！按一下确认键，派红彤彤的消防车亮起警灯出动吧！ | The Rescue Station bell is ringing! Press OK to dispatch the bright red Fire Truck! |
+| `vehicle_rescue_reveal` | 哔呜哔呜！消防车背着长云梯救火，救护车和警车也随时待命！再按确认键指挥救援吧！ | Wee-oo! Fire Truck carries a tall ladder to fight fires! Press OK to lead the rescue squad! |
+| `vehicle_builder_intro` | 森林游乐园要动工建造啦！按一下确认键，启动挥动长手臂的黄色挖掘机吧！ | Construction site is ready to build! Press OK to start the mighty yellow Excavator! |
+| `vehicle_builder_reveal` | 轰隆隆！挖掘机挖土、翻斗车运沙、大吊车吊横梁！再按确认键指挥工程车队吧！ | Rumble! Excavator digs, Dump Truck hauls, and Crane lifts high! Press OK to build! |
+| `vehicle_safety_intro` | 过马路要看红绿灯指挥官！按一下确认键，点亮绿灯学习安全出行规则吧！ | Watch the traffic lights before crossing! Press OK to light up Green Go and learn road safety! |
+| `vehicle_safety_reveal` | 记牢啦！红灯停、绿灯行，过马路走白色斑马线，骑车戴好头盔！再按确认键当安全小交警吧！ | Red means stop, green means go, and always walk on the zebra crosswalk! Press OK! |
+| `vehicle_mission_intro` | 海陆空全能调度中心就位！按一下确认键，点燃太空火箭冲向闪亮星空吧！ | Mission Control is ready! Press OK to launch the Space Rocket toward the stars! |
+| `vehicle_mission_reveal` | 点火成功！太空有火箭，深海有潜水艇，铁轨有高铁！再按确认键开始全能调度吧！ | Liftoff! Rockets explore space and submarines dive deep! Press OK to dispatch missions! |
+| `vehicle_road_g1_prompt` | 跟着小箭头，找出有许多车窗、接送小朋友的黄色大巴士吧！ | Follow the arrow and pick the big yellow bus with lots of windows! |
+| `vehicle_road_q1_prompt` | 爸爸妈妈开车带宝宝出门，哪一辆是四个轮子的红色小轿车？ | Beep beep! Which four-wheeled vehicle is the little red car? |
+| `vehicle_road_q2_prompt` | 叮铃铃，用脚蹬着骑、只有前后两个轮子的是哪辆小自行车？ | Ring ring! Which one has two wheels and pedals you push with your feet? |
+| `vehicle_road_q3_prompt` | 在长长铁轨上飞快奔跑、车头尖尖的白色列车是哪一列？ | Which sleek white train zooms super fast along the railway tracks? |
+| `vehicle_road_q4_prompt` | 要把满满一箱水果运到超市，哪一辆是背着大货箱的运货卡车？ | Which big truck carries a tall blue cargo box on its back? |
+| `vehicle_lsa_g1_prompt` | 看朵朵白云的蓝天！跟着小箭头，选出张开翅膀飞翔的大飞机吧！ | Look at the blue sky! Follow the arrow to pick the flying Airplane! |
+| `vehicle_lsa_q1_prompt` | 蔚蓝的大海起风啦，哪一艘是挂着高高船帆在水面航行的小帆船？ | Breezy ocean waves! Which one raises tall sails to glide across the sea? |
+| `vehicle_lsa_q2_prompt` | 不用跑道也能直直飞上天空，头顶竹蜻蜓螺旋桨的是哪架直升机？ | Which aircraft spins a big top rotor to hover right up into the sky? |
+| `vehicle_lsa_q3_prompt` | 平坦的柏油大马路上，哪一辆车转着四个圆轮胎向前跑？ | On the wide city road, which vehicle rolls along on four round tires? |
+| `vehicle_lsa_q4_prompt` | 呜——冒着白烟、载着许多旅客跨越大海的是哪艘大轮船？ | Whoo whoo! Which big ship with a red chimney cruises across the ocean? |
+| `vehicle_res_g1_prompt` | 小木屋冒烟着火啦！跟着小箭头，快派背着云梯的红色消防车去灭火吧！ | Smoke at the cabin! Follow the arrow to send the red Fire Truck! |
+| `vehicle_res_q1_prompt` | 有人受伤需要医生帮忙，快派哪辆印着红十字的白色救护车出发？ | Someone needs a doctor! Dispatch the white ambulance with a red cross! |
+| `vehicle_res_q2_prompt` | 在街道上巡逻抓坏人、保护大家平安的是哪辆蓝白巡逻警车？ | Which blue-and-white vehicle flashes lights to patrol and keep town safe? |
+| `vehicle_res_q3_prompt` | 大风吹落了好多树叶，派哪辆带旋转圆刷的清扫车把马路扫干净？ | Leaves are everywhere! Send the green street sweeper with a spinning brush! |
+| `vehicle_res_q4_prompt` | 大树顶上需要架起长云梯救援，哪一辆是随时出动的红消防车？ | We need a tall ladder right away! Which rescue hero is the Fire Truck? |
+| `vehicle_bld_g1_prompt` | 工地要挖大土坑啦！跟着小箭头，选出挥动长机械臂的挖掘机吧！ | Time to dig! Follow the arrow and pick the yellow Excavator with a bucket arm! |
+| `vehicle_bld_q1_prompt` | 要把挖出来的沙石运走倒出来，哪辆是能翘起大车斗的翻斗车？ | Which builder truck tilts its big orange bed up to dump rocks and sand? |
+| `vehicle_bld_q2_prompt` | 造大桥要把重重的钢梁吊上高空，哪辆是伸出高吊臂和大铁钩的大吊车？ | To lift a heavy bridge beam up high, pick the Crane Truck with a tall boom and hook! |
+| `vehicle_bld_q3_prompt` | 新修的马路还不平整，派哪辆推着大铁滚筒的压路机把路面压平？ | The new road is bumpy! Which machine pushes a heavy steel drum to roll it flat? |
+| `vehicle_bld_q4_prompt` | 盖房子需要新鲜水泥，哪辆车背着蓝色大圆筒一路转着拌水泥？ | We need fresh cement! Which truck spins a round blue drum on its back? |
+| `vehicle_saf_g1_prompt` | 红灯停，绿灯行！跟着小箭头，找出亮起绿灯可以安全通行的信号灯吧！ | Red means stop, green means go! Follow the arrow to pick Green Light Go! |
+| `vehicle_saf_q1_prompt` | 走到路口啦，看到哪一盏信号灯亮起时，车子和行人都要停下来？ | At the intersection, which glowing light tells cars and walkers to stop right away? |
+| `vehicle_saf_q2_prompt` | 绿灯亮了要过马路，我们应该踩着哪一条白色条纹通道安全走过去？ | Green light is on! Which striped road path keeps pedestrians safe while crossing? |
+| `vehicle_saf_q3_prompt` | 骑小自行车去公园玩，小脑袋上要戴好哪件护具才安全？ | Before riding your bicycle, what should you wear on your head to stay safe? |
+| `vehicle_saf_q4_prompt` | 红绿灯中间亮起暖黄色光芒，提醒大家慢下来等一等的是哪盏灯？ | Glowing in the middle, which light tells drivers to slow down and wait? |
+| `vehicle_mis_g1_prompt` | 要去遥远的太空看星星和行星啦！跟着小箭头，派喷火的太空火箭出发吧！ | Mission to outer space! Follow the arrow to launch the Space Rocket! |
+| `vehicle_mis_q1_prompt` | 任务升级！要潜到深海海底看发光小鱼，该派哪艘带潜望镜的交通工具？ | Deep-sea mission! Which vessel dives underwater with a periscope on top? |
+| `vehicle_mis_q2_prompt` | 高山顶上没有长跑道，派哪架能在半空稳稳停住的飞机去救援？ | There is no runway on the mountain peak! Which aircraft can hover in place? |
+| `vehicle_mis_q3_prompt` | 码头上有好重的大箱子要吊起来，该派哪辆长吊臂工程车帮忙？ | Heavy containers at the harbor! Which engineering truck lifts them high with a hook? |
+| `vehicle_mis_q4_prompt` | 倒计时三二一！要把宇航员送上太空轨道，派谁点火冲上云霄？ | Three, two, one, liftoff! Which vehicle blasts astronauts into orbit? |
+| `vehicle_opt_car` | 小轿车 | Little Car |
+| `vehicle_opt_school_bus` | 大巴士 | Yellow Bus |
+| `vehicle_opt_bicycle` | 小自行车 | Bicycle |
+| `vehicle_opt_bullet_train` | 高铁动车 | Bullet Train |
+| `vehicle_opt_delivery_truck` | 运货卡车 | Cargo Truck |
+| `vehicle_opt_airplane` | 大飞机 | Airplane |
+| `vehicle_opt_helicopter` | 直升机 | Helicopter |
+| `vehicle_opt_sailboat` | 小帆船 | Sailboat |
+| `vehicle_opt_steam_ship` | 大轮船 | Ocean Ship |
+| `vehicle_opt_submarine` | 潜水艇 | Submarine |
+| `vehicle_opt_rocket` | 太空火箭 | Space Rocket |
+| `vehicle_opt_fire_truck` | 消防车 | Fire Truck |
+| `vehicle_opt_ambulance` | 救护车 | Ambulance |
+| `vehicle_opt_police_car` | 巡逻警车 | Police Car |
+| `vehicle_opt_sweeper_truck` | 清扫车 | Street Sweeper |
+| `vehicle_opt_excavator` | 挖掘机 | Excavator |
+| `vehicle_opt_dump_truck` | 翻斗车 | Dump Truck |
+| `vehicle_opt_crane_truck` | 大吊车 | Crane Truck |
+| `vehicle_opt_road_roller` | 压路机 | Road Roller |
+| `vehicle_opt_mixer_truck` | 搅拌车 | Cement Mixer |
+| `vehicle_opt_light_red_stop` | 红灯停 | Red Light Stop |
+| `vehicle_opt_light_yellow_wait` | 黄灯等 | Yellow Light Wait |
+| `vehicle_opt_light_green_go` | 绿灯行 | Green Light Go |
+| `vehicle_opt_zebra_crosswalk` | 斑马线 | Zebra Crosswalk |
+| `vehicle_opt_safety_helmet` | 安全头盔 | Safety Helmet |
+| `vehicle_opt_scene_sky_clouds` | 蓝天白云 | Blue Sky |
+| `vehicle_opt_scene_blue_sea` | 蔚蓝海面 | Ocean Waves |
+| `vehicle_opt_scene_asphalt_road` | 宽宽马路 | City Road |
+| `vehicle_opt_scene_outer_space` | 璀璨星空 | Outer Space |
+| `ext_vehicle_station_intro` | 欢迎来到交通岛海陆空救援调度站！按一下确认键，启动停机坪上的旋翼救援直升机吧！ | Welcome to the Fleet Dispatch Station! Press OK to spin the rotor and launch our rescue Helicopter! |
+| `ext_vehicle_station_reveal` | 呼呼呼！螺旋桨飞快旋转，直升机升空待命啦！再按确认键，开启六轮海陆空调度闯关吧！ | Whirrr! The rotor spins fast and Helicopter lifts off! Press OK to dispatch six land, sea, and sky missions! |
+| `vehicle_ext_fleet_g1_prompt` | 跟着小箭头，找出头顶长着大螺旋桨、能在空中悬停救援的直升机吧！ | Follow the arrow and pick Helicopter with a big spinning rotor on top! |
+| `vehicle_ext_fleet_q1_prompt` | 救援警铃响起！快派出背着长云梯、能喷水救火的红色消防车出发吧！ | Rescue alarm! Dispatch the bright red Fire Truck with a tall ladder to put out the fire! |
+| `vehicle_ext_fleet_q2_prompt` | 深海科考任务开始！能在海水下面潜行探险的是哪艘黄色潜水艇？ | Deep ocean mission! Pick the yellow Submarine that dives beneath the sea waves! |
+| `vehicle_ext_fleet_q3_prompt` | 桥梁工地需要新鲜混凝土，快找出背着圆滚筒一路旋转拌水泥的搅拌车吧！ | The bridge site needs fresh concrete! Find the Cement Mixer with a spinning drum! |
+| `vehicle_ext_fleet_q4_prompt` | 红灯停、黄灯等，亮起哪一盏信号灯才表示可以走上斑马线安全过马路？ | Red means stop and yellow means wait — pick Green Light Go to cross safely! |
+| `vehicle_ext_fleet_q5_prompt` | 调度站终极任务！三二一点火升空，冲向璀璨星空的是哪枚太空火箭？ | Final dispatch mission! Three, two, one, liftoff — pick the Space Rocket flying to the stars! |
+
+## 13. 恐龙岛史前百科剧场 (DINO_WORLD)
+
+| `rawKey` | 中文语音 (`zh_<rawKey>.mp3`) | 英文语音 (`en_<rawKey>.mp3`) |
+| :--- | :--- | :--- |
+| `dino_giant_intro` | 欢迎来到奇妙恐龙谷！高大的蕨树后面藏着温柔的大恐龙，按一下确认键，请它伸出长脖子打招呼吧！ | Welcome to Dinosaur Valley! Press OK to part the giant fern leaves and meet a gentle giant! |
+| `dino_giant_reveal` | 哇！长脖子高个子的长颈腕龙出来啦，它最爱吃高树上的嫩叶！再按确认键认识更多恐龙吧！ | Wow! Tall long-necked Brachiosaurus says hello! Press OK to meet more gentle dinosaurs! |
+| `dino_armor_intro` | 恐龙们有神奇的防御铠甲！按一下确认键，敲开神秘恐龙蛋，看看头顶长三只角的是谁吧！ | Dinosaurs wear cool armor and horns! Press OK to hatch the egg and meet a three-horned friend! |
+| `dino_armor_reveal` | 太酷啦！头戴扇形大头盾、长着三只尖角的就是三角龙！再按确认键探索恐龙铠甲吧！ | So cool! Triceratops has a big frill shield and three horns! Press OK to explore dino armor! |
+| `dino_skysea_intro` | 史前天空和大海里也住着奇妙古生物！按一下确认键，看看张开大翅膀飞过悬崖的是谁吧！ | Ancient skies and seas had amazing creatures too! Press OK to meet a big-winged sky flyer! |
+| `dino_skysea_reveal` | 呼呼展翅高飞！飞天翼龙在蓝天翱翔捕小鱼啦！再按确认键探索天空与海洋古生物吧！ | Whoosh! Pterosaur soars across the sky with wide wings! Press OK to explore sky and sea reptiles! |
+| `dino_egg_intro` | 咔嚓咔嚓，温暖的恐龙窝里蛋壳动起来啦！按一下确认键，帮恐龙小宝宝破壳出来吧！ | Crack crack! An egg is wiggling in the warm nest! Press OK to help the baby dinosaur hatch! |
+| `dino_egg_reveal` | 咔嚓破壳成功！可爱的绿恐龙宝宝从斑点蛋壳里探出头笑啦！再按确认键照顾恐龙宝宝吧！ | Peek-a-boo! Cute Baby Dino hatched from the spotted shell! Press OK to help dino babies! |
+| `dino_diet_intro` | 恐龙开饭啦！有的恐龙吃树叶，有的恐龙嘴巴大牙齿尖，按一下确认键，认识威风的霸王龙吧！ | Dino mealtime! Some eat leaves and some have big sharp teeth! Press OK to meet mighty T-Rex! |
+| `dino_diet_reveal` | 嗷呜！大脑袋小短手的霸王龙登场啦！再按确认键，分辨恐龙爱吃树叶还是爱吃肉吧！ | Roar! Mighty T-Rex has a big head and tiny arms! Press OK to match dinosaur favorite foods! |
+| `dino_fossil_intro` | 小小古生物学家出发！泥土层下面埋着千百万年前的秘密，按一下确认键，刷出恐龙化石吧！ | Little paleontologist time! Press OK to brush away the sand and uncover a dinosaur fossil! |
+| `dino_fossil_reveal` | 考古大发现！完整的恐龙头骨化石显露出来啦！再按确认键，开启恐龙化石寻宝吧！ | Amazing discovery! You uncovered a dinosaur skull fossil! Press OK to start digging fossils! |
+| `dino_giant_g1_prompt` | 跟着小箭头，找出脖子长长、能够到高树嫩叶的长颈腕龙吧！ | Follow the arrow and pick tall Brachiosaurus with a super long neck! |
+| `dino_giant_q1_prompt` | 仔细看看，哪只温柔的大恐龙长着高高的长脖子呀？ | Look closely! Which gentle dinosaur has a tall long neck? |
+| `dino_giant_q2_prompt` | 有只温和的恐龙头顶长着长长的小喇叭头冠，会吹出响亮声音，它是谁？ | Which gentle dinosaur has a long trumpet-like crest on its head? |
+| `dino_giant_q3_prompt` | 哪只吃草恐龙背上长着一排像小山峰一样的骨板呀？ | Which plant-eating dinosaur has a row of kite-shaped plates on its back? |
+| `dino_giant_q4_prompt` | 名字叫好妈妈蜥蜴、温柔守护恐龙蛋的是哪位慈母龙妈妈？ | Known as the good mother lizard, which gentle dino mom guards her egg? |
+| `dino_armor_g1_prompt` | 跟着小箭头，找出头戴扇形大头盾、长着三只尖角的三角龙吧！ | Follow the arrow to find Triceratops with a big shield frill and three horns! |
+| `dino_armor_q1_prompt` | 全身披着坚硬铠甲，尾巴尖上长着圆圆大骨锤的是哪只恐龙？ | Which armored dinosaur swings a round heavy club at the tip of its tail? |
+| `dino_armor_q2_prompt` | 头顶骨头又圆又厚，像戴着黄色安全头盔一样的是哪只恐龙？ | Which dinosaur has a super thick round dome on top of its head like a helmet? |
+| `dino_armor_q3_prompt` | 背上竖着一排橙色菱形大骨板，保护自己的是哪只剑龙？ | Which dinosaur carries orange diamond plates along its back for protection? |
+| `dino_armor_q4_prompt` | 鼻子上一只角、眼睛上两只角，一共三只角的是哪位恐龙勇士？ | One horn on the nose and two above the eyes! Who has three horns? |
+| `dino_skysea_g1_prompt` | 跟着小箭头，找出张开宽宽翅膀、飞过悬崖蓝天的飞天翼龙吧！ | Follow the arrow and pick Pterosaur flying across the sky with wide wings! |
+| `dino_skysea_q1_prompt` | 住在史前蔚蓝大海里，划着鳍脚、伸出长长脖子的是哪只蛇颈龙？ | Swimming in the ancient sea with four flippers and a long neck — who is it? |
+| `dino_skysea_q2_prompt` | 没有翅膀也没有长腿，用宽大尾鳍在深海里飞快游泳的是哪只沧龙？ | Who rules the deep ancient ocean with flippers and a powerful swimming tail? |
+| `dino_skysea_q3_prompt` | 背上竖着像小船帆一样的高高背帆，擅长在河边抓鱼的是哪只棘龙？ | Which dinosaur has a giant colorful sail on its back and loves catching fish? |
+| `dino_skysea_q4_prompt` | 张开大翅膀的飞天翼龙，最喜欢飞上高高的悬崖蓝天，快找出来吧！ | Where does flying Pterosaur soar and rest? Find the high cliff sky! |
+| `dino_egg_g1_prompt` | 恐龙都是从恐龙蛋里孵出来的！跟着小箭头，找出刚破壳的龙宝宝吧！ | Dinosaurs hatch from eggs! Follow the arrow to pick the hatching baby dino! |
+| `dino_egg_q1_prompt` | 小三角龙长出了三只迷你小角，快帮它找到大头盾三角龙妈妈吧！ | Baby Triceratops has three tiny horns! Help it find big Triceratops Mom! |
+| `dino_egg_q2_prompt` | 小腕龙伸着绿色长脖子呼唤妈妈，哪一位是高高长脖子的长颈腕龙？ | Little Baby Brachio is stretching its neck! Which tall dinosaur is its Mommy? |
+| `dino_egg_q3_prompt` | 慈母龙妈妈围着泥窝转呀转，窝里躺着哪一篮圆圆的斑点恐龙蛋？ | Maiasaura Mom watches her cozy nest! Find the spotted dinosaur eggs! |
+| `dino_egg_q4_prompt` | 三角龙妈妈低头蹭蹭孩子，哪只蓝色小恐龙是小三角龙宝宝？ | Triceratops Mom nuzzles her little one! Which baby dino is Baby Triceratops? |
+| `dino_diet_g1_prompt` | 长颈腕龙是温柔的食草恐龙，跟着小箭头，喂它吃高大蕨树上的绿叶吧！ | Brachiosaurus is a plant-eater! Follow the arrow to feed it tall fern tree leaves! |
+| `dino_diet_q1_prompt` | 霸王龙长着锋利的锯齿大牙，它是食肉恐龙，快选出它爱吃的肉排吧！ | Mighty T-Rex has sharp pointy teeth! Pick the meat that this carnivore eats! |
+| `dino_diet_q2_prompt` | 三角龙是食草恐龙，嘴巴离地面很近，最爱吃哪丛鲜嫩青草？ | Triceratops is a low-browsing plant-eater! Find the fresh green leaves on the ground! |
+| `dino_diet_q3_prompt` | 背帆棘龙站在河边盯着水面，它最喜欢捕食哪条游动的史前小鱼？ | Spinosaurus wades in the river watching the water! Pick the swimming fish it catches! |
+| `dino_diet_q4_prompt` | 高大蕨树顶上的叶子太高啦，哪只恐龙伸长脖子就能轻松吃到？ | The fern tree leaves are way up high! Which dinosaur has a long neck to reach them? |
+| `dino_fossil_g1_prompt` | 化石很珍贵不能敲碎哦！跟着小箭头，选软软的考古小刷清理泥沙吧！ | Fossils are delicate! Follow the arrow and pick the soft digging brush to clean off sand! |
+| `dino_fossil_q1_prompt` | 千万年前大恐龙踩在湿泥地上，变成了哪块三趾足迹化石？ | Millions of years ago a dinosaur stepped in mud! Which stone shows the three-toed footprint fossil? |
+| `dino_fossil_q2_prompt` | 博物馆要把恐龙骨头拼起来啦，哪一块是一节节肋骨组成的恐龙骨架化石？ | The museum is building a dino display! Find the fossil showing ribs and backbone! |
+| `dino_fossil_q3_prompt` | 史前松树流下金黄色树脂，把小昆虫包在里面亮晶晶的，哪颗是金色琥珀？ | Golden pine resin hardened around a tiny ancient bug! Find the glowing golden amber! |
+| `dino_fossil_q4_prompt` | 仔细观察岩石上的大眼眶和颌骨，哪一块是完整的恐龙头骨化石？ | Look for the big eye socket in the stone! Which piece is the dinosaur skull fossil? |
+| `dino_opt_brachiosaurus` | 长颈腕龙 | Brachiosaurus |
+| `dino_opt_trex` | 霸王龙 | T-Rex |
+| `dino_opt_triceratops` | 三角龙 | Triceratops |
+| `dino_opt_stegosaurus` | 背板剑龙 | Stegosaurus |
+| `dino_opt_ankylosaurus` | 锤尾甲龙 | Ankylosaurus |
+| `dino_opt_pterosaur` | 飞天翼龙 | Pterosaur |
+| `dino_opt_plesiosaur` | 长颈蛇颈龙 | Plesiosaur |
+| `dino_opt_spinosaurus` | 背帆棘龙 | Spinosaurus |
+| `dino_opt_parasaurolophus` | 冠顶副栉龙 | Parasaurolophus |
+| `dino_opt_pachycephalosaurus` | 铁头肿头龙 | Dome Dino |
+| `dino_opt_mosasaurus` | 深海沧龙 | Mosasaurus |
+| `dino_opt_maia_mom` | 慈母龙妈妈 | Maiasaura Mom |
+| `dino_opt_baby_dino_egg` | 破壳龙宝宝 | Hatching Dino |
+| `dino_opt_spotted_egg_nest` | 斑点恐龙蛋 | Dino Egg Nest |
+| `dino_opt_baby_triceratops` | 小三角龙 | Baby Triceratops |
+| `dino_opt_baby_brachio` | 小腕龙 | Baby Brachio |
+| `dino_opt_fern_tree` | 高大蕨树 | Tall Fern Tree |
+| `dino_opt_tender_grass` | 鲜嫩青草 | Fresh Leaves |
+| `dino_opt_prehistoric_fish` | 史前小鱼 | Ocean Fish |
+| `dino_opt_meat_drumstick` | 鲜美肉排 | Dino Meat |
+| `dino_opt_volcano_island` | 冒烟火山 | Volcano |
+| `dino_opt_blue_prehistoric_sea` | 史前大海 | Ancient Sea |
+| `dino_opt_high_cliff_sky` | 悬崖蓝天 | Cliff Sky |
+| `dino_opt_fossil_skull` | 恐龙头骨 | Skull Fossil |
+| `dino_opt_fossil_footprint` | 三趾足迹 | Footprint Fossil |
+| `dino_opt_fossil_skeleton` | 恐龙骨架 | Bone Fossil |
+| `dino_opt_dig_brush` | 考古小刷 | Digging Brush |
+| `dino_opt_golden_amber` | 金色琥珀 | Golden Amber |
+| `ext_dino_camp_intro` | 欢迎来到琥珀火山外置寻宝营！按一下确认键，敲开火山脚下的神秘巨型恐龙蛋吧！ | Welcome to the Amber Volcano Dino Camp! Press OK to hatch the giant egg by the volcano! |
+| `ext_dino_camp_reveal` | 哇！背着彩色高船帆的背帆棘龙登场啦！再按确认键，开启六轮恐龙与化石寻宝吧！ | Wow! Mighty Spinosaurus with its tall colorful sail is here! Press OK to start the expedition! |
+| `dino_ext_camp_g1_prompt` | 跟着小箭头，找出背上竖着像小船帆一样彩帆、最爱抓鱼的背帆棘龙吧！ | Follow the arrow and pick Spinosaurus with a giant colorful sail on its back! |
+| `dino_ext_camp_q1_prompt` | 千万年前松树流下金黄树脂，把小虫子包在里面亮晶晶的，快找出金色琥珀吧！ | Golden pine resin hardened around a tiny ancient insect! Pick the glowing golden amber! |
+| `dino_ext_camp_q2_prompt` | 住在史前深海里，用宽大尾鳍和鳍脚飞快游泳捕猎的是哪只深海沧龙？ | Swimming fast in the deep ancient sea with flippers and a strong tail — pick Mosasaurus! |
+| `dino_ext_camp_q3_prompt` | 披着坚硬的棕色铠甲，尾巴末端还带着大骨锤保护自己的是哪只锤尾甲龙？ | Protected by tough armor plates and a heavy round tail club — find Ankylosaurus! |
+| `dino_ext_camp_q4_prompt` | 仔细观察恐龙的头顶，像戴着圆拱形安全头盔一样的是哪只铁头肿头龙？ | Look at their heads! Which dinosaur has a thick round dome on top like a safety helmet? |
+| `dino_ext_camp_q5_prompt` | 考古营最后一关！大恐龙在泥地上踩出的三个脚趾印，变成了哪块三趾足迹化石？ | Final fossil challenge! Which stone preserves the three-toed dinosaur footprint? |
+
+## 14. 蔬果岛田园百科剧场 (VEGGIE_GARDEN)
+
+| `rawKey` | 中文语音 (`zh_<rawKey>.mp3`) | 英文语音 (`en_<rawKey>.mp3`) |
+| :--- | :--- | :--- |
+| `garden_veggie_intro` | 欢迎来到阳光菜园！翠绿的菜叶下面结满了新鲜蔬菜，按一下确认键，拨开叶子摘菜吧！ | Welcome to Sunny Veggie Patch! Press OK to part the green leaves and harvest fresh veggies! |
+| `garden_veggie_reveal` | 哇！红彤彤、戴绿叶小帽子的红番茄摘下来啦！再按确认键认识更多新鲜蔬菜吧！ | Yay! Bright Red Tomato with a green leaf cap is ready! Press OK to meet more veggies! |
+| `garden_fruit_intro` | 果园里飘来甜甜的果香啦！按一下确认键，拨开绿叶看看熟透了什么香甜水果吧！ | Sweet smells fill the orchard! Press OK to part the leaves and pick a juicy fruit! |
+| `garden_fruit_reveal` | 好香甜呀！红亮亮缀满小芝麻点的甜草莓熟透啦！再按确认键采摘更多美味水果吧！ | So sweet! Juicy Red Strawberry is ripe and ready! Press OK to pick more yummy fruits! |
+| `garden_grow_intro` | 植物生长真奇妙！有的长在树上，有的藏在泥土里，按一下确认键，拔出地下的小宝贝吧！ | Plants grow in amazing places! Press OK to pull a crunchy root veggie right out of the soil! |
+| `garden_grow_reveal` | 嘿哟拔出来啦！橙红脆甜的胡萝卜原来长在泥土下面！再按确认键探索蔬果生长的家吧！ | Heave-ho! Crunchy orange Carrot grows underground in the soil! Press OK to explore! |
+| `garden_slice_intro` | 蔬果切开里面藏着什么秘密呢？按一下确认键，切开圆滚滚的大西瓜看看里面的果肉吧！ | What hides inside fruits? Press OK to slice open the round watermelon and peek inside! |
+| `garden_slice_reveal` | 咔嚓切开啦！绿皮大西瓜里面是红红的果瓤和黑黑的西瓜籽！再按确认键猜猜果肉切面吧！ | Slice! Inside green Watermelon is bright red flesh and black seeds! Press OK to match slices! |
+| `garden_color_intro` | 红橙黄绿紫，彩虹蔬果营养多！按一下确认键，请出像绿色小树一样的健康蔬菜小卫士吧！ | Rainbow veggies and fruits make us strong! Press OK to meet the little green tree veggie! |
+| `garden_color_reveal` | 找到啦！像绿色蓬松小树一样的西兰花营养超丰富！再按确认键搭配彩虹营养餐盘吧！ | Found it! Green Broccoli looks like a tiny tree packed with vitamins! Press OK to play! |
+| `garden_cook_intro` | 餐桌上的美味是从哪儿来的呢？按一下确认键，剥开玉米苞叶看看金灿灿的甜玉米吧！ | Where does yummy table food come from? Press OK to husk the golden sweet corn! |
+| `garden_cook_reveal` | 金灿灿的甜玉米登场啦！它还能爆成香脆爆米花呢！再按确认键体验农田到餐桌吧！ | Golden Sweet Corn is here, ready to pop into crunchy popcorn! Press OK to match farm foods! |
+| `garden_veggie_g1_prompt` | 跟着小箭头，摘下圆溜溜、头戴绿叶小帽子的红番茄吧！ | Follow the arrow and pick the round red tomato wearing a green leaf cap! |
+| `garden_veggie_q1_prompt` | 头顶长绿叶、身体尖尖橙红色，哪一根是脆脆的胡萝卜？ | Pointy and orange with green leafy hair — which veggie is the carrot? |
+| `garden_veggie_q2_prompt` | 仔细看看，哪一种蔬菜像一棵绿油油的蓬松小树呀？ | Look closely! Which healthy vegetable looks just like a fluffy green tree? |
+| `garden_veggie_q3_prompt` | 剥开绿衣裳，里面排着整整齐齐金黄颗粒的是哪根甜玉米？ | Peel back the green husk to see golden kernels! Find the sweet corn! |
+| `garden_veggie_q4_prompt` | 圆润修长、穿着紫色亮晶晶外衣的是哪一个紫茄子？ | Smooth and wearing a shiny purple coat — pick the eggplant! |
+| `garden_fruit_g1_prompt` | 跟着小箭头，摘下红亮亮、带黄色小籽点的甜草莓吧！ | Follow the arrow to pick the bright red strawberry dotted with tiny seeds! |
+| `garden_fruit_q1_prompt` | 圆滚滚像皮球，穿着深绿浅绿条纹衣服的是哪个大西瓜？ | Big and round like a ball with dark green stripes — find the watermelon! |
+| `garden_fruit_q2_prompt` | 一颗颗圆溜溜的紫色小果子抱成一串，哪一串是紫葡萄？ | Little round purple berries hanging together in a bunch — pick the grapes! |
+| `garden_fruit_q3_prompt` | 头顶长着绿叶小皇冠，外皮金黄带花纹的是哪个金菠萝？ | Wearing a spiky green leaf crown and golden checkered skin — find the pineapple! |
+| `garden_fruit_q4_prompt` | 像弯弯的小月亮一样黄澄澄、剥开皮软软香甜的是哪根黄香蕉？ | Curved like a bright yellow crescent moon — pick the banana! |
+| `garden_grow_g1_prompt` | 胡萝卜只露绿叶在外面，身体藏在泥土地下！跟着小箭头选泥土地下吧！ | Carrots hide their orange roots underground! Follow the arrow to pick underground soil! |
+| `garden_grow_q1_prompt` | 红苹果高高挂在枝头晒太阳，它是长在哪个高高果树上的？ | Red apples hang high on branches in the sunshine! Pick the tall fruit tree! |
+| `garden_grow_q2_prompt` | 挖开松软的泥土，下面哪一种圆溜溜的蔬菜也是藏在地下长大的？ | Dig into the soft soil! Which round brown veggie grows underground just like carrots? |
+| `garden_grow_q3_prompt` | 紫葡萄有弯弯的绿色藤蔓，要爬在哪个田园藤架上结果子？ | Purple grapes grow on climbing green vines! Pick the wooden garden vine trellis! |
+| `garden_grow_q4_prompt` | 白白胖胖、头顶绿叶的白萝卜也长在泥土里，快把它找出来吧！ | Plump White Radish grows underground with green leaves on top! Find the white radish! |
+| `garden_slice_g1_prompt` | 跟着小箭头，找出绿皮红瓤带黑籽的红瓤西瓜切面吧！ | Follow the arrow to find the red juicy watermelon slice with black seeds! |
+| `garden_slice_q1_prompt` | 猕猴桃外皮棕毛茸茸，切开却是翡翠绿还围着一圈小黑籽，快找出来吧！ | Fuzzy brown outside, emerald green with a ring of tiny black seeds inside — pick sliced kiwi! |
+| `garden_slice_q2_prompt` | 红苹果横着切一刀，白果肉正中间的苹果籽会排成小星星，找出来吧！ | Slice an apple across the middle and its seeds make a five-point star! Find the apple core! |
+| `garden_slice_q3_prompt` | 甜橙子切开一瓣一瓣像金色小车轮，快找出多汁橙瓣切面吧！ | Slice open a sweet orange to see bright segments like a sunny wheel! Pick the orange slice! |
+| `garden_slice_q4_prompt` | 像绿色小船一样的豆荚打开啦，里面整整齐齐躺着圆豆子的是哪个青豌豆？ | Open the green pod boat to find round green peas lined up inside! Pick the green peas! |
+| `garden_color_g1_prompt` | 绿色蔬菜富含维生素！跟着小箭头，挑一朵翠绿的西兰花吧！ | Green veggies help us grow strong! Follow the arrow and pick green broccoli! |
+| `garden_color_q1_prompt` | 胡萝卜和大南瓜都是亮亮的橙色，保护眼睛最棒啦，快找出大南瓜吧！ | Orange veggies keep our eyes bright! Pick the big round orange pumpkin! |
+| `garden_color_q2_prompt` | 香蕉和紫葡萄是水果盘里的水果，哪一个是蔬菜篮里的脆黄瓜？ | Banana and grapes are sweet fruits! Which one is the crunchy green cucumber vegetable? |
+| `garden_color_q3_prompt` | 彩虹餐盘还缺一种紫色蔬菜，快把穿紫衣裳的紫茄子放进盘子吧！ | Our rainbow plate needs a purple vegetable! Pick the shiny purple eggplant! |
+| `garden_color_q4_prompt` | 饭后吃点甜水果吧！圆土豆和西兰花是蔬菜，哪一颗是香甜草莓水果？ | Potato and broccoli are vegetables! Pick the sweet red strawberry for fruit time! |
+| `garden_cook_g1_prompt` | 干玉米粒放进锅里加热，砰砰开花！跟着小箭头选香脆爆米花吧！ | Heat corn kernels and pop! Follow the arrow to pick crunchy popcorn! |
+| `garden_cook_q1_prompt` | 红彤彤的番茄果肉酸甜多汁，能做成哪一瓶酸甜番茄酱？ | Juicy red tomatoes cook down into which bottle of sweet-and-tangy tomato sauce? |
+| `garden_cook_q2_prompt` | 把新鲜甜草莓洗净榨汁，能做成哪一杯插着吸管的鲜榨果汁？ | Blend fresh sweet strawberries to make which cup of pink fresh juice? |
+| `garden_cook_q3_prompt` | 电影院里香香脆脆的爆米花，原来是农田里哪根金黄植物变出来的？ | Crunchy white popcorn starts on the farm! Which golden crop makes popcorn? |
+| `garden_cook_q4_prompt` | 意面上的酸甜番茄酱，是用菜园里哪颗红彤彤的蔬菜熬出来的？ | Sweet red tomato sauce comes from the garden! Pick the vegetable it is made from! |
+| `garden_opt_tomato` | 红番茄 | Red Tomato |
+| `garden_opt_carrot` | 胡萝卜 | Carrot |
+| `garden_opt_broccoli` | 西兰花 | Broccoli |
+| `garden_opt_corn` | 甜玉米 | Sweet Corn |
+| `garden_opt_eggplant` | 紫茄子 | Eggplant |
+| `garden_opt_cucumber` | 脆黄瓜 | Cucumber |
+| `garden_opt_potato` | 圆土豆 | Potato |
+| `garden_opt_pumpkin` | 大南瓜 | Pumpkin |
+| `garden_opt_pea_pod` | 青豌豆 | Green Peas |
+| `garden_opt_white_radish` | 白萝卜 | White Radish |
+| `garden_opt_strawberry` | 甜草莓 | Strawberry |
+| `garden_opt_watermelon` | 大西瓜 | Watermelon |
+| `garden_opt_apple` | 红苹果 | Red Apple |
+| `garden_opt_banana` | 黄香蕉 | Banana |
+| `garden_opt_grapes` | 紫葡萄 | Grapes |
+| `garden_opt_orange` | 甜橙子 | Sweet Orange |
+| `garden_opt_pineapple` | 金菠萝 | Pineapple |
+| `garden_opt_kiwi` | 猕猴桃 | Kiwi Fruit |
+| `garden_opt_slice_watermelon` | 红瓤西瓜 | Watermelon Slice |
+| `garden_opt_slice_apple_star` | 星星苹果心 | Apple Core |
+| `garden_opt_slice_kiwi` | 绿心猕猴桃 | Sliced Kiwi |
+| `garden_opt_slice_orange` | 多汁橙瓣 | Orange Slice |
+| `garden_opt_grow_underground` | 泥土地下 | Underground Soil |
+| `garden_opt_grow_orchard_tree` | 高高果树 | Fruit Tree |
+| `garden_opt_grow_garden_vine` | 田园藤架 | Garden Vine |
+| `garden_opt_food_popcorn` | 香脆爆米花 | Popcorn |
+| `garden_opt_food_tomato_sauce` | 酸甜番茄酱 | Tomato Sauce |
+| `garden_opt_food_fruit_juice` | 鲜榨果汁 | Fresh Juice |
+| `ext_garden_feast_intro` | 欢迎来到田园丰收外置美食节！按一下确认键，拨开翠绿果叶采摘今日特选大水果吧！ | Welcome to the Garden Harvest Food Fest! Press OK to part the leaves and pick today's special fruit! |
+| `ext_garden_feast_reveal` | 好香甜呀！头戴绿叶小皇冠的金菠萝摘下来啦！再按确认键开启丰收美食挑战吧！ | So sweet! Golden Pineapple wearing its leafy green crown is ready! Press OK to start! |
+| `garden_ext_feast_g1_prompt` | 跟着小箭头，摘下头顶绿叶皇冠、身披金黄菱格花纹的金菠萝吧！ | Follow the arrow and pick golden Pineapple wearing a spiky green leaf crown! |
+| `garden_ext_feast_q1_prompt` | 红苹果横着切一刀，白白果肉正中间的苹果籽会排成小星星，快找出来吧！ | Cut a red apple across the middle and its seeds make a star! Pick the star apple core! |
+| `garden_ext_feast_q2_prompt` | 猕猴桃外皮棕毛茸茸，切开却是翠绿果肉围着一圈小黑籽，选出绿心猕猴桃吧！ | Fuzzy brown outside and bright green with tiny black seeds inside — pick the sliced kiwi! |
+| `garden_ext_feast_q3_prompt` | 红苹果长在树上、紫葡萄挂在藤架上，哪一颗圆土豆是藏在泥土地下长大的？ | Apples grow on trees and grapes on vines — pick the round potato that grows underground! |
+| `garden_ext_feast_q4_prompt` | 金黄玉米粒受热砰砰开花，会变成哪一桶电影院里香香脆脆的爆米花？ | Warm up golden corn kernels until they pop into a red-striped bucket of crunchy popcorn! |
+| `garden_ext_feast_q5_prompt` | 丰收美食节压轴题！新鲜甜草莓榨一榨，会变成哪一杯酸甜好喝的鲜榨果汁？ | Final harvest treat! Blend ripe sweet strawberries to make which cup of fresh fruit juice? |
+
+## 15. 天气岛四季气象剧场 (WEATHER_SEASONS)
+
+| `rawKey` | 中文语音 (`zh_<rawKey>.mp3`) | 英文语音 (`en_<rawKey>.mp3`) |
+| :--- | :--- | :--- |
+| `weather_sky_intro` | 欢迎来到奇妙气象台！软绵绵的白云后面藏着谁呢？按一下确认键，拨开云朵看看今天的天气吧！ | Welcome to Sky Weather Station! Press OK to part the fluffy clouds and see today's weather! |
+| `weather_sky_reveal` | 哇，暖洋洋的大太阳笑眯眯出来啦，今天是大晴天！再按确认键认识晴雨风雪吧！ | Yay! Warm smiling Sun is shining bright on a sunny day! Press OK to explore sky weather! |
+| `weather_season_intro` | 一年有春夏秋冬四个美丽的季节！按一下确认键，推开云朵木窗迎接春暖花开吧！ | A year has four wonderful seasons! Press OK to open the sky window and welcome spring! |
+| `weather_season_reveal` | 粉粉桃花朵朵开，春天来啦！春夏秋冬轮流转，再按确认键一起探索四季变化吧！ | Pink blossoms bloom in warm Spring! Press OK to explore Spring, Summer, Autumn, and Winter! |
+| `weather_outfit_intro` | 出门前要先看天气穿衣服带装备哦！滴答滴答下雨啦，按一下确认键，撑开防雨小法宝吧！ | Check the weather before heading outside! Raindrops are falling — press OK to open our rain gear! |
+| `weather_outfit_reveal` | 啪嗒撑开小黄雨伞，下雨也不怕淋湿啦！再按确认键，看天气挑选合适的衣物装备吧！ | Pop! Yellow Rain Umbrella keeps us dry! Press OK to dress right for every kind of weather! |
+| `weather_science_intro` | 刚下完小雨，太阳公公出来啦！按一下确认键，看看阳光照在小水滴上会变出什么奇迹吧！ | The rain just stopped and the sun came out! Press OK to see the magic sky bridge! |
+| `weather_science_reveal` | 太美啦！雨后阳光照亮小水滴，变出了弯弯的七彩彩虹桥！再按确认键探索天气小科学吧！ | Beautiful! Sunlight shining through raindrops makes a seven-color Rainbow! Press OK! |
+| `weather_play_intro` | 每个季节都有最好玩的户外游戏！冬天下大雪啦，按一下确认键，滚出圆滚滚的可爱雪人吧！ | Every season brings fun outdoor play! Snow is falling — press OK to build a cute snowman! |
+| `weather_play_reveal` | 戴围巾插胡萝卜鼻子的雪人堆好啦！再按确认键，体验春夏秋冬最好玩的季节活动吧！ | Cute Snowman with a carrot nose is ready! Press OK to match fun activities across the seasons! |
+| `weather_forecast_intro` | 小小气象播报员准备就绪！按一下确认键，看看温度计红柱升得高高代表冷还是热吧！ | Little Weather Forecaster on air! Press OK to read the red rising thermometer! |
+| `weather_forecast_reveal` | 学会啦！温度计红柱升得高代表天气炎热，蓝柱降得低代表寒冷！再按确认键开始播报天气吧！ | Got it! A high red thermometer means hot weather! Press OK to start forecasting! |
+| `weather_sky_g1_prompt` | 跟着小箭头，找出光芒四射、暖洋洋的大太阳吧！ | Follow the arrow and pick the bright smiling Sun on a sunny day! |
+| `weather_sky_q1_prompt` | 天空滴答滴答落下蓝色小雨滴，快找出正在下雨的下雨云吧！ | Blue raindrops are falling pitter-patter! Pick the rainy cloud! |
+| `weather_sky_q2_prompt` | 天气好冷呀，从天空轻飘飘落下来的六角冰晶是哪朵白雪花？ | Chilly winter air! Which crystal falling gently from the sky is the white snowflake? |
+| `weather_sky_q3_prompt` | 呼呼呼，把树叶吹得飘呀飘的是哪张呼呼大风天气卡？ | Whoosh whoosh! Which weather card shows the breezy wind blowing green leaves? |
+| `weather_sky_q4_prompt` | 黑黑的乌云里亮起一道金黄色闪电，轰隆隆响的是哪朵闪电雷雨云？ | Rumble boom! Which dark storm cloud flashes a bright yellow lightning bolt? |
+| `weather_season_g1_prompt` | 天气变暖和、粉红花朵盛开是春天！跟着小箭头选春暖花开吧！ | Warm air and blooming pink flowers mean Spring! Follow the arrow to pick Spring Blossom! |
+| `weather_season_q1_prompt` | 太阳火辣辣、知了叫不停，池塘里荷花盛开的是哪幅夏日荷塘？ | Bright hot sun and pink lotus flowers on green pads — pick the Summer Pond! |
+| `weather_season_q2_prompt` | 凉爽的秋风吹过，枫叶变成漂亮橙红色，快找出秋日红枫吧！ | Cool autumn breeze turns maple leaves orange and red! Pick the Autumn Maple! |
+| `weather_season_q3_prompt` | 北风呼呼吹，大雪盖在松树枝头白茫茫一片，快找出冬日雪松吧！ | White snow covers the green pine tree in chilly winter! Pick Winter Snow! |
+| `weather_season_q4_prompt` | 春夏秋冬轮流转，冬天冰雪融化以后，紧接着开满粉花的是哪个季节？ | Seasons go round and round! Right after cold Winter melts away, pick blooming Spring! |
+| `weather_outfit_g1_prompt` | 下雨天出门别淋湿啦，跟着小箭头，带上挡雨的小黄雨伞吧！ | Raindrops are falling! Follow the arrow and bring the yellow rain umbrella! |
+| `weather_outfit_q1_prompt` | 大晴天阳光好刺眼，戴上哪一顶宽边遮阳草帽最凉快防晒？ | The summer sun is super bright! Pick the wide-brim straw sun hat for shade! |
+| `weather_outfit_q2_prompt` | 外面飘着白雪花好冷呀，快给小手戴上哪只厚厚的保暖手套？ | Brrr, snowflakes are falling! Pick the cozy red mittens to keep little hands warm! |
+| `weather_outfit_q3_prompt` | 下雨路上有积水，穿上哪一双高筒防水雨靴就能安全走过去？ | Splashy rain puddles everywhere! Pick the waterproof yellow rain boots! |
+| `weather_outfit_q4_prompt` | 冬天北风冷飕飕，快选暖和的毛线帽围巾保护小耳朵和脖子吧！ | Chilly winter wind! Pick the warm wool hat and scarf set! |
+| `weather_science_g1_prompt` | 雨后空气里飘着小水珠，太阳一照就会折射出七彩彩虹！跟着小箭头选吧！ | Sunlight shining through raindrops after a shower makes a colorful rainbow! Follow the arrow! |
+| `weather_science_q1_prompt` | 海水被太阳晒暖变成水蒸气飘上高空，遇冷抱成一团，变成了哪朵软白云？ | Warm sea water rises as vapor into the cool sky and gathers into a fluffy white cloud! Pick the cloud! |
+| `weather_science_q2_prompt` | 气温降到零度以下好冷呀，液态的水结冰变硬，会变成哪块晶莹的结冰冰块？ | When temperatures drop below freezing, liquid water freezes solid into which ice cube? |
+| `weather_science_q3_prompt` | 云朵里的小水珠越抱越多托不住啦，哗啦啦落回地面，哪一个是下雨云？ | When tiny droplets in a cloud grow too heavy, they fall back to Earth as rain! Pick the rainy cloud! |
+| `weather_science_q4_prompt` | 硬邦邦的冰块遇到暖洋洋的热量就会融化成水，天空中谁能把冰雪晒化呀？ | Warmth melts ice back into liquid water! Who shines in the sky to warm and melt the snow? |
+| `weather_play_g1_prompt` | 雪地白茫茫，跟着小箭头，一起滚雪球堆一个胡萝卜鼻子的可爱雪人吧！ | Fresh white winter snow! Follow the arrow to build a cute snowman with a carrot nose! |
+| `weather_play_q1_prompt` | 春天草地绿油油、春风轻轻吹，最适合拉着长线把哪只彩色春风风筝放上天？ | A gentle breeze blows across the green spring grass! Pick the colorful flying kite! |
+| `weather_play_q2_prompt` | 秋天果树结满甜甜的苹果橙子和葡萄，快找出满满一筐的秋收果篮吧！ | Autumn trees are full of ripe apples, oranges, and grapes! Find the autumn harvest basket! |
+| `weather_play_q3_prompt` | 夏天太阳晒得好热呀，哪一根冰冰甜甜的清凉冰棒能帮我们降降温？ | So warm on a sunny summer day! Pick the cool fruity popsicle treat! |
+| `weather_play_q4_prompt` | 彩色风筝想飞上蓝天，要有风托着它才行，快选呼呼大风来帮忙吧！ | A kite needs moving air to lift off! Pick the breezy windy sky to help it fly! |
+| `weather_forecast_g1_prompt` | 天气越热温度计红柱升得越高！跟着小箭头选红色高温温度计吧！ | Hot weather makes the red thermometer rise high! Follow the arrow to pick the hot thermometer! |
+| `weather_forecast_q1_prompt` | 冬天下雪气温降得很低，哪一支蓝色液柱矮矮的低温温度计代表寒冷？ | Snowy days have low freezing temperatures! Pick the cold blue thermometer! |
+| `weather_forecast_q2_prompt` | 风吹过来会转动红色小箭头指示方向，哪一件是气象站的风向标？ | Spinning on the roof to show which way the wind blows — pick the red arrow weather vane! |
+| `weather_forecast_q3_prompt` | 遇到闪电雷雨天不能站在空地和大树下，快躲进哪座温暖的安全木屋里吧！ | During a lightning storm, never stand under a tall tree! Pick the cozy safe house indoors! |
+| `weather_forecast_q4_prompt` | 早上空气里飘着一层层白雾，远处的路看不清，快选白茫大雾提醒大家慢行吧！ | Thick white mist floats low so cars must drive slowly! Pick the foggy mist weather card! |
+| `weather_opt_sunny_sun` | 大太阳 | Sunny Sky |
+| `weather_opt_rainy_cloud` | 下雨云 | Rainy Cloud |
+| `weather_opt_snowflake` | 白雪花 | Snowflake |
+| `weather_opt_windy_breeze` | 呼呼大风 | Windy Sky |
+| `weather_opt_fluffy_cloud` | 软白云 | Cloudy Sky |
+| `weather_opt_thunder_cloud` | 闪电雷雨 | Thunderstorm |
+| `weather_opt_rainbow_bridge` | 七彩彩虹 | Rainbow |
+| `weather_opt_foggy_mist` | 白茫大雾 | Foggy Mist |
+| `weather_opt_spring_blossom` | 春暖花开 | Spring Blossom |
+| `weather_opt_summer_lotus` | 夏日荷塘 | Summer Pond |
+| `weather_opt_autumn_maple` | 秋日红枫 | Autumn Maple |
+| `weather_opt_winter_pine` | 冬日雪松 | Winter Snow |
+| `weather_opt_yellow_umbrella` | 小黄雨伞 | Rain Umbrella |
+| `weather_opt_rain_boots` | 防水雨靴 | Rain Boots |
+| `weather_opt_sun_straw_hat` | 遮阳草帽 | Sun Hat |
+| `weather_opt_sunglasses` | 防晒墨镜 | Sunglasses |
+| `weather_opt_winter_mittens` | 保暖手套 | Warm Mittens |
+| `weather_opt_wool_scarf_hat` | 毛线帽围巾 | Scarf & Hat |
+| `weather_opt_spring_kite` | 春风风筝 | Flying Kite |
+| `weather_opt_snowman` | 胡萝卜雪人 | Cute Snowman |
+| `weather_opt_harvest_basket` | 秋收果篮 | Autumn Harvest |
+| `weather_opt_summer_ice_pop` | 清凉冰棒 | Cool Popsicle |
+| `weather_opt_water_vapor_sea` | 海水蒸发 | Rising Vapor |
+| `weather_opt_ice_crystal` | 结冰冰块 | Ice Cube |
+| `weather_opt_thermometer_warm` | 高温温度计 | Hot Thermometer |
+| `weather_opt_thermometer_cold` | 低温温度计 | Cold Thermometer |
+| `weather_opt_wind_vane` | 风向标 | Weather Vane |
+| `weather_opt_cozy_safe_house` | 安全木屋 | Safe Indoors |
+| `ext_weather_station_intro` | 欢迎登上彩虹云端外置观象台！按一下确认键，拨开蓬松白云看看雨后天空的奇迹吧！ | Welcome to the Rainbow Sky Observatory! Press OK to part the clouds after a rain shower! |
+| `ext_weather_station_reveal` | 太漂亮啦！阳光穿过小雨滴折射出弯弯的七彩彩虹！再按确认键开始云端气象挑战吧！ | Gorgeous! Sunlight shining through raindrops painted a bright Rainbow! Press OK to begin! |
+| `weather_ext_station_g1_prompt` | 刚下完雨太阳出来啦，跟着小箭头，找出天空中弯弯的七彩彩虹吧！ | Sunlight shines right after rain! Follow the arrow to pick the seven-color rainbow! |
+| `weather_ext_station_q1_prompt` | 呼呼大风吹过来，屋顶上哪一件带红箭头的气象仪器会转动指示风向？ | Breezy wind spins a red arrow on the roof to show wind direction! Pick the weather vane! |
+| `weather_ext_station_q2_prompt` | 遇到轰隆隆的闪电雷雨天，千万别在大树下躲雨，快选温暖坚固的安全木屋吧！ | Rumble boom, lightning storm! Never hide under trees — pick the cozy safe house indoors! |
+| `weather_ext_station_q3_prompt` | 冬天下雪好冻手呀，出门玩雪前，快给小手戴上哪双厚厚的红色保暖手套？ | Snowflakes are chilly! Before building a snowman, pick the cozy red mittens for your hands! |
+| `weather_ext_station_q4_prompt` | 春天桃花开了、微风轻轻吹，去草地上牵着细线把哪只春风风筝放上蓝天？ | Pink spring blossoms and a gentle breeze! Pick the colorful flying kite for meadow fun! |
+| `weather_ext_station_q5_prompt` | 观象台科学终极题！大海升起的水蒸气飘到高空遇冷凝聚，会变成哪朵软白云？ | Final sky science quiz! Rising sea vapor cools high up in the sky to form which fluffy white cloud? |

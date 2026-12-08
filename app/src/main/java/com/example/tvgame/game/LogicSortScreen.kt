@@ -117,15 +117,20 @@ fun LogicSortScreen(
 ) {
     val context = LocalContext.current
     var sessionSeed by remember(contentManifest, roundRange) { mutableIntStateOf(Random.nextInt()) }
-    val loaded = remember(contentManifest) {
-        GameContentJsonLoader.loadLogicSort(context, contentManifest)
+    val loadedPack = remember(contentManifest) {
+        GameContentJsonLoader.loadLogicSortPack(context, contentManifest)
     }
-    val logicRounds = remember(loaded, roundRange, sessionSeed) {
+    val logicRounds = remember(loadedPack, roundRange, sessionSeed) {
         val rng = Random(sessionSeed)
-        val rounds = loaded.first
+        val rounds = loadedPack.rounds
         val range = roundRange ?: rounds.indices
         val base = rounds.slice(range.intersect(rounds.indices)).ifEmpty { rounds }
-        base.shuffled(rng).map { r ->
+        val orderedBase = if (roundRange == null && base.size > 1 && base.first().spokenPrompt != null) {
+            listOf(base.first()) + base.drop(1).shuffled(rng)
+        } else {
+            base.shuffled(rng)
+        }
+        orderedBase.map { r ->
             var shuffledOrder = BearSize.entries.shuffled(rng)
             if (shuffledOrder == BearSize.entries) {
                 shuffledOrder = listOf(BearSize.MEDIUM, BearSize.SMALL, BearSize.LARGE)
@@ -162,6 +167,8 @@ fun LogicSortScreen(
 
     val scope = rememberCoroutineScope()
     val currentRound = logicRounds[roundIndex.coerceIn(0, logicRounds.lastIndex.coerceAtLeast(0))]
+    val activeRoundVoice = (currentRound.spokenPrompt ?: sortRoundVoice).get(language)
+    val activeRoundPromptKey = currentRound.promptAudioKey ?: "logic_sort_round_prompt"
 
     val isGuidedPractice = roundIndex == 0
     val showRescuePointer = !isGuidedPractice && wrongAttemptsOnSlot >= 2
@@ -214,7 +221,7 @@ fun LogicSortScreen(
             heldBear = null
             suppressAutoDollVoice = true
             currentStep = SortStep.PICK_DOLL
-            audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
+            audioManager.speakByKey(activeRoundVoice, activeRoundPromptKey)
         } else {
             audioManager.speakByKey(strings.backToHomeVoice, "back_to_home")
             onBackToHome()
@@ -241,11 +248,11 @@ fun LogicSortScreen(
         }
     }
 
-    LaunchedEffect(inIntroStage, roundIndex, isLevelComplete, language) {
+    LaunchedEffect(inIntroStage, roundIndex, isLevelComplete, language, sessionSeed) {
         if (!isLevelComplete && !inIntroStage) {
             wrongAttemptsOnSlot = 0
             suppressAutoDollVoice = true
-            audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
+            audioManager.speakByKey(activeRoundVoice, activeRoundPromptKey)
         }
     }
 
@@ -276,6 +283,7 @@ fun LogicSortScreen(
             InteractiveBearChairsIntroStage(
                 language = language,
                 audioManager = audioManager,
+                introOverride = loadedPack.intro,
                 topBarTitle = levelTitle.get(language),
                 earnedStars = earnedStars,
                 totalStars = logicRounds.size,
@@ -289,14 +297,14 @@ fun LogicSortScreen(
             )
         } else {
             val shortBubbleTitle = if (currentStep == SortStep.PICK_DOLL) {
-                LocalizedText(
+                (currentRound.promptTitle ?: LocalizedText(
                     "第一步：按左右键选一只小熊，按 OK 抱起它",
                     "Step 1: Pick a Bear and press OK",
                     "くまをえらんでOKをおそう",
                     "곰돌이를 골라 확인을 눌러요",
                     "Elige un oso y pulsa OK",
                     "Choisis un ours et appuie sur OK"
-                ).get(language)
+                )).get(language)
             } else {
                 val bearLbl = heldBear?.label?.get(language) ?: ""
                 LocalizedText(
@@ -318,7 +326,7 @@ fun LogicSortScreen(
                                 val (line, key) = placeStepPromptFor(activeHeld)
                                 audioManager.speakByKey(line, key)
                             } else {
-                                audioManager.speakByKey(sortRoundVoice.get(language), "logic_sort_round_prompt")
+                                audioManager.speakByKey(activeRoundVoice, activeRoundPromptKey)
                             }
                             true
                         } else {
@@ -418,7 +426,7 @@ fun LogicSortScreen(
                                             earnedStars = (roundIndex + 1).coerceAtMost(logicRounds.size)
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1380L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIndex + 1 < logicRounds.size) {
                                                     roundIndex += 1
                                                     placedBears = emptySet()
@@ -584,6 +592,7 @@ fun LogicSortScreen(
 private fun InteractiveBearChairsIntroStage(
     language: AppLanguage,
     audioManager: KidsAudioManager,
+    introOverride: LogicSortExternalIntroSpec? = null,
     topBarTitle: String,
     earnedStars: Int,
     totalStars: Int,
@@ -649,10 +658,19 @@ private fun InteractiveBearChairsIntroStage(
         ).get(language)
     }
 
+    val finalBodyColor = introOverride?.bodyColor ?: bodyColor
+    val finalBellyColor = introOverride?.bellyColor ?: bellyColor
+    val finalInviteVoice = introOverride?.inviteVoice?.get(language) ?: inviteVoice
+    val finalInviteKey = introOverride?.inviteAudioKey ?: "logic_sort_intro_invite"
+    val finalStep1Voice = introOverride?.step1Voice?.get(language) ?: wrongThenBigVoice
+    val finalStep1Key = introOverride?.step1AudioKey ?: "logic_sort_intro_step1"
+    val finalStep2Voice = introOverride?.step2Voice?.get(language) ?: allSeatedVoice
+    val finalStep2Key = introOverride?.step2AudioKey ?: "logic_sort_intro_step2"
+
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { stageFocus.requestFocus() }
-        audioManager.speakByKey(inviteVoice, "logic_sort_intro_invite")
+        audioManager.speakByKey(finalInviteVoice, finalInviteKey)
     }
 
     Column(
@@ -662,9 +680,9 @@ private fun InteractiveBearChairsIntroStage(
                 if (ev.type == KeyEventType.KeyUp && ev.key == Key.DirectionUp) {
                     audioManager.playFocusTick()
                     val (replay, key) = when (sceneStep) {
-                        0 -> inviteVoice to "logic_sort_intro_invite"
-                        1 -> wrongThenBigVoice to "logic_sort_intro_step1"
-                        else -> allSeatedVoice to "logic_sort_intro_step2"
+                        0 -> finalInviteVoice to finalInviteKey
+                        1 -> finalStep1Voice to finalStep1Key
+                        else -> finalStep2Voice to finalStep2Key
                     }
                     audioManager.speakByKey(replay, key)
                     true
@@ -707,7 +725,7 @@ private fun InteractiveBearChairsIntroStage(
                             isAnimating = true
                             scope.launch {
                                 audioManager.playFocusTick()
-                                audioManager.speakByKey(wrongThenBigVoice, "logic_sort_intro_step1")
+                                audioManager.speakByKey(finalStep1Voice, finalStep1Key)
                                 // 1. 大熊先凑到右边小椅子试坐 -> 小椅子滑稽摇晃打 ✕
                                 bigBearTryWrong.animateTo(1f, tween(280, easing = FastOutSlowInEasing))
                                 showWrongMarkOnSmall = true
@@ -743,7 +761,7 @@ private fun InteractiveBearChairsIntroStage(
                                 )
                                 allHop.animateTo(-12f, tween(120))
                                 allHop.animateTo(0f, tween(150))
-                                audioManager.speakByKey(allSeatedVoice, "logic_sort_intro_step2")
+                                audioManager.speakByKey(finalStep2Voice, finalStep2Key)
                                 sceneStep = 2
                                 isAnimating = false
                             }
@@ -809,8 +827,8 @@ private fun InteractiveBearChairsIntroStage(
                             if (bigBearSeated.value > 0.01f) {
                                 val hopArc = -36f * sin((bigBearSeated.value * Math.PI).toFloat())
                                 CuteBearDollIllustration(
-                                    bodyColor = bodyColor,
-                                    bellyColor = bellyColor,
+                                    bodyColor = finalBodyColor,
+                                    bellyColor = finalBellyColor,
                                     modifier = Modifier
                                         .size(124.dp)
                                         .offset {
@@ -842,8 +860,8 @@ private fun InteractiveBearChairsIntroStage(
                             if (restBearsSeated.value > 0.01f) {
                                 val hopArc = -32f * sin((restBearsSeated.value * Math.PI).toFloat())
                                 CuteBearDollIllustration(
-                                    bodyColor = bodyColor,
-                                    bellyColor = bellyColor,
+                                    bodyColor = finalBodyColor,
+                                    bellyColor = finalBellyColor,
                                     modifier = Modifier
                                         .size(96.dp)
                                         .graphicsLayer {
@@ -883,8 +901,8 @@ private fun InteractiveBearChairsIntroStage(
                             if (bigBearSeated.value == 0f) {
                                 val wrongT = bigBearTryWrong.value
                                 CuteBearDollIllustration(
-                                    bodyColor = bodyColor,
-                                    bellyColor = bellyColor,
+                                    bodyColor = finalBodyColor,
+                                    bellyColor = finalBellyColor,
                                     modifier = Modifier
                                         .size(122.dp)
                                         .offset {
@@ -910,8 +928,8 @@ private fun InteractiveBearChairsIntroStage(
                             if (restBearsSeated.value > 0.01f) {
                                 val hopArc = -28f * sin((restBearsSeated.value * Math.PI).toFloat())
                                 CuteBearDollIllustration(
-                                    bodyColor = bodyColor,
-                                    bellyColor = bellyColor,
+                                    bodyColor = finalBodyColor,
+                                    bellyColor = finalBellyColor,
                                     modifier = Modifier
                                         .size(72.dp)
                                         .graphicsLayer {

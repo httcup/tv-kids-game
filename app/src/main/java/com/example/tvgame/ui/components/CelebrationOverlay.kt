@@ -92,7 +92,7 @@ fun CelebrationConfettiOverlay(
             progress.animateTo(
                 targetValue = 1f,
                 animationSpec = tween(
-                    durationMillis = if (grandCelebration) 1650 else 1200,
+                    durationMillis = if (grandCelebration) 1850 else 1500,
                     easing = FastOutSlowInEasing
                 )
             )

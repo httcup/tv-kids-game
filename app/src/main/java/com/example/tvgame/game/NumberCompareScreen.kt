@@ -355,7 +355,7 @@ private fun handleCompareAnswer(
         audioManager.playSuccessChime()
         audioManager.speakEncouragement(language)
         scope.launch {
-            delay(1200L)
+            audioManager.awaitVoiceAndToddlerBuffer()
             if (roundIndex + 1 < roundCount) {
                 onAdvanceRound()
             } else {

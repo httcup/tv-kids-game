@@ -418,7 +418,7 @@ fun ColorMixCauldronScreen(
                                             "mix_success_${choice.id}"
                                         )
                                         scope.launch {
-                                            delay(1450L)
+                                            audioManager.awaitVoiceAndToddlerBuffer()
                                             if (roundIndex + 1 < colorMixRounds.size) {
                                                 roundIndex += 1
                                             } else {

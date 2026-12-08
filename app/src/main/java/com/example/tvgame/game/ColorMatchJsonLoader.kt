@@ -125,6 +125,9 @@ object ColorMatchJsonLoader {
             val fruitType = runCatching {
                 FruitType.valueOf(obj.optString("fruitType", "APPLE").uppercase())
             }.getOrDefault(FruitType.APPLE)
+            val imageToken = obj.optString("image")
+                .ifBlank { obj.optString("imagePath") }
+                .ifBlank { null }
             itemMap[id] = ColorOption(
                 id = id,
                 colorName = parseLocalizedText(obj.getJSONObject("colorName")),
@@ -132,7 +135,8 @@ object ColorMatchJsonLoader {
                 spokenLabel = parseLocalizedText(obj.getJSONObject("spokenLabel")),
                 color = color,
                 fruitType = fruitType,
-                audioKey = obj.optString("audioKey").ifBlank { null }
+                audioKey = obj.optString("audioKey").ifBlank { null },
+                imageToken = imageToken
             )
         }
         return itemMap

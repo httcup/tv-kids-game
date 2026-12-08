@@ -3,8 +3,10 @@ package com.example.tvgame.game
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.tvgame.audio.tts.TtsVoicePackCatalog
+import com.example.tvgame.audio.tts.TtsVoicePackDownloader
 import com.example.tvgame.i18n.AppLanguage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -97,5 +99,14 @@ class TtsVoicePackCatalogTest {
         assertEquals(listOf("model.onnx", "tokens.txt"), en.entryFiles)
         assertEquals("$ossBase/tts_en_v1.zip", en.downloadUrl)
         assertTrue(en.publishedUrls().contains("$githubBase/tts_en_v1.zip"))
+    }
+
+    @Test
+    fun interactivePrompt_skipsZhAndEnCoveredBySerenaPacks() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val downloader = TtsVoicePackDownloader(context)
+
+        assertFalse(downloader.shouldOfferInteractivePrompt(AppLanguage.ZH))
+        assertFalse(downloader.shouldOfferInteractivePrompt(AppLanguage.EN))
     }
 }

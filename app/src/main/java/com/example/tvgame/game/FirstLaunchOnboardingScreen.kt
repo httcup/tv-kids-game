@@ -1,5 +1,6 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookCheckGlyph
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -69,6 +70,7 @@ private enum class OnboardingStep {
 @Composable
 fun FirstLaunchOnboardingScreen(
     audioManager: KidsAudioManager,
+    splashVisible: Boolean = false,
     onFinished: (AppLanguage, Int) -> Unit
 ) {
     var step by remember { mutableStateOf(OnboardingStep.LANGUAGE) }
@@ -86,7 +88,8 @@ fun FirstLaunchOnboardingScreen(
     val continueLangFocus = remember { FocusRequester() }
     val startFocus = remember { FocusRequester() }
 
-    LaunchedEffect(step) {
+    LaunchedEffect(step, splashVisible) {
+        if (splashVisible) return@LaunchedEffect
         delay(100L)
         when (step) {
             OnboardingStep.LANGUAGE -> {
@@ -111,7 +114,7 @@ fun FirstLaunchOnboardingScreen(
     }
 
     fun tryFinishAfterAge() {
-        if (voiceDownloader.needsDownload(selectedLanguage)) {
+        if (voiceDownloader.shouldOfferInteractivePrompt(selectedLanguage)) {
             voiceOverlay = VoicePackOverlayState.OfferDownload(selectedLanguage)
         } else {
             finishOnboarding()
@@ -201,11 +204,9 @@ fun FirstLaunchOnboardingScreen(
                                                     color = if (selected) IslandHomeMain else TextWarmDark
                                                 )
                                                 if (selected) {
-                                                    Text(
-                                                        text = "✓",
-                                                        fontSize = 18.sp,
-                                                        fontWeight = FontWeight.ExtraBold,
-                                                        color = IslandHomeMain
+                                                    StorybookCheckGlyph(
+                                                        tint = IslandHomeMain,
+                                                        modifier = Modifier.size(18.dp)
                                                     )
                                                 }
                                             }

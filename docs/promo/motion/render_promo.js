@@ -44,7 +44,7 @@ function renderSinglePng(svgStr, outPng) {
 async function renderDiagnosticPreviews() {
   const previewDir = '/tmp/magic_forest_previews';
   fs.mkdirSync(previewDir, { recursive: true });
-  const sampleTimes = [2.6, 7.8, 14.3, 18.8, 23.6, 28.0];
+  const sampleTimes = [2.6, 9.8, 14.5, 19.6, 23.8, 28.0];
   const tasks = [];
   for (const v of VARIANTS) {
     for (let i = 0; i < sampleTimes.length; i++) {

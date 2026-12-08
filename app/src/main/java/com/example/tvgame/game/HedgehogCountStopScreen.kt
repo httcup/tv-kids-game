@@ -1,5 +1,6 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -603,11 +604,14 @@ fun HedgehogCountStopScreen(
                                         if (!isGuidedRound) {
                                             earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
                                         }
+                                        val celebrationStartMs = audioManager.nowMonoMs()
                                         audioManager.playSuccessChime()
                                         audioManager.speakEncouragement(language)
                                         scope.launch {
                                             runAwayX.animateTo(220f, tween(700))
-                                            delay(420L)
+                                            audioManager.awaitVoiceAndToddlerBuffer(
+                                                startedAtMonoMs = celebrationStartMs
+                                            )
                                             if (roundIdx + 1 < targetSequence.size) {
                                                 roundIdx += 1
                                             } else {
@@ -647,7 +651,7 @@ fun HedgehogCountStopScreen(
                                         modifier = Modifier.size(56.dp)
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
+                                    StorybookSymbolText(
                                         text = "GO ▶",
                                         fontSize = 28.sp,
                                         fontWeight = FontWeight.ExtraBold,
@@ -857,7 +861,10 @@ private fun CountStopIntroTheater(
                                 color = IslandNumberMain
                             )
                             Spacer(modifier = Modifier.height(10.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 repeat(targetCount) { idx ->
                                     Box(
                                         modifier = Modifier
@@ -1088,7 +1095,7 @@ private fun OneAndManyStarsScreen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1200L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < roundsData.size) {
                                                     roundIdx += 1
                                                 } else {

@@ -399,7 +399,7 @@ fun PeekPairScreen(
                                             }
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1280L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIndex + 1 < config.rounds.size) {
                                                     roundIndex += 1
                                                 } else {

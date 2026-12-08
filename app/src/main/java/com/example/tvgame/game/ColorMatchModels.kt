@@ -22,7 +22,8 @@ data class ColorOption(
     val spokenLabel: LocalizedText,
     val color: Color,
     val fruitType: FruitType,
-    val audioKey: String? = null
+    val audioKey: String? = null,
+    val imageToken: String? = null
 ) {
     fun displayName(lang: AppLanguage): String = when (lang) {
         AppLanguage.ZH, AppLanguage.ZH_TW -> "${colorName.get(lang)}${itemName.get(lang)}"

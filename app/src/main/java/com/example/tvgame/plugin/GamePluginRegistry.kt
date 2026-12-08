@@ -1,5 +1,6 @@
 package com.example.tvgame.plugin
 
+import java.util.concurrent.CopyOnWriteArrayList
 import android.content.Context
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -21,14 +22,24 @@ import com.example.tvgame.game.Age56GridMode
 import com.example.tvgame.game.Age56GridModeIcon
 import com.example.tvgame.game.Age56MazeMemoryIcon
 import com.example.tvgame.game.Age56MazeMemoryMode
+import com.example.tvgame.game.AnimalArtKind
+import com.example.tvgame.game.AnimalLessonMode
+import com.example.tvgame.game.AnimalWorldArtCanvas
+import com.example.tvgame.game.AnimalWorldScreen
 import com.example.tvgame.game.BasicShapeKind
 import com.example.tvgame.game.BoatSplitScreen
 import com.example.tvgame.game.ColorMatchScreen
 import com.example.tvgame.game.ColorMixCauldronScreen
 import com.example.tvgame.game.CountStopModeIcon
+import com.example.tvgame.game.DinoArtKind
+import com.example.tvgame.game.DinoLessonMode
+import com.example.tvgame.game.DinoWorldArtCanvas
+import com.example.tvgame.game.DinoWorldScreen
 import com.example.tvgame.game.DualAttributePuzzleScreen
 import com.example.tvgame.game.FruitType
 import com.example.tvgame.game.GameContentIds
+import com.example.tvgame.game.GardenArtKind
+import com.example.tvgame.game.GardenLessonMode
 import com.example.tvgame.game.GridSymmetryScreen
 import com.example.tvgame.game.HedgehogCountStopScreen
 import com.example.tvgame.game.HedgehogLessonMode
@@ -55,13 +66,28 @@ import com.example.tvgame.game.SoundWindowIcon
 import com.example.tvgame.game.SoundWindowScreen
 import com.example.tvgame.game.SoundWindowTheme
 import com.example.tvgame.game.TrainToken
+import com.example.tvgame.game.VeggieGardenArtCanvas
+import com.example.tvgame.game.VeggieGardenScreen
+import com.example.tvgame.game.VehicleArtKind
+import com.example.tvgame.game.VehicleLessonMode
+import com.example.tvgame.game.VehicleTownArtCanvas
+import com.example.tvgame.game.VehicleTownScreen
+import com.example.tvgame.game.WeatherArtKind
+import com.example.tvgame.game.WeatherLessonMode
+import com.example.tvgame.game.WeatherSeasonsArtCanvas
+import com.example.tvgame.game.WeatherSeasonsScreen
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.LocalizedText
 import com.example.tvgame.ui.components.CuteBearIslandIcon
 import com.example.tvgame.ui.components.CuteFruitIllustration
 import com.example.tvgame.ui.components.CuteSheepIllustration
+import com.example.tvgame.ui.components.DinoExplorerStickerIllustration
 import com.example.tvgame.ui.components.MagicCauldronIllustration
 import com.example.tvgame.ui.components.RainbowBasketIllustration
+import com.example.tvgame.ui.components.RescueFiretruckStickerIllustration
+import com.example.tvgame.ui.components.SafariLionStickerIllustration
+import com.example.tvgame.ui.components.VeggieGardenerStickerIllustration
+import com.example.tvgame.ui.components.WeatherWizardStickerIllustration
 import com.example.tvgame.ui.theme.IslandColorDepth
 import com.example.tvgame.ui.theme.IslandColorMain
 import com.example.tvgame.ui.theme.IslandLogicDepth
@@ -80,7 +106,11 @@ data class GameCategory(
     val voiceCue: VoiceCue? = null,
     val accentColor: Color,
     val depthColor: Color,
-    val icon: @Composable () -> Unit
+    val icon: @Composable () -> Unit,
+    val voiceRawKey: String? = null,
+    val hubWelcomeVoice: LocalizedText? = null,
+    val hubWelcomeRawKey: String? = null,
+    val isExternal: Boolean = false
 )
 
 interface MiniGamePlugin {
@@ -209,13 +239,22 @@ fun hubCardContentAlpha(
 )
 
 object GamePluginRegistry {
-    private val categories = mutableListOf<GameCategory>()
-    private val plugins = mutableListOf<MiniGamePlugin>()
+    private val registryLock = Any()
+    private val categories = CopyOnWriteArrayList<GameCategory>()
+    private val plugins = CopyOnWriteArrayList<MiniGamePlugin>()
+    @Volatile
     private var initialized = false
 
     fun ensureBuiltInRegistered() {
         if (initialized) return
-        initialized = true
+        synchronized(registryLock) {
+            if (initialized) return
+            ensureBuiltInRegisteredLocked()
+            initialized = true
+        }
+    }
+
+    private fun ensureBuiltInRegisteredLocked() {
 
         registerCategory(
             GameCategory(
@@ -274,6 +313,106 @@ object GamePluginRegistry {
                 accentColor = IslandLogicMain,
                 depthColor = IslandLogicDepth,
                 icon = { CuteBearIslandIcon(accentColor = IslandLogicMain, modifier = Modifier.size(100.dp)) }
+            )
+        )
+
+        registerCategory(
+            GameCategory(
+                id = "animal",
+                title = LocalizedText("动物岛", "Animal Island", "どうぶつの島", "동물 섬", "Isla Animal", "Île Animaux"),
+                subtitle = LocalizedText("动物与生态", "Animals & Nature", "どうぶつと自然", "동물과 생태", "Animales y natura", "Animaux et nature"),
+                voicePrompt = LocalizedText(
+                    "动物岛，认识农场朋友、动物宝宝和自然家园吧！",
+                    "Animal Island. Meet farm friends, animal babies, and cozy habitats!",
+                    "どうぶつの島。農場や森のなかまとあそぼう。",
+                    "동물 섬이에요. 농장 친구들과 아기 동물을 만나요.",
+                    "Isla Animal. Conoce animales y sus hogares.",
+                    "Île Animaux. Découvre les animaux et leurs maisons."
+                ),
+                voiceCue = VoiceCue.ISLAND_ANIMAL,
+                accentColor = Color(0xFF3E9C66),
+                depthColor = Color(0xFF286E46),
+                icon = { SafariLionStickerIllustration(modifier = Modifier.size(100.dp)) }
+            )
+        )
+
+        registerCategory(
+            GameCategory(
+                id = "vehicle",
+                title = LocalizedText("交通岛", "Vehicle Island", "のりものの島", "탈것 섬", "Isla Vehículos", "Île Véhicules"),
+                subtitle = LocalizedText("车船与安全", "Vehicles & Safety", "のりものと安全", "탈것과 안전", "Vehículos y seguridad", "Véhicules et sécurité"),
+                voicePrompt = LocalizedText(
+                    "交通岛，开消防车、大飞机、工程车，学红绿灯安全吧！",
+                    "Vehicle Island. Explore rescue trucks, planes, builders, and road safety!",
+                    "のりものの島。消防車や飛行機、信号をおぼえよう。",
+                    "탈것 섬이에요. 소방차, 비행기, 중장비와 신호등을 배워요.",
+                    "Isla Vehículos. Camiones, aviones y semáforos.",
+                    "Île Véhicules. Camions, avions et feux tricolores."
+                ),
+                voiceCue = VoiceCue.ISLAND_VEHICLE,
+                accentColor = Color(0xFFE85D3F),
+                depthColor = Color(0xFFB53B22),
+                icon = { RescueFiretruckStickerIllustration(modifier = Modifier.size(100.dp)) }
+            )
+        )
+
+        registerCategory(
+            GameCategory(
+                id = "dino",
+                title = LocalizedText("恐龙岛", "Dino Island", "きょうりゅうの島", "공룡 섬", "Isla Dinosaurio", "Île Dinosaures"),
+                subtitle = LocalizedText("恐龙与化石", "Dinos & Fossils", "きょうりゅうと化石", "공룡과 화석", "Dinos y fósiles", "Dinos et fossiles"),
+                voicePrompt = LocalizedText(
+                    "恐龙岛，孵化恐龙蛋，认识霸王龙、三角龙和神奇化石吧！",
+                    "Dinosaur Island. Hatch dino eggs, meet T-Rex and Triceratops, and dig fossils!",
+                    "きょうりゅうの島。恐竜のたまごや化石をたんけんしよう。",
+                    "공룡 섬이에요. 공룡 알과 티라노, 화석을 만나요.",
+                    "Isla Dinosaurio. Conoce dinosaurios y fósiles.",
+                    "Île Dinosaures. Découvre les dinosaures et les fossiles."
+                ),
+                voiceCue = VoiceCue.ISLAND_DINO,
+                accentColor = Color(0xFF56A84B),
+                depthColor = Color(0xFF397831),
+                icon = { DinoExplorerStickerIllustration(modifier = Modifier.size(100.dp)) }
+            )
+        )
+
+        registerCategory(
+            GameCategory(
+                id = "garden",
+                title = LocalizedText("蔬果岛", "Garden Island", "やさいの島", "채소과일 섬", "Isla Huerta", "Île Potager"),
+                subtitle = LocalizedText("蔬果与营养", "Veggies & Fruits", "やさいと果物", "채소와 과일", "Frutas y verduras", "Fruits et légumes"),
+                voicePrompt = LocalizedText(
+                    "蔬果岛，采摘新鲜蔬菜香甜水果，发现植物生长的秘密吧！",
+                    "Garden Island. Harvest crunchy veggies, sweet fruits, and explore how plants grow!",
+                    "やさいの島。新鮮なやさいや甘いくだものを収穫しよう。",
+                    "채소과일 섬이에요. 신선한 채소와 달콤한 과일을 배워요.",
+                    "Isla Huerta. Cosecha verduras y frutas.",
+                    "Île Potager. Récolte légumes et fruits."
+                ),
+                voiceCue = VoiceCue.ISLAND_GARDEN,
+                accentColor = Color(0xFFF27D3B),
+                depthColor = Color(0xFFB8551D),
+                icon = { VeggieGardenerStickerIllustration(modifier = Modifier.size(100.dp)) }
+            )
+        )
+
+        registerCategory(
+            GameCategory(
+                id = "weather",
+                title = LocalizedText("天气岛", "Weather Island", "おてんきの島", "날씨계절 섬", "Isla del Clima", "Île Météo"),
+                subtitle = LocalizedText("四季与气象", "Seasons & Sky", "四季とおてんき", "사계절과 날씨", "Clima y estaciones", "Météo et saisons"),
+                voicePrompt = LocalizedText(
+                    "天气岛，观察晴雨风雪与七彩彩虹，体验春夏秋冬四季变化吧！",
+                    "Weather Island. Discover sun, rain, rainbows, and the four seasons!",
+                    "おてんきの島。晴れや雨、虹と春夏秋冬をあそぼう。",
+                    "날씨계절 섬이에요. 맑음, 비, 무지개와 사계절을 배워요.",
+                    "Isla del Clima. Sol, lluvia y cuatro estaciones.",
+                    "Île Météo. Soleil, pluie et quatre saisons."
+                ),
+                voiceCue = VoiceCue.ISLAND_WEATHER,
+                accentColor = Color(0xFF38A3D1),
+                depthColor = Color(0xFF227296),
+                icon = { WeatherWizardStickerIllustration(modifier = Modifier.size(100.dp)) }
             )
         )
 
@@ -1385,21 +1524,934 @@ object GamePluginRegistry {
                 categoryId = "color"
             )
         )
+
+        // 7. 动物岛（ANIMAL_WORLD）6 大分龄主题选关课包 + 12 节分龄大纲专属蓝图
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_FARM_FRIENDS,
+                title = LocalizedText("农场动物好朋友", "Farm Animal Friends", "牧場のなかまたち", "농장 동물 친구들"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.FARM_FRIENDS,
+                iconArt = AnimalArtKind.COW,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_BABY_MOM,
+                title = LocalizedText("动物宝宝找妈妈", "Animal Baby & Mom", "あかちゃんとママ", "아기 동물 엄마 찾기"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.BABY_FIND_MOM,
+                iconArt = AnimalArtKind.CHICK,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_FAVORITE_FOOD,
+                title = LocalizedText("小动物爱吃啥", "Animal Favorite Foods", "どうぶつのごはん", "동물이 좋아하는 먹이"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_FAVORITE_FOOD,
+                iconArt = AnimalArtKind.PANDA,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_HOMES_HABITATS,
+                title = LocalizedText("动物温暖的家", "Cozy Animal Homes", "どうぶつのおうち", "동물의 따뜻한 집"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_HOMES_HABITATS,
+                iconArt = AnimalArtKind.WHALE,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_COATS_FOOTPRINTS,
+                title = LocalizedText("花纹与小脚印", "Coats & Pawprints", "もようと足あと", "무늬와 발자국"),
+                subtitle = apply,
+                mode = AnimalLessonMode.COATS_AND_FOOTPRINTS,
+                iconArt = AnimalArtKind.ZEBRA,
+                ageRange = 4..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.ANIMAL_SUPER_SKILLS,
+                title = LocalizedText("神奇动物本领", "Animal Super Skills", "どうぶつのとくぎ", "신기한 동물 능력"),
+                subtitle = apply,
+                mode = AnimalLessonMode.ANIMAL_SUPER_SKILLS,
+                iconArt = AnimalArtKind.OWL,
+                ageRange = 4..6,
+                showInCategoryHub = true
+            )
+        )
+
+        // 8. 交通岛（VEHICLE_TOWN）6 大分龄主题选关课包 + 12 节分龄大纲专属蓝图
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_EVERYDAY_WHEELS,
+                title = LocalizedText("马路车车总动员", "Busy Road Vehicles", "まちのくるまたち", "도로 위 탈것 친구들"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.EVERYDAY_WHEELS,
+                iconArt = VehicleArtKind.SCHOOL_BUS,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_LAND_SEA_AIR,
+                title = LocalizedText("陆海空大出发", "Land, Sea & Sky", "陸・海・空ののりもの", "육해공 탈것 출발"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.LAND_SEA_AIR,
+                iconArt = VehicleArtKind.AIRPLANE,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_RESCUE_SQUAD,
+                title = LocalizedText("城市救援车队", "City Rescue Squad", "レスキュー隊出動", "도시 구조대 출동"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.RESCUE_HERO_SQUAD,
+                iconArt = VehicleArtKind.FIRE_TRUCK,
+                ageRange = 2..5,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_BUILDER_TEAM,
+                title = LocalizedText("大力工程车队", "Mighty Builder Trucks", "はたらく工事車両", "힘센 중장비 구조대"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.BUILDER_TRUCK_TEAM,
+                iconArt = VehicleArtKind.EXCAVATOR,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_TRAFFIC_SAFETY,
+                title = LocalizedText("红绿灯小交警", "Traffic Light Safety", "しんごうのやくそく", "신호등 교통안전"),
+                subtitle = apply,
+                mode = VehicleLessonMode.TRAFFIC_LIGHT_SAFETY,
+                iconArt = VehicleArtKind.LIGHT_GREEN_GO,
+                ageRange = 4..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.VEHICLE_SPECIAL_DISPATCH,
+                title = LocalizedText("火箭潜艇探险队", "Rocket & Sub Fleet", "宇宙と深海たんけん", "로켓·잠수함 탐험대"),
+                subtitle = pack,
+                mode = VehicleLessonMode.SPECIAL_MISSION_DISPATCH,
+                iconArt = VehicleArtKind.ROCKET,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = true
+            )
+        )
+
+        // 9. 四阶第 19–24 天动物岛与交通岛专属分龄蓝图（共 24 节，与独立选关课包双向同步星级）
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE2_D19_FARM_FRIENDS,
+                title = LocalizedText("农场动物好朋友", "Farm Animal Friends", "牧場のなかまたち", "농장 동물 친구들"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.FARM_FRIENDS,
+                iconArt = AnimalArtKind.COW,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE2_D20_EVERYDAY_WHEELS,
+                title = LocalizedText("马路车车总动员", "Busy Road Vehicles", "まちのくるまたち", "도로 위 탈것 친구들"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.EVERYDAY_WHEELS,
+                iconArt = VehicleArtKind.CAR,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE2_D21_BABY_FIND_MOM,
+                title = LocalizedText("小蝌蚪找妈妈", "Baby Finds Mommy", "おたまじゃくしとママ", "올챙이 엄마 찾기"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.BABY_FIND_MOM,
+                iconArt = AnimalArtKind.TADPOLE,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE2_D22_LAND_SEA_AIR,
+                title = LocalizedText("汽车轮船大飞机", "Car, Boat & Airplane", "くるま・ふね・飛行機", "자동차·배·비행기"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.LAND_SEA_AIR,
+                iconArt = VehicleArtKind.AIRPLANE,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE2_D23_PANDA_BAMBOO,
+                title = LocalizedText("大熊猫吃翠竹子", "Panda Loves Bamboo", "パンダと竹ごはん", "판다와 초록 대나무"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_FAVORITE_FOOD,
+                iconArt = AnimalArtKind.PANDA,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE2_D24_RESCUE_SIRENS,
+                title = LocalizedText("消防车出动啦", "Fire Truck to the Rescue", "消防車しゅつどう", "소방차 출동이야"),
+                subtitle = apply,
+                mode = VehicleLessonMode.RESCUE_HERO_SQUAD,
+                iconArt = VehicleArtKind.FIRE_TRUCK,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE3_D19_ANIMAL_MENU,
+                title = LocalizedText("小动物美食家", "Animal Favorite Foods", "どうぶつのごはん", "동물 미식가"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_FAVORITE_FOOD,
+                iconArt = AnimalArtKind.BUNNY,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE3_D20_SKY_SEA_ROAD,
+                title = LocalizedText("陆海空大出发", "Land, Sea & Sky Trip", "陸・海・空のたび", "육해공 대출발"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.LAND_SEA_AIR,
+                iconArt = VehicleArtKind.SAILBOAT,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE3_D21_ANIMAL_HOMES,
+                title = LocalizedText("小动物住哪里", "Where Animals Live", "どうぶつのおうち", "동물은 어디 살까"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_HOMES_HABITATS,
+                iconArt = AnimalArtKind.BEE,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE3_D22_RESCUE_HEROES,
+                title = LocalizedText("城市救援英雄车", "City Rescue Squad", "まちのレスキュー車", "도시 구조 영웅차"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.RESCUE_HERO_SQUAD,
+                iconArt = VehicleArtKind.AMBULANCE,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE3_D23_BABY_MOM_PARTY,
+                title = LocalizedText("动物母子团圆会", "Baby & Mom Reunion", "おやこ大集合", "엄마와 아기 동물 파티"),
+                subtitle = apply,
+                mode = AnimalLessonMode.BABY_FIND_MOM,
+                iconArt = AnimalArtKind.HEN,
+                ageRange = 3..4,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE3_D24_BUILDER_TRUCKS,
+                title = LocalizedText("工程车大建造", "Mighty Builder Trucks", "工事車両でつくろう", "중장비 대건설"),
+                subtitle = apply,
+                mode = VehicleLessonMode.BUILDER_TRUCK_TEAM,
+                iconArt = VehicleArtKind.EXCAVATOR,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE4_D19_HABITAT_EXPLORER,
+                title = LocalizedText("森林海洋栖息地", "Forest & Ocean Homes", "森と海のすみか", "숲과 바다 서식지"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.ANIMAL_HOMES_HABITATS,
+                iconArt = AnimalArtKind.WHALE,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE4_D20_DIG_AND_LIFT,
+                title = LocalizedText("挖掘机与大吊车", "Excavator & Big Crane", "ショベルとクレーン", "굴착기와 큰 크레인"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.BUILDER_TRUCK_TEAM,
+                iconArt = VehicleArtKind.CRANE_TRUCK,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE4_D21_STRIPES_FOOTPRINTS,
+                title = LocalizedText("花纹脚印大侦探", "Stripes & Pawprints", "しま模様と足あと探偵", "무늬·발자국 탐정"),
+                subtitle = lesson,
+                mode = AnimalLessonMode.COATS_AND_FOOTPRINTS,
+                iconArt = AnimalArtKind.ZEBRA,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE4_D22_TRAFFIC_SAFETY,
+                title = LocalizedText("红绿灯安全卫士", "Traffic Light Safety", "交通あんぜん隊", "신호등 안전 수비대"),
+                subtitle = lesson,
+                mode = VehicleLessonMode.TRAFFIC_LIGHT_SAFETY,
+                iconArt = VehicleArtKind.LIGHT_GREEN_GO,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE4_D23_ANIMAL_SUPERPOWERS,
+                title = LocalizedText("动物本领大百科", "Animal Super Skills", "どうぶつ博士ずかん", "동물 능력 대백과"),
+                subtitle = apply,
+                mode = AnimalLessonMode.ANIMAL_SUPER_SKILLS,
+                iconArt = AnimalArtKind.GIRAFFE,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE4_D24_RESCUE_CAPTAIN,
+                title = LocalizedText("救援车队总动员", "Rescue Fleet Captain", "レスキュー隊長", "구조대 총출동"),
+                subtitle = apply,
+                mode = VehicleLessonMode.RESCUE_HERO_SQUAD,
+                iconArt = VehicleArtKind.POLICE_CAR,
+                ageRange = 4..5,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE56_D19_FOOTPRINT_TRACKER,
+                title = LocalizedText("脚印纹理追踪师", "Pawprint & Coat Tracker", "足あと追跡マスター", "발자국·무늬 추적사"),
+                subtitle = apply,
+                mode = AnimalLessonMode.COATS_AND_FOOTPRINTS,
+                iconArt = AnimalArtKind.LADYBUG,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE56_D20_ROAD_SAFETY_PRO,
+                title = LocalizedText("交通安全小交警", "Little Traffic Officer", "ちびっこ交通警察", "교통안전 꼬마 경찰"),
+                subtitle = apply,
+                mode = VehicleLessonMode.TRAFFIC_LIGHT_SAFETY,
+                iconArt = VehicleArtKind.ZEBRA_CROSSWALK,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE56_D21_NATURE_ENCYCLOPEDIA,
+                title = LocalizedText("奇妙动物生态秀", "Amazing Animal Science", "ふしぎ動物生態ショー", "신비한 동물 생태쇼"),
+                subtitle = apply,
+                mode = AnimalLessonMode.ANIMAL_SUPER_SKILLS,
+                iconArt = AnimalArtKind.OWL,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE56_D22_MEGA_CONSTRUCTION,
+                title = LocalizedText("超级工程建造师", "Mega Construction Team", "スーパー建設マイスター", "슈퍼 중장비 건축가"),
+                subtitle = apply,
+                mode = VehicleLessonMode.BUILDER_TRUCK_TEAM,
+                iconArt = VehicleArtKind.ROAD_ROLLER,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            AnimalWorldLessonPlugin(
+                id = DailyCurriculum.AGE56_D23_HABITAT_GUARDIAN,
+                title = LocalizedText("地球家园守护官", "Earth Habitat Guardian", "地球のすみか守護隊", "지구 서식지 수호대"),
+                subtitle = apply,
+                mode = AnimalLessonMode.ANIMAL_HOMES_HABITATS,
+                iconArt = AnimalArtKind.HOME_OCEAN,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VehicleTownLessonPlugin(
+                id = DailyCurriculum.AGE56_D24_WORLD_CAPTAIN_FINALE,
+                title = LocalizedText("火箭潜艇总指挥", "Space & Sea Commander", "宇宙・深海コマンダー", "우주·심해 총사령관"),
+                subtitle = pack,
+                mode = VehicleLessonMode.SPECIAL_MISSION_DISPATCH,
+                iconArt = VehicleArtKind.ROCKET,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+
+        // 10. 恐龙岛（DINO_WORLD）6 大分龄主题选关课包
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_GENTLE_GIANTS,
+                title = LocalizedText("温柔长颈大恐龙", "Gentle Dino Giants", "やさしい大恐竜", "온순한 목긴 공룡"),
+                subtitle = lesson,
+                mode = DinoLessonMode.GENTLE_GIANTS,
+                iconArt = DinoArtKind.BRACHIOSAURUS,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_HORNS_ARMOR,
+                title = LocalizedText("尖角铠甲恐龙队", "Horns & Dino Armor", "ツノとよろいの恐竜", "뿔과 갑옷 공룡대"),
+                subtitle = lesson,
+                mode = DinoLessonMode.HORNS_AND_ARMOR,
+                iconArt = DinoArtKind.TRICERATOPS,
+                ageRange = 2..5,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_SKY_SEA,
+                title = LocalizedText("飞天翼龙与海龙", "Sky & Sea Reptiles", "空と海の古生物", "하늘 익룡과 바다룡"),
+                subtitle = lesson,
+                mode = DinoLessonMode.SKY_AND_SEA_DINO,
+                iconArt = DinoArtKind.PTEROSAUR,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_EGG_BABIES,
+                title = LocalizedText("恐龙蛋与龙宝宝", "Dino Eggs & Babies", "恐竜のたまごと赤ちゃん", "공룡 알과 아기공룡"),
+                subtitle = lesson,
+                mode = DinoLessonMode.DINO_EGG_BABIES,
+                iconArt = DinoArtKind.BABY_DINO_EGG,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_DIETS_TEETH,
+                title = LocalizedText("食草龙与霸王龙", "Dino Diets & T-Rex", "草食とティラノ", "초식공룡과 티라노"),
+                subtitle = apply,
+                mode = DinoLessonMode.DINO_DIETS_TEETH,
+                iconArt = DinoArtKind.TREX,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.DINO_FOSSIL_DIGGERS,
+                title = LocalizedText("恐龙化石小考古", "Dino Fossil Diggers", "恐竜の化石ほり", "공룡 화석 발굴대"),
+                subtitle = pack,
+                mode = DinoLessonMode.FOSSIL_DIGGERS,
+                iconArt = DinoArtKind.FOSSIL_SKULL,
+                ageRange = 4..6,
+                isCapstone = true,
+                showInCategoryHub = true
+            )
+        )
+
+        // 11. 蔬果岛（VEGGIE_GARDEN）6 大分龄主题选关课包
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_CRUNCHY_VEGGIES,
+                title = LocalizedText("菜园新鲜大蔬菜", "Crunchy Garden Veggies", "畑の新鮮やさい", "텃밭 신선한 채소"),
+                subtitle = lesson,
+                mode = GardenLessonMode.CRUNCHY_VEGGIES,
+                iconArt = GardenArtKind.TOMATO,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_SWEET_FRUITS,
+                title = LocalizedText("果园香甜水果篮", "Sweet Orchard Fruits", "果樹園のあまい果物", "과수원 달콤 과일"),
+                subtitle = lesson,
+                mode = GardenLessonMode.SWEET_FRUITS,
+                iconArt = GardenArtKind.STRAWBERRY,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_WHERE_GROW,
+                title = LocalizedText("地上地下哪儿长", "Soil, Vine & Tree", "どこで育つかな", "땅속과 나무 어디 자랄까"),
+                subtitle = lesson,
+                mode = GardenLessonMode.WHERE_THEY_GROW,
+                iconArt = GardenArtKind.CARROT,
+                ageRange = 3..5,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_SLICED_SECRETS,
+                title = LocalizedText("切开果肉看秘密", "Inside Fruit Slices", "切った断面ひみつ", "과일 단면 속 비밀"),
+                subtitle = lesson,
+                mode = GardenLessonMode.SLICED_SECRETS,
+                iconArt = GardenArtKind.SLICE_WATERMELON,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_RAINBOW_NUTRITION,
+                title = LocalizedText("彩虹蔬果营养盘", "Rainbow Healthy Plate", "虹いろ栄養プレート", "무지개 영양 식판"),
+                subtitle = apply,
+                mode = GardenLessonMode.RAINBOW_NUTRITION,
+                iconArt = GardenArtKind.BROCCOLI,
+                ageRange = 4..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.GARDEN_FARM_TABLE,
+                title = LocalizedText("从农田到小餐桌", "From Farm to Table", "畑から食卓へ", "농장에서 식탁까지"),
+                subtitle = pack,
+                mode = GardenLessonMode.FARM_TO_TABLE,
+                iconArt = GardenArtKind.CORN,
+                ageRange = 4..6,
+                isCapstone = true,
+                showInCategoryHub = true
+            )
+        )
+
+        // 12. 天气岛（WEATHER_SEASONS）6 大分龄主题选关课包
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_SKY_SYMBOLS,
+                title = LocalizedText("晴雨风雪小天空", "Sun, Rain, Wind & Snow", "晴れ・雨・雪の空", "맑음·비·눈 하늘"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.SKY_WEATHER,
+                iconArt = WeatherArtKind.SUNNY_SUN,
+                ageRange = 2..4,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_FOUR_SEASONS,
+                title = LocalizedText("春夏秋冬四季歌", "Four Seasons Wheel", "春夏秋冬の季節", "봄여름가을겨울 사계절"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.FOUR_SEASONS,
+                iconArt = WeatherArtKind.SPRING_BLOSSOM,
+                ageRange = 2..5,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_DRESS_GEAR,
+                title = LocalizedText("看天气穿衣带伞", "Dress for Weather", "おてんきと服装", "날씨에 맞는 옷과 우산"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.WEATHER_OUTFITS,
+                iconArt = WeatherArtKind.YELLOW_UMBRELLA,
+                ageRange = 2..5,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_RAINBOW_SCIENCE,
+                title = LocalizedText("彩虹水滴小科学", "Rainbow & Water Cycle", "虹と水のふしぎ", "무지개와 물의 과학"),
+                subtitle = apply,
+                mode = WeatherLessonMode.RAINBOW_WATER_SCIENCE,
+                iconArt = WeatherArtKind.RAINBOW_BRIDGE,
+                ageRange = 4..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_SEASON_PLAY,
+                title = LocalizedText("四季踏青与雪人", "Four-Season Fun", "季節のそとあそび", "사계절 신나는 놀이"),
+                subtitle = apply,
+                mode = WeatherLessonMode.SEASON_ACTIVITIES,
+                iconArt = WeatherArtKind.SNOWMAN,
+                ageRange = 3..6,
+                showInCategoryHub = true
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.WEATHER_FORECASTER,
+                title = LocalizedText("小小气象播报员", "Little Weather Host", "ちびっこ気象キャスター", "꼬마 기상캐스터"),
+                subtitle = pack,
+                mode = WeatherLessonMode.LITTLE_FORECASTER,
+                iconArt = WeatherArtKind.THERMOMETER_WARM,
+                ageRange = 4..6,
+                isCapstone = true,
+                showInCategoryHub = true
+            )
+        )
+
+        // 13. 四阶第 25–30 天恐龙岛、蔬果岛、天气岛专属分龄蓝图（共 24 节，与独立选关课包双向同步星级）
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE2_D25_GENTLE_BRACHIO,
+                title = LocalizedText("长脖子大腕龙", "Tall Brachiosaurus", "首ながブラキオ", "목이 긴 브라키오"),
+                subtitle = lesson,
+                mode = DinoLessonMode.GENTLE_GIANTS,
+                iconArt = DinoArtKind.BRACHIOSAURUS,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE2_D26_CRUNCHY_VEGGIES,
+                title = LocalizedText("红番茄与甜玉米", "Red Tomato & Corn", "赤トマトとコーン", "빨간 토마토와 옥수수"),
+                subtitle = lesson,
+                mode = GardenLessonMode.CRUNCHY_VEGGIES,
+                iconArt = GardenArtKind.TOMATO,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE2_D27_SUN_RAIN_SNOW,
+                title = LocalizedText("大太阳与下雨云", "Sunny & Rainy Sky", "おひさまと雨ぐも", "해님과 비구름"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.SKY_WEATHER,
+                iconArt = WeatherArtKind.SUNNY_SUN,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE2_D28_HATCH_DINO_EGG,
+                title = LocalizedText("咔嚓恐龙蛋破壳", "Hatching Dino Egg", "パカッ恐竜たまご", "우드득 공룡알 부화"),
+                subtitle = lesson,
+                mode = DinoLessonMode.DINO_EGG_BABIES,
+                iconArt = DinoArtKind.BABY_DINO_EGG,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE2_D29_SWEET_FRUIT_PICK,
+                title = LocalizedText("大西瓜与甜草莓", "Watermelon & Berry", "スイカと甘いいちご", "수박과 달콤 딸기"),
+                subtitle = lesson,
+                mode = GardenLessonMode.SWEET_FRUITS,
+                iconArt = GardenArtKind.WATERMELON,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE2_D30_UMBRELLA_RAIN_GEAR,
+                title = LocalizedText("下雨撑起小黄伞", "Yellow Rain Umbrella", "雨のきいろい傘", "비 오는 날 노란 우산"),
+                subtitle = apply,
+                mode = WeatherLessonMode.WEATHER_OUTFITS,
+                iconArt = WeatherArtKind.YELLOW_UMBRELLA,
+                ageRange = 2..3,
+                showInCategoryHub = false
+            )
+        )
+
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE3_D25_TRICERATOPS_ARMOR,
+                title = LocalizedText("三角龙与背板龙", "Triceratops & Armor", "トリケラとよろい竜", "트리케라와 갑옷공룡"),
+                subtitle = lesson,
+                mode = DinoLessonMode.HORNS_AND_ARMOR,
+                iconArt = DinoArtKind.TRICERATOPS,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE3_D26_SOIL_TREE_VINE,
+                title = LocalizedText("拔萝卜与摘苹果", "Pull Carrots & Apples", "にんじん掘りとリンゴ", "당근 뽑기와 사과 따기"),
+                subtitle = lesson,
+                mode = GardenLessonMode.WHERE_THEY_GROW,
+                iconArt = GardenArtKind.CARROT,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE3_D27_FOUR_SEASONS_WHEEL,
+                title = LocalizedText("春夏秋冬四季窗", "Four Seasons Window", "四季のまど", "봄여름가을겨울 창문"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.FOUR_SEASONS,
+                iconArt = WeatherArtKind.SPRING_BLOSSOM,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE3_D28_DINO_MOM_NEST,
+                title = LocalizedText("慈母龙找蛋宝宝", "Dino Mom & Babies", "恐竜ママとたまご", "엄마 공룡과 아기알"),
+                subtitle = lesson,
+                mode = DinoLessonMode.DINO_EGG_BABIES,
+                iconArt = DinoArtKind.MAIA_MOM,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE3_D29_FRUIT_SLICE_STAR,
+                title = LocalizedText("西瓜瓤与苹果星", "Watermelon & Apple Star", "スイカとリンゴの星", "수박 속살과 사과 별"),
+                subtitle = apply,
+                mode = GardenLessonMode.SLICED_SECRETS,
+                iconArt = GardenArtKind.SLICE_APPLE_STAR,
+                ageRange = 3..4,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE3_D30_SEASON_OUTDOOR_FUN,
+                title = LocalizedText("放风筝与堆雪人", "Fly Kites & Snowman", "たこあげと雪だるま", "연날리기와 눈사람"),
+                subtitle = apply,
+                mode = WeatherLessonMode.SEASON_ACTIVITIES,
+                iconArt = WeatherArtKind.SNOWMAN,
+                ageRange = 3..4,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE4_D25_PTEROSAUR_SEA_DINO,
+                title = LocalizedText("飞天翼龙与海龙", "Pterosaur & Sea Dino", "翼竜と海の恐竜", "익룡과 바다 공룡"),
+                subtitle = lesson,
+                mode = DinoLessonMode.SKY_AND_SEA_DINO,
+                iconArt = DinoArtKind.PTEROSAUR,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE4_D26_RAINBOW_VEGGIE_PLATE,
+                title = LocalizedText("彩虹蔬果不挑食", "Rainbow Healthy Plate", "虹いろやさい皿", "무지개 채소 식판"),
+                subtitle = lesson,
+                mode = GardenLessonMode.RAINBOW_NUTRITION,
+                iconArt = GardenArtKind.BROCCOLI,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE4_D27_RAINBOW_AFTER_RAIN,
+                title = LocalizedText("雨后彩虹小科学", "Rainbow Water Science", "雨あがりの虹科学", "비 온 뒤 무지개 과학"),
+                subtitle = lesson,
+                mode = WeatherLessonMode.RAINBOW_WATER_SCIENCE,
+                iconArt = WeatherArtKind.RAINBOW_BRIDGE,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE4_D28_TREX_PLANT_DIETS,
+                title = LocalizedText("霸王龙与食草龙", "T-Rex & Plant Eaters", "ティラノと草食竜", "티라노와 초식공룡"),
+                subtitle = apply,
+                mode = DinoLessonMode.DINO_DIETS_TEETH,
+                iconArt = DinoArtKind.TREX,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE4_D29_POPCORN_FARM_KITCHEN,
+                title = LocalizedText("玉米变出爆米花", "Corn to Popcorn", "コーンとポップコーン", "옥수수와 팝콘 요리"),
+                subtitle = apply,
+                mode = GardenLessonMode.FARM_TO_TABLE,
+                iconArt = GardenArtKind.FOOD_POPCORN,
+                ageRange = 4..5,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE4_D30_WEATHER_DRESS_SMART,
+                title = LocalizedText("晴雨冬夏巧穿搭", "Smart Weather Outfits", "四季のおでかけ服", "사계절 똑똑한 옷차림"),
+                subtitle = apply,
+                mode = WeatherLessonMode.WEATHER_OUTFITS,
+                iconArt = WeatherArtKind.WOOL_SCARF_HAT,
+                ageRange = 4..5,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE56_D25_DINO_FOSSIL_HUNTER,
+                title = LocalizedText("恐龙化石考古队", "Dino Fossil Expedition", "恐竜化石発掘隊", "공룡 화석 탐사대"),
+                subtitle = apply,
+                mode = DinoLessonMode.FOSSIL_DIGGERS,
+                iconArt = DinoArtKind.FOSSIL_SKULL,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE56_D26_FARM_TABLE_CHEF,
+                title = LocalizedText("农田餐桌营养师", "Farm-to-Table Master", "農園キッチン博士", "농장 식탁 영양사"),
+                subtitle = apply,
+                mode = GardenLessonMode.FARM_TO_TABLE,
+                iconArt = GardenArtKind.FOOD_TOMATO_SAUCE,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE56_D27_WATER_CYCLE_MASTER,
+                title = LocalizedText("水循环与冰晶谜", "Water Cycle Explorer", "水の循環マスター", "물의 순환과 얼음 과학"),
+                subtitle = apply,
+                mode = WeatherLessonMode.RAINBOW_WATER_SCIENCE,
+                iconArt = WeatherArtKind.WATER_VAPOR_SEA,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            DinoWorldLessonPlugin(
+                id = DailyCurriculum.AGE56_D28_PREHISTORIC_ECOLOGY,
+                title = LocalizedText("史前恐龙大百科", "Prehistoric Dino Atlas", "恐竜生態大図鑑", "선사시대 공룡 대백과"),
+                subtitle = apply,
+                mode = DinoLessonMode.DINO_DIETS_TEETH,
+                iconArt = DinoArtKind.SPINOSAURUS,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            VeggieGardenLessonPlugin(
+                id = DailyCurriculum.AGE56_D29_BOTANY_SLICE_LAB,
+                title = LocalizedText("植物果实解剖室", "Botany Fruit Lab", "植物断面ラボ", "식물 열매 단면 연구소"),
+                subtitle = apply,
+                mode = GardenLessonMode.SLICED_SECRETS,
+                iconArt = GardenArtKind.SLICE_KIWI,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
+        registerPlugin(
+            WeatherSeasonsLessonPlugin(
+                id = DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST,
+                title = LocalizedText("首席气象小博士", "Chief Weather Wizard", "おてんき博士ファイナル", "수석 기상 꼬마박사"),
+                subtitle = pack,
+                mode = WeatherLessonMode.LITTLE_FORECASTER,
+                iconArt = WeatherArtKind.THERMOMETER_WARM,
+                ageRange = 5..6,
+                isCapstone = true,
+                showInCategoryHub = false
+            )
+        )
     }
 
     fun registerExternalContentPacks(context: Context) {
         ExternalColorPackRegistrar.registerDiscoveredPacks(context)
     }
 
+    /** 供单元测试在清理外置目录后重置动态注册的外置岛屿与外置关卡。 */
+    internal fun clearExternalRegistrationsForTest() {
+        synchronized(registryLock) {
+            categories.removeAll { it.isExternal }
+            plugins.removeAll { it is ExternalGamePlugin }
+        }
+    }
+
     fun registerCategory(category: GameCategory) {
-        if (categories.none { it.id == category.id }) {
-            categories.add(category)
+        synchronized(registryLock) {
+            val existingIdx = categories.indexOfFirst { it.id == category.id }
+            if (existingIdx < 0) {
+                categories.add(category)
+            } else if (categories[existingIdx].isExternal && category.isExternal) {
+                categories[existingIdx] = category
+            }
         }
     }
 
     fun registerPlugin(plugin: MiniGamePlugin) {
-        if (plugins.none { it.id == plugin.id }) {
-            plugins.add(plugin)
+        synchronized(registryLock) {
+            val existingIdx = plugins.indexOfFirst { it.id == plugin.id }
+            if (existingIdx < 0) {
+                plugins.add(plugin)
+            } else if (plugins[existingIdx] is ExternalGamePlugin && plugin is ExternalGamePlugin) {
+                plugins[existingIdx] = plugin
+            }
         }
     }
 
@@ -1599,6 +2651,139 @@ object GamePluginRegistry {
                     DailyCurriculum.SOUND_NATURE_VEHICLE_MIX,
                     DailyCurriculum.MUSIC_FOREST_CONCERT,
                     DailyCurriculum.MUSIC_TREAT_INSTRUMENT
+                )
+            }
+            "animal" -> when (tier) {
+                CurriculumTier.AGE_2 -> listOf(
+                    DailyCurriculum.AGE2_D19_FARM_FRIENDS,
+                    DailyCurriculum.AGE2_D21_BABY_FIND_MOM,
+                    DailyCurriculum.AGE2_D23_PANDA_BAMBOO
+                )
+                CurriculumTier.AGE_3 -> listOf(
+                    DailyCurriculum.AGE3_D19_ANIMAL_MENU,
+                    DailyCurriculum.AGE3_D21_ANIMAL_HOMES,
+                    DailyCurriculum.AGE3_D23_BABY_MOM_PARTY,
+                    DailyCurriculum.ANIMAL_FARM_FRIENDS
+                )
+                CurriculumTier.AGE_4 -> listOf(
+                    DailyCurriculum.AGE4_D19_HABITAT_EXPLORER,
+                    DailyCurriculum.AGE4_D21_STRIPES_FOOTPRINTS,
+                    DailyCurriculum.AGE4_D23_ANIMAL_SUPERPOWERS,
+                    DailyCurriculum.ANIMAL_FAVORITE_FOOD,
+                    DailyCurriculum.ANIMAL_BABY_MOM
+                )
+                CurriculumTier.AGE_5_6 -> listOf(
+                    DailyCurriculum.AGE56_D19_FOOTPRINT_TRACKER,
+                    DailyCurriculum.AGE56_D21_NATURE_ENCYCLOPEDIA,
+                    DailyCurriculum.AGE56_D23_HABITAT_GUARDIAN,
+                    DailyCurriculum.ANIMAL_FAVORITE_FOOD,
+                    DailyCurriculum.ANIMAL_BABY_MOM,
+                    DailyCurriculum.ANIMAL_FARM_FRIENDS
+                )
+            }
+            "vehicle" -> when (tier) {
+                CurriculumTier.AGE_2 -> listOf(
+                    DailyCurriculum.AGE2_D20_EVERYDAY_WHEELS,
+                    DailyCurriculum.AGE2_D22_LAND_SEA_AIR,
+                    DailyCurriculum.AGE2_D24_RESCUE_SIRENS
+                )
+                CurriculumTier.AGE_3 -> listOf(
+                    DailyCurriculum.AGE3_D20_SKY_SEA_ROAD,
+                    DailyCurriculum.AGE3_D22_RESCUE_HEROES,
+                    DailyCurriculum.AGE3_D24_BUILDER_TRUCKS,
+                    DailyCurriculum.VEHICLE_EVERYDAY_WHEELS
+                )
+                CurriculumTier.AGE_4 -> listOf(
+                    DailyCurriculum.AGE4_D20_DIG_AND_LIFT,
+                    DailyCurriculum.AGE4_D22_TRAFFIC_SAFETY,
+                    DailyCurriculum.AGE4_D24_RESCUE_CAPTAIN,
+                    DailyCurriculum.VEHICLE_LAND_SEA_AIR,
+                    DailyCurriculum.VEHICLE_EVERYDAY_WHEELS
+                )
+                CurriculumTier.AGE_5_6 -> listOf(
+                    DailyCurriculum.AGE56_D20_ROAD_SAFETY_PRO,
+                    DailyCurriculum.AGE56_D22_MEGA_CONSTRUCTION,
+                    DailyCurriculum.AGE56_D24_WORLD_CAPTAIN_FINALE,
+                    DailyCurriculum.VEHICLE_RESCUE_SQUAD,
+                    DailyCurriculum.VEHICLE_LAND_SEA_AIR,
+                    DailyCurriculum.VEHICLE_EVERYDAY_WHEELS
+                )
+            }
+            "dino" -> when (tier) {
+                CurriculumTier.AGE_2 -> listOf(
+                    DailyCurriculum.AGE2_D25_GENTLE_BRACHIO,
+                    DailyCurriculum.AGE2_D28_HATCH_DINO_EGG,
+                    DailyCurriculum.DINO_HORNS_ARMOR
+                )
+                CurriculumTier.AGE_3 -> listOf(
+                    DailyCurriculum.AGE3_D25_TRICERATOPS_ARMOR,
+                    DailyCurriculum.AGE3_D28_DINO_MOM_NEST,
+                    DailyCurriculum.DINO_GENTLE_GIANTS,
+                    DailyCurriculum.DINO_SKY_SEA
+                )
+                CurriculumTier.AGE_4 -> listOf(
+                    DailyCurriculum.AGE4_D25_PTEROSAUR_SEA_DINO,
+                    DailyCurriculum.AGE4_D28_TREX_PLANT_DIETS,
+                    DailyCurriculum.DINO_HORNS_ARMOR,
+                    DailyCurriculum.DINO_FOSSIL_DIGGERS
+                )
+                CurriculumTier.AGE_5_6 -> listOf(
+                    DailyCurriculum.AGE56_D25_DINO_FOSSIL_HUNTER,
+                    DailyCurriculum.AGE56_D28_PREHISTORIC_ECOLOGY,
+                    DailyCurriculum.DINO_SKY_SEA,
+                    DailyCurriculum.DINO_HORNS_ARMOR,
+                    DailyCurriculum.DINO_GENTLE_GIANTS
+                )
+            }
+            "garden" -> when (tier) {
+                CurriculumTier.AGE_2 -> listOf(
+                    DailyCurriculum.AGE2_D26_CRUNCHY_VEGGIES,
+                    DailyCurriculum.AGE2_D29_SWEET_FRUIT_PICK
+                )
+                CurriculumTier.AGE_3 -> listOf(
+                    DailyCurriculum.AGE3_D26_SOIL_TREE_VINE,
+                    DailyCurriculum.AGE3_D29_FRUIT_SLICE_STAR,
+                    DailyCurriculum.GARDEN_CRUNCHY_VEGGIES,
+                    DailyCurriculum.GARDEN_SWEET_FRUITS
+                )
+                CurriculumTier.AGE_4 -> listOf(
+                    DailyCurriculum.AGE4_D26_RAINBOW_VEGGIE_PLATE,
+                    DailyCurriculum.AGE4_D29_POPCORN_FARM_KITCHEN,
+                    DailyCurriculum.GARDEN_WHERE_GROW,
+                    DailyCurriculum.GARDEN_SLICED_SECRETS
+                )
+                CurriculumTier.AGE_5_6 -> listOf(
+                    DailyCurriculum.AGE56_D26_FARM_TABLE_CHEF,
+                    DailyCurriculum.AGE56_D29_BOTANY_SLICE_LAB,
+                    DailyCurriculum.GARDEN_RAINBOW_NUTRITION,
+                    DailyCurriculum.GARDEN_WHERE_GROW,
+                    DailyCurriculum.GARDEN_CRUNCHY_VEGGIES
+                )
+            }
+            "weather" -> when (tier) {
+                CurriculumTier.AGE_2 -> listOf(
+                    DailyCurriculum.AGE2_D27_SUN_RAIN_SNOW,
+                    DailyCurriculum.AGE2_D30_UMBRELLA_RAIN_GEAR,
+                    DailyCurriculum.WEATHER_FOUR_SEASONS
+                )
+                CurriculumTier.AGE_3 -> listOf(
+                    DailyCurriculum.AGE3_D27_FOUR_SEASONS_WHEEL,
+                    DailyCurriculum.AGE3_D30_SEASON_OUTDOOR_FUN,
+                    DailyCurriculum.WEATHER_SKY_SYMBOLS,
+                    DailyCurriculum.WEATHER_DRESS_GEAR
+                )
+                CurriculumTier.AGE_4 -> listOf(
+                    DailyCurriculum.AGE4_D27_RAINBOW_AFTER_RAIN,
+                    DailyCurriculum.AGE4_D30_WEATHER_DRESS_SMART,
+                    DailyCurriculum.WEATHER_FOUR_SEASONS,
+                    DailyCurriculum.WEATHER_FORECASTER
+                )
+                CurriculumTier.AGE_5_6 -> listOf(
+                    DailyCurriculum.AGE56_D27_WATER_CYCLE_MASTER,
+                    DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST,
+                    DailyCurriculum.WEATHER_SEASON_PLAY,
+                    DailyCurriculum.WEATHER_DRESS_GEAR,
+                    DailyCurriculum.WEATHER_FOUR_SEASONS
                 )
             }
             else -> emptyList()
@@ -2382,6 +3567,201 @@ private class LogicLessonPlugin(
             onBackToHome = onExitToParent,
             roundRange = roundRange,
             levelTitle = title
+        )
+    }
+}
+
+private class AnimalWorldLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val mode: AnimalLessonMode,
+    private val iconArt: AnimalArtKind,
+    override val ageRange: IntRange,
+    private val isCapstone: Boolean = false,
+    override val showInCategoryHub: Boolean = true
+) : MiniGamePlugin {
+    override val categoryId = "animal"
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.SAFARI_LION
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        AnimalWorldArtCanvas(art = iconArt, modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        AnimalWorldScreen(
+            language = language,
+            audioManager = audioManager,
+            mode = mode,
+            levelTitle = title,
+            rewardSticker = rewardSticker,
+            isCapstone = isCapstone,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent
+        )
+    }
+}
+
+private class VehicleTownLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val mode: VehicleLessonMode,
+    private val iconArt: VehicleArtKind,
+    override val ageRange: IntRange,
+    private val isCapstone: Boolean = false,
+    override val showInCategoryHub: Boolean = true
+) : MiniGamePlugin {
+    override val categoryId = "vehicle"
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.RESCUE_FIRETRUCK
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        VehicleTownArtCanvas(art = iconArt, modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        VehicleTownScreen(
+            language = language,
+            audioManager = audioManager,
+            mode = mode,
+            levelTitle = title,
+            rewardSticker = rewardSticker,
+            isCapstone = isCapstone,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent
+        )
+    }
+}
+
+private class DinoWorldLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val mode: DinoLessonMode,
+    private val iconArt: DinoArtKind,
+    override val ageRange: IntRange,
+    private val isCapstone: Boolean = false,
+    override val showInCategoryHub: Boolean = true
+) : MiniGamePlugin {
+    override val categoryId = "dino"
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.DINO_EXPLORER
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        DinoWorldArtCanvas(art = iconArt, modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        DinoWorldScreen(
+            language = language,
+            audioManager = audioManager,
+            mode = mode,
+            levelTitle = title,
+            rewardSticker = rewardSticker,
+            isCapstone = isCapstone,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent
+        )
+    }
+}
+
+private class VeggieGardenLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val mode: GardenLessonMode,
+    private val iconArt: GardenArtKind,
+    override val ageRange: IntRange,
+    private val isCapstone: Boolean = false,
+    override val showInCategoryHub: Boolean = true
+) : MiniGamePlugin {
+    override val categoryId = "garden"
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.VEGGIE_GARDENER
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        VeggieGardenArtCanvas(art = iconArt, modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        VeggieGardenScreen(
+            language = language,
+            audioManager = audioManager,
+            mode = mode,
+            levelTitle = title,
+            rewardSticker = rewardSticker,
+            isCapstone = isCapstone,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent
+        )
+    }
+}
+
+private class WeatherSeasonsLessonPlugin(
+    override val id: String,
+    override val title: LocalizedText,
+    override val subtitle: LocalizedText,
+    private val mode: WeatherLessonMode,
+    private val iconArt: WeatherArtKind,
+    override val ageRange: IntRange,
+    private val isCapstone: Boolean = false,
+    override val showInCategoryHub: Boolean = true
+) : MiniGamePlugin {
+    override val categoryId = "weather"
+    override val supportedLanguages = AppLanguage.entries.toSet()
+    override val rewardSticker = StickerId.WEATHER_WIZARD
+
+    @Composable
+    override fun Icon(modifier: Modifier) {
+        WeatherSeasonsArtCanvas(art = iconArt, modifier = modifier)
+    }
+
+    @Composable
+    override fun Content(
+        language: AppLanguage,
+        audioManager: KidsAudioManager,
+        onLevelCompleted: (stars: Int) -> Unit,
+        onExitToParent: () -> Unit
+    ) {
+        WeatherSeasonsScreen(
+            language = language,
+            audioManager = audioManager,
+            mode = mode,
+            levelTitle = title,
+            rewardSticker = rewardSticker,
+            isCapstone = isCapstone,
+            onLevelCompleted = onLevelCompleted,
+            onBackToHome = onExitToParent
         )
     }
 }

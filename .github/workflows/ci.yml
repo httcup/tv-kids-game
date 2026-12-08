@@ -23,26 +23,28 @@ jobs:
           cache: gradle
 
       - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+        run: chmod +x gradlew scripts/check_apk_voice_raw.sh
 
-      - name: Run unit tests
+      - name: Run unit tests (lite & full flavors)
         run: >
-          ./gradlew :app:testDebugUnitTest
+          ./gradlew :app:testLiteDebugUnitTest :app:testFullDebugUnitTest
           -x lint
           --no-daemon
 
-      - name: Assemble release APK
+      - name: Assemble Lite & Full release APKs (with ABI splits + voice raw verification)
         run: >
-          ./gradlew :app:assembleRelease
+          ./gradlew :app:assembleLiteRelease :app:assembleFullRelease
           -Ptvgame.signReleaseWithDebugKey=true
-          -x lintVitalAnalyzeRelease
-          -x lintVitalReportRelease
-          -x lintVitalRelease
+          -x lintVitalAnalyzeLiteRelease
+          -x lintVitalReportLiteRelease
+          -x lintVitalLiteRelease
+          -x lintVitalAnalyzeFullRelease
+          -x lintVitalReportFullRelease
+          -x lintVitalFullRelease
           -x lint
           --no-daemon
 
-      - name: Require bundled VoiceCue mp3s in the release APK
+      - name: Verify packaged Lite & Full arm64-v8a release APKs
         run: |
-          chmod +x scripts/check_apk_voice_raw.sh
-          SRC=$(ls app/build/outputs/apk/release/app-release*.apk | head -1)
-          ./scripts/check_apk_voice_raw.sh "$SRC"
+          ./scripts/check_apk_voice_raw.sh app/build/outputs/apk/lite/release/app-lite-arm64-v8a-release.apk 500
+          ./scripts/check_apk_voice_raw.sh app/build/outputs/apk/full/release/app-full-arm64-v8a-release.apk 2967

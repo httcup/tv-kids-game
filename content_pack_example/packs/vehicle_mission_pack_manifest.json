@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "gameType": "vehicle_town",
+  "packId": "vehicle_mission_external",
+  "mode": "SPECIAL_MISSION_DISPATCH",
+  "plugin": {
+    "id": "ext_vehicle_fleet_dispatch",
+    "gameType": "vehicle_town",
+    "categoryId": "vehicle",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "海陆空救援调度站（外置包）",
+      "en": "Fleet Dispatch Station"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "交通岛 · 海陆空救援调度站",
+      "en": "Vehicle Island · Fleet Dispatch"
+    }
+  },
+  "intro": {
+    "showcaseArt": "HELICOPTER",
+    "companionArt": "SCENE_SKY_CLOUDS",
+    "inviteVoice": {
+      "zh": "欢迎来到交通岛海陆空救援调度站！按一下确认键，启动停机坪上的旋翼救援直升机吧！",
+      "en": "Welcome to the Fleet Dispatch Station! Press OK to spin the rotor and launch our rescue Helicopter!"
+    },
+    "inviteAudioKey": "ext_vehicle_station_intro",
+    "revealVoice": {
+      "zh": "呼呼呼！螺旋桨飞快旋转，直升机升空待命啦！再按确认键，开启六轮海陆空调度闯关吧！",
+      "en": "Whirrr! The rotor spins fast and Helicopter lifts off! Press OK to dispatch six land, sea, and sky missions!"
+    },
+    "revealAudioKey": "ext_vehicle_station_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_fleet_g1",
+      "isGuided": true,
+      "badgeArt": "SCENE_SKY_CLOUDS",
+      "promptTitle": {
+        "zh": "跟着选：找出头顶螺旋桨呼呼转、能垂直飞上蓝天的直升机",
+        "en": "Follow: Pick Helicopter with a spinning top rotor"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出头顶长着大螺旋桨、能在空中悬停救援的直升机吧！",
+        "en": "Follow the arrow and pick Helicopter with a big spinning rotor on top!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_g1_prompt",
+      "options": [
+        "HELICOPTER",
+        "SCHOOL_BUS"
+      ],
+      "correctArt": "HELICOPTER"
+    },
+    {
+      "id": "ext_fleet_q1",
+      "isGuided": false,
+      "badgeArt": "FIRE_TRUCK",
+      "promptTitle": {
+        "zh": "紧急呼叫！森林木屋冒烟起火了，快派哪辆红车架云梯灭火？",
+        "en": "Fire alert! Which red rescue truck brings a tall ladder and hose?"
+      },
+      "spokenPrompt": {
+        "zh": "救援警铃响起！快派出背着长云梯、能喷水救火的红色消防车出发吧！",
+        "en": "Rescue alarm! Dispatch the bright red Fire Truck with a tall ladder to put out the fire!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_q1_prompt",
+      "options": [
+        "FIRE_TRUCK",
+        "SWEEPER_TRUCK",
+        "BICYCLE"
+      ],
+      "correctArt": "FIRE_TRUCK"
+    },
+    {
+      "id": "ext_fleet_q2",
+      "isGuided": false,
+      "badgeArt": "SCENE_BLUE_SEA",
+      "promptTitle": {
+        "zh": "要潜入深深的蔚蓝海底观察珊瑚，应该派哪艘潜水艇出发？",
+        "en": "Which yellow vessel dives deep under the ocean waves?"
+      },
+      "spokenPrompt": {
+        "zh": "深海科考任务开始！能在海水下面潜行探险的是哪艘黄色潜水艇？",
+        "en": "Deep ocean mission! Pick the yellow Submarine that dives beneath the sea waves!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_q2_prompt",
+      "options": [
+        "SUBMARINE",
+        "BULLET_TRAIN",
+        "DUMP_TRUCK"
+      ],
+      "correctArt": "SUBMARINE"
+    },
+    {
+      "id": "ext_fleet_q3",
+      "isGuided": false,
+      "badgeArt": "EXCAVATOR",
+      "promptTitle": {
+        "zh": "工地修大桥需要不停搅拌水泥，哪辆工程车背着旋转大滚筒？",
+        "en": "Which construction truck carries a spinning drum to mix cement?"
+      },
+      "spokenPrompt": {
+        "zh": "桥梁工地需要新鲜混凝土，快找出背着圆滚筒一路旋转拌水泥的搅拌车吧！",
+        "en": "The bridge site needs fresh concrete! Find the Cement Mixer with a spinning drum!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_q3_prompt",
+      "options": [
+        "MIXER_TRUCK",
+        "SAILBOAT",
+        "POLICE_CAR"
+      ],
+      "correctArt": "MIXER_TRUCK"
+    },
+    {
+      "id": "ext_fleet_q4",
+      "isGuided": false,
+      "badgeArt": "ZEBRA_CROSSWALK",
+      "promptTitle": {
+        "zh": "站在白色斑马线前过马路，亮起哪盏信号灯才可以安全通行？",
+        "en": "At the zebra crosswalk, which traffic light means safe to go?"
+      },
+      "spokenPrompt": {
+        "zh": "红灯停、黄灯等，亮起哪一盏信号灯才表示可以走上斑马线安全过马路？",
+        "en": "Red means stop and yellow means wait — pick Green Light Go to cross safely!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_q4_prompt",
+      "options": [
+        "LIGHT_GREEN_GO",
+        "LIGHT_RED_STOP",
+        "LIGHT_YELLOW_WAIT"
+      ],
+      "correctArt": "LIGHT_GREEN_GO"
+    },
+    {
+      "id": "ext_fleet_q5",
+      "isGuided": false,
+      "badgeArt": "SCENE_OUTER_SPACE",
+      "promptTitle": {
+        "zh": "倒计时点火！谁喷出橘红火焰，把宇航员送上璀璨星空？",
+        "en": "Countdown liftoff! Who blasts flames to fly into starry space?"
+      },
+      "spokenPrompt": {
+        "zh": "调度站终极任务！三二一点火升空，冲向璀璨星空的是哪枚太空火箭？",
+        "en": "Final dispatch mission! Three, two, one, liftoff — pick the Space Rocket flying to the stars!"
+      },
+      "promptAudioKey": "vehicle_ext_fleet_q5_prompt",
+      "options": [
+        "ROCKET",
+        "STEAM_SHIP",
+        "ROAD_ROLLER"
+      ],
+      "correctArt": "ROCKET"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -327,7 +328,7 @@ fun PatternTrainScreen(
                             }
 
                             if (!currentRound.isTrainMode && slotIdx < currentRound.visibleSlots.lastIndex) {
-                                Text(
+                                StorybookSymbolText(
                                     text = "▶",
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -407,16 +408,17 @@ fun PatternTrainScreen(
                                             if (!currentRound.isGuided) {
                                                 earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
                                             }
+                                            val celebrationStartMs = audioManager.nowMonoMs()
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
                                                 if (currentRound.isTrainMode) {
                                                     delay(380L)
                                                     trainDepartX.animateTo(-160f, tween(620, easing = FastOutSlowInEasing))
-                                                } else {
-                                                    delay(980L)
                                                 }
-                                                delay(240L)
+                                                audioManager.awaitVoiceAndToddlerBuffer(
+                                                    startedAtMonoMs = celebrationStartMs
+                                                )
                                                 if (roundIdx + 1 < rounds.size) {
                                                     roundIdx += 1
                                                 } else {

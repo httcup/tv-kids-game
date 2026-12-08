@@ -1,61 +1,37 @@
-# 可选语音包（不进主 APK）
+# 离线语音分包与按需下载架构（苏瑶 MP3 分包 + Piper 动态 TTS）
 
 **[English](TTS_VOICE_PACKS.md)**
 
-可以。**主包不带 Piper 模型**，只在 Wi‑Fi 下按需下载。
+项目同时支持两套互补的按需离线语音体系，均复用 `TtsRouteSelector` 的 **阿里云 OSS + GitHub Release 前 32KB 双源竞速 + 代理兜底 + SHA-256 原子校验**：
 
-语音本身是 **Piper**（中文 `zh_CN-huayan-medium`、英文 `en_US-lessac-medium` ONNX）。**sherpa-onnx** 只是 Android 上跑这个 ONNX 的 JNI 引擎（含 espeak-ng 注音）——Piper 官方没有适合 TV minSdk 21 的 AAR。
+1. **苏瑶（Serena）高清预录制 MP3 分包（`SerenaAudioPackManager`）**：
+   - **`lite` 默认轻量变体**：APK 内仅保留 **Tier-0 核心保底包（`580` 条，`11.12 MiB`）**（涵盖三件乐器采样、54 条双语 `VoiceCue`、全部中文 UI/档案/17 张贴纸/216 个关卡标题及各年龄段首日开箱主课），其余 **`2,387` 条（`55.72 MiB`）** 拆为 3 个按需 ZIP 包：
+     - `serena_zh_courses`（`serena-zh-courses-v1.zip`）：中文九大岛屿与 120 天螺旋课全集（`945` 条，`25.60 MiB`）
+     - `serena_en_core`（`serena-en-core-v1.zip`）：英文首页、岛屿导航、贴纸墙与 216 关卡标题核心包（`497` 条，`8.14 MiB`）
+     - `serena_en_courses`（`serena-en-courses-v1.zip`）：英文九大岛屿与 120 天螺旋课全集（`945` 条，`22.28 MiB`）
+   - **`full` 全量离线变体**：合并 `app/src/main/res/raw/` 与 `app/src/full/res/raw/`，全部 `2,967` 条 MP3 100% 内置于 APK，`SerenaAudioPackManager` 自动识别 `BundledInFullApk`，零网络请求。
+   - **设备落盘与 `O(1)` 索引**：解压至 `files/content/audio/packs/<packId>/`（写入 `.installed`），由 `ExternalContentStorage` 构建内存 `HashMap<String, File>` `O(1)` 索引；家长可在 **家长中心 -> 🔊 离线语音包**（`ParentVoicePacksPanel`）中试听、一键下载或释放空间，也可将离线 ZIP 放入 `files/content/downloads/` 免网秒装。
+2. **Piper ONNX 动态合成模型包（`TtsVoicePackDownloader` + `PiperSherpaSpeaker`）**：
+   - 用于朗读外置自定义题库中未提供预录 MP3 的任意动态文本（中文 `zh_CN-huayan-medium`、英文 `en_US-lessac-medium`），解压至 `files/tts/<languageCode>/v1/`。
 
-## 主 APK 里有什么
-
-- 游戏本体 + 各语言 **`res/raw` 短配音**（欢迎语、岛屿、鼓励等）
-- **`assets/tts/voice_packs.json`**：清单（语言、版本、下载地址、SHA-256、G2P 参数），**不含**大模型文件
-
-## 设备上的位置
-
-```text
-/sdcard/Android/data/com.example.tvgame/files/tts/<languageCode>/v1/
-  model.onnx
-  tokens.txt
-  espeak-ng-data/
-  .installed
-```
-
-实现类：`TtsVoicePackDownloader`、`TtsVoicePackStorage`、`PiperSherpaSpeaker`。
-
-## 一键打包中文 / 英文语音包
+## 一键生成与同步苏瑶 MP3 分包
 
 ```bash
-# 中文（产出 /tmp/tts_zh_v1.zip）
-./scripts/pack_zh_tts.sh
+# 1. 按规则零重叠切分 2,967 条 MP3 并生成 build/serena_voice_packs/*.zip 与 assets/audio/serena_voice_packs.json
+python3 scripts/split_serena_voice_packs.py
 
-# 英文（下载 vits-piper-en_US-lessac-medium，产出 /tmp/tts_en_v1.zip 并自动回填 voice_packs.json）
-./scripts/pack_en_tts.sh
-
-# 上传到 GitHub Release (tag: tts-packs-v1)，再把同一份 zip 同步到阿里云 OSS
-gh release upload tts-packs-v1 /tmp/tts_en_v1.zip --clobber
-./scripts/sync_tts_oss.sh
-# 默认：oss://sliiu-open/tv-kids-game/piper/models（公网 sliiu-open.oss-cn-shanghai.aliyuncs.com）
+# 2. 上传 3 个 ZIP 分包至 GitHub Release 与阿里云 OSS
+./scripts/sync_serena_oss.sh
 ```
 
-电视会同时请求 OSS 和 GitHub 的前 32KB，谁先返回就用谁，结果记住 7 天。代理地址只作兜底，不参与竞速。把 OSS 地址放进 `downloadUrl`，GitHub 地址留在 `downloadUrls`。改了清单仍要发一版新 APK。
+## 一键打包与同步 Piper 动态 TTS 模型包
 
-## 维护者发语音包步骤
-
-1. 用 Piper **medium** 模型（中文：`zh_CN-huayan-medium`；英文：`en_US-lessac-medium`）。  
-2. zip 根目录直接是 `model.onnx`、`tokens.txt`、`espeak-ng-data/`（**保留子目录**，不要拍平）。  
-3. 上传到 GitHub Release（与游戏 APK 分开的 tag：`tts-packs-v1`）。  
-4. 在 `voice_packs.json` 填 `downloadUrl`（**OSS 直链优先**：`https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/piper/models/…`）、`downloadUrls`（GitHub 源站 + gh-proxy 兜底）、`sizeBytes`、`sha256`、`dataDir: espeak-ng-data`。镜像文件必须同 SHA-256。需要时 **version +1**。  
-5. 仅改 zip 地址时不必重发游戏包；**改了 catalog** 需要新发一版 APK。
-
-详细步骤见 [TTS_VOICE_PACKS.md](TTS_VOICE_PACKS.md)。
-
-## 运行时逻辑
-
-- 有 **`res/raw`** → 固定句继续用 MP3（不依赖下载）。  
-- 需要读 **动态文案** 且已下载语音包 → `KidsAudioManager` 用 **sherpa-onnx Piper**（`PiperSherpaSpeaker`）合成，连续快速切遥控器焦点会自动取消未合成完的旧请求；没下载则回退系统 TTS。  
-- 电视会竞速 OSS（`sliiu-open.oss-cn-shanghai.aliyuncs.com`）与 GitHub 源站的前 32KB，谁先返回就用谁；`gh-proxy` 只作兜底。SHA-256 必须一致。电视仍连不上时，可用电脑 `adb push` 解压后的文件到 `files/tts/<lang>/v1/`（写入 `.installed` 内容为 `1`）。
+```bash
+./scripts/pack_zh_tts.sh
+./scripts/pack_en_tts.sh
+./scripts/sync_tts_oss.sh
+```
 
 ## 权限
 
-已声明 `INTERNET`，**仅用于可选语音包下载**。
+已声明 `INTERNET` 与 `ACCESS_NETWORK_STATE`，仅用于检测非计费 Wi-Fi / 以太网并执行可选离线语音包竞速下载。

@@ -1,5 +1,5 @@
 /**
- * 3D Clay Picture-Book SVG Primitives, Sculpted Props & Exact Text Metric Library
+ * 3D Clay Picture-Book SVG Primitives, Sculpted Props & Exact Text Metric Library (v3 Upgraded Edition)
  * Crafted for Magic Forest Quest (魔法森林探险) 60fps Motion Promo Videos
  */
 
@@ -31,8 +31,20 @@ const PALETTE = {
   numberDepth: '#1F8BB8',
   logicMain: '#9370DB',
   logicDepth: '#6B4BB0',
+  animalMain: '#3E9C66',
+  animalDepth: '#286E46',
+  vehicleMain: '#E85D3F',
+  vehicleDepth: '#B53B22',
+  dinoMain: '#56A84B',
+  dinoDepth: '#397831',
+  gardenMain: '#F27D3B',
+  gardenDepth: '#B8551D',
+  weatherMain: '#38A3D1',
+  weatherDepth: '#227296',
   musicMain: '#F08A5D',
   musicDepth: '#C7653B',
+  spaceMain: '#5C6BC0',
+  spaceDepth: '#3949AB',
   homeMain: '#43B581',
   homeDepth: '#2B875C',
   amberMain: '#FF8C42',
@@ -109,7 +121,7 @@ function estimateTextWidth(str, fontSize, letterSpacing = 0) {
       (code >= 0x1f300 && code <= 0x1faff)
     ) {
       units += 1.06;
-    } else if ('①②③④⑤⑥⑦⑧⑨★●▲▼◀▶✓✕⚙◆♪♫'.includes(ch)) {
+    } else if ('①②③④⑤⑥⑦⑧⑨★●▲▼◀▶✓✕⚙◆♪♫🔊'.includes(ch)) {
       units += 1.08;
     } else if ('MW@%&'.includes(ch)) {
       units += 0.98;
@@ -171,8 +183,8 @@ function buildGlobalDefs() {
       <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="headerReadabilityGlow" cx="0.5" cy="0.10" r="0.42">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hillFarGrad" x1="0" y1="0" x2="0" y2="1">
@@ -218,9 +230,9 @@ function buildGlobalDefs() {
       <stop offset="100%" stop-color="#AD7D49"/>
     </linearGradient>
     <linearGradient id="starryNight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1F2B4D"/>
-      <stop offset="55%" stop-color="#2D3E68"/>
-      <stop offset="100%" stop-color="#3E517A"/>
+      <stop offset="0%" stop-color="#1D2849"/>
+      <stop offset="55%" stop-color="#2B3C66"/>
+      <stop offset="100%" stop-color="#3B4E79"/>
     </linearGradient>
     <filter id="shadowLg" x="-18%" y="-16%" width="136%" height="142%">
       <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3B2C24" flood-opacity="0.18"/>
@@ -301,7 +313,7 @@ function drawClaySphere(cx, cy, r, baseHex) {
     </radialGradient>
   </defs>
   <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${id})"/>
-  <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(r * 0.19).toFixed(1)}" fill="#FFFFFF" opacity="0.52"/>`;
+  <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(r * 0.19).toFixed(1)}" fill="#FFFFFF" opacity="0.54"/>`;
 }
 
 function drawGroundShadow(cx, cy, rx, ry, opacity = 0.17) {
@@ -321,9 +333,9 @@ function drawGroundShadow(cx, cy, rx, ry, opacity = 0.17) {
  */
 function drawStorybookBackdrop(w, h, t, goldenBoost = 0) {
   const isVert = h > w;
-  const sunX = (isVert ? w * 0.080 : w * 0.085) + Math.sin(t * 0.35) * 10;
-  const sunY = (isVert ? h * 0.050 : h * 0.165) + Math.cos(t * 0.28) * 6;
-  const sunR = Math.min(w, h) * (isVert ? 0.035 : 0.046);
+  const sunX = (isVert ? w * 0.068 : w * 0.085) + Math.sin(t * 0.35) * 8;
+  const sunY = (isVert ? h * 0.036 : h * 0.165) + Math.cos(t * 0.28) * 5;
+  const sunR = Math.min(w, h) * (isVert ? 0.028 : 0.046);
   const parallax = Math.sin(t * 0.25) * 26;
   const hillBase = h;
 
@@ -389,10 +401,10 @@ function drawToyCard25D({
   opacity = 1,
 }) {
   const halo = focused
-    ? `<rect x="${(x - 9).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${(w + 18).toFixed(1)}" height="${(h + depthOffset + 18).toFixed(1)}" rx="${rx + 9}" fill="none" stroke="${focusColor}" stroke-width="9" opacity="0.32" filter="url(#glowGold)"/>`
+    ? `<rect x="${(x - 8).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="${(w + 16).toFixed(1)}" height="${(h + depthOffset + 16).toFixed(1)}" rx="${rx + 8}" fill="none" stroke="${focusColor}" stroke-width="8" opacity="0.34" filter="url(#glowGold)"/>`
     : '';
   const borderStroke = focused
-    ? `stroke="${focusColor}" stroke-width="5.5"`
+    ? `stroke="${focusColor}" stroke-width="5"`
     : `stroke="${mixHex(depthColor.startsWith('#') ? depthColor : '#E2D3B8', '#FFFFFF', 0.25)}" stroke-width="2.5"`;
 
   return `
@@ -401,7 +413,7 @@ function drawToyCard25D({
     <g filter="url(#${shadow})">
       <rect x="${(x + dxDepth).toFixed(1)}" y="${(y + depthOffset).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${depthColor}"/>
       <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${fill}" ${borderStroke}/>
-      <rect x="${(x + 3).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${(h * 0.48).toFixed(1)}" rx="${Math.max(8, rx - 3)}" fill="url(#paperSheen)"/>
+      <rect x="${(x + 3).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${(w - 6).toFixed(1)}" height="${(h * 0.46).toFixed(1)}" rx="${Math.max(8, rx - 3)}" fill="url(#paperSheen)"/>
     </g>
     ${children}
   </g>`;
@@ -459,7 +471,7 @@ function drawFloatingPedestal(cx, topY, width, accentHex) {
   </g>`;
 }
 
-// ==================== Sculpted 3D Clay Characters & Fruits ====================
+// ==================== Sculpted 3D Clay Characters, Islands & Stickers ====================
 
 function drawClayBear(cx, cy, size, cheer = true, wavePhase = 0) {
   const r = size * 0.34;
@@ -484,8 +496,8 @@ function drawClayBear(cx, cy, size, cheer = true, wavePhase = 0) {
     <ellipse cx="0" cy="${(-size * 0.06).toFixed(1)}" rx="${(r * 0.16).toFixed(1)}" ry="${(r * 0.11).toFixed(1)}" fill="#4A3228"/>
     <circle cx="${(-r * 0.36).toFixed(1)}" cy="${(-size * 0.14).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
     <circle cx="${(r * 0.36).toFixed(1)}" cy="${(-size * 0.14).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
-    <circle cx="${(-r * 0.39).toFixed(1)}" cy="${(-size * 0.17).toFixed(1)}" r="${(r * 0.04).toFixed(1)}" fill="#FFFFFF"/>
-    <circle cx="${(r * 0.33).toFixed(1)}" cy="${(-size * 0.17).toFixed(1)}" r="${(r * 0.04).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(-r * 0.39).toFixed(1)}" cy="${(-size * 0.17).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(r * 0.33).toFixed(1)}" cy="${(-size * 0.17).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
     <circle cx="${(-r * 0.56).toFixed(1)}" cy="${(-size * 0.03).toFixed(1)}" r="${(r * 0.15).toFixed(1)}" fill="#FF8FA3" opacity="0.65"/>
     <circle cx="${(r * 0.56).toFixed(1)}" cy="${(-size * 0.03).toFixed(1)}" r="${(r * 0.15).toFixed(1)}" fill="#FF8FA3" opacity="0.65"/>
     <path d="M ${(-r * 0.18).toFixed(1)} ${(size * 0.01).toFixed(1)} Q 0 ${(size * 0.10).toFixed(1)} ${(r * 0.18).toFixed(1)} ${(size * 0.01).toFixed(1)}" fill="none" stroke="#4A3228" stroke-width="3.2" stroke-linecap="round"/>
@@ -507,8 +519,8 @@ function drawClayBunny(cx, cy, size, earWiggle = 0) {
     ${drawClaySphere(0, 0, r, '#FFFDF9')}
     <circle cx="${(-r * 0.35).toFixed(1)}" cy="${(-r * 0.10).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
     <circle cx="${(r * 0.35).toFixed(1)}" cy="${(-r * 0.10).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
-    <circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.14).toFixed(1)}" r="${(r * 0.04).toFixed(1)}" fill="#FFFFFF"/>
-    <circle cx="${(r * 0.32).toFixed(1)}" cy="${(-r * 0.14).toFixed(1)}" r="${(r * 0.04).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(-r * 0.38).toFixed(1)}" cy="${(-r * 0.14).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(r * 0.32).toFixed(1)}" cy="${(-r * 0.14).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
     <circle cx="0" cy="${(r * 0.05).toFixed(1)}" r="${(r * 0.12).toFixed(1)}" fill="#FF7597"/>
     <circle cx="${(-r * 0.56).toFixed(1)}" cy="${(r * 0.10).toFixed(1)}" r="${(r * 0.16).toFixed(1)}" fill="#FF9EBB" opacity="0.65"/>
     <circle cx="${(r * 0.56).toFixed(1)}" cy="${(r * 0.10).toFixed(1)}" r="${(r * 0.16).toFixed(1)}" fill="#FF9EBB" opacity="0.65"/>
@@ -517,6 +529,210 @@ function drawClayBunny(cx, cy, size, earWiggle = 0) {
     ${drawClaySphere(0, size * 0.26, size * 0.23, '#52B788')}
     <circle cx="${(-size * 0.18).toFixed(1)}" cy="${(size * 0.30).toFixed(1)}" r="${(size * 0.04).toFixed(1)}" fill="#FFC300"/>
     <circle cx="${(size * 0.20).toFixed(1)}" cy="${(size * 0.27).toFixed(1)}" r="${(size * 0.04).toFixed(1)}" fill="#FFB3C6"/>
+  </g>`;
+}
+
+/**
+ * 3D Clay Safari Lion Ranger (Animal Island / SAFARI_LION Sticker)
+ */
+function drawClayLion(cx, cy, size) {
+  const r = size * 0.30;
+  let mane = '';
+  for (let i = 0; i < 10; i++) {
+    const a = (i * Math.PI * 2) / 10;
+    mane += drawClaySphere(Math.cos(a) * r * 0.92, Math.sin(a) * r * 0.88, r * 0.44, i % 2 === 0 ? '#D97828' : '#E8892E');
+  }
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, size * 0.46, size * 0.40, size * 0.09, 0.17)}
+    ${mane}
+    ${drawClaySphere(-r * 0.68, -r * 0.72, r * 0.32, '#F5B041')}
+    <circle cx="${(-r * 0.68).toFixed(1)}" cy="${(-r * 0.72).toFixed(1)}" r="${(r * 0.15).toFixed(1)}" fill="#FFD6A5"/>
+    ${drawClaySphere(r * 0.68, -r * 0.72, r * 0.32, '#F5B041')}
+    <circle cx="${(r * 0.68).toFixed(1)}" cy="${(-r * 0.72).toFixed(1)}" r="${(r * 0.15).toFixed(1)}" fill="#FFD6A5"/>
+    ${drawClaySphere(0, 0, r * 0.90, '#F7BC52')}
+    <ellipse cx="0" cy="${(r * 0.22).toFixed(1)}" rx="${(r * 0.44).toFixed(1)}" ry="${(r * 0.30).toFixed(1)}" fill="#FFF4DC"/>
+    <polygon points="0,${(r * 0.18).toFixed(1)} ${(-r * 0.17).toFixed(1)},${(r * 0.03).toFixed(1)} ${(r * 0.17).toFixed(1)},${(r * 0.03).toFixed(1)}" fill="#6E3B26"/>
+    <circle cx="${(-r * 0.34).toFixed(1)}" cy="${(-r * 0.16).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
+    <circle cx="${(r * 0.34).toFixed(1)}" cy="${(-r * 0.16).toFixed(1)}" r="${(r * 0.11).toFixed(1)}" fill="#3B2C24"/>
+    <circle cx="${(-r * 0.37).toFixed(1)}" cy="${(-r * 0.20).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(r * 0.31).toFixed(1)}" cy="${(-r * 0.20).toFixed(1)}" r="${(r * 0.042).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(-r * 0.54).toFixed(1)}" cy="${(r * 0.06).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#FF8FA3" opacity="0.62"/>
+    <circle cx="${(r * 0.54).toFixed(1)}" cy="${(r * 0.06).toFixed(1)}" r="${(r * 0.14).toFixed(1)}" fill="#FF8FA3" opacity="0.62"/>
+    <path d="M ${(-r * 0.20).toFixed(1)} ${(r * 0.26).toFixed(1)} Q 0 ${(r * 0.38).toFixed(1)} ${(r * 0.20).toFixed(1)} ${(r * 0.26).toFixed(1)}" fill="none" stroke="#5A3525" stroke-width="2.6" stroke-linecap="round"/>
+  </g>`;
+}
+
+/**
+ * 3D Clay Rescue Firetruck (Vehicle Island / RESCUE_FIRETRUCK Sticker)
+ */
+function drawClayFiretruck(cx, cy, size) {
+  const w = size * 0.86;
+  const h = size * 0.50;
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, h * 0.68, w * 0.56, h * 0.15, 0.18)}
+    <!-- White Roof Rescue Ladder -->
+    <rect x="${(-w * 0.44).toFixed(1)}" y="${(-h * 0.54).toFixed(1)}" width="${(w * 0.66).toFixed(1)}" height="${(h * 0.16).toFixed(1)}" rx="5" fill="#FFFDF7" stroke="#D5C8B8" stroke-width="2.2"/>
+    <line x1="${(-w * 0.30).toFixed(1)}" y1="${(-h * 0.54).toFixed(1)}" x2="${(-w * 0.30).toFixed(1)}" y2="${(-h * 0.38).toFixed(1)}" stroke="#C0B2A0" stroke-width="2.5"/>
+    <line x1="${(-w * 0.12).toFixed(1)}" y1="${(-h * 0.54).toFixed(1)}" x2="${(-w * 0.12).toFixed(1)}" y2="${(-h * 0.38).toFixed(1)}" stroke="#C0B2A0" stroke-width="2.5"/>
+    <line x1="${(w * 0.06).toFixed(1)}" y1="${(-h * 0.54).toFixed(1)}" x2="${(w * 0.06).toFixed(1)}" y2="${(-h * 0.38).toFixed(1)}" stroke="#C0B2A0" stroke-width="2.5"/>
+    <!-- Flashing Siren Beacon -->
+    <rect x="${(w * 0.22).toFixed(1)}" y="${(-h * 0.58).toFixed(1)}" width="${(w * 0.14).toFixed(1)}" height="${(h * 0.18).toFixed(1)}" rx="6" fill="#38B6E8" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- 3D Extruded Crimson Truck Body -->
+    <rect x="${(-w * 0.48).toFixed(1)}" y="${(-h * 0.36).toFixed(1)}" width="${(w * 0.96).toFixed(1)}" height="${(h * 0.78).toFixed(1)}" rx="16" fill="#E84C3D" stroke="#B52B1E" stroke-width="3.5"/>
+    <rect x="${(-w * 0.44).toFixed(1)}" y="${(-h * 0.31).toFixed(1)}" width="${(w * 0.88).toFixed(1)}" height="${(h * 0.20).toFixed(1)}" rx="8" fill="#FFFFFF" opacity="0.24"/>
+    <!-- Gold Safety Stripe & Cabin Windshield -->
+    <rect x="${(-w * 0.46).toFixed(1)}" y="${(h * 0.06).toFixed(1)}" width="${(w * 0.92).toFixed(1)}" height="${(h * 0.13).toFixed(1)}" rx="4" fill="#FFD166"/>
+    <rect x="${(w * 0.12).toFixed(1)}" y="${(-h * 0.24).toFixed(1)}" width="${(w * 0.30).toFixed(1)}" height="${(h * 0.30).toFixed(1)}" rx="9" fill="#CDEEFF" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Headlight & Wheels -->
+    <circle cx="${(w * 0.45).toFixed(1)}" cy="${(h * 0.20).toFixed(1)}" r="${(h * 0.09).toFixed(1)}" fill="#FFF3B0"/>
+    ${drawClaySphere(-w * 0.26, h * 0.44, h * 0.24, '#363945')}
+    <circle cx="${(-w * 0.26).toFixed(1)}" cy="${(h * 0.44).toFixed(1)}" r="${(h * 0.10).toFixed(1)}" fill="#FFD166"/>
+    ${drawClaySphere(w * 0.24, h * 0.44, h * 0.24, '#363945')}
+    <circle cx="${(w * 0.24).toFixed(1)}" cy="${(h * 0.44).toFixed(1)}" r="${(h * 0.10).toFixed(1)}" fill="#FFD166"/>
+  </g>`;
+}
+
+/**
+ * 3D Clay Friendly Brachiosaurus Dino (Dino Island / DINO_EXPLORER Sticker)
+ */
+function drawClayDino(cx, cy, size) {
+  const s = size;
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, s * 0.45, s * 0.42, s * 0.09, 0.17)}
+    <!-- Cute Curved Tail & Stubby Legs -->
+    <path d="M ${(-s * 0.24).toFixed(1)} ${(s * 0.18).toFixed(1)} Q ${(-s * 0.46).toFixed(1)} ${(s * 0.14).toFixed(1)} ${(-s * 0.42).toFixed(1)} ${(-s * 0.02).toFixed(1)}" fill="none" stroke="#48A85A" stroke-width="${(s * 0.13).toFixed(1)}" stroke-linecap="round"/>
+    <rect x="${(-s * 0.22).toFixed(1)}" y="${(s * 0.22).toFixed(1)}" width="${(s * 0.14).toFixed(1)}" height="${(s * 0.22).toFixed(1)}" rx="7" fill="#3B944C"/>
+    <rect x="${(s * 0.04).toFixed(1)}" y="${(s * 0.22).toFixed(1)}" width="${(s * 0.14).toFixed(1)}" height="${(s * 0.22).toFixed(1)}" rx="7" fill="#3B944C"/>
+    <!-- Plump Dino Body & Dorsal Spots -->
+    ${drawClaySphere(-s * 0.06, s * 0.14, s * 0.25, '#59C169')}
+    <ellipse cx="${(-s * 0.03).toFixed(1)}" cy="${(s * 0.20).toFixed(1)}" rx="${(s * 0.15).toFixed(1)}" ry="${(s * 0.11).toFixed(1)}" fill="#DFF7C8"/>
+    <circle cx="${(-s * 0.15).toFixed(1)}" cy="${(s * 0.04).toFixed(1)}" r="${(s * 0.045).toFixed(1)}" fill="#2F7D3E" opacity="0.65"/>
+    <circle cx="${(-s * 0.04).toFixed(1)}" cy="${(s * 0.01).toFixed(1)}" r="${(s * 0.038).toFixed(1)}" fill="#2F7D3E" opacity="0.65"/>
+    <!-- Long Neck & Cute Rounded Head -->
+    <path d="M ${(s * 0.08).toFixed(1)} ${(s * 0.08).toFixed(1)} Q ${(s * 0.18).toFixed(1)} ${(-s * 0.12).toFixed(1)} ${(s * 0.18).toFixed(1)} ${(-s * 0.26).toFixed(1)}" fill="none" stroke="#59C169" stroke-width="${(s * 0.17).toFixed(1)}" stroke-linecap="round"/>
+    ${drawClaySphere(s * 0.22, -s * 0.28, s * 0.18, '#65CC75')}
+    <circle cx="${(s * 0.26).toFixed(1)}" cy="${(-s * 0.31).toFixed(1)}" r="${(s * 0.042).toFixed(1)}" fill="#2A211B"/>
+    <circle cx="${(s * 0.25).toFixed(1)}" cy="${(-s * 0.325).toFixed(1)}" r="${(s * 0.016).toFixed(1)}" fill="#FFFFFF"/>
+    <circle cx="${(s * 0.21).toFixed(1)}" cy="${(-s * 0.24).toFixed(1)}" r="${(s * 0.042).toFixed(1)}" fill="#FF8FA3" opacity="0.68"/>
+    <path d="M ${(s * 0.24).toFixed(1)} ${(-s * 0.22).toFixed(1)} Q ${(s * 0.31).toFixed(1)} ${(-s * 0.18).toFixed(1)} ${(s * 0.35).toFixed(1)} ${(-s * 0.23).toFixed(1)}" fill="none" stroke="#2D5A36" stroke-width="2.4" stroke-linecap="round"/>
+  </g>`;
+}
+
+/**
+ * Cracking Spotted Dino Egg Reveal (Dino World 3-Act Theater Showcase)
+ */
+function drawHatchingDinoEgg(cx, cy, size, hatchP = 1) {
+  const s = size;
+  const p = clamp(hatchP, 0, 1);
+  const capLift = s * 0.24 * p;
+  const capRot = -16 * p;
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, s * 0.44, s * 0.38, s * 0.09, 0.18)}
+    <!-- Peeking Baby Dino Head inside Egg -->
+    ${
+      p > 0.08
+        ? `<g transform="translate(0, ${(s * (0.08 - 0.16 * p)).toFixed(1)}) scale(${(0.75 + 0.25 * p).toFixed(3)})">
+             ${drawClaySphere(0, -s * 0.05, s * 0.22, '#5CC46C')}
+             <circle cx="${(-s * 0.08).toFixed(1)}" cy="${(-s * 0.08).toFixed(1)}" r="${(s * 0.036).toFixed(1)}" fill="#2A211B"/>
+             <circle cx="${(s * 0.08).toFixed(1)}" cy="${(-s * 0.08).toFixed(1)}" r="${(s * 0.036).toFixed(1)}" fill="#2A211B"/>
+             <circle cx="${(-s * 0.09).toFixed(1)}" cy="${(-s * 0.095).toFixed(1)}" r="${(s * 0.014).toFixed(1)}" fill="#FFFFFF"/>
+             <circle cx="${(s * 0.07).toFixed(1)}" cy="${(-s * 0.095).toFixed(1)}" r="${(s * 0.014).toFixed(1)}" fill="#FFFFFF"/>
+             <circle cx="${(-s * 0.13).toFixed(1)}" cy="${(-s * 0.02).toFixed(1)}" r="${(s * 0.04).toFixed(1)}" fill="#FF8FA3" opacity="0.65"/>
+             <circle cx="${(s * 0.13).toFixed(1)}" cy="${(-s * 0.02).toFixed(1)}" r="${(s * 0.04).toFixed(1)}" fill="#FF8FA3" opacity="0.65"/>
+           </g>`
+        : ''
+    }
+    <!-- Bottom Zigzag Spotted Eggshell -->
+    <path d="M ${(-s * 0.30).toFixed(1)} ${(s * 0.02).toFixed(1)} L ${(-s * 0.18).toFixed(1)} ${(s * 0.11).toFixed(1)} L ${(-s * 0.06).toFixed(1)} ${(s * 0.01).toFixed(1)} L ${(s * 0.06).toFixed(1)} ${(s * 0.11).toFixed(1)} L ${(s * 0.18).toFixed(1)} ${(s * 0.01).toFixed(1)} L ${(s * 0.30).toFixed(1)} ${(s * 0.04).toFixed(1)} A ${(s * 0.31).toFixed(1)} ${(s * 0.36).toFixed(1)} 0 0 1 ${(-s * 0.30).toFixed(1)} ${(s * 0.02).toFixed(1)} Z"
+      fill="#FFF9EB" stroke="#DFC9A6" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${(-s * 0.12).toFixed(1)}" cy="${(s * 0.22).toFixed(1)}" r="${(s * 0.06).toFixed(1)}" fill="#FF8C42" opacity="0.78"/>
+    <circle cx="${(s * 0.13).toFixed(1)}" cy="${(s * 0.25).toFixed(1)}" r="${(s * 0.05).toFixed(1)}" fill="#52B788" opacity="0.78"/>
+    <!-- Top Cracking Eggshell Cap -->
+    <g transform="translate(0, ${(-capLift).toFixed(1)}) rotate(${capRot.toFixed(1)})">
+      <path d="M ${(-s * 0.28).toFixed(1)} ${(s * 0.00).toFixed(1)} A ${(s * 0.29).toFixed(1)} ${(s * 0.34).toFixed(1)} 0 0 1 ${(s * 0.28).toFixed(1)} ${(s * 0.00).toFixed(1)} L ${(s * 0.16).toFixed(1)} ${(-s * 0.06).toFixed(1)} L ${(s * 0.05).toFixed(1)} ${(s * 0.03).toFixed(1)} L ${(-s * 0.07).toFixed(1)} ${(-s * 0.06).toFixed(1)} L ${(-s * 0.18).toFixed(1)} ${(s * 0.03).toFixed(1)} Z"
+        fill="#FFFBF0" stroke="#DFC9A6" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="${(-s * 0.06).toFixed(1)}" cy="${(-s * 0.18).toFixed(1)}" r="${(s * 0.05).toFixed(1)}" fill="#52B788" opacity="0.78"/>
+      <circle cx="${(s * 0.10).toFixed(1)}" cy="${(-s * 0.14).toFixed(1)}" r="${(s * 0.04).toFixed(1)}" fill="#FF8C42" opacity="0.78"/>
+    </g>
+  </g>`;
+}
+
+/**
+ * 3D Clay Garden Veggies & Fruits Duo (Garden Island / VEGGIE_GARDENER Sticker)
+ */
+function drawClayGarden(cx, cy, size) {
+  const s = size;
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, s * 0.42, s * 0.44, s * 0.09, 0.17)}
+    <!-- Crunchy 3D Clay Carrot tilted right -->
+    <g transform="translate(${(s * 0.14).toFixed(1)}, ${(s * 0.02).toFixed(1)}) rotate(22)">
+      <ellipse cx="-6" cy="${(-s * 0.34).toFixed(1)}" rx="6" ry="13" transform="rotate(-18 -6 ${(-s * 0.34).toFixed(1)})" fill="#46B868"/>
+      <ellipse cx="6" cy="${(-s * 0.34).toFixed(1)}" rx="6" ry="13" transform="rotate(18 6 ${(-s * 0.34).toFixed(1)})" fill="#57C978"/>
+      <path d="M ${(-s * 0.15).toFixed(1)} ${(-s * 0.24).toFixed(1)} Q 0 ${(-s * 0.28).toFixed(1)} ${(s * 0.15).toFixed(1)} ${(-s * 0.24).toFixed(1)} L ${(s * 0.03).toFixed(1)} ${(s * 0.30).toFixed(1)} Q 0 ${(s * 0.36).toFixed(1)} ${(-s * 0.03).toFixed(1)} ${(s * 0.30).toFixed(1)} Z" fill="#FF8533" stroke="#D45B12" stroke-width="2.5"/>
+      <line x1="${(-s * 0.07).toFixed(1)}" y1="${(-s * 0.09).toFixed(1)}" x2="${(s * 0.05).toFixed(1)}" y2="${(-s * 0.09).toFixed(1)}" stroke="#D45B12" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="${(-s * 0.05).toFixed(1)}" y1="${(s * 0.05).toFixed(1)}" x2="${(s * 0.04).toFixed(1)}" y2="${(s * 0.05).toFixed(1)}" stroke="#D45B12" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <!-- Glossy Plump Red Tomato in Front Left -->
+    <g transform="translate(${(-s * 0.12).toFixed(1)}, ${(s * 0.10).toFixed(1)})">
+      ${drawClaySphere(0, 0, s * 0.25, '#EF4B4B')}
+      <path d="M 0 ${(-s * 0.26).toFixed(1)} L -9 ${(-s * 0.17).toFixed(1)} M 0 ${(-s * 0.26).toFixed(1)} L 9 ${(-s * 0.17).toFixed(1)} M 0 ${(-s * 0.26).toFixed(1)} L 0 ${(-s * 0.14).toFixed(1)}" stroke="#3FA35D" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>`;
+}
+
+/**
+ * 3D Clay Rainbow, Golden Sun & Fluffy Cloud (Weather Island / WEATHER_WIZARD Sticker)
+ */
+function drawClayWeather(cx, cy, size) {
+  const r = size * 0.38;
+  const bands = [
+    { rad: r, col: '#FF6B6B' },
+    { rad: r * 0.82, col: '#FFB703' },
+    { rad: r * 0.64, col: '#52B788' },
+    { rad: r * 0.46, col: '#38B6E8' },
+  ];
+  const arcs = bands
+    .map(
+      (b) =>
+        `<path d="M ${(-b.rad).toFixed(1)} ${(size * 0.16).toFixed(1)} A ${b.rad.toFixed(1)} ${b.rad.toFixed(1)} 0 0 1 ${b.rad.toFixed(1)} ${(size * 0.16).toFixed(1)}" fill="none" stroke="${b.col}" stroke-width="${(size * 0.072).toFixed(1)}" stroke-linecap="round"/>`
+    )
+    .join('');
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
+    ${drawGroundShadow(0, size * 0.40, size * 0.44, size * 0.08, 0.16)}
+    ${drawClaySphere(-size * 0.24, -size * 0.18, size * 0.18, '#FFD166')}
+    ${arcs}
+    <!-- Fluffy 3D Clay Cloud Caps at Both Rainbow Ends -->
+    ${drawClaySphere(-r * 0.85, size * 0.18, size * 0.14, '#FFFFFF')}
+    ${drawClaySphere(-r * 0.60, size * 0.20, size * 0.12, '#F4FAFF')}
+    ${drawClaySphere(r * 0.82, size * 0.18, size * 0.15, '#FFFFFF')}
+    ${drawClaySphere(r * 0.56, size * 0.20, size * 0.12, '#F4FAFF')}
+  </g>`;
+}
+
+/**
+ * 3D Clay Space Rocket (External 10th Space Island & Vehicle Capstone Prop)
+ */
+function drawClayRocket(cx, cy, size) {
+  const s = size;
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(18)">
+    <!-- Flame Plume -->
+    <path d="M ${(-s * 0.11).toFixed(1)} ${(s * 0.26).toFixed(1)} Q 0 ${(s * 0.50).toFixed(1)} ${(s * 0.11).toFixed(1)} ${(s * 0.26).toFixed(1)} Z" fill="#FFB703"/>
+    <path d="M ${(-s * 0.06).toFixed(1)} ${(s * 0.26).toFixed(1)} Q 0 ${(s * 0.41).toFixed(1)} ${(s * 0.06).toFixed(1)} ${(s * 0.26).toFixed(1)} Z" fill="#FFF3B0"/>
+    <!-- Side Fins -->
+    <polygon points="${(-s * 0.18).toFixed(1)},${(s * 0.08).toFixed(1)} ${(-s * 0.32).toFixed(1)},${(s * 0.28).toFixed(1)} ${(-s * 0.14).toFixed(1)},${(s * 0.24).toFixed(1)}" fill="#EF5B5B"/>
+    <polygon points="${(s * 0.18).toFixed(1)},${(s * 0.08).toFixed(1)} ${(s * 0.32).toFixed(1)},${(s * 0.28).toFixed(1)} ${(s * 0.14).toFixed(1)},${(s * 0.24).toFixed(1)}" fill="#EF5B5B"/>
+    <!-- Fuselage & Nose Cone -->
+    <ellipse cx="0" cy="0" rx="${(s * 0.20).toFixed(1)}" ry="${(s * 0.32).toFixed(1)}" fill="#FFFDF9" stroke="#DCE6F2" stroke-width="2.5"/>
+    <path d="M ${(-s * 0.15).toFixed(1)} ${(-s * 0.18).toFixed(1)} Q 0 ${(-s * 0.44).toFixed(1)} ${(s * 0.15).toFixed(1)} ${(-s * 0.18).toFixed(1)} Z" fill="#EF5B5B"/>
+    <circle cx="0" cy="${(-s * 0.02).toFixed(1)}" r="${(s * 0.095).toFixed(1)}" fill="#38B6E8" stroke="#FFB703" stroke-width="3"/>
+    <circle cx="${(-s * 0.03).toFixed(1)}" cy="${(-s * 0.05).toFixed(1)}" r="${(s * 0.03).toFixed(1)}" fill="#FFFFFF" opacity="0.75"/>
   </g>`;
 }
 
@@ -531,9 +747,6 @@ function drawClayApple(cx, cy, r) {
   </g>`;
 }
 
-/**
- * Sculpted 3D Clay Green Pear (double-lobe silhouette + stem & leaf)
- */
 function drawClayPear(cx, cy, r) {
   return `
   <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
@@ -545,9 +758,6 @@ function drawClayPear(cx, cy, r) {
   </g>`;
 }
 
-/**
- * Sculpted 3D Clay Blueberry Trio Cluster (3 glossy berries + green leaves & star calyxes)
- */
 function drawClayBlueberries(cx, cy, r) {
   return `
   <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
@@ -591,12 +801,12 @@ function drawClayDrum(cx, cy, size) {
   return `
   <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
     ${drawGroundShadow(0, h * 0.72, w * 0.58, h * 0.16, 0.17)}
-    <rect x="${(-w / 2).toFixed(1)}" y="${(-h * 0.25).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="14" fill="#EF5B5B" stroke="#FFC300" stroke-width="5"/>
-    <path d="M ${(-w * 0.42).toFixed(1)} ${(-h * 0.22).toFixed(1)} L ${(-w * 0.18).toFixed(1)} ${(h * 0.72).toFixed(1)} L ${(w * 0.08).toFixed(1)} ${(-h * 0.22).toFixed(1)} L ${(w * 0.34).toFixed(1)} ${(h * 0.72).toFixed(1)}" fill="none" stroke="#FFC300" stroke-width="4.5" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="${(-h * 0.25).toFixed(1)}" rx="${(w * 0.51).toFixed(1)}" ry="${(h * 0.24).toFixed(1)}" fill="#FFF6E0" stroke="#E09600" stroke-width="4.5"/>
-    <line x1="${(-w * 0.48).toFixed(1)}" y1="${(-h * 0.72).toFixed(1)}" x2="${(-w * 0.06).toFixed(1)}" y2="${(-h * 0.28).toFixed(1)}" stroke="#B56E3B" stroke-width="6" stroke-linecap="round"/>
+    <rect x="${(-w / 2).toFixed(1)}" y="${(-h * 0.25).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="14" fill="#EF5B5B" stroke="#FFC300" stroke-width="4.5"/>
+    <path d="M ${(-w * 0.42).toFixed(1)} ${(-h * 0.22).toFixed(1)} L ${(-w * 0.18).toFixed(1)} ${(h * 0.72).toFixed(1)} L ${(w * 0.08).toFixed(1)} ${(-h * 0.22).toFixed(1)} L ${(w * 0.34).toFixed(1)} ${(h * 0.72).toFixed(1)}" fill="none" stroke="#FFC300" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="${(-h * 0.25).toFixed(1)}" rx="${(w * 0.51).toFixed(1)}" ry="${(h * 0.24).toFixed(1)}" fill="#FFF6E0" stroke="#E09600" stroke-width="4"/>
+    <line x1="${(-w * 0.48).toFixed(1)}" y1="${(-h * 0.72).toFixed(1)}" x2="${(-w * 0.06).toFixed(1)}" y2="${(-h * 0.28).toFixed(1)}" stroke="#B56E3B" stroke-width="5.5" stroke-linecap="round"/>
     ${drawClaySphere(-w * 0.05, -h * 0.27, size * 0.07, '#FFC300')}
-    <line x1="${(w * 0.48).toFixed(1)}" y1="${(-h * 0.72).toFixed(1)}" x2="${(w * 0.08).toFixed(1)}" y2="${(-h * 0.28).toFixed(1)}" stroke="#B56E3B" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${(w * 0.48).toFixed(1)}" y1="${(-h * 0.72).toFixed(1)}" x2="${(w * 0.08).toFixed(1)}" y2="${(-h * 0.28).toFixed(1)}" stroke="#B56E3B" stroke-width="5.5" stroke-linecap="round"/>
     ${drawClaySphere(w * 0.07, -h * 0.27, size * 0.07, '#FFC300')}
   </g>`;
 }
@@ -607,12 +817,12 @@ function drawRainbowBasket(cx, cy, size) {
   return `
   <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)})">
     ${drawGroundShadow(0, h * 0.72, w * 0.56, h * 0.16, 0.17)}
-    <path d="M ${(-w * 0.38).toFixed(1)} ${(-h * 0.12).toFixed(1)} A ${(w * 0.38).toFixed(1)} ${(h * 0.78).toFixed(1)} 0 0 1 ${(w * 0.38).toFixed(1)} ${(-h * 0.12).toFixed(1)}" fill="none" stroke="#C88E55" stroke-width="8"/>
-    ${drawClaySphere(-w * 0.22, -h * 0.14, size * 0.16, '#EF5B5B')}
-    ${drawClaySphere(0, -h * 0.22, size * 0.16, '#FFD166')}
-    ${drawClaySphere(w * 0.22, -h * 0.13, size * 0.15, '#38B6E8')}
-    <path d="M ${(-w * 0.50).toFixed(1)} ${(-h * 0.06).toFixed(1)} L ${(w * 0.50).toFixed(1)} ${(-h * 0.06).toFixed(1)} L ${(w * 0.36).toFixed(1)} ${(h * 0.64).toFixed(1)} L ${(-w * 0.36).toFixed(1)} ${(h * 0.64).toFixed(1)} Z" fill="#D99B5E" stroke="#9C6434" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="${(-w * 0.54).toFixed(1)}" y="${(-h * 0.12).toFixed(1)}" width="${(w * 1.08).toFixed(1)}" height="${(h * 0.20).toFixed(1)}" rx="8" fill="#EBB47A" stroke="#9C6434" stroke-width="3.5"/>
+    <path d="M ${(-w * 0.38).toFixed(1)} ${(-h * 0.12).toFixed(1)} A ${(w * 0.38).toFixed(1)} ${(h * 0.78).toFixed(1)} 0 0 1 ${(w * 0.38).toFixed(1)} ${(-h * 0.12).toFixed(1)}" fill="none" stroke="#C88E55" stroke-width="7.5"/>
+    ${drawClaySphere(-w * 0.24, -h * 0.14, size * 0.15, '#EF5B5B')}
+    ${drawClaySphere(0, -h * 0.23, size * 0.15, '#FFD166')}
+    ${drawClaySphere(w * 0.24, -h * 0.14, size * 0.14, '#8C6FD1')}
+    <path d="M ${(-w * 0.50).toFixed(1)} ${(-h * 0.06).toFixed(1)} L ${(w * 0.50).toFixed(1)} ${(-h * 0.06).toFixed(1)} L ${(w * 0.36).toFixed(1)} ${(h * 0.64).toFixed(1)} L ${(-w * 0.36).toFixed(1)} ${(h * 0.64).toFixed(1)} Z" fill="#D99B5E" stroke="#9C6434" stroke-width="3.8" stroke-linejoin="round"/>
+    <rect x="${(-w * 0.54).toFixed(1)}" y="${(-h * 0.12).toFixed(1)}" width="${(w * 1.08).toFixed(1)}" height="${(h * 0.20).toFixed(1)}" rx="8" fill="#EBB47A" stroke="#9C6434" stroke-width="3.2"/>
   </g>`;
 }
 
@@ -659,7 +869,7 @@ function drawMiniAnimalHead(type, cx, cy, r) {
 }
 
 /**
- * Tucked-in Sleeping Bear with pillow, blue quilt, and floating Zzz (matching EyeCareRestScreen.kt)
+ * Upgraded Tucked-in Sleeping Bear with Starry Blue Nightcap, Golden Pom-Pom & Star Quilt (EyeCareRestScreen.kt)
  */
 function drawSleepingBearIllustration(cx, cy, size, zFloat = 0) {
   const s = size;
@@ -673,11 +883,16 @@ function drawSleepingBearIllustration(cx, cy, size, zFloat = 0) {
     <circle cx="${(s * 0.20).toFixed(1)}" cy="${(-s * 0.20).toFixed(1)}" r="${(s * 0.11).toFixed(1)}" fill="#C68B59"/>
     <circle cx="${(s * 0.20).toFixed(1)}" cy="${(-s * 0.20).toFixed(1)}" r="${(s * 0.055).toFixed(1)}" fill="#FFD6BA"/>
     ${drawClaySphere(0, -s * 0.03, s * 0.24, '#CE925E')}
+    <!-- Cute Blue Nightcap & Golden Pom-Pom -->
+    <path d="M ${(-s * 0.18).toFixed(1)} ${(-s * 0.20).toFixed(1)} Q ${(s * 0.04).toFixed(1)} ${(-s * 0.44).toFixed(1)} ${(s * 0.26).toFixed(1)} ${(-s * 0.26).toFixed(1)} Z" fill="#4D96D6" stroke="#A8D8FF" stroke-width="2"/>
+    ${drawClaySphere(s * 0.27, -s * 0.26, s * 0.055, '#FFD166')}
     <!-- Closed Sleeping Eyes -->
     <path d="M ${(-s * 0.14).toFixed(1)} ${(-s * 0.05).toFixed(1)} Q ${(-s * 0.08).toFixed(1)} ${(s * 0.01).toFixed(1)} ${(-s * 0.03).toFixed(1)} ${(-s * 0.05).toFixed(1)}" fill="none" stroke="#3B2C24" stroke-width="2.8" stroke-linecap="round"/>
     <path d="M ${(s * 0.03).toFixed(1)} ${(-s * 0.05).toFixed(1)} Q ${(s * 0.08).toFixed(1)} ${(s * 0.01).toFixed(1)} ${(s * 0.14).toFixed(1)} ${(-s * 0.05).toFixed(1)}" fill="none" stroke="#3B2C24" stroke-width="2.8" stroke-linecap="round"/>
     <!-- Starry Blue Blanket -->
-    <rect x="${(-s * 0.36).toFixed(1)}" y="${(s * 0.08).toFixed(1)}" width="${(s * 0.72).toFixed(1)}" height="${(s * 0.28).toFixed(1)}" rx="${(s * 0.12).toFixed(1)}" fill="#6CB2E8" stroke="#A8D8FF" stroke-width="2.5"/>
+    <rect x="${(-s * 0.36).toFixed(1)}" y="${(s * 0.08).toFixed(1)}" width="${(s * 0.72).toFixed(1)}" height="${(s * 0.28).toFixed(1)}" rx="${(s * 0.12).toFixed(1)}" fill="#5CA9E6" stroke="#A8D8FF" stroke-width="2.5"/>
+    ${drawFourPointSparkle(-s * 0.14, s * 0.22, 5.5, '#FFF3B0', 0.9)}
+    ${drawFourPointSparkle(s * 0.14, s * 0.21, 5.0, '#FFF3B0', 0.9)}
     <!-- Floating Zzz -->
     <text x="${(s * 0.32).toFixed(1)}" y="${(-s * 0.24 + zFloat).toFixed(1)}" font-family="${FONT_STACK}" font-weight="900" font-size="${Math.round(s * 0.18)}" fill="#FBE79A">Zzz</text>
   </g>`;
@@ -748,7 +963,7 @@ function drawRemoteController25D({
 }
 
 /**
- * 16-Lobe Scalloped Die-Cut Sticker Medal
+ * 16-Lobe Scalloped Die-Cut Sticker Medal (supporting all 17 sticker icon themes!)
  */
 function drawScallopedStickerMedal({ cx, cy, r, accentColor, iconType, label = '', scale = 1, rotDeg = 0 }) {
   const lobes = 16;
@@ -772,6 +987,11 @@ function drawScallopedStickerMedal({ cx, cy, r, accentColor, iconType, label = '
   else if (iconType === 'drum') art = drawClayDrum(0, ir * 0.08, ir * 1.45);
   else if (iconType === 'bear') art = drawClayBear(0, ir * 0.08, ir * 1.35, true, 1);
   else if (iconType === 'apple') art = drawClayApple(0, ir * 0.10, ir * 0.56);
+  else if (iconType === 'lion') art = drawClayLion(0, ir * 0.04, ir * 1.42);
+  else if (iconType === 'firetruck') art = drawClayFiretruck(0, ir * 0.06, ir * 1.44);
+  else if (iconType === 'dino') art = drawClayDino(0, ir * 0.06, ir * 1.44);
+  else if (iconType === 'garden') art = drawClayGarden(0, ir * 0.06, ir * 1.44);
+  else if (iconType === 'weather') art = drawClayWeather(0, ir * 0.08, ir * 1.44);
 
   const softTint = mixHex(accentColor, '#FFFFFF', 0.82);
 
@@ -786,7 +1006,7 @@ function drawScallopedStickerMedal({ cx, cy, r, accentColor, iconType, label = '
     ${
       label
         ? `<g transform="translate(0, ${(r * 1.22).toFixed(1)})">
-             ${drawPillBadge({ cx: 0, cy: 0, text: label, fontSize: Math.max(16, Math.round(r * 0.22)), bg: '#FFFBF2', fg: '#3B2C24', borderColor: accentColor, borderWidth: 3, padX: 18, padY: 7 })}
+             ${drawPillBadge({ cx: 0, cy: 0, text: label, fontSize: Math.max(15, Math.round(r * 0.215)), bg: '#FFFBF2', fg: '#3B2C24', borderColor: accentColor, borderWidth: 3, padX: 16, padY: 6 })}
            </g>`
         : ''
     }
@@ -860,6 +1080,13 @@ module.exports = {
   drawSunburst,
   drawClayBear,
   drawClayBunny,
+  drawClayLion,
+  drawClayFiretruck,
+  drawClayDino,
+  drawHatchingDinoEgg,
+  drawClayGarden,
+  drawClayWeather,
+  drawClayRocket,
   drawClayApple,
   drawClayPear,
   drawClayBlueberries,

@@ -39,6 +39,7 @@ import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.IslandHomeMain
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -151,9 +152,11 @@ fun VoicePackDownloadOverlay(
                                     onStateChange(VoicePackOverlayState.Downloading(s.language, 0))
                                     scope.launch {
                                         val result = downloader.download(s.language) { pct ->
-                                            onStateChange(
-                                                VoicePackOverlayState.Downloading(s.language, pct)
-                                            )
+                                            scope.launch(Dispatchers.Main.immediate) {
+                                                onStateChange(
+                                                    VoicePackOverlayState.Downloading(s.language, pct)
+                                                )
+                                            }
                                         }
                                         result.fold(
                                             onSuccess = {
@@ -248,9 +251,11 @@ fun VoicePackDownloadOverlay(
                                     onStateChange(VoicePackOverlayState.Downloading(s.language, 0))
                                     scope.launch {
                                         val result = downloader.download(s.language) { pct ->
-                                            onStateChange(
-                                                VoicePackOverlayState.Downloading(s.language, pct)
-                                            )
+                                            scope.launch(Dispatchers.Main.immediate) {
+                                                onStateChange(
+                                                    VoicePackOverlayState.Downloading(s.language, pct)
+                                                )
+                                            }
                                         }
                                         result.fold(
                                             onSuccess = {

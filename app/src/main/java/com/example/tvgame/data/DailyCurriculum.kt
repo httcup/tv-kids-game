@@ -7,7 +7,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * 十大电视遥控器原生交互剧场引擎（对应 docs/AGE_CURRICULUM.md）
+ * 十五大电视遥控器原生交互剧场引擎（对应 docs/AGE_CURRICULUM.md）
  */
 enum class EngineArchetype(val capabilityBadge: LocalizedText) {
     PEEK_PAIR(LocalizedText("特征与配对", "Feature & Pairing", "ペアあわせ", "특징과 짝맞추기")),
@@ -19,15 +19,20 @@ enum class EngineArchetype(val capabilityBadge: LocalizedText) {
     PATTERN_TRAIN(LocalizedText("规律与排序", "Patterns & Order", "きまりと順序", "규칙과 순서")),
     BOAT_SPLIT(LocalizedText("分合与加减", "Number Bonds", "数の合成・分解", "가르기와 모으기")),
     GRID_SYMMETRY(LocalizedText("数独与推理", "Sudoku & Symmetry", "推理と対称", "스도쿠와 대칭")),
-    MAZE_MEMORY(LocalizedText("路径与记忆", "Maze & Memory", "めいろと記憶", "미로와 작업기억"))
+    MAZE_MEMORY(LocalizedText("路径与记忆", "Maze & Memory", "めいろと記憶", "미로와 작업기억")),
+    ANIMAL_WORLD(LocalizedText("动物与生态", "Animals & Nature", "どうぶつと自然", "동물과 생태")),
+    VEHICLE_TOWN(LocalizedText("车船与交通", "Vehicles & Safety", "のりものと交通", "탈것과 교통안전")),
+    DINO_WORLD(LocalizedText("恐龙与古生物", "Dinosaurs & Fossils", "きょうりゅうと化石", "공룡과 화석")),
+    VEGGIE_GARDEN(LocalizedText("蔬果与植物", "Veggies & Botany", "やさいと植物", "채소과일과 식물")),
+    WEATHER_SEASONS(LocalizedText("四季与气象", "Seasons & Weather", "四季とおてんき", "사계절과 날씨"))
 }
 
 /**
- * 2–6 岁四阶独立早教课程体系（每阶段 18 天独立大纲，共 72 天 / 198 小节连播）：
- * - [AGE_2]   2 岁托班（感官萌芽）：每日 2 小节（18天 · 36节），客体恒常、三原色+紫粉甜果、生活配对、农场与自然听音；
- * - [AGE_3]   3 岁小班（分类数感）：每日 3 小节（18天 · 54节），基础形状与综合工坊、功能归类、1–5 数感、七色彩虹与空间管家；
- * - [AGE_4]   4 岁中班（规律关系）：每日 3 小节（18天 · 54节），双维合成、炼金大师混色、生命成长规律、6–8 双排数感与数量守恒；
- * - [AGE_5_6] 5–6 岁大班（逻辑思维）：每日 3 小节（18天 · 54节），1–10 满牧场、十格木船凑十与减法、树屋数独大师赛、方向迷宫与工作记忆。
+ * 2–6 岁四阶独立早教课程体系（每阶段 30 天独立大纲，共 120 天 / 330 小节连播）：
+ * - [AGE_2]   2 岁托班（感官萌芽）：每日 2 小节（30天 · 60节），躲猫猫配对、五色甜果、农场动物、车船飞机、温顺恐龙、新鲜蔬果与晴雨天；
+ * - [AGE_3]   3 岁小班（分类数感）：每日 3 小节（30天 · 90节），形状工坊、1–5 数感、动物家园、救援工程车、三角龙铠甲、地上地下蔬果与春夏秋冬；
+ * - [AGE_4]   4 岁中班（规律关系）：每日 3 小节（30天 · 90节），双维补丁、大师混色、6–8 守恒、红绿灯安全、翼龙食性、彩虹营养盘与雨后彩虹科学；
+ * - [AGE_5_6] 5–6 岁大班（逻辑思维）：每日 3 小节（30天 · 90节），10羊满牧场、十格船加减、树屋数独、火箭潜艇、恐龙化石考古、植物切面与气象小博士。
  */
 enum class CurriculumTier(
     val ageRange: IntRange,
@@ -40,10 +45,10 @@ enum class CurriculumTier(
         dailyStepCount = 2,
         shortBadge = LocalizedText("感官", "Age 2", "2さい", "2세", "2 años", "2 ans", "感官", "2 tuổi", "2 anos"),
         parentSummary = LocalizedText(
-            "🌱 2岁感官班（每日 2 节 · 18天）：躲猫猫配对 · 红黄蓝紫粉甜果 · 农场声音屋",
-            "🌱 Age 2 Sensory (2 parts/day · 18d): Peek-a-boo pairs, five bright colors & farm sound windows",
-            "🌱 2さい感覚コース（1日2ステージ・18日）：いないいないばあ・カラフル果物・おとの窓",
-            "🌱 2세 감각반 (하루 2단계 · 18일): 까꿍 짝맞추기 · 다섯 색깔 과일 · 소리 창문"
+            "🌱 2岁感官班（每日 2 节 · 30天）：五色甜果 · 农场动物 · 车船飞机 · 温顺恐龙 · 蔬果与晴雨",
+            "🌱 Age 2 Sensory (2 parts/day · 30d): Colors, animals, vehicles, gentle dinos, veggies & sky weather",
+            "🌱 2さい感覚コース（1日2ステージ・30日）：いろ・動物・のりもの・恐竜・やさい・おてんき",
+            "🌱 2세 감각반 (하루 2단계 · 30일): 과일 색깔 · 동물 · 탈것 · 아기공룡 · 채소과일 · 날씨"
         )
     ),
     AGE_3(
@@ -51,10 +56,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("分类", "Age 3", "3さい", "3세", "3 años", "3 ans", "分類", "3 tuổi", "3 anos"),
         parentSummary = LocalizedText(
-            "🌿 3岁小班（每日 3 节 · 18天）：形状大工坊 · 七色果园 · 1–5 数感 · 生活空间大管家",
-            "🌿 Age 3 Pre-K (3 parts/day · 18d): Shape workshop, 7-color orchard, count 1–5 & space steward",
-            "🌿 3さいコース（1日3ステージ・18日）：かたち工房・7いろ果樹園・1〜5のかず・空間整理",
-            "🌿 3세 놀이반 (하루 3단계 · 18일): 모양 공방 · 7색 과수원 · 숫자 1–5 · 생활 공간 대장"
+            "🌿 3岁小班（每日 3 节 · 30天）：形状与 1–5 数感 · 动物家园 · 工程车 · 铠甲恐龙 · 蔬果生长与四季",
+            "🌿 Age 3 Pre-K (3 parts/day · 30d): Shapes, 1–5 math, animal homes, trucks, dino armor, garden & 4 seasons",
+            "🌿 3さいコース（1日3ステージ・30日）：かたち・1〜5・動物・工事車・恐竜・やさい畑・春夏秋冬",
+            "🌿 3세 놀이반 (하루 3단계 · 30일): 모양 · 숫자 1–5 · 동물 집 · 중장비 · 공룡 · 채소밭 · 사계절"
         )
     ),
     AGE_4(
@@ -62,10 +67,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("规律", "Age 4", "4さい", "4세", "4 años", "4 ans", "規律", "4 tuổi", "4 anos"),
         parentSummary = LocalizedText(
-            "🎈 4岁中班（每日 3 节 · 18天）：双维补丁 · 大师炼金锅 · 生命成长规律 · 6–8 守恒与比多少",
-            "🎈 Age 4 Explorer (3 parts/day · 18d): 2D patches, master color pot, life cycles & 6–8 conservation",
-            "🎈 4さいコース（1日3ステージ・18日）：いろ×かたち・混色マスター・成長の順序・6〜8の保存",
-            "🎈 4세 탐구반 (하루 3단계 · 18일): 색×모양 패치 · 마스터 혼색 · 성장 이야기 · 6–8 수 보존"
+            "🎈 4岁中班（每日 3 节 · 30天）：炼金混色 · 6–8 守恒 · 红绿灯安全 · 翼龙霸王龙 · 彩虹营养与彩虹科学",
+            "🎈 Age 4 Explorer (3 parts/day · 30d): Color mixing, 6–8 math, road safety, T-Rex, nutrition & rainbow science",
+            "🎈 4さいコース（1日3ステージ・30日）：混色・6〜8・交通ルール・翼竜とティラノ・栄養・虹の科学",
+            "🎈 4세 탐구반 (하루 3단계 · 30일): 색 혼색 · 6–8 수 보존 · 신호등 · 익룡과 티라노 · 영양 · 무지개 과학"
         )
     ),
     AGE_5_6(
@@ -73,10 +78,10 @@ enum class CurriculumTier(
         dailyStepCount = 3,
         shortBadge = LocalizedText("思维", "Ages 5–6", "5〜6さい", "5–6세", "5–6 años", "5–6 ans", "思維", "5–6 tuổi", "5–6 anos"),
         parentSummary = LocalizedText(
-            "🚀 5–6岁大班（每日 3 节 · 18天）：10羊满牧场 · 十格船加减法 · 树屋逻辑大师赛 · 迷宫编程",
-            "🚀 Ages 5–6 Logic (3 parts/day · 18d): 10-sheep meadow, make-10 & subtraction boats, sudoku master & coding",
-            "🚀 5〜6さい思考コース（1日3ステージ・18日）：10の牧場・加減ボート・3×3推理マスター・めいろ",
-            "🚀 5–6세 사고력반 (하루 3단계 · 18일): 10마리 목장 · 가르기·모으기 배 · 논리 마스터 · 코딩 미로"
+            "🚀 5–6岁大班（每日 3 节 · 30天）：十格船加减 · 树屋数独 · 火箭潜艇 · 恐龙化石考古 · 植物解剖与气象预报",
+            "🚀 Ages 5–6 Logic (3 parts/day · 30d): Make-10 boats, sudoku, space fleet, dino fossils, botany & weather lab",
+            "🚀 5〜6さい思考コース（1日3ステージ・30日）：加減ボート・数独・ロケット・恐竜化石・植物・おてんき博士",
+            "🚀 5–6세 사고력반 (하루 3단계 · 30일): 가르기 배 · 스도쿠 · 우주선 · 공룡 화석 · 식물 해부 · 기상 박사"
         )
     )
 }
@@ -97,8 +102,8 @@ data class BlueprintExtraStep(
 )
 
 /**
- * 四阶 72 天大纲中的单日完整课程蓝图定义：
- * - [blueprintId] 为新体系独立课程 ID（如 `age2_d01_peek_ears`、`age56_d17_treehouse_master_cup`）；
+ * 四阶 96 天大纲中的单日完整课程蓝图定义：
+ * - [blueprintId] 为新体系独立课程 ID（如 `age2_d19_farm_friends`、`age56_d24_world_captain_finale`）；
  * - 当对应新引擎关卡已在 `GamePluginRegistry` 注册时直接激活；尚未注册时平滑回退到 [fallbackPluginId]。
  */
 data class CurriculumDayBlueprint(
@@ -182,7 +187,44 @@ object DailyCurriculum {
     const val SOUND_NATURE_VEHICLE_MIX = "sound_nature_vehicle_mix"
     const val SOUND_TEMPO_PITCH_MIX = "sound_tempo_pitch_mix"
 
-    // 四阶独立蓝图课程 ID 常量（4 × 18 = 72 课）
+    // 动物岛 & 交通岛 12 节独立选关课包常量
+    const val ANIMAL_FARM_FRIENDS = "animal_farm_friends"
+    const val ANIMAL_BABY_MOM = "animal_baby_mom"
+    const val ANIMAL_FAVORITE_FOOD = "animal_favorite_food"
+    const val ANIMAL_HOMES_HABITATS = "animal_homes_habitats"
+    const val ANIMAL_COATS_FOOTPRINTS = "animal_coats_footprints"
+    const val ANIMAL_SUPER_SKILLS = "animal_super_skills"
+
+    const val VEHICLE_EVERYDAY_WHEELS = "vehicle_everyday_wheels"
+    const val VEHICLE_LAND_SEA_AIR = "vehicle_land_sea_air"
+    const val VEHICLE_RESCUE_SQUAD = "vehicle_rescue_squad"
+    const val VEHICLE_BUILDER_TEAM = "vehicle_builder_team"
+    const val VEHICLE_TRAFFIC_SAFETY = "vehicle_traffic_safety"
+    const val VEHICLE_SPECIAL_DISPATCH = "vehicle_special_dispatch"
+
+    // 恐龙岛、蔬果岛、天气岛 18 节独立选关课包常量
+    const val DINO_GENTLE_GIANTS = "dino_gentle_giants"
+    const val DINO_HORNS_ARMOR = "dino_horns_armor"
+    const val DINO_SKY_SEA = "dino_sky_sea"
+    const val DINO_EGG_BABIES = "dino_egg_babies"
+    const val DINO_DIETS_TEETH = "dino_diets_teeth"
+    const val DINO_FOSSIL_DIGGERS = "dino_fossil_diggers"
+
+    const val GARDEN_CRUNCHY_VEGGIES = "garden_crunchy_veggies"
+    const val GARDEN_SWEET_FRUITS = "garden_sweet_fruits"
+    const val GARDEN_WHERE_GROW = "garden_where_grow"
+    const val GARDEN_SLICED_SECRETS = "garden_sliced_secrets"
+    const val GARDEN_RAINBOW_NUTRITION = "garden_rainbow_nutrition"
+    const val GARDEN_FARM_TABLE = "garden_farm_table"
+
+    const val WEATHER_SKY_SYMBOLS = "weather_sky_symbols"
+    const val WEATHER_FOUR_SEASONS = "weather_four_seasons"
+    const val WEATHER_DRESS_GEAR = "weather_dress_gear"
+    const val WEATHER_RAINBOW_SCIENCE = "weather_rainbow_science"
+    const val WEATHER_SEASON_PLAY = "weather_season_play"
+    const val WEATHER_FORECASTER = "weather_forecaster"
+
+    // 四阶独立蓝图课程 ID 常量（4 × 30 = 120 课）
     const val AGE2_D01_PEEK_EARS = "age2_d01_peek_ears"
     const val AGE2_D02_RED_APPLE = "age2_d02_red_apple"
     const val AGE2_D03_FEED_CARROT = "age2_d03_feed_carrot"
@@ -201,6 +243,18 @@ object DailyCurriculum {
     const val AGE2_D16_FOREST_TREATS = "age2_d16_forest_treats"
     const val AGE2_D17_PURPLE_PINK_BASKET = "age2_d17_purple_pink_basket"
     const val AGE2_D18_WIND_CAR_PARADE = "age2_d18_wind_car_parade"
+    const val AGE2_D19_FARM_FRIENDS = "age2_d19_farm_friends"
+    const val AGE2_D20_EVERYDAY_WHEELS = "age2_d20_everyday_wheels"
+    const val AGE2_D21_BABY_FIND_MOM = "age2_d21_baby_find_mom"
+    const val AGE2_D22_LAND_SEA_AIR = "age2_d22_land_sea_air"
+    const val AGE2_D23_PANDA_BAMBOO = "age2_d23_panda_bamboo"
+    const val AGE2_D24_RESCUE_SIRENS = "age2_d24_rescue_sirens"
+    const val AGE2_D25_GENTLE_BRACHIO = "age2_d25_gentle_brachio"
+    const val AGE2_D26_CRUNCHY_VEGGIES = "age2_d26_crunchy_veggies"
+    const val AGE2_D27_SUN_RAIN_SNOW = "age2_d27_sun_rain_snow"
+    const val AGE2_D28_HATCH_DINO_EGG = "age2_d28_hatch_dino_egg"
+    const val AGE2_D29_SWEET_FRUIT_PICK = "age2_d29_sweet_fruit_pick"
+    const val AGE2_D30_UMBRELLA_RAIN_GEAR = "age2_d30_umbrella_rain_gear"
 
     const val AGE3_D01_ROUND_WHEEL = "age3_d01_round_wheel"
     const val AGE3_D02_COUNT_1_2 = "age3_d02_count_1_2"
@@ -220,6 +274,18 @@ object DailyCurriculum {
     const val AGE3_D16_TEMPO_PITCH_CONCERT = "age3_d16_tempo_pitch_concert"
     const val AGE3_D17_RAINBOW_SEVEN_FRUITS = "age3_d17_rainbow_seven_fruits"
     const val AGE3_D18_LITTLE_STEWARD_GALA = "age3_d18_little_steward_gala"
+    const val AGE3_D19_ANIMAL_MENU = "age3_d19_animal_menu"
+    const val AGE3_D20_SKY_SEA_ROAD = "age3_d20_sky_sea_road"
+    const val AGE3_D21_ANIMAL_HOMES = "age3_d21_animal_homes"
+    const val AGE3_D22_RESCUE_HEROES = "age3_d22_rescue_heroes"
+    const val AGE3_D23_BABY_MOM_PARTY = "age3_d23_baby_mom_party"
+    const val AGE3_D24_BUILDER_TRUCKS = "age3_d24_builder_trucks"
+    const val AGE3_D25_TRICERATOPS_ARMOR = "age3_d25_triceratops_armor"
+    const val AGE3_D26_SOIL_TREE_VINE = "age3_d26_soil_tree_vine"
+    const val AGE3_D27_FOUR_SEASONS_WHEEL = "age3_d27_four_seasons_wheel"
+    const val AGE3_D28_DINO_MOM_NEST = "age3_d28_dino_mom_nest"
+    const val AGE3_D29_FRUIT_SLICE_STAR = "age3_d29_fruit_slice_star"
+    const val AGE3_D30_SEASON_OUTDOOR_FUN = "age3_d30_season_outdoor_fun"
 
     const val AGE4_D01_BALLOON_PATCH = "age4_d01_balloon_patch"
     const val AGE4_D02_COLOR_MIX_POT = "age4_d02_color_mix_pot"
@@ -239,6 +305,18 @@ object DailyCurriculum {
     const val AGE4_D16_PASTURE_COMPARE_PLUS = "age4_d16_pasture_compare_plus"
     const val AGE4_D17_FRUIT_STALL_GALA = "age4_d17_fruit_stall_gala"
     const val AGE4_D18_DETECTIVE_GRAD_SHOW = "age4_d18_detective_grad_show"
+    const val AGE4_D19_HABITAT_EXPLORER = "age4_d19_habitat_explorer"
+    const val AGE4_D20_DIG_AND_LIFT = "age4_d20_dig_and_lift"
+    const val AGE4_D21_STRIPES_FOOTPRINTS = "age4_d21_stripes_footprints"
+    const val AGE4_D22_TRAFFIC_SAFETY = "age4_d22_traffic_safety"
+    const val AGE4_D23_ANIMAL_SUPERPOWERS = "age4_d23_animal_superpowers"
+    const val AGE4_D24_RESCUE_CAPTAIN = "age4_d24_rescue_captain"
+    const val AGE4_D25_PTEROSAUR_SEA_DINO = "age4_d25_pterosaur_sea_dino"
+    const val AGE4_D26_RAINBOW_VEGGIE_PLATE = "age4_d26_rainbow_veggie_plate"
+    const val AGE4_D27_RAINBOW_AFTER_RAIN = "age4_d27_rainbow_after_rain"
+    const val AGE4_D28_TREX_PLANT_DIETS = "age4_d28_trex_plant_diets"
+    const val AGE4_D29_POPCORN_FARM_KITCHEN = "age4_d29_popcorn_farm_kitchen"
+    const val AGE4_D30_WEATHER_DRESS_SMART = "age4_d30_weather_dress_smart"
 
     const val AGE56_D01_BOAT_SPLIT_5 = "age56_d01_boat_split_5"
     const val AGE56_D02_FOREST_MAZE = "age56_d02_forest_maze"
@@ -258,6 +336,18 @@ object DailyCurriculum {
     const val AGE56_D16_PASTURE_EQUAL_MORE = "age56_d16_pasture_equal_more"
     const val AGE56_D17_TREEHOUSE_MASTER_CUP = "age56_d17_treehouse_master_cup"
     const val AGE56_D18_ORCHESTRA_GRAD_GALA = "age56_d18_orchestra_grad_gala"
+    const val AGE56_D19_FOOTPRINT_TRACKER = "age56_d19_footprint_tracker"
+    const val AGE56_D20_ROAD_SAFETY_PRO = "age56_d20_road_safety_pro"
+    const val AGE56_D21_NATURE_ENCYCLOPEDIA = "age56_d21_nature_encyclopedia"
+    const val AGE56_D22_MEGA_CONSTRUCTION = "age56_d22_mega_construction"
+    const val AGE56_D23_HABITAT_GUARDIAN = "age56_d23_habitat_guardian"
+    const val AGE56_D24_WORLD_CAPTAIN_FINALE = "age56_d24_world_captain_finale"
+    const val AGE56_D25_DINO_FOSSIL_HUNTER = "age56_d25_dino_fossil_hunter"
+    const val AGE56_D26_FARM_TABLE_CHEF = "age56_d26_farm_table_chef"
+    const val AGE56_D27_WATER_CYCLE_MASTER = "age56_d27_water_cycle_master"
+    const val AGE56_D28_PREHISTORIC_ECOLOGY = "age56_d28_prehistoric_ecology"
+    const val AGE56_D29_BOTANY_SLICE_LAB = "age56_d29_botany_slice_lab"
+    const val AGE56_D30_JUNIOR_METEOROLOGIST = "age56_d30_junior_meteorologist"
 
     // 颜色岛自由选关页专属的 4–6 岁多维色彩交互剧场入口 ID（与对应分龄主课蓝图互通完成星标）
     const val COLOR_HUB_BALLOON_PATCH = "color_hub_balloon_patch"
@@ -298,10 +388,40 @@ object DailyCurriculum {
         setOf(AGE4_D08_MISSING_PUZZLE, COLOR_HUB_RAINBOW_CORNER),
         setOf(AGE4_D11_TRIPLE_ATTRIBUTE, COLOR_HUB_TRIPLE_COLOR),
         setOf(AGE4_D12_RAINBOW_CAPTAIN, COLOR_HUB_RAINBOW_TRAIN),
-        setOf(AGE56_D04_BUTTERFLY_MIRROR, COLOR_HUB_BUTTERFLY_MIRROR)
+        setOf(AGE56_D04_BUTTERFLY_MIRROR, COLOR_HUB_BUTTERFLY_MIRROR),
+        setOf(ANIMAL_FARM_FRIENDS, AGE2_D19_FARM_FRIENDS),
+        setOf(ANIMAL_BABY_MOM, AGE2_D21_BABY_FIND_MOM, AGE3_D23_BABY_MOM_PARTY),
+        setOf(ANIMAL_FAVORITE_FOOD, AGE2_D23_PANDA_BAMBOO, AGE3_D19_ANIMAL_MENU),
+        setOf(ANIMAL_HOMES_HABITATS, AGE3_D21_ANIMAL_HOMES, AGE4_D19_HABITAT_EXPLORER, AGE56_D23_HABITAT_GUARDIAN),
+        setOf(ANIMAL_COATS_FOOTPRINTS, AGE4_D21_STRIPES_FOOTPRINTS, AGE56_D19_FOOTPRINT_TRACKER),
+        setOf(ANIMAL_SUPER_SKILLS, AGE4_D23_ANIMAL_SUPERPOWERS, AGE56_D21_NATURE_ENCYCLOPEDIA),
+        setOf(VEHICLE_EVERYDAY_WHEELS, AGE2_D20_EVERYDAY_WHEELS),
+        setOf(VEHICLE_LAND_SEA_AIR, AGE2_D22_LAND_SEA_AIR, AGE3_D20_SKY_SEA_ROAD),
+        setOf(VEHICLE_RESCUE_SQUAD, AGE2_D24_RESCUE_SIRENS, AGE3_D22_RESCUE_HEROES, AGE4_D24_RESCUE_CAPTAIN),
+        setOf(VEHICLE_BUILDER_TEAM, AGE3_D24_BUILDER_TRUCKS, AGE4_D20_DIG_AND_LIFT, AGE56_D22_MEGA_CONSTRUCTION),
+        setOf(VEHICLE_TRAFFIC_SAFETY, AGE4_D22_TRAFFIC_SAFETY, AGE56_D20_ROAD_SAFETY_PRO),
+        setOf(VEHICLE_SPECIAL_DISPATCH, AGE56_D24_WORLD_CAPTAIN_FINALE),
+        setOf(DINO_GENTLE_GIANTS, AGE2_D25_GENTLE_BRACHIO),
+        setOf(DINO_HORNS_ARMOR, AGE3_D25_TRICERATOPS_ARMOR),
+        setOf(DINO_SKY_SEA, AGE4_D25_PTEROSAUR_SEA_DINO),
+        setOf(DINO_EGG_BABIES, AGE2_D28_HATCH_DINO_EGG, AGE3_D28_DINO_MOM_NEST),
+        setOf(DINO_DIETS_TEETH, AGE4_D28_TREX_PLANT_DIETS, AGE56_D28_PREHISTORIC_ECOLOGY),
+        setOf(DINO_FOSSIL_DIGGERS, AGE56_D25_DINO_FOSSIL_HUNTER),
+        setOf(GARDEN_CRUNCHY_VEGGIES, AGE2_D26_CRUNCHY_VEGGIES),
+        setOf(GARDEN_SWEET_FRUITS, AGE2_D29_SWEET_FRUIT_PICK),
+        setOf(GARDEN_WHERE_GROW, AGE3_D26_SOIL_TREE_VINE),
+        setOf(GARDEN_SLICED_SECRETS, AGE3_D29_FRUIT_SLICE_STAR, AGE56_D29_BOTANY_SLICE_LAB),
+        setOf(GARDEN_RAINBOW_NUTRITION, AGE4_D26_RAINBOW_VEGGIE_PLATE),
+        setOf(GARDEN_FARM_TABLE, AGE4_D29_POPCORN_FARM_KITCHEN, AGE56_D26_FARM_TABLE_CHEF),
+        setOf(WEATHER_SKY_SYMBOLS, AGE2_D27_SUN_RAIN_SNOW),
+        setOf(WEATHER_FOUR_SEASONS, AGE3_D27_FOUR_SEASONS_WHEEL),
+        setOf(WEATHER_DRESS_GEAR, AGE2_D30_UMBRELLA_RAIN_GEAR, AGE4_D30_WEATHER_DRESS_SMART),
+        setOf(WEATHER_RAINBOW_SCIENCE, AGE4_D27_RAINBOW_AFTER_RAIN, AGE56_D27_WATER_CYCLE_MASTER),
+        setOf(WEATHER_SEASON_PLAY, AGE3_D30_SEASON_OUTDOOR_FUN),
+        setOf(WEATHER_FORECASTER, AGE56_D30_JUNIOR_METEOROLOGIST)
     )
 
-    /** 一、2 岁阶段（托班 · 每日 2 节 · 18 天完整大纲） */
+    /** 一、2 岁阶段（托班 · 每日 2 节 · 24 天完整大纲） */
     private val AGE_2_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_2, dayNumber = 1,
@@ -446,10 +566,106 @@ object DailyCurriculum {
             teachingGoal = "跨类别听觉总复习：分辨风雨雷声与火车、消防车、轮船汽笛",
             fallbackPluginId = SOUND_NATURE_VEHICLE_MIX,
             extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D17_PURPLE_PINK_BASKET, COLOR_REVIEW_PURPLE_PINK))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 19,
+            blueprintId = AGE2_D19_FARM_FRIENDS, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("农场动物好朋友", "Farm Animal Friends"),
+            teachingGoal = "认识花奶牛、粉小猪、黄小鸭、小绵羊与猫狗的外形特征和叫声",
+            fallbackPluginId = ANIMAL_FARM_FRIENDS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age2_sound_animals", MUSIC_TREAT_INSTRUMENT))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 20,
+            blueprintId = AGE2_D20_EVERYDAY_WHEELS, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("马路车车总动员", "Busy Road Vehicles"),
+            teachingGoal = "认识小轿车、黄色大巴士、小自行车、高铁与运货卡车的轮子与造型",
+            fallbackPluginId = VEHICLE_EVERYDAY_WHEELS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D19_FARM_FRIENDS, ANIMAL_FARM_FRIENDS))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 21,
+            blueprintId = AGE2_D21_BABY_FIND_MOM, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("小蝌蚪找妈妈", "Baby Finds Mommy"),
+            teachingGoal = "建立生命成长亲情联结：帮小蝌蚪找青蛙妈妈、小鸡找母鸡妈妈",
+            fallbackPluginId = ANIMAL_BABY_MOM,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D20_EVERYDAY_WHEELS, VEHICLE_EVERYDAY_WHEELS))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 22,
+            blueprintId = AGE2_D22_LAND_SEA_AIR, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("汽车轮船大飞机", "Car, Boat & Airplane"),
+            teachingGoal = "启蒙天上飞、海里游与路上跑三大交通工具行驶空间常识",
+            fallbackPluginId = VEHICLE_LAND_SEA_AIR,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age2_sound_vehicles", MUSIC_TREAT_INSTRUMENT))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 23,
+            blueprintId = AGE2_D23_PANDA_BAMBOO, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("大熊猫吃翠竹子", "Panda Loves Bamboo"),
+            teachingGoal = "拓展动物饮食习性：为大熊猫、小白兔、小猫咪、小猴子挑选最爱食物",
+            fallbackPluginId = ANIMAL_FAVORITE_FOOD,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D21_BABY_FIND_MOM, ANIMAL_BABY_MOM))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 24,
+            blueprintId = AGE2_D24_RESCUE_SIRENS, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("消防车出动啦", "Fire Truck to the Rescue"),
+            teachingGoal = "认识红消防车、白救护车与巡逻警车的外观特征及助人本领",
+            fallbackPluginId = VEHICLE_RESCUE_SQUAD,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D22_LAND_SEA_AIR, VEHICLE_LAND_SEA_AIR))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 25,
+            blueprintId = AGE2_D25_GENTLE_BRACHIO, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("长脖子大腕龙", "Tall Brachiosaurus"),
+            teachingGoal = "认识长脖子腕龙、背板剑龙、副栉龙与慈母龙等温柔食草大恐龙",
+            fallbackPluginId = DINO_GENTLE_GIANTS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D24_RESCUE_SIRENS, VEHICLE_RESCUE_SQUAD))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 26,
+            blueprintId = AGE2_D26_CRUNCHY_VEGGIES, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("红番茄与甜玉米", "Red Tomato & Corn"),
+            teachingGoal = "认识红番茄、胡萝卜、西兰花、甜玉米与紫茄子等餐桌常见新鲜蔬菜",
+            fallbackPluginId = GARDEN_CRUNCHY_VEGGIES,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D25_GENTLE_BRACHIO, DINO_GENTLE_GIANTS))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 27,
+            blueprintId = AGE2_D27_SUN_RAIN_SNOW, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("大太阳与下雨云", "Sunny & Rainy Sky"),
+            teachingGoal = "观察天空常见天气符号：大太阳晴天、下雨云、白雪花、大风与雷雨云",
+            fallbackPluginId = WEATHER_SKY_SYMBOLS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age2_sound_weather", MUSIC_TREAT_INSTRUMENT))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 28,
+            blueprintId = AGE2_D28_HATCH_DINO_EGG, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("咔嚓恐龙蛋破壳", "Hatching Dino Egg"),
+            teachingGoal = "体验恐龙蛋破壳孵化过程，帮小三角龙和小腕龙找到恐龙妈妈",
+            fallbackPluginId = DINO_EGG_BABIES,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D26_CRUNCHY_VEGGIES, GARDEN_CRUNCHY_VEGGIES))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 29,
+            blueprintId = AGE2_D29_SWEET_FRUIT_PICK, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("大西瓜与甜草莓", "Watermelon & Berry"),
+            teachingGoal = "认识甜草莓、大西瓜、紫葡萄、金菠萝与弯香蕉的形状颜色特征",
+            fallbackPluginId = GARDEN_SWEET_FRUITS,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D27_SUN_RAIN_SNOW, WEATHER_SKY_SYMBOLS))
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_2, dayNumber = 30,
+            blueprintId = AGE2_D30_UMBRELLA_RAIN_GEAR, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("下雨撑起小黄伞", "Yellow Rain Umbrella"),
+            teachingGoal = "建立生活自理常识：下雨撑伞穿雨靴、晴天戴遮阳帽、下雪戴手套围巾",
+            fallbackPluginId = WEATHER_DRESS_GEAR,
+            extraSteps = listOf(BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE2_D28_HATCH_DINO_EGG, DINO_EGG_BABIES))
         )
     )
 
-    /** 二、3 岁阶段（小班 · 每日 3 节 · 18 天完整大纲） */
+    /** 二、3 岁阶段（小班 · 每日 3 节 · 24 天完整大纲） */
     private val AGE_3_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_3, dayNumber = 1,
@@ -642,16 +858,148 @@ object DailyCurriculum {
             tier = CurriculumTier.AGE_3, dayNumber = 18,
             blueprintId = AGE3_D18_LITTLE_STEWARD_GALA, engine = EngineArchetype.SORT_SPACE,
             title = LocalizedText("生活空间大管家", "Little Space Steward"),
-            teachingGoal = "小班毕业综合挑战：串联大小反差、用途归类、上下里外方位与天气穿搭",
+            teachingGoal = "小班空间综合挑战：串联大小反差、用途归类、上下里外方位与天气穿搭",
             fallbackPluginId = LOGIC_LINEUP,
             extraSteps = listOf(
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D17_RAINBOW_SEVEN_FRUITS, COLOR_RAINBOW_SEVEN),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
             )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 19,
+            blueprintId = AGE3_D19_ANIMAL_MENU, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("小动物美食家", "Animal Favorite Foods"),
+            teachingGoal = "按食性归类：把竹子、胡萝卜、小鱼、香蕉与香骨头配给对应小动物",
+            fallbackPluginId = ANIMAL_FAVORITE_FOOD,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D05_TOY_FRUIT_SORT, COLOR_REVIEW_RED_YELLOW),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_FARM_CHORUS, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 20,
+            blueprintId = AGE3_D20_SKY_SEA_ROAD, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("陆海空大出发", "Land, Sea & Sky Trip"),
+            teachingGoal = "按运行空间分类：把飞机直升机、帆船轮船与汽车分配到蓝天大海和马路",
+            fallbackPluginId = VEHICLE_LAND_SEA_AIR,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D19_ANIMAL_MENU, ANIMAL_FAVORITE_FOOD),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_NATURE_VEHICLE_MIX, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 21,
+            blueprintId = AGE3_D21_ANIMAL_HOMES, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("小动物住哪里", "Where Animals Live"),
+            teachingGoal = "建立生态栖息地概念：送大鲸鱼回大海、小蜜蜂回蜂巢、小鸟回鸟窝、青蛙回荷塘",
+            fallbackPluginId = ANIMAL_HOMES_HABITATS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D20_SKY_SEA_ROAD, VEHICLE_LAND_SEA_AIR),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, NUMBER_REVIEW_1_3, NUMBER_REVIEW_1_3)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 22,
+            blueprintId = AGE3_D22_RESCUE_HEROES, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("城市救援英雄车", "City Rescue Squad"),
+            teachingGoal = "理解社会职能车辆分工：灭火派消防车、急救派救护车、巡逻派警车、扫街派清扫车",
+            fallbackPluginId = VEHICLE_RESCUE_SQUAD,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D21_ANIMAL_HOMES, ANIMAL_HOMES_HABITATS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age3_sound_tempo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 23,
+            blueprintId = AGE3_D23_BABY_MOM_PARTY, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("动物母子团圆会", "Baby & Mom Reunion"),
+            teachingGoal = "双向辨析幼崽与成年动物特征（小蝌蚪与青蛙、小鸡与母鸡、小羊羔与绵羊）",
+            fallbackPluginId = ANIMAL_BABY_MOM,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D22_RESCUE_HEROES, VEHICLE_RESCUE_SQUAD),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_RAINBOW_SEVEN, COLOR_REVIEW_RED_YELLOW)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 24,
+            blueprintId = AGE3_D24_BUILDER_TRUCKS, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("工程车大建造", "Mighty Builder Trucks"),
+            teachingGoal = "认识工程机械结构与用途：挖掘机挖土、翻斗车卸沙、大吊车吊梁、压路机压平路面",
+            fallbackPluginId = VEHICLE_BUILDER_TEAM,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D23_BABY_MOM_PARTY, ANIMAL_BABY_MOM),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 25,
+            blueprintId = AGE3_D25_TRICERATOPS_ARMOR, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("三角龙与背板龙", "Triceratops & Armor"),
+            teachingGoal = "观察恐龙身体防御特征：三角龙三只角与头盾、剑龙骨板、甲龙尾锤与肿头龙头盔",
+            fallbackPluginId = DINO_HORNS_ARMOR,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D24_BUILDER_TRUCKS, VEHICLE_BUILDER_TEAM),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age3_sound_tempo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 26,
+            blueprintId = AGE3_D26_SOIL_TREE_VINE, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("拔萝卜与摘苹果", "Pull Carrots & Apples"),
+            teachingGoal = "按植物生长空间分类：地下泥土长胡萝卜土豆、高高果树结苹果、田园藤架挂葡萄",
+            fallbackPluginId = GARDEN_WHERE_GROW,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D25_TRICERATOPS_ARMOR, DINO_HORNS_ARMOR),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_RAINBOW_SEVEN, COLOR_REVIEW_RED_YELLOW)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 27,
+            blueprintId = AGE3_D27_FOUR_SEASONS_WHEEL, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("春夏秋冬四季窗", "Four Seasons Window"),
+            teachingGoal = "认识春夏秋冬四季流转标志：春暖花开、夏日荷塘、秋日红枫与冬日雪松",
+            fallbackPluginId = WEATHER_FOUR_SEASONS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D26_SOIL_TREE_VINE, GARDEN_WHERE_GROW),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age3_sound_pitch", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 28,
+            blueprintId = AGE3_D28_DINO_MOM_NEST, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("慈母龙找蛋宝宝", "Dino Mom & Babies"),
+            teachingGoal = "双向配对恐龙幼崽与成年特征：小三角龙、小腕龙与慈母龙守护斑点蛋窝",
+            fallbackPluginId = DINO_EGG_BABIES,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D27_FOUR_SEASONS_WHEEL, WEATHER_FOUR_SEASONS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, NUMBER_REVIEW_1_3, NUMBER_REVIEW_1_3)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 29,
+            blueprintId = AGE3_D29_FRUIT_SLICE_STAR, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("西瓜瓤与苹果星", "Watermelon & Apple Star"),
+            teachingGoal = "空间内外对应：根据红瓤黑籽西瓜、五角星苹果心、绿心猕猴桃与橙瓣匹配完整果实",
+            fallbackPluginId = GARDEN_SLICED_SECRETS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D28_DINO_MOM_NEST, DINO_EGG_BABIES),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE3_D15_SHAPE_WORKSHOP, LOGIC_BIG)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_3, dayNumber = 30,
+            blueprintId = AGE3_D30_SEASON_OUTDOOR_FUN, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("放风筝与堆雪人", "Fly Kites & Snowman"),
+            teachingGoal = "将四季特征与户外活动联结：春天放风筝、夏天吃冰棒、秋天摘果子、冬天堆雪人",
+            fallbackPluginId = WEATHER_SEASON_PLAY,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE3_D29_FRUIT_SLICE_STAR, GARDEN_SLICED_SECRETS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
         )
     )
 
-    /** 三、4 岁阶段（中班 · 每日 3 节 · 18 天完整大纲） */
+    /** 三、4 岁阶段（中班 · 每日 3 节 · 24 天完整大纲） */
     private val AGE_4_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_4, dayNumber = 1,
@@ -844,16 +1192,148 @@ object DailyCurriculum {
             tier = CurriculumTier.AGE_4, dayNumber = 18,
             blueprintId = AGE4_D18_DETECTIVE_GRAD_SHOW, engine = EngineArchetype.SHAPE_BUILDER,
             title = LocalizedText("森林大侦探毕业秀", "Forest Detective Finale"),
-            teachingGoal = "中班毕业大满贯：综合双维补丁、外轮廓剪影、缺角拼图与三维特征推理",
+            teachingGoal = "综合双维补丁、外轮廓剪影、缺角拼图与三维特征推理",
             fallbackPluginId = COLOR_APPLY_DETECTIVE,
             extraSteps = listOf(
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D17_FRUIT_STALL_GALA, NUMBER_APPLY_COMPARE),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
             )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 19,
+            blueprintId = AGE4_D19_HABITAT_EXPLORER, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("森林海洋栖息地", "Forest & Ocean Homes"),
+            teachingGoal = "双向理解海洋、蜂巢、鸟窝与荷塘四类自然生态环境与动物适应关系",
+            fallbackPluginId = ANIMAL_HOMES_HABITATS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D15_LIFE_CYCLE_TRILOGY, LOGIC_LINEUP),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age4_rhythm_echo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 20,
+            blueprintId = AGE4_D20_DIG_AND_LIFT, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("挖掘机与大吊车", "Excavator & Big Crane"),
+            teachingGoal = "按工程施工任务推理调度挖掘机、翻斗车、大吊车、压路机与水泥搅拌车",
+            fallbackPluginId = VEHICLE_BUILDER_TEAM,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D19_HABITAT_EXPLORER, ANIMAL_HOMES_HABITATS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 21,
+            blueprintId = AGE4_D21_STRIPES_FOOTPRINTS, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("花纹脚印大侦探", "Stripes & Pawprints"),
+            teachingGoal = "从局部皮毛纹理（斑马条纹、长颈鹿斑块、瓢虫圆点）与泥地脚印反推动物主人",
+            fallbackPluginId = ANIMAL_COATS_FOOTPRINTS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D05_SHADOW_DETECTIVE, COLOR_DAY_4_GREEN),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_FARM_CHORUS, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 22,
+            blueprintId = AGE4_D22_TRAFFIC_SAFETY, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("红绿灯安全卫士", "Traffic Light Safety"),
+            teachingGoal = "建立交通安全规则意识：红灯停、绿灯行、黄灯等、过街走斑马线与骑车戴头盔",
+            fallbackPluginId = VEHICLE_TRAFFIC_SAFETY,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D21_STRIPES_FOOTPRINTS, ANIMAL_COATS_FOOTPRINTS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_NATURE_VEHICLE_MIX, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 23,
+            blueprintId = AGE4_D23_ANIMAL_SUPERPOWERS, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("动物本领大百科", "Animal Super Skills"),
+            teachingGoal = "探究自然动物特长：蜜蜂采粉酿蜜、猫头鹰夜间巡逻、长颈鹿吃高叶与鲸鱼喷水",
+            fallbackPluginId = ANIMAL_SUPER_SKILLS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D22_TRAFFIC_SAFETY, VEHICLE_TRAFFIC_SAFETY),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, NUMBER_APPLY_COMPARE, NUMBER_APPLY_COMPARE)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 24,
+            blueprintId = AGE4_D24_RESCUE_CAPTAIN, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("救援车队总动员", "Rescue Fleet Captain"),
+            teachingGoal = "中班综合毕业调度：根据火灾、急诊、治安与环卫情境精准派遣救援车队",
+            fallbackPluginId = VEHICLE_RESCUE_SQUAD,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D23_ANIMAL_SUPERPOWERS, ANIMAL_SUPER_SKILLS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 25,
+            blueprintId = AGE4_D25_PTEROSAUR_SEA_DINO, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("飞天翼龙与海龙", "Pterosaur & Sea Dino"),
+            teachingGoal = "跨陆海空史前生态辨析：翼龙翱翔悬崖蓝天、蛇颈龙与沧龙巡游大海、棘龙河畔捕鱼",
+            fallbackPluginId = DINO_SKY_SEA,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D24_RESCUE_CAPTAIN, VEHICLE_RESCUE_SQUAD),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, "age4_rhythm_echo", MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 26,
+            blueprintId = AGE4_D26_RAINBOW_VEGGIE_PLATE, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("彩虹蔬果不挑食", "Rainbow Healthy Plate"),
+            teachingGoal = "双维营养归类：分辨餐桌蔬菜与饭后甜果，搭配绿、橙、紫彩虹营养健康餐盘",
+            fallbackPluginId = GARDEN_RAINBOW_NUTRITION,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D25_PTEROSAUR_SEA_DINO, DINO_SKY_SEA),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 27,
+            blueprintId = AGE4_D27_RAINBOW_AFTER_RAIN, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("雨后彩虹小科学", "Rainbow Water Science"),
+            teachingGoal = "自然现象因果启蒙：雨后阳光折射出七彩彩虹、海水蒸发成云、云重降雨与遇冷结冰",
+            fallbackPluginId = WEATHER_RAINBOW_SCIENCE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D26_RAINBOW_VEGGIE_PLATE, GARDEN_RAINBOW_NUTRITION),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_NATURE_VEHICLE_MIX, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 28,
+            blueprintId = AGE4_D28_TREX_PLANT_DIETS, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("霸王龙与食草龙", "T-Rex & Plant Eaters"),
+            teachingGoal = "从牙齿与脖子结构推理食性：霸王龙尖牙吃肉、腕龙长颈吃高树蕨叶、棘龙捕鱼",
+            fallbackPluginId = DINO_DIETS_TEETH,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D27_RAINBOW_AFTER_RAIN, WEATHER_RAINBOW_SCIENCE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE4_D05_SHADOW_DETECTIVE, COLOR_DAY_4_GREEN)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 29,
+            blueprintId = AGE4_D29_POPCORN_FARM_KITCHEN, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("玉米变出爆米花", "Corn to Popcorn"),
+            teachingGoal = "双向溯源食物加工链：甜玉米变爆米花、红番茄熬番茄酱、鲜草莓榨果汁",
+            fallbackPluginId = GARDEN_FARM_TABLE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D28_TREX_PLANT_DIETS, DINO_DIETS_TEETH),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE4_D09_SEED_STORY_ORDER, NUMBER_REVIEW_1_3)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_4, dayNumber = 30,
+            blueprintId = AGE4_D30_WEATHER_DRESS_SMART, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("晴雨冬夏巧穿搭", "Smart Weather Outfits"),
+            teachingGoal = "根据烈日、积水小雨、风雪严寒多情境综合决策穿搭帽子雨靴手套与围巾",
+            fallbackPluginId = WEATHER_DRESS_GEAR,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE4_D29_POPCORN_FARM_KITCHEN, GARDEN_FARM_TABLE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
         )
     )
 
-    /** 四、5–6 岁阶段（大班/幼小衔接 · 每日 3 节 · 18 天完整大纲） */
+    /** 四、5–6 岁阶段（大班/幼小衔接 · 每日 3 节 · 24 天完整大纲） */
     private val AGE_5_6_SYLLABUS: List<CurriculumDayBlueprint> = listOf(
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_5_6, dayNumber = 1,
@@ -980,7 +1460,7 @@ object DailyCurriculum {
             tier = CurriculumTier.AGE_5_6, dayNumber = 12,
             blueprintId = AGE56_D12_MAGIC_ACADEMY, engine = EngineArchetype.BOAT_SPLIT,
             title = LocalizedText("魔法学院毕业礼", "Magic Academy Graduation"),
-            teachingGoal = "大班毕业综合：串联凑十分合、九宫排除与三步路径规划",
+            teachingGoal = "串联凑十分合、九宫排除与三步路径规划",
             fallbackPluginId = NUMBER_REVIEW_1_3,
             extraSteps = listOf(
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D11_CODE_BEAR_3STEP, NUMBER_DAY_3_THREE),
@@ -1045,12 +1525,144 @@ object DailyCurriculum {
         CurriculumDayBlueprint(
             tier = CurriculumTier.AGE_5_6, dayNumber = 18,
             blueprintId = AGE56_D18_ORCHESTRA_GRAD_GALA, engine = EngineArchetype.SOUND_WINDOW,
-            title = LocalizedText("魔法森林毕业盛典", "Magic Forest Grand Finale"),
-            teachingGoal = "幼小衔接毕业音乐盛典：综合快慢节拍、高低音区与复杂节奏回声记忆",
+            title = LocalizedText("魔法森林音乐盛典", "Magic Forest Concert Gala"),
+            teachingGoal = "综合快慢节拍、高低音区与复杂节奏回声记忆",
             fallbackPluginId = SOUND_TEMPO_PITCH_MIX,
             extraSteps = listOf(
                 BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D17_TREEHOUSE_MASTER_CUP, COLOR_APPLY_DETECTIVE),
                 BlueprintExtraStep(DailyStepRole.CROSS_TREAT, LOGIC_THREE_BEARS_FULL, LOGIC_LINEUP)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 19,
+            blueprintId = AGE56_D19_FOOTPRINT_TRACKER, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("脚印纹理追踪师", "Pawprint & Coat Tracker"),
+            teachingGoal = "5 题满贯科考推理：综合皮毛纹理与足迹形态特征锁定动物身份",
+            fallbackPluginId = ANIMAL_COATS_FOOTPRINTS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D10_CLUE_ELIMINATION, COLOR_DAY_3_BLUE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, SOUND_FARM_CHORUS, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 20,
+            blueprintId = AGE56_D20_ROAD_SAFETY_PRO, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("交通安全小交警", "Little Traffic Officer"),
+            teachingGoal = "幼小衔接安全出行全通关：红黄绿信号灯决策、斑马线通行与骑行防护",
+            fallbackPluginId = VEHICLE_TRAFFIC_SAFETY,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D19_FOOTPRINT_TRACKER, ANIMAL_COATS_FOOTPRINTS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D06_SHOP_MEMORY, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 21,
+            blueprintId = AGE56_D21_NATURE_ENCYCLOPEDIA, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("奇妙动物生态秀", "Amazing Animal Science"),
+            teachingGoal = "自然科学百科全测：综合昼夜习性、身体结构进化与食物链捕虫本领",
+            fallbackPluginId = ANIMAL_SUPER_SKILLS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D20_ROAD_SAFETY_PRO, VEHICLE_TRAFFIC_SAFETY),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 22,
+            blueprintId = AGE56_D22_MEGA_CONSTRUCTION, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("超级工程建造师", "Mega Construction Team"),
+            teachingGoal = "按复杂施工工序精准调度挖掘机、自卸翻斗车、重型吊车、压路机与搅拌车",
+            fallbackPluginId = VEHICLE_BUILDER_TEAM,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D21_NATURE_ENCYCLOPEDIA, ANIMAL_SUPER_SKILLS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D09_SHAPE_COMPOSE, COLOR_DAY_5_ORANGE)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 23,
+            blueprintId = AGE56_D23_HABITAT_GUARDIAN, engine = EngineArchetype.ANIMAL_WORLD,
+            title = LocalizedText("地球家园守护官", "Earth Habitat Guardian"),
+            teachingGoal = "生态保护大满贯：跨海洋、森林蜂巢、树冠鸟巢与湿地荷塘完成动物家园配对",
+            fallbackPluginId = ANIMAL_HOMES_HABITATS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D22_MEGA_CONSTRUCTION, VEHICLE_BUILDER_TEAM),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D08_BOAT_MAKE_10, NUMBER_DAY_4_FOUR)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 24,
+            blueprintId = AGE56_D24_WORLD_CAPTAIN_FINALE, engine = EngineArchetype.VEHICLE_TOWN,
+            title = LocalizedText("火箭潜艇总指挥", "Space & Sea Commander"),
+            teachingGoal = "统筹太空火箭、深海潜水艇、悬停直升机与海港重型吊车执行跨空间任务",
+            fallbackPluginId = VEHICLE_SPECIAL_DISPATCH,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D23_HABITAT_GUARDIAN, ANIMAL_HOMES_HABITATS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 25,
+            blueprintId = AGE56_D25_DINO_FOSSIL_HUNTER, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("恐龙化石考古队", "Dino Fossil Expedition"),
+            teachingGoal = "古生物科考满贯：运用考古软刷清理岩层，辨析三趾足迹化石、肋骨骨架、头骨与琥珀",
+            fallbackPluginId = DINO_FOSSIL_DIGGERS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D24_WORLD_CAPTAIN_FINALE, VEHICLE_SPECIAL_DISPATCH),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D10_CLUE_ELIMINATION, COLOR_DAY_3_BLUE)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 26,
+            blueprintId = AGE56_D26_FARM_TABLE_CHEF, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("农田餐桌营养师", "Farm-to-Table Master"),
+            teachingGoal = "5 题满贯农产溯源：正反向推理农作物原料与餐桌加工食品的转化关系",
+            fallbackPluginId = GARDEN_FARM_TABLE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D25_DINO_FOSSIL_HUNTER, DINO_FOSSIL_DIGGERS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D06_SHOP_MEMORY, MUSIC_TREAT_INSTRUMENT)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 27,
+            blueprintId = AGE56_D27_WATER_CYCLE_MASTER, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("水循环与冰晶谜", "Water Cycle Explorer"),
+            teachingGoal = "地球水循环科学推理：串联海水蒸发成云、云聚降雨、低温凝固结冰与阳光融雪",
+            fallbackPluginId = WEATHER_RAINBOW_SCIENCE,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D26_FARM_TABLE_CHEF, GARDEN_FARM_TABLE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, COLOR_APPLY_MIX_MASTER, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 28,
+            blueprintId = AGE56_D28_PREHISTORIC_ECOLOGY, engine = EngineArchetype.DINO_WORLD,
+            title = LocalizedText("史前恐龙大百科", "Prehistoric Dino Atlas"),
+            teachingGoal = "综合霸王龙、腕龙、三角龙与棘龙的身体构造和栖息高度完成史前食物链配对",
+            fallbackPluginId = DINO_DIETS_TEETH,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D27_WATER_CYCLE_MASTER, WEATHER_RAINBOW_SCIENCE),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D08_BOAT_MAKE_10, NUMBER_DAY_4_FOUR)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 29,
+            blueprintId = AGE56_D29_BOTANY_SLICE_LAB, engine = EngineArchetype.VEGGIE_GARDEN,
+            title = LocalizedText("植物果实解剖室", "Botany Fruit Lab"),
+            teachingGoal = "几何截面空间推理：精准辨析苹果五角星横切果核、猕猴桃放射籽环、橙瓣与豆荚结构",
+            fallbackPluginId = GARDEN_SLICED_SECRETS,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D28_PREHISTORIC_ECOLOGY, DINO_DIETS_TEETH),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, AGE56_D04_BUTTERFLY_MIRROR, COLOR_APPLY_MIX)
+            )
+        ),
+        CurriculumDayBlueprint(
+            tier = CurriculumTier.AGE_5_6, dayNumber = 30,
+            blueprintId = AGE56_D30_JUNIOR_METEOROLOGIST, engine = EngineArchetype.WEATHER_SEASONS,
+            title = LocalizedText("首席气象小博士", "Chief Weather Wizard"),
+            teachingGoal = "大班 120 天毕业盛典：读懂冷热温度计、风向标、大雾预警与雷雨避险安全准则",
+            fallbackPluginId = WEATHER_FORECASTER,
+            extraSteps = listOf(
+                BlueprintExtraStep(DailyStepRole.FLASHBACK, AGE56_D29_BOTANY_SLICE_LAB, GARDEN_SLICED_SECRETS),
+                BlueprintExtraStep(DailyStepRole.CROSS_TREAT, MUSIC_FOREST_CONCERT, MUSIC_TREAT_INSTRUMENT)
             )
         )
     )
@@ -1058,7 +1670,7 @@ object DailyCurriculum {
     val ALL_BLUEPRINTS: List<CurriculumDayBlueprint> =
         AGE_2_SYLLABUS + AGE_3_SYLLABUS + AGE_4_SYLLABUS + AGE_5_6_SYLLABUS
 
-    /** 兼容全量插件识别表（包含现有插件 ID 与全部 72 个分龄蓝图 ID） */
+    /** 兼容全量插件识别表（包含现有插件 ID、九岛独立课包与全部 120 个分龄蓝图 ID） */
     val ORDERED_LESSONS: List<String> = buildList {
         addAll(
             listOf(
@@ -1071,7 +1683,17 @@ object DailyCurriculum {
                 NUMBER_DAY_10_TEN, NUMBER_SHEEP_FULL, LOGIC_LINEUP, LOGIC_THREE_BEARS_FULL,
                 NUMBER_APPLY_COMPARE, NUMBER_APPLY_COMPARE_PLUS, COLOR_APPLY_DETECTIVE,
                 MUSIC_TREAT_INSTRUMENT, MUSIC_FOREST_CONCERT, SOUND_FARM_CHORUS,
-                SOUND_NATURE_VEHICLE_MIX, SOUND_TEMPO_PITCH_MIX
+                SOUND_NATURE_VEHICLE_MIX, SOUND_TEMPO_PITCH_MIX,
+                ANIMAL_FARM_FRIENDS, ANIMAL_BABY_MOM, ANIMAL_FAVORITE_FOOD,
+                ANIMAL_HOMES_HABITATS, ANIMAL_COATS_FOOTPRINTS, ANIMAL_SUPER_SKILLS,
+                VEHICLE_EVERYDAY_WHEELS, VEHICLE_LAND_SEA_AIR, VEHICLE_RESCUE_SQUAD,
+                VEHICLE_BUILDER_TEAM, VEHICLE_TRAFFIC_SAFETY, VEHICLE_SPECIAL_DISPATCH,
+                DINO_GENTLE_GIANTS, DINO_HORNS_ARMOR, DINO_SKY_SEA,
+                DINO_EGG_BABIES, DINO_DIETS_TEETH, DINO_FOSSIL_DIGGERS,
+                GARDEN_CRUNCHY_VEGGIES, GARDEN_SWEET_FRUITS, GARDEN_WHERE_GROW,
+                GARDEN_SLICED_SECRETS, GARDEN_RAINBOW_NUTRITION, GARDEN_FARM_TABLE,
+                WEATHER_SKY_SYMBOLS, WEATHER_FOUR_SEASONS, WEATHER_DRESS_GEAR,
+                WEATHER_RAINBOW_SCIENCE, WEATHER_SEASON_PLAY, WEATHER_FORECASTER
             )
         )
         ALL_BLUEPRINTS.forEach { bp ->
@@ -1086,7 +1708,7 @@ object DailyCurriculum {
         else -> CurriculumTier.AGE_5_6
     }
 
-    /** 获取指定年龄阶段的完整 18 天独立课程蓝图 */
+    /** 获取指定年龄阶段的完整 24 天独立课程蓝图 */
     fun syllabusForTier(tier: CurriculumTier): List<CurriculumDayBlueprint> = when (tier) {
         CurriculumTier.AGE_2 -> AGE_2_SYLLABUS
         CurriculumTier.AGE_3 -> AGE_3_SYLLABUS
@@ -1097,7 +1719,7 @@ object DailyCurriculum {
     fun syllabusForAge(childAge: Int): List<CurriculumDayBlueprint> =
         syllabusForTier(tierForAge(childAge))
 
-    /** 返回某阶段 18 天的蓝图课程 ID 序列 */
+    /** 返回某阶段 24 天的蓝图课程 ID 序列 */
     fun orderedBlueprintIdsForTier(tier: CurriculumTier): List<String> =
         syllabusForTier(tier).map { it.blueprintId }
 
@@ -1176,7 +1798,7 @@ object DailyCurriculum {
             isPluginMasteredInSet(playable, completedPlugins)
     }
 
-    /** 构建指定阶段完整 18 天蓝图中第 [dayIndex]（0..17）天的蓝图连播步骤 */
+    /** 构建指定阶段完整 24 天蓝图中第 [dayIndex]（0..23）天的蓝图连播步骤 */
     fun blueprintStepsForDay(
         tier: CurriculumTier,
         dayIndex: Int,

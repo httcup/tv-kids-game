@@ -1,5 +1,6 @@
 package com.example.tvgame.plugin.music
 
+import com.example.tvgame.ui.components.StorybookSymbolText
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -358,7 +359,7 @@ fun MusicListenScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
-                            Text(
+                            StorybookSymbolText(
                                 text = if (isPlayingSample) {
                                     "♪  " + LocalizedText(
                                         "正在演奏…",
@@ -461,7 +462,7 @@ fun MusicListenScreen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1400L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIndex + 1 < instrumentCatalog.size) {
                                                     roundIndex += 1
                                                 } else {

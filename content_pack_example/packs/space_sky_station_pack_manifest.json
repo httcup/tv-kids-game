@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "gameType": "weather_seasons",
+  "packId": "space_sky_station_external",
+  "mode": "RAINBOW_WATER_SCIENCE",
+  "plugin": {
+    "id": "ext_space_sky_station",
+    "gameType": "weather_seasons",
+    "categoryId": "space",
+    "icon": "SUNNY_SUN",
+    "rewardSticker": "WEATHER_WIZARD",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "太阳系云端空间站",
+      "en": "Solar Sky Station"
+    },
+    "subtitle": {
+      "zh": "1引导+4闯关 · 太空岛外置",
+      "en": "1 Guide + 4 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "太空岛 · 太阳系云端空间站",
+      "en": "Space Island · Sky Station"
+    }
+  },
+  "intro": {
+    "showcaseArt": "SUNNY_SUN",
+    "companionArt": "ICE_CRYSTAL",
+    "inviteVoice": {
+      "zh": "欢迎来到太阳系云端空间站！按一下确认键，打开舷窗观察照亮整个太阳系的金色恒星吧！",
+      "en": "Welcome to the Solar Sky Station! Press OK to open the viewport and see the golden star lighting our solar system!"
+    },
+    "inviteAudioKey": "ext_space_solar_intro",
+    "revealVoice": {
+      "zh": "光芒万丈！温暖的大太阳是一颗巨大的发光恒星！再按确认键，从太空俯瞰地球云层与冰雪奥秘吧！",
+      "en": "So bright! The warm Sun is a giant glowing star! Press OK to observe Earth clouds and space ice from orbit!"
+    },
+    "revealAudioKey": "ext_space_solar_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_space_s_g1",
+      "isGuided": true,
+      "badgeArt": "SUNNY_SUN",
+      "promptTitle": {
+        "zh": "跟着选：找出给地球送来光明和温暖的金色大太阳",
+        "en": "Follow: Pick the golden Sun shining light and warmth"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出位于太阳系中心、给地球带来光明和温暖的金色大太阳吧！",
+        "en": "Follow the arrow and pick the golden Sun at the center of our solar system!"
+      },
+      "promptAudioKey": "space_ext_solar_g1_prompt",
+      "options": [
+        "SUNNY_SUN",
+        "SNOWMAN"
+      ],
+      "correctArt": "SUNNY_SUN"
+    },
+    {
+      "id": "ext_space_s_q1",
+      "isGuided": false,
+      "badgeArt": "THERMOMETER_COLD",
+      "promptTitle": {
+        "zh": "远离太阳的深空和彗星上非常寒冷，水会凝结成哪块亮晶晶的冰晶？",
+        "en": "Far out in icy space, water freezes solid into which crystal?"
+      },
+      "spokenPrompt": {
+        "zh": "远离太阳的彗星表面冰冷极了，水在超低温下会冻成哪块亮晶晶的蓝色冰晶？",
+        "en": "Out on an icy comet far from the Sun, water freezes solid! Pick the sparkling blue Ice Crystal!"
+      },
+      "promptAudioKey": "space_ext_solar_q1_prompt",
+      "options": [
+        "ICE_CRYSTAL",
+        "SUMMER_LOTUS",
+        "SUN_STRAW_HAT"
+      ],
+      "correctArt": "ICE_CRYSTAL"
+    },
+    {
+      "id": "ext_space_s_q2",
+      "isGuided": false,
+      "badgeArt": "SUNNY_SUN",
+      "promptTitle": {
+        "zh": "太阳光穿过地球大气中的小水滴，会折射出哪座七彩光桥？",
+        "en": "Sunlight passing through water droplets makes which colorful arc?"
+      },
+      "spokenPrompt": {
+        "zh": "从空间站往下看，太阳白光穿过雨后小水滴分成了七种颜色，快找出七彩彩虹桥吧！",
+        "en": "Sunlight splits into seven bright colors through tiny raindrops! Pick the Rainbow Bridge!"
+      },
+      "promptAudioKey": "space_ext_solar_q2_prompt",
+      "options": [
+        "RAINBOW_BRIDGE",
+        "RAIN_BOOTS",
+        "WINTER_MITTENS"
+      ],
+      "correctArt": "RAINBOW_BRIDGE"
+    },
+    {
+      "id": "ext_space_s_q3",
+      "isGuided": false,
+      "badgeArt": "COZY_SAFE_HOUSE",
+      "promptTitle": {
+        "zh": "气象卫星拍到地面有云层在轰隆隆闪着金色闪电，那是哪朵云？",
+        "en": "Our weather satellite spotted golden lightning! Which cloud is it?"
+      },
+      "spokenPrompt": {
+        "zh": "空间站气象雷达报警！地面上方正在打雷闪电的是哪一朵深色雷雨云？",
+        "en": "Satellite storm watch! Which dark storm cloud is flashing golden lightning?"
+      },
+      "promptAudioKey": "space_ext_solar_q3_prompt",
+      "options": [
+        "THUNDER_CLOUD",
+        "FLUFFY_CLOUD",
+        "SPRING_BLOSSOM"
+      ],
+      "correctArt": "THUNDER_CLOUD"
+    },
+    {
+      "id": "ext_space_s_q4",
+      "isGuided": false,
+      "badgeArt": "ICE_CRYSTAL",
+      "promptTitle": {
+        "zh": "空间站背向太阳的一侧冷飕飕，哪支蓝色温度计表示低温寒冷？",
+        "en": "In the cold shadow of space, which thermometer shows freezing cold?"
+      },
+      "spokenPrompt": {
+        "zh": "空间站最后一关！在没有阳光照射的低温阴影区，哪支液柱短短的蓝色温度计代表寒冷低温？",
+        "en": "Final station check! Which blue thermometer shows freezing low temperature?"
+      },
+      "promptAudioKey": "space_ext_solar_q4_prompt",
+      "options": [
+        "THERMOMETER_COLD",
+        "THERMOMETER_WARM",
+        "SUMMER_ICE_POP"
+      ],
+      "correctArt": "THERMOMETER_COLD"
+    }
+  ]
+}

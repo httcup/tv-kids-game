@@ -12,11 +12,17 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import com.example.tvgame.audio.tts.EmbeddedPiperSpeaker
 import com.example.tvgame.audio.tts.PiperSherpaSpeaker
+import com.example.tvgame.game.ExternalContentStorage
 import com.example.tvgame.i18n.AppLanguage
+import java.io.File
+import java.io.FileInputStream
+import java.util.EnumMap
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
@@ -38,11 +44,21 @@ enum class VoiceCue(val rawKey: String) {
     ISLAND_NUMBER("island_number"),
     ISLAND_LOGIC("island_logic"),
     ISLAND_MUSIC("island_music"),
+    ISLAND_ANIMAL("island_animal"),
+    ISLAND_VEHICLE("island_vehicle"),
+    ISLAND_DINO("island_dino"),
+    ISLAND_GARDEN("island_garden"),
+    ISLAND_WEATHER("island_weather"),
     ISLAND_HOME("island_home"),
     COLOR_HUB_WELCOME("color_hub_welcome"),
     NUMBER_HUB_WELCOME("number_hub_welcome"),
     LOGIC_HUB_WELCOME("logic_hub_welcome"),
     MUSIC_HUB_WELCOME("music_hub_welcome"),
+    ANIMAL_HUB_WELCOME("animal_hub_welcome"),
+    VEHICLE_HUB_WELCOME("vehicle_hub_welcome"),
+    DINO_HUB_WELCOME("dino_hub_welcome"),
+    GARDEN_HUB_WELCOME("garden_hub_welcome"),
+    WEATHER_HUB_WELCOME("weather_hub_welcome"),
     MIX_RED_YELLOW("mix_red_yellow"),
     MIX_BLUE_YELLOW("mix_blue_yellow"),
     MIX_RED_BLUE("mix_red_blue"),
@@ -54,14 +70,22 @@ enum class VoiceCue(val rawKey: String) {
 
 /**
  * 双轨音频管理器：
- * 1. 单实例复用 MediaPlayer 直读 res/raw 预生成语音（openRawResourceFd），无 SoundPool 1MB/5.5秒截断限制与缓存池溢出问题，自动打断上一条语音（防打架）。
+ * 1. 单实例复用 MediaPlayer 直读外置 `content/audio` 与内置 `res/raw` 预生成语音，无 SoundPool 1MB/5.5秒截断限制与缓存池溢出问题，自动打断上一条语音（防打架）。
  * 2. 预缓存温暖木琴/钢片琴绘本交互音效（移焦木积木轻叩音、答对三和弦星光钟琴音、答错柔和双木琴提示音），彻底告别刺耳的单频电话蜂鸣音。
  * 3. 缺失预置音频时，若该语言已下载离线语音包，用 sherpa-onnx 合成；再回退系统 TTS（QUEUE_FLUSH）。
+ * 4. 统一追踪三路语音（MediaPlayer / Piper / 系统 TTS）真实播完状态，并提供 [awaitVoiceAndToddlerBuffer]，确保每次答对表扬语音 100% 播完后再给低龄幼儿留足消化缓冲时间。
  */
 class KidsAudioManager(
     context: Context,
     piperSpeaker: EmbeddedPiperSpeaker? = null
 ) {
+    private enum class ActiveVoiceSource {
+        NONE,
+        MEDIA_PLAYER,
+        PIPER,
+        SYSTEM_TTS
+    }
+
     private val appContext = context.applicationContext
     private val audioManager =
         appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -95,12 +119,43 @@ class KidsAudioManager(
             null
         }
 
+    private enum class SfxKind(val samplesProvider: () -> ShortArray) {
+        FOCUS_TICK({ WarmUiSfx.focusTickPcm }),
+        SUCCESS_CHIME({ WarmUiSfx.successChimePcm }),
+        GENTLE_RETRY({ WarmUiSfx.gentleRetryPcm })
+    }
+
     private val playerLock = Any()
     private var voicePlayer: MediaPlayer? = null
+    private val voicePlaybackGen = AtomicLong(0L)
+
+    @Volatile
+    private var currentMediaTag: String = ""
+
+    private val sfxLock = Any()
+    private val sfxTracks = EnumMap<SfxKind, AudioTrack>(SfxKind::class.java)
+    @Volatile
+    private var isReleased: Boolean = false
+
     @Volatile
     private var lastRawDurationMs: Long = 0L
 
+    @Volatile
+    private var activeVoiceSource: ActiveVoiceSource = ActiveVoiceSource.NONE
+
+    @Volatile
+    private var voiceStartMonoMs: Long = 0L
+
+    @Volatile
+    private var voiceExpectedEndMonoMs: Long = 0L
+
+    @Volatile
+    private var activeTtsUtteranceId: String? = null
+
     fun currentVoiceDurationMs(): Long = lastRawDurationMs
+
+    /** 单调递增毫秒时钟（兼容 Android API 21+ 与纯 JVM 单元测试）。 */
+    fun nowMonoMs(): Long = System.nanoTime() / 1_000_000L
 
     private val piper: EmbeddedPiperSpeaker = piperSpeaker ?: PiperSherpaSpeaker(
         context = appContext,
@@ -122,10 +177,35 @@ class KidsAudioManager(
 
     private fun onTtsInit(status: Int) {
         if (status != TextToSpeech.SUCCESS) return
+        tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+
+            override fun onDone(utteranceId: String?) {
+                if (utteranceId != null && utteranceId == activeTtsUtteranceId) {
+                    activeTtsUtteranceId = null
+                    voiceExpectedEndMonoMs = 0L
+                }
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) {
+                if (utteranceId != null && utteranceId == activeTtsUtteranceId) {
+                    activeTtsUtteranceId = null
+                    voiceExpectedEndMonoMs = 0L
+                }
+            }
+
+            override fun onError(utteranceId: String?, errorCode: Int) {
+                if (utteranceId != null && utteranceId == activeTtsUtteranceId) {
+                    activeTtsUtteranceId = null
+                    voiceExpectedEndMonoMs = 0L
+                }
+            }
+        })
         applyTtsLanguage(currentLanguage)
         pendingTtsText?.let {
-            speakTtsOnly(it)
             pendingTtsText = null
+            speakTtsOnly(it)
         }
     }
 
@@ -201,18 +281,24 @@ class KidsAudioManager(
     }
 
     /**
-     * 动态 Key 语音播放（供 JSON 题库中的 audioKey / promptAudioKey 及全界面直接调用）：
-     * 优先通过 MediaPlayer 播放 res/raw/<lang>_<rawKey>.mp3（完整播放长句不截断、不溢出）；
-     * 没有则用已下载的离线语音包；再回退系统 TTS。
+     * 动态 Key 语音播放（供 JSON 题库中的 audioKey / promptAudioKey 及外置岛屿直接调用）：
+     * 1. 优先直读外置目录 `content/audio/**/<lang>_<rawKey>.mp3`（支持免重装 APK 的外置苏瑶语音热更新）；
+     * 2. 其次通过 MediaPlayer 播放内置 `res/raw/<lang>_<rawKey>.mp3`；
+     * 3. 均未命中时使用已下载的离线语音包或回退系统 TTS。
      */
     fun speakByKey(fallbackText: String, rawKey: String?) {
         pendingReplayJob?.cancel()
         pendingReplayJob = null
         stopCurrentVoice()
+        voiceStartMonoMs = nowMonoMs()
         val effectiveKey = rawKey?.takeIf { it.isNotBlank() }
             ?: VoiceRawResources.rawKeyForText(currentLanguage.code, fallbackText)
         if (!effectiveKey.isNullOrBlank()) {
             val resName = "${currentLanguage.code}_${effectiveKey.lowercase()}"
+            val extFile = ExternalContentStorage.resolveExternalAudioFile(appContext, resName)
+            if (extFile != null && playExternalAudioFile(extFile, resName)) {
+                return
+            }
             val resId = rawResId(resName)
             if (resId != 0 && playRawResource(resId, resName)) {
                 return
@@ -221,21 +307,85 @@ class KidsAudioManager(
         speakDynamicFallback(fallbackText)
     }
 
+    private fun getOrCreateVoicePlayerLocked(): MediaPlayer {
+        return voicePlayer ?: MediaPlayer().also { created ->
+            created.setOnCompletionListener {
+                // 仅当未切换到更新一次播报时，才清空预计结束时间，避免旧音频尾回调误清当前语音状态
+                if (activeVoiceSource == ActiveVoiceSource.MEDIA_PLAYER &&
+                    voicePlaybackGen.get() == lastMediaPlayerGen
+                ) {
+                    voiceExpectedEndMonoMs = 0L
+                }
+            }
+            created.setOnErrorListener { player, what, extra ->
+                Log.w(TAG, "MediaPlayer error src=$currentMediaTag what=$what extra=$extra")
+                if (activeVoiceSource == ActiveVoiceSource.MEDIA_PLAYER &&
+                    voicePlaybackGen.get() == lastMediaPlayerGen
+                ) {
+                    voiceExpectedEndMonoMs = 0L
+                }
+                runCatching { player.reset() }
+                true
+            }
+            voicePlayer = created
+        }
+    }
+
+    @Volatile
+    private var lastMediaPlayerGen: Long = 0L
+
+    private fun playExternalAudioFile(audioFile: File, resName: String): Boolean {
+        requestVoiceFocus()
+        val gen = voicePlaybackGen.incrementAndGet()
+        synchronized(playerLock) {
+            repeat(2) { attempt ->
+                val succeeded = runCatching {
+                    FileInputStream(audioFile).use { fis ->
+                        currentMediaTag = "ext:$resName"
+                        lastMediaPlayerGen = gen
+                        val mp = getOrCreateVoicePlayerLocked()
+                        mp.reset()
+                        mp.setAudioAttributes(voiceAttributes)
+                        mp.setDataSource(fis.fd)
+                        mp.setVolume(1f, 1f)
+                        mp.prepare()
+                        val durMs = runCatching { mp.duration.toLong() }
+                            .getOrDefault(0L)
+                            .coerceAtLeast(0L)
+                        lastRawDurationMs = durMs
+                        val started = nowMonoMs()
+                        voiceStartMonoMs = started
+                        voiceExpectedEndMonoMs = started + (if (durMs > 0L) durMs else 2000L)
+                        activeVoiceSource = ActiveVoiceSource.MEDIA_PLAYER
+                        mp.start()
+                    }
+                    true
+                }.getOrElse { err ->
+                    Log.w(TAG, "playExternalAudioFile attempt=${attempt + 1} failed for ${audioFile.absolutePath}", err)
+                    lastRawDurationMs = 0L
+                    voiceExpectedEndMonoMs = 0L
+                    activeVoiceSource = ActiveVoiceSource.NONE
+                    runCatching { voicePlayer?.release() }
+                    voicePlayer = null
+                    false
+                }
+                if (succeeded) return true
+            }
+        }
+        return false
+    }
+
     private fun playRawResource(resId: Int, resName: String): Boolean {
         requestVoiceFocus()
+        val gen = voicePlaybackGen.incrementAndGet()
         synchronized(playerLock) {
             repeat(2) { attempt ->
                 val succeeded = runCatching {
                     val afd = appContext.resources.openRawResourceFd(resId) ?: return false
                     afd.use { descriptor ->
-                        val mp = voicePlayer ?: MediaPlayer().also { created ->
-                            created.setOnErrorListener { player, what, extra ->
-                                Log.w(TAG, "MediaPlayer error res=$resName what=$what extra=$extra")
-                                runCatching { player.reset() }
-                                true
-                            }
-                            voicePlayer = created
-                        }
+                        currentMediaTag = "raw:$resName"
+                        lastMediaPlayerGen = gen
+                        val mp = getOrCreateVoicePlayerLocked()
                         mp.reset()
                         mp.setAudioAttributes(voiceAttributes)
                         mp.setDataSource(
@@ -245,15 +395,22 @@ class KidsAudioManager(
                         )
                         mp.setVolume(1f, 1f)
                         mp.prepare()
-                        lastRawDurationMs = runCatching { mp.duration.toLong() }
+                        val durMs = runCatching { mp.duration.toLong() }
                             .getOrDefault(0L)
                             .coerceAtLeast(0L)
+                        lastRawDurationMs = durMs
+                        val started = nowMonoMs()
+                        voiceStartMonoMs = started
+                        voiceExpectedEndMonoMs = started + (if (durMs > 0L) durMs else 2000L)
+                        activeVoiceSource = ActiveVoiceSource.MEDIA_PLAYER
                         mp.start()
                     }
                     true
                 }.getOrElse { err ->
                     Log.w(TAG, "playRawResource attempt=${attempt + 1} failed for $resName", err)
                     lastRawDurationMs = 0L
+                    voiceExpectedEndMonoMs = 0L
+                    activeVoiceSource = ActiveVoiceSource.NONE
                     runCatching { voicePlayer?.release() }
                     voicePlayer = null
                     false
@@ -273,9 +430,17 @@ class KidsAudioManager(
                 fallbackTextBlank = fallbackText.isBlank()
             )
         ) {
-            SpeechRoute.RAW, SpeechRoute.SILENT -> return
+            SpeechRoute.RAW, SpeechRoute.SILENT -> {
+                activeVoiceSource = ActiveVoiceSource.NONE
+                voiceExpectedEndMonoMs = 0L
+                return
+            }
             SpeechRoute.PIPER -> {
                 requestVoiceFocus()
+                val started = nowMonoMs()
+                voiceStartMonoMs = started
+                voiceExpectedEndMonoMs = started + estimateSpeechDurationMs(fallbackText)
+                activeVoiceSource = ActiveVoiceSource.PIPER
                 val queued = piper.speak(fallbackText, currentLanguage) {
                     if (
                         SpeechRouteSelector.afterPiperAttempt(
@@ -285,6 +450,9 @@ class KidsAudioManager(
                     ) {
                         Log.w(TAG, "Piper produced no audio; falling back to system TTS")
                         speakTtsOnly(fallbackText)
+                    } else if (activeVoiceSource == ActiveVoiceSource.PIPER) {
+                        activeVoiceSource = ActiveVoiceSource.NONE
+                        voiceExpectedEndMonoMs = 0L
                     }
                 }
                 if (!queued) speakTtsOnly(fallbackText)
@@ -313,13 +481,33 @@ class KidsAudioManager(
     }
 
     private fun speakTtsOnly(text: String) {
-        if (text.isBlank()) return
+        if (text.isBlank()) {
+            activeVoiceSource = ActiveVoiceSource.NONE
+            voiceExpectedEndMonoMs = 0L
+            return
+        }
         if (!isTtsReady) {
             pendingTtsText = text
+            // 仅在引擎正在初始化时短暂预留窗口，若电视盒子无可用 TTS 不会无限阻塞关卡切换
+            if (tts != null) {
+                val started = nowMonoMs()
+                voiceStartMonoMs = started
+                voiceExpectedEndMonoMs = started + 900L
+                activeVoiceSource = ActiveVoiceSource.SYSTEM_TTS
+            } else {
+                activeVoiceSource = ActiveVoiceSource.NONE
+                voiceExpectedEndMonoMs = 0L
+            }
             return
         }
         requestVoiceFocus()
-        runCatching {
+        val started = nowMonoMs()
+        val utteranceId = "tv_kids_$started"
+        voiceStartMonoMs = started
+        voiceExpectedEndMonoMs = started + estimateSpeechDurationMs(text)
+        activeTtsUtteranceId = utteranceId
+        activeVoiceSource = ActiveVoiceSource.SYSTEM_TTS
+        val speakResult = runCatching {
             val params = android.os.Bundle().apply {
                 putInt(
                     TextToSpeech.Engine.KEY_PARAM_STREAM,
@@ -330,13 +518,81 @@ class KidsAudioManager(
                 text,
                 TextToSpeech.QUEUE_FLUSH,
                 params,
-                "tv_kids_${System.currentTimeMillis()}"
-            )
+                utteranceId
+            ) ?: TextToSpeech.ERROR
+        }.getOrDefault(TextToSpeech.ERROR)
+        if (speakResult == TextToSpeech.ERROR) {
+            activeTtsUtteranceId = null
+            voiceExpectedEndMonoMs = 0L
+            activeVoiceSource = ActiveVoiceSource.NONE
+        }
+    }
+
+    /** 当前是否有语音仍在合成或播放中。 */
+    fun isVoiceCurrentlyActive(): Boolean {
+        val now = nowMonoMs()
+        return when (activeVoiceSource) {
+            ActiveVoiceSource.NONE -> false
+            ActiveVoiceSource.MEDIA_PLAYER -> {
+                val mpPlaying = synchronized(playerLock) {
+                    runCatching { voicePlayer?.isPlaying == true }.getOrDefault(false)
+                }
+                mpPlaying || now < voiceExpectedEndMonoMs
+            }
+            ActiveVoiceSource.PIPER -> {
+                if (piper.tracksPlaybackState()) {
+                    piper.isSpeaking()
+                } else {
+                    now < voiceExpectedEndMonoMs
+                }
+            }
+            ActiveVoiceSource.SYSTEM_TTS -> {
+                val ttsSpeaking = runCatching { tts?.isSpeaking == true }.getOrDefault(false)
+                ttsSpeaking || now < voiceExpectedEndMonoMs
+            }
+        }
+    }
+
+    /**
+     * 答对题目后的统一「完整播音 + 低龄幼儿认知与情绪消化缓冲」等待：
+     * 1. 等待当前表扬/讲解语音（外置苏瑶 MP3 / 内置 raw MP3 / 离线 Piper / 系统 TTS）**100% 播完**，绝不半句切题；
+     * 2. 语音播完后再安静停留 [postVoiceBufferMs]（默认 1150ms），给 2–6 岁幼儿充足的视觉庆祝与心理缓冲时间；
+     * 3. 即使静音或语音极短，也保证从答对时刻 [startedAtMonoMs] 起算总停留不少于 [minTotalCelebrationMs]（默认 2750ms）。
+     */
+    suspend fun awaitVoiceAndToddlerBuffer(
+        startedAtMonoMs: Long = voiceStartMonoMs,
+        postVoiceBufferMs: Long = DEFAULT_TODDLER_POST_VOICE_BUFFER_MS,
+        minTotalCelebrationMs: Long = DEFAULT_MIN_CELEBRATION_HOLD_MS
+    ) {
+        val callEntryMs = nowMonoMs()
+        val effectiveStartMs = if (
+            startedAtMonoMs > 0L &&
+            callEntryMs - startedAtMonoMs <= MAX_VOICE_COMPLETION_WAIT_MS
+        ) {
+            minOf(startedAtMonoMs, callEntryMs)
+        } else {
+            callEntryMs
+        }
+        val voiceDeadlineMs = callEntryMs + MAX_VOICE_COMPLETION_WAIT_MS
+        while (nowMonoMs() < voiceDeadlineMs && isVoiceCurrentlyActive()) {
+            delay(VOICE_POLL_INTERVAL_MS)
+        }
+        if (postVoiceBufferMs > 0L) {
+            delay(postVoiceBufferMs)
+        }
+        val remainingHoldMs = (effectiveStartMs + minTotalCelebrationMs) - nowMonoMs()
+        if (remainingHoldMs > 0L) {
+            delay(remainingHoldMs)
         }
     }
 
     private fun stopCurrentVoice() {
+        voicePlaybackGen.incrementAndGet()
         lastRawDurationMs = 0L
+        activeVoiceSource = ActiveVoiceSource.NONE
+        voiceExpectedEndMonoMs = 0L
+        activeTtsUtteranceId = null
+        pendingTtsText = null
         synchronized(playerLock) {
             voicePlayer?.let { mp ->
                 runCatching {
@@ -360,64 +616,90 @@ class KidsAudioManager(
 
     /** 温暖木积木轻叩移焦音（柔和圆润不刺耳） */
     fun playFocusTick() {
-        playCachedPcmSfx(WarmUiSfx.focusTickPcm)
+        playReusableStaticSfx(SfxKind.FOCUS_TICK)
     }
 
     /** 绘本风三和弦上升星光钟琴鼓励音效（C5 → E5 → G5+C6） */
     fun playSuccessChime() {
-        playCachedPcmSfx(WarmUiSfx.successChimePcm)
+        playReusableStaticSfx(SfxKind.SUCCESS_CHIME)
     }
 
     /** 温柔圆润的双木琴提示音（E4 → C4，零挫败感） */
     fun playGentleRetry() {
-        playCachedPcmSfx(WarmUiSfx.gentleRetryPcm)
+        playReusableStaticSfx(SfxKind.GENTLE_RETRY)
     }
 
-    private fun playCachedPcmSfx(samples: ShortArray) {
-        if (samples.isEmpty()) return
-        runCatching {
-            val sampleRate = WarmUiSfx.SAMPLE_RATE
-            val durationMsLong = (samples.size * 1000L) / sampleRate + 70L
-            val minBuf = AudioTrack.getMinBufferSize(
-                sampleRate,
-                AudioFormat.CHANNEL_OUT_MONO,
-                AudioFormat.ENCODING_PCM_16BIT
-            ).coerceAtLeast(samples.size * 2)
-            val format = AudioFormat.Builder()
-                .setSampleRate(sampleRate)
-                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                .build()
-            val track = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                AudioTrack.Builder()
-                    .setAudioAttributes(sfxAttributes)
-                    .setAudioFormat(format)
-                    .setBufferSizeInBytes(minBuf)
-                    .setTransferMode(AudioTrack.MODE_STATIC)
-                    .build()
-            } else {
-                @Suppress("DEPRECATION")
-                AudioTrack(
-                    sfxAttributes,
-                    format,
-                    minBuf,
-                    AudioTrack.MODE_STATIC,
-                    AudioManager.AUDIO_SESSION_ID_GENERATE
-                )
-            }
-            if (track.state != AudioTrack.STATE_INITIALIZED) {
-                track.release()
-                return@runCatching
-            }
-            track.write(samples, 0, samples.size)
-            track.play()
-            mainHandler.postDelayed({
-                runCatching {
-                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
-                    track.release()
+    /**
+     * 复用 3 条常驻 `MODE_STATIC` AudioTrack 播放交互短音效，避免高频遥控器移焦反复创建/销毁 AudioTrack
+     * 导致低配 Android TV AudioFlinger 通道耗尽或卡顿。
+     */
+    private fun playReusableStaticSfx(kind: SfxKind) {
+        if (isReleased) return
+        synchronized(sfxLock) {
+            if (isReleased) return
+            runCatching {
+                val track = getOrCreateStaticSfxTrackLocked(kind) ?: return@runCatching
+                if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
+                    track.stop()
                 }
-            }, durationMsLong)
+                val reloadResult = track.reloadStaticData()
+                if (reloadResult != AudioTrack.SUCCESS) {
+                    runCatching { track.release() }
+                    sfxTracks.remove(kind)
+                    val recreated = getOrCreateStaticSfxTrackLocked(kind) ?: return@runCatching
+                    recreated.play()
+                } else {
+                    track.play()
+                }
+            }.onFailure {
+                runCatching { sfxTracks.remove(kind)?.release() }
+            }
         }
+    }
+
+    private fun getOrCreateStaticSfxTrackLocked(kind: SfxKind): AudioTrack? {
+        val existing = sfxTracks[kind]
+        if (existing != null && existing.state == AudioTrack.STATE_INITIALIZED) {
+            return existing
+        }
+        existing?.let { runCatching { it.release() } }
+        val samples = kind.samplesProvider()
+        if (samples.isEmpty()) return null
+        val sampleRate = WarmUiSfx.SAMPLE_RATE
+        val minBuf = AudioTrack.getMinBufferSize(
+            sampleRate,
+            AudioFormat.CHANNEL_OUT_MONO,
+            AudioFormat.ENCODING_PCM_16BIT
+        ).coerceAtLeast(samples.size * 2)
+        val format = AudioFormat.Builder()
+            .setSampleRate(sampleRate)
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build()
+        val track = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            AudioTrack.Builder()
+                .setAudioAttributes(sfxAttributes)
+                .setAudioFormat(format)
+                .setBufferSizeInBytes(minBuf)
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .build()
+        } else {
+            @Suppress("DEPRECATION")
+            AudioTrack(
+                sfxAttributes,
+                format,
+                minBuf,
+                AudioTrack.MODE_STATIC,
+                AudioManager.AUDIO_SESSION_ID_GENERATE
+            )
+        }
+        if (track.state != AudioTrack.STATE_INITIALIZED) {
+            track.release()
+            return null
+        }
+        track.write(samples, 0, samples.size)
+        sfxTracks[kind] = track
+        return track
     }
 
     /** True when neither Piper pack nor system TTS can speak dynamic lines. */
@@ -446,7 +728,7 @@ class KidsAudioManager(
     }
 
     /**
-     * 答错：简短安抚 + 完整播完后自动重读题目（预置配音按 MediaPlayer 真实时长等待，绝不半句截断）。
+     * 答错：简短安抚 + 完整播完并留出从容缓冲后自动重读题目（绝不半句截断）。
      */
     fun speakWrongThenReplayQuestion(
         scope: CoroutineScope,
@@ -458,26 +740,24 @@ class KidsAudioManager(
         replayAction: (() -> Unit)? = null
     ) {
         playGentleRetry()
+        val hintStartMs = nowMonoMs()
         val matchedCustomKey = extraGentleHintRawKey?.takeIf { it.isNotBlank() }
             ?: extraGentleHint?.takeIf { it.isNotBlank() }?.let {
                 VoiceRawResources.rawKeyForText(currentLanguage.code, it)
             }
-        val spokenHintText = if (matchedCustomKey != null && !extraGentleHint.isNullOrBlank()) {
+        if (matchedCustomKey != null && !extraGentleHint.isNullOrBlank()) {
             speakByKey(extraGentleHint, matchedCustomKey)
-            extraGentleHint
         } else {
             val defaultGentle = KidsVoicePhrases.gentleWrongHint(language)
             speak(defaultGentle, VoiceCue.FEEDBACK_RETRY)
-            defaultGentle
-        }
-        val pauseMs = if (lastRawDurationMs > 0L) {
-            (lastRawDurationMs + 280L).coerceIn(1500L, 6500L)
-        } else {
-            estimatePauseAfterSpeech(spokenHintText)
         }
         pendingReplayJob?.cancel()
         pendingReplayJob = scope.launch {
-            delay(pauseMs)
+            awaitVoiceAndToddlerBuffer(
+                startedAtMonoMs = hintStartMs,
+                postVoiceBufferMs = 650L,
+                minTotalCelebrationMs = 1950L
+            )
             if (replayAction != null) {
                 replayAction()
             } else if (questionFallback.isNotBlank() || !questionRawKey.isNullOrBlank()) {
@@ -486,17 +766,30 @@ class KidsAudioManager(
         }
     }
 
-    private fun estimatePauseAfterSpeech(text: String): Long {
-        val cjkHeavy = text.any { it.code in 0x4E00..0x9FFF || it.code in 0x3040..0x30FF || it.code in 0xAC00..0xD7AF }
-        val perUnit = if (cjkHeavy) 185L else 100L
-        return (text.length * perUnit).coerceIn(1800L, 4600L)
+    private fun estimateSpeechDurationMs(text: String): Long {
+        val cjkHeavy = text.any {
+            it.code in 0x4E00..0x9FFF || it.code in 0x3040..0x30FF || it.code in 0xAC00..0xD7AF
+        }
+        val perUnit = if (cjkHeavy) 215L else 100L
+        return (text.length * perUnit + 260L).coerceIn(1850L, 5800L)
     }
 
     fun release() {
+        isReleased = true
+        mainHandler.removeCallbacksAndMessages(null)
         pauseAudio()
         synchronized(playerLock) {
             runCatching { voicePlayer?.release() }
             voicePlayer = null
+        }
+        synchronized(sfxLock) {
+            sfxTracks.values.forEach { track ->
+                runCatching {
+                    if (track.playState == AudioTrack.PLAYSTATE_PLAYING) track.stop()
+                    track.release()
+                }
+            }
+            sfxTracks.clear()
         }
         piper.release()
         runCatching { tts?.shutdown() }
@@ -505,6 +798,10 @@ class KidsAudioManager(
 
     companion object {
         private const val TAG = "KidsAudio"
+        private const val VOICE_POLL_INTERVAL_MS = 70L
+        private const val MAX_VOICE_COMPLETION_WAIT_MS = 7800L
+        const val DEFAULT_TODDLER_POST_VOICE_BUFFER_MS = 1150L
+        const val DEFAULT_MIN_CELEBRATION_HOLD_MS = 2750L
     }
 }
 

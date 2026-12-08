@@ -1,95 +1,52 @@
-# External question packs (no APK reinstall)
+# External Islands, Custom Images (`PNG`/`WebP`), Course Packs & Sharded `O(1)` Serena Audio Packs
 
 **[简体中文](EXTERNAL_CONTENT.zh-CN.md)**
 
-Every built-in mini-game reads its **manifest** from the app's **private external storage**. Paths match those under `assets/`: **if a file exists on disk, it wins**; otherwise the APK bundled copy is used. After changing files, restart the app — no reinstall.
+Magic Forest Quest supports full hot-extensibility from the app's **private external directory** (`Android/data/com.example.tvgame/files/content/`) paired with **`lite` / `full` Gradle product flavors + ABI splits**:
+1. **External Whole-Island Expansion (10th+ Islands)**: Drop `*.json` into `content/islands/` (or embed `"island": { ... }` inside a pack manifest). When total islands exceed 9, `HomeIslandScreen` automatically activates **D-pad `3 × 3` cross-page navigation** (`◀ Islands 1/2 ▶`).
+2. **External Custom Illustrations (`content/images/*.png`, `*.webp`, `*.jpg`)**: Drop transparent `.png` or `.webp` illustrations into `content/images/`. External island Home icons, CategoryHub level cards, all 5 Montessori 3-Act encyclopedia engines, and `color_match` item catalogs render external bitmaps directly—backed by TV memory-safe power-of-2 `BitmapFactory` downsampling (`<= 512px`), a `16 MB LruCache`, and `lastModified` hot-reload invalidation.
+3. **Sharded `O(1)` External MP3 Voice Playback (`content/audio/` & `content/audio/packs/`)**:
+   - `ExternalContentStorage` maintains an in-memory `O(1)` `HashMap<String, File>` audio snapshot (with a 2,000 ms `stat()` throttle so rapid D-pad navigation performs zero main-thread disk `stat()` calls), scanning `content/audio/packs/<packId>/*.mp3` first and allowing root `content/audio/*.mp3` files to override.
+   - The default **`lite` flavor** bundles `580` Tier-0 starter cues (`11.12 MiB`) and fetches the remaining `2,387` Serena cues on demand (`serena_zh_courses`, `serena_en_core`, `serena_en_courses`) via Aliyun OSS + GitHub Release 32KB range-probe racing (or offline staged ZIPs in `content/downloads/`), manageable from **Parent Center -> 🔊 Voice Packs**. The **`full` flavor** bundles all `2,967` cues (`66.84 MiB`) for 100% zero-download offline deployments.
+4. **External Course Packs & Built-In Overrides**: Drop `*_manifest.json` into `content/packs/` for new hub cards across any built-in or external island.
 
-## Folder
+## Device Storage Layout
 
 ```text
-Android/data/com.example.tvgame/files/content/
+/sdcard/Android/data/com.example.tvgame/files/content/
+├── islands/    # External island definitions (e.g., space_island.json -> 10th "Space Island")
+├── images/     # External custom transparent illustrations (*.png / *.webp / *.jpg, 6 Space Island clay artworks)
+├── packs/      # External course manifests (13 official example packs across all 10 islands)
+├── downloads/  # Optional offline staged Serena ZIP packs (serena-zh-courses-v1.zip, etc.)
+└── audio/      # Direct external MP3 audio root (highest override priority, 64 Serena MP3s for Space Island)
+    └── packs/  # Sharded on-demand Serena packs indexed in O(1) memory
+        ├── serena_zh_courses/  # 945 MP3s (25.60 MiB)
+        ├── serena_en_core/     # 497 MP3s (8.14 MiB)
+        └── serena_en_courses/  # 945 MP3s (22.28 MiB)
 ```
 
-Created on cold start via `mkdirs()`. On TV, use adb, a file manager (if it can reach app data), or your own delivery pipeline.
-
-## Mode 1: Replace built-in level questions (no new level card)
-
-Put a manifest with the **same filename** as built-in at the `content/` root, plus any referenced files:
-
-| Game | Same-name files (`content/` root) | `gameType` |
-|------|-----------------------------------|------------|
-| Color match levels 1 / 2, fruit detective | `color_match_level1_manifest.json`, etc. + `color_match/...` | `color_match` |
-| Counting sheep | `number_sheep_count_manifest.json` | `number_count` |
-| More or less | `number_compare_more_manifest.json` | `number_compare` |
-| Bear size ordering | `logic_bear_sort_manifest.json` | `logic_bear_sort` |
-| Color cauldron | `color_mix_cauldron_manifest.json` | `color_mix` |
-| Instrument listening | `music_instrument_quiz_manifest.json` | `music_listen` |
-
-Copy the tree from `app/src/main/assets/` (including `color_match/`), edit questions, then **force-stop and reopen** the app (no APK reinstall).
-
-### adb example (emulator / authorized TV)
+## Build Flavors & ABI Splits
 
 ```bash
-adb shell mkdir -p /sdcard/Android/data/com.example.tvgame/files/content/color_match/level1
-adb push app/src/main/assets/color_match/items_fruits.json \
-  /sdcard/Android/data/com.example.tvgame/files/content/color_match/items_fruits.json
-adb push app/src/main/assets/color_match_level1_manifest.json \
-  /sdcard/Android/data/com.example.tvgame/files/content/color_match_level1_manifest.json
-# push your edited ch01.json, etc.
+# Run unit tests across both Lite and Full flavors
+./gradlew :app:testLiteDebugUnitTest :app:testFullDebugUnitTest
+
+# Build per-ABI & universal APKs for Lite (on-demand voice packs) and Full (all 2,967 MP3s bundled)
+./gradlew :app:assembleLiteRelease :app:assembleFullRelease -Ptvgame.signReleaseWithDebugKey=true
+
+# Re-partition MP3s and regenerate deterministic Serena ZIP archives + serena_voice_packs.json
+python3 scripts/split_serena_voice_packs.py
 ```
 
-## Mode 2: New level-select card (external pack)
+## One-Command ADB Sideload Script
 
-Place a new `*_manifest.json` under `content/packs/` with a **`plugin`** block (same shape as chapter metadata; see below).
+```bash
+# 1. Push only the new external 10th island "Space Island" (island JSON + 6 PNG/WebP images + 3 packs + 64 external MP3s)
+./scripts/push_example_content_pack.sh --space --restart
 
-On startup, `GamePluginRegistry.registerExternalContentPacks` scans and registers; **only one registration per `plugin.id`**.
+# 2. Push Space Island + all 13 external course packs, custom images, and external audio across all 10 islands
+./scripts/push_example_content_pack.sh --restart
 
-### Example `content/packs/summer_pack_manifest.json`
-
-```json
-{
-  "version": 1,
-  "packId": "summer_pack",
-  "itemsAsset": "color_match/items_fruits.json",
-  "plugin": {
-    "id": "ext_summer_colors",
-    "categoryId": "color",
-    "ageMin": 3,
-    "ageMax": 5,
-    "title": { "zh": "夏日加题", "en": "Summer pack" },
-    "subtitle": { "zh": "外置题库", "en": "External" },
-    "levelTitle": { "zh": "颜色岛 · 夏日加题", "en": "Color Island · Summer" }
-  },
-  "chapters": [
-    {
-      "id": "ch01",
-      "title": { "zh": "第一章", "en": "Chapter 1" },
-      "questionsAsset": "color_match/packs/summer/ch01.json"
-    }
-  ]
-}
+# 3. Clean all external packs, images, and audio to restore the 9 built-in islands
+./scripts/push_example_content_pack.sh --clean
 ```
-
-`ch01.json` matches built-in chapter files (`questions` array). `itemsAsset` / `questionsAsset` paths are relative to the **`content/` root**.
-
-Template in repo: [`content_pack_example/summer_pack_manifest.json`](content_pack_example/summer_pack_manifest.json).
-
-### Validate the example pack
-
-| Method | Command |
-|--------|---------|
-| Automated (recommended) | `./gradlew :app:testDebugUnitTest --tests com.example.tvgame.game.ExternalContentExamplePackTest` |
-| On a connected device | `./scripts/push_example_content_pack.sh`, force-stop app, open Color island — look for the example summer card |
-
-The unit test installs `content_pack_example/` into a fake external dir and checks scanning, `parseMeta`, `ColorMatchJsonLoader.loadPack`, and `registerExternalContentPacks`.
-
-## Limits
-
-- External packs can only use existing game types (color match, count, compare, sort, mix, listen) — not new interactions.
-- Mix option ids: `orange` / `green` / `purple` only. Listen: `DRUM` / `PIANO` / `BELL` only. Sort `initialOrder`: `LARGE` / `MEDIUM` / `SMALL` only.
-- After editing external files, **restart the app** (no hot reload yet).
-
-## Code entry points
-
-- [`ExternalContentStorage.kt`](app/src/main/java/com/example/tvgame/game/ExternalContentStorage.kt)
-- [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ExternalColorPackRegistrar.kt`](app/src/main/java/com/example/tvgame/plugin/ExternalColorPackRegistrar.kt)

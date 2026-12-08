@@ -1,93 +1,92 @@
 # Magic Forest Quest · Product Introduction
 
-> **Turn your living-room TV into a 3D picture-book learning theater for ages 2–6.**  
-> Eye-friendly 10-foot viewing · Pure TV remote control · Zero-reading full voice guidance · 4-tier 48-day spiral curriculum
+> **Turn your living-room TV into a 3D clay picture-book learning theater for ages 2–6.**  
+> Eye-friendly 10-foot viewing · Pure TV remote control · 9 built-in islands + external hot-expansion · 4-tier 120-day (330-part) spiral curriculum · 2,967 offline bilingual neural voice cues
 
 ---
 
-## 1. Vision & Product Positioning
+## 1. Vision & Major Upgrade Highlights
 
-Young children aged 2 to 6 thrive on curiosity and play, yet close-up phone and tablet screens often bring eye strain and solo-screen anxiety. The family television offers a naturally healthier **10-foot viewing distance**, a calmer pace, and a warm shared space in the living room.
+Young children aged 2 to 6 thrive on wonder and hands-on discovery, yet close-up phone and tablet screens often bring eye strain and solo-screen fatigue. The living-room television offers a naturally healthier **10-foot viewing distance**, calmer pacing, and a warm shared space for families.
 
-**Magic Forest Quest** is a **3D clay picture-book early-learning app** purpose-built from the ground up for Android TV and living-room streaming boxes. Rather than porting touch-and-drag mobile mechanics or text-heavy menus onto a big screen, every adventure is crafted around **a standard TV remote (`▲ ▼ ◀ ▶` D-pad, `OK`, and `Back`)**. Pre-readers follow warm, zero-latency spoken prompts to part rustling bushes, shake fruit trees, pour bubbling primary paints, couple pattern trains, balance number-bond river boats, and navigate forest mazes—building color sense, numeracy, spatial reasoning, and executive function in joyful 5-to-10-minute daily sessions.
+**Magic Forest Quest** is a **3D clay picture-book early-learning app** purpose-built from the ground up for Android TV and streaming boxes. Instead of porting touch-and-drag mobile mechanics or text-heavy menus onto a big screen, every interaction is crafted around **a standard TV remote (`▲ ▼ ◀ ▶` D-pad, `OK`, and `Back`)**. Pre-readers follow warm, zero-latency spoken guidance across **9 themed floating islands** (plus zero-reinstall external islands like **Space Island**) and **15 interactive theater engines**—shaking rainbow orchard trees, mixing bubbling cauldron paints, coupling pattern trains, hatching spotted dinosaur eggs, dispatching rescue trucks, and exploring four-season rainbow science in joyful 5-to-10-minute daily sessions.
 
 ### At a Glance
 
-| Dimension | Core Experience |
+| Dimension | Core Experience & Upgraded Specifications |
 | :--- | :--- |
 | **Target Ages** | **Ages 2–6** across four developmentally distinct tiers (Age 2, Age 3, Age 4, and Ages 5–6) |
-| **Control Model** | **Pure D-Pad Remote Play** (`▲ ▼ ◀ ▶` to move focus · `OK` to interact · `↩` safe back)—zero touch or mouse required |
-| **Curriculum Scope** | **4 Age Tiers × 12 Days = 48 Spiral Daily Blueprints**, plus four free-play themed floating islands |
-| **Pedagogy** | Montessori-inspired **Watch → Follow → Quiz** fading scaffolds + **New Concept → Flashback → Cross-Skill Treat** daily playlists |
-| **Visual Aesthetic** | **3D Clay Picture-Book** craft with warm cream surfaces, extruded toy-block cards, soft top-left sunlight, and gentle ground shadows |
-| **Voice & Languages** | **9 UI Languages** with **1,300+ built-in offline bilingual neural voice & instrument clips** for instant playback even offline |
-| **Rewards & Care** | **2-Stage Manual Treasure Chest**, **12 Talking Die-Cut Stickers**, **Multi-Child Profiles**, **12-Day Parent Skill Map**, and **Starry Eye-Care Gate** |
+| **Control Model** | **Pure D-Pad Remote Play** (`▲ ▼ ◀ ▶` to move focus · `OK` to interact · `↩` safe back)—zero touch or reading required |
+| **Curriculum Scope** | **4 Age Tiers × 30 Days = 120 Spiral Daily Blueprints (330 daily playlist parts total)** with mid-session resume |
+| **Island World** | **9 Built-in Islands** on a zero-scroll **`3×3` Home Grid** (Color, Number, Logic, Animal, Vehicle, Dino, Garden, Weather, Music) + **External 10th+ Island Paging (`Space Island`)** |
+| **Theater Engines** | **15 Native TV Interactive Engines** spanning math, logic, spatial coding, music rhythm, and 5 three-act nature/science worlds |
+| **Visual Craft** | **Upgraded 2.5D/3D Clay Picture-Book Artwork** with warm cream cards, top-left volumetric lighting, dual-catchlight characters, and soft ground shadows |
+| **Voice & Languages** | **9 UI Languages**, **2,967 offline bilingual neural MP3 cues** (`Qwen3-TTS` *Serena* voice) with `O(1)` memory lookup + **Piper ONNX dynamic offline TTS** |
+| **APK Editions** | **`Lite` On-Demand APK (~25–26 MiB per ABI, 580 starter cues + dual-CDN raced packs)** and **`Full` Air-Gapped Offline APK (~81–82 MiB, all 2,967 cues built in)** |
+| **Rewards & Care** | **2-Stage Manual Treasure Chest**, **17 Talking Die-Cut Stickers (`9×2` Album)**, **`3×10` 30-Day Parent Skill Map**, **Multi-Child Profiles**, and **Starry Eye-Care Gate** |
 
 ---
 
 ## 2. Why Native to the Living-Room Big Screen?
 
-1. **Eye-Friendly Distance & Soothing Picture-Book Palette**  
-   Children sit comfortably back on the couch instead of hunching inches from glass. Every scene uses low-glare warm cream cards (`#FFFBF2`), layered sage meadow hills, and soft sky gradients (`#CFEAF7 → #FBF3E2`)—eliminating harsh pure-white glare and frantic visual noise.
+1. **Healthy Viewing Distance & Unified 3D Clay Picture-Book Craft**  
+   Children sit comfortably back on the couch instead of hunching inches from glass. Every screen uses low-glare warm cream cards (`#FFFBF2`), layered sage hills, and soft sky gradients (`#CFEAF7 → #FBF3E2`). Every character, animal, dinosaur, vehicle, fruit cross-section, weather prop, and die-cut medal is rendered with tactile 3D clay shading, unified top-left warm lighting, and crisp readability at 10 feet.
 2. **Tactile D-Pad Mechanics Matched to Motor Development**  
-   Remote complexity scales gently with age: two-year-olds experience instant cause-and-effect delight with a single `OK` press, three- and four-year-olds master `◀ ▶` choices and active count-and-stop inhibition, and five- to six-year-olds steer four-way D-pad mazes and sequence three-step movement commands. Every focus move responds with a crisp wooden tick, a glowing golden halo, and a buoyant 3D card lift.
-3. **Zero-Reading, Frustration-Free Montessori Scaffolding**  
-   No child needs to read a single word, and there are never harsh buzzers or stressful timers. Lessons flow naturally through **Watch** (isolated concept & clear positive/negative contrast) → **Follow** (two-stage fading visual pointers and focus-shift practice) → **Quiz** (independent choice with gentle spoken reassurance and an automatic rescue pointer after two consecutive slips).
+   Remote complexity scales naturally with age: 2-year-olds delight in single-press `OK` cause-and-effect reveals (parting bushes, cracking dino eggs, shaking fruit trees); 3- and 4-year-olds practice `◀ ▶` multi-attribute choices and active count-and-stop inhibitory control; 5- to 6-year-olds steer 4-way D-pad forest mazes, solve `3×3` animal treehouse sudoku, and pre-program 3-step coding routes.
+3. **Frustration-Free Montessori Watch → Follow → Quiz Scaffolding**  
+   There are never harsh buzzers or countdown timers. Lessons flow through **① Watch / Meet** (isolated concept or animated 3-act discovery) → **② Follow** (bouncing visual pointers and guided focus practice) → **③ Quiz** (independent thinking with gentle spoken reassurance and an automatic rescue halo after two consecutive slips).
 
 ---
 
-## 3. Four-Tier, 48-Day Spiral Curriculum (Ages 2–6)
+## 3. Four-Tier, 120-Day Spiral Curriculum (330 Daily Parts)
 
-Grounded in early-childhood cognitive milestones, Magic Forest Quest provides **four independent 12-day learning paths (48 daily blueprints in total)**. Each day's **Today's Stage** weaves together **① Primary Theater Lesson → ② Ebbinghaus Flashback Review → ③ Auditory or Causal Discovery Treat**, with seamless mid-session checkpoints so families can pause and resume anytime.
+Grounded in early-childhood cognitive and science milestones, Magic Forest Quest provides **four independent 30-day learning paths (120 daily blueprints / 330 playlist parts)**. Days 1–18 build foundational color, numeracy, geometry, spatial reasoning, patterning, and musical ear; Days 19–30 weave in Animal Ecology, Vehicles & Road Safety, Prehistoric Dinosaurs, Garden Botany & Nutrition, and Four-Season Weather Science. Each day's **Today's Stage** chains **① Primary Theater Lesson → ② Ebbinghaus Flashback Review → ③ Cross-Skill Discovery Treat**.
 
-| Curriculum Tier | Age Group | Daily Rhythm | Remote Interaction Level | Core Cognitive Milestones & Signature Lessons |
+| Curriculum Tier | Age Group | Scope & Daily Rhythm | Remote Interaction Level | Core Milestones & Signature Lessons |
 | :--- | :--- | :--- | :--- | :--- |
-| **🌱 Sensory Sprouts** | Age 2 (Toddler) | ~4 min · 2 parts/day | Single-press `OK` cause & effect + high-contrast `◀ ▶` pairs | **Object permanence, primary colors (red/yellow/blue), everyday pairing, animal & nature sounds**<br>*Highlights*: Long-Eared Peek-a-Boo, Bright Red Apple, Big Umbrella for Elephant, Who Goes Woof? |
-| **🌿 Sorting & Counting** | Age 3 (Pre-K) | ~5–6 min · 3 parts/day | 2–3 option `◀ ▶` selection + active count-and-stop control | **Basic shapes (circle/square/triangle), functional sorting, embodied counting `1–4`, spatial words, size order**<br>*Highlights*: Rolling Round Wheels, Sort Toys & Fruits, Hedgehog Takes 3, Up/Down/Inside/Out, Three Bears Size Order |
-| **🎈 Patterns & Relations** | Age 4 (Kindergarten) | ~7 min · 3 parts/day | Multi-attribute filtering + two-step causal & sequence reasoning | **Color × shape × size synthesis, primary color mixing, `AB/AABB/ABC` pattern trains, shadow silhouettes, number conservation**<br>*Highlights*: Balloon Dual Patch, Magic Color Pot, Choo-Choo AB Train, Little Seed Story Order, Same Count Wide or Tight |
-| **🚀 Logic & Readiness** | Ages 5–6 (School Prep) | ~8–10 min · 3 parts/day | 4-way D-pad spatial navigation + multi-clue deduction & pre-coding | **Make-5 / Make-10 number bonds & subtraction, `2×2 & 3×3` sudoku, mirror symmetry, D-pad mazes, working memory & 3-step coding**<br>*Highlights*: Make-10 River Boats, 3×3 Treehouse Sudoku, Butterfly Mirror Wings, Squirrel Shop Memory, 3-Step Coding Bear |
+| **🌱 Sensory Sprouts** | Age 2 (Toddler) | **30 Days · 60 Parts**<br>2 parts/day · ~4 min | Single-press `OK` reveals + high-contrast `◀ ▶` pairs | **Object permanence, 7 orchard colors, everyday pairing, farm animals, busy vehicles, hatching dino eggs, garden produce & rain gear**<br>*Highlights*: Long-Eared Peek-a-Boo, Bright Red Apple, Fire Truck to the Rescue, Hatching Dino Egg, Yellow Rain Umbrella |
+| **🌿 Sorting & Counting** | Age 3 (Pre-K) | **30 Days · 90 Parts**<br>3 parts/day · ~5–6 min | 2–3 option `◀ ▶` selection + active count-and-stop | **Shape workshop, 7-color rainbow orchard, embodied counting `1–5`, spatial words, animal homes & moms, builder trucks, Triceratops armor, fruit slice stars & four seasons**<br>*Highlights*: Master Shape Workshop, Hedgehog Takes 3, Baby & Mom Reunion, Watermelon & Apple Star, Fly Kites & Snowman |
+| **🎈 Patterns & Relations** | Age 4 (Kindergarten) | **30 Days · 90 Parts**<br>3 parts/day · ~7 min | Multi-attribute filtering + two-step causal & sequence logic | **2D/3D patches, Magic & Master Paint Cauldron, `AB/AABB/ABC` trains & life-cycle stories, `5–8` conservation, animal pawprints, traffic lights, Pterosaurs, corn-to-popcorn & rainbow water science**<br>*Highlights*: Master Alchemy Cauldron, Same Count Wide or Tight, Stripes & Pawprints, Corn to Popcorn, Rainbow Water Science |
+| **🚀 Logic & Readiness** | Ages 5–6 (School Prep) | **30 Days · 90 Parts**<br>3 parts/day · ~8–10 min | 4-way D-pad navigation + multi-clue deduction & pre-coding | **`1–10` full pasture, Make-8/10 & subtraction boats, `2×2 & 3×3` sudoku, mirror wings, D-pad mazes & 3-step coding, rocket & sub command, dino fossil dig, botany lab & water cycle**<br>*Highlights*: Make-8 & Make-10 Boats, 3×3 Treehouse Sudoku, 3-Step Coding Bear, Dino Fossil Expedition, Chief Weather Wizard |
 
 ---
 
-## 4. Four Exploration Islands & Ten Interactive Theater Engines
+## 4. Nine Built-In Islands + Seamless External Island Expansion
 
-Alongside the guided **Today's Stage** spotlight on the left of the home screen, children can freely hop across a **2×2 grid of four floating islands**—**Color Island**, **Number Island**, **Logic Island**, and **Music Island**. Under the hood, ten purpose-built TV theater engines turn abstract concepts into tangible picture-book play:
+The home screen pairs **Today's 3-Part Stage** on the left with a zero-scroll **`3×3` Nine-Island Grid** on the right. Dropping a custom island definition into the external content folder automatically activates a bottom **`◀ Islands 1/2 ▶` D-pad cross-page navigator**:
 
-1. **Peek & Pair Theater**: Wiggling bushes reveal twitching bunny ears or a fluffy squirrel tail; pressing `OK` parts the leaves and leads into everyday food and outfit pairing.
-2. **Sound Window & Rhythm Theater**: Children listen behind closed wooden shutters for barking puppies, gentle rain, steam whistles, fast vs. slow drumbeats, high bird notes vs. low bear tubas, and short-long rhythm echoes before flinging the window open.
-3. **Color Orchard & Mixing Cauldron**: Shake orchard trees to gather seven vibrant fruits, then pour red, yellow, and blue paint bottles into a bubbling cauldron to discover orange, green, and purple firsthand.
-4. **Shape & Multi-Clue Puzzle Workshop**: Snap round wheels onto wagons, square windows into cabins, and triangle roofs onto birdhouses—advancing to multi-attribute hot-air balloon patches, flashlight shadow detectives, and missing picture corners.
-5. **Sorting, Weather & Spatial Stage**: Separate edible fruits from wooden toys, dress forest friends for sunny, rainy, or snowy skies, spot birds above or below branches and puppies inside or outside cabins, and seat Big, Medium, and Small Bears.
-6. **Embodied Counting & Conservation Stage**: Knock on log-cabin doors for 1-to-1 counting, load berries onto Hungry Hedgehog's back and press the green flag right on the target number (training inhibitory control), and connect pinecones 1-to-1 to see Piagetian number conservation in action.
-7. **Pattern Train & Story Sequence Stage**: Couple the next car onto chugging `AB`, `AABB`, and `ABC` rainbow locomotives, and arrange three-act life-cycle cards from planted seed to blooming sunflower.
-8. **Number-Bond River Boat Stage**: Five-seat, eight-seat, and ten-frame wooden boats make addition and subtraction visual—showing at a glance how 7 frogs aboard leave 3 open seats to make 10, or how many remain when passengers hop ashore.
-9. **Treehouse Sudoku, Mirror Symmetry & Clue Elimination**: Deduce missing animal neighbors across `2×2` and `3×3` treehouse windows, match left-to-right mirror butterfly wings, combine geometric halves, and rule out crossed-out clues like a forest detective.
-10. **D-Pad Maze, Shop Memory & 3-Step Coding**: Steer Little Bear around rocks to golden honey jars with four-way arrows, memorize 2–3 grocery items at Squirrel Shop before the velvet curtain closes, and program three directional commands in advance to watch Coding Bear walk the path automatically.
-
----
-
-## 5. Tactile Treasure Chest Rewards & 12 Talking Stickers
-
-Every completed daily playlist or island quest culminates in a celebratory two-act **Mystery Treasure Chest** reveal:
-
-- **Hands-On Chest Opening**: A glowing crimson-and-gold chest rocks on stage beside cheering Little Bear. Pressing `OK` pops the golden star lock, sending warm light beams and colorful confetti skyward as a **16-lobe scalloped die-cut sticker** leaps from the chest with its signature celebratory voice line.
-- **Zero-Scroll 6×2 Sticker Home Album**: All 12 collectibles live on a single-screen `6×2` picture-book wall navigated effortlessly with the D-pad. Selecting any unlocked sticker makes it bounce, dance, and speak; locked slots display soft silhouettes and friendly voice hints pointing toward where to earn them next.
-- **12 Collectible Themes**: *Rainbow Basket, Magic Color Pot, Fluffy Sheep, Bear Trio, Happy Drum, Peek-a-Boo Bunny, Shape Builder, Berry Hedgehog, Pattern Captain, Forest Detective, River Boat Captain,* and *Maze Explorer*.
+1. **🍎 Color Island**: Seven vibrant fruit colors (red, yellow, blue, green, orange, purple grape, pink strawberry), Rainbow Seven Orchard, Magic Color Mixing Pot, 7-bottle Master Paint Cauldron, and multi-attribute color puzzles.
+2. **🐑 Number Island**: One & Many Stars, `1–10` two-row five-frame Sheep Meadow, Hungry Hedgehog count-and-stop, Piagetian pinecone conservation, five-frame fruit stalls, and Make-5 / Make-8 / Make-10 & subtraction river boats.
+3. **🧩 Logic Island**: Peek & Pair, Master Shape Workshop, Three Bears Size Order, Dual/Triple Balloon Patches, Shadow Detective, `AB/AABB/ABC` Pattern Trains, Life-Cycle Trilogy, `2×2 & 3×3` Treehouse Sudoku, Butterfly Mirror, Clue Elimination, D-Pad Forest Maze, Squirrel Shop Memory, and 3-Step Coding Bear.
+4. **🦁 Animal Island**: 35 sculpted 3D clay tokens across 6 modes—Farm Friends, Animal Baby & Mom, Favorite Foods, Cozy Animal Homes, Coats & Pawprints, and Animal Super Skills.
+5. **🚒 Vehicle Island**: 29 sculpted 3D clay vehicles across 6 modes—Busy Road Vehicles, Land/Sea/Sky, City Rescue Squad, Mighty Builder Trucks, Traffic Light Safety, and Rocket & Sub Fleet.
+6. **🦕 Dino Island**: 28 prehistoric 3D clay tokens across 6 modes—Gentle Dino Giants (Brachiosaurus), Horns & Armor (Triceratops, Stegosaurus, Ankylosaurus), Sky & Sea Reptiles, Dino Eggs & Babies, Dino Diets & T-Rex, and Dino Fossil Diggers.
+7. **🥕 Garden Island**: 28 botanical 3D clay tokens across 6 modes—Crunchy Veggies, Sweet Fruits, Soil/Vine/Tree Growth, Inside Fruit Slices (apple star core, watermelon, kiwi, pea pod), Rainbow Healthy Plate, and From Farm to Table.
+8. **🌈 Weather Island**: 28 atmospheric 3D clay tokens across 6 modes—Sun/Rain/Wind/Snow Sky, Four Seasons Wheel, Dress for Weather, Rainbow & Water Cycle Science, Four-Season Outdoor Fun, and Little Weather Host.
+9. **🥁 Music Island**: Wooden Sound Window (barking puppy, happy farm chorus, rain & thunder, weather & vehicle parade, fast/slow drumbeats, high bird & low bear pitch, rhythm echo, tempo & pitch concert) plus Drum, Piano, and Bell stage play.
+10. **🚀 Hot-Swappable 10th+ External Islands (Official Example: `Space Island`)**: Without rebuilding or reinstalling the APK, educators and parents can sideload JSON manifests, custom `256×256` `.png`/`.webp` 3D clay illustrations (decoded safely with `<=512px` downsampling and a `16 MB LruCache`), and external MP3 voice lines into `/sdcard/Android/data/com.example.tvgame/files/content/` to add whole new islands like **Space Island** (*Rocket Launchpad*, *Solar Sky Station*, *Astronaut Planet Explorer*) plus 13 official expansion packs.
 
 ---
 
-## 6. Thoughtful Features for Families & Parents
+## 5. Fifteen Purpose-Built TV Interactive Theater Engines
 
-- **Visual 12-Day Parent Curriculum Map**: Inside the profile and curriculum hub, parents get a single-screen `6×2` stepping-stone map showing mastered days, unlocked cognitive skill badges, daily 3-part lesson breakdowns, and learning goals—with one-click buttons to **jump straight into any day's lesson** or **pin a specific day to Today's Stage**.
-- **Independent Multi-Child Profiles**: Create separate avatars and age settings for siblings (for instance, a 2-year-old toddler and a 5-year-old big sibling). Curriculum tiers, star totals, sticker albums, and daily streaks stay completely independent.
-- **Starry Night Eye-Care Rest Gate**: After finishing a daily set of lessons, Magic Forest transitions gently into a moonlit starry night where a tucked-in sleeping bear invites children to rest their eyes and look far away. Continuing requires a parent to solve a quick two-number addition check with the remote.
-- **Zero-Latency Offline Neural Voice & 9 UI Languages**: Switch effortlessly among Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, Vietnamese, and Portuguese. Over **1,300 pre-synthesized bilingual neural voice lines and real instrument recordings** ship directly inside the app for instant, natural speech without requiring an internet connection, complemented by downloadable offline voice packs and system speech fallback.
-- **Adaptive TV Performance & Expandable Question Packs**: Automatically tunes shadows and ambient motion so animations gleam on modern 4K Smart TVs while remaining responsive on entry-level TV boxes—and supports local custom JSON question packs so families and educators can tailor fresh practice rounds using safe, built-in game templates.
+- **10 Math, Logic & Musical Theater Engines**: `PEEK_PAIR` (rustling bush & everyday pairing), `SOUND_WINDOW` (listening shutters & rhythm echo), `COLOR_LAB` (orchard harvest & bubbling paint cauldron), `SHAPE_BUILDER` (carpentry & multi-attribute patches), `SORT_SPACE` (sorting, weather outfits & 3-bear seating), `COUNT_STOP` (embodied counting & Piagetian conservation), `PATTERN_TRAIN` (`AB/AABB/ABC` locomotives & 3-act life cycles), `BOAT_SPLIT` (ten-frame number-bond & subtraction boats), `GRID_SYMMETRY` (`2×2/3×3` treehouse sudoku, mirror wings & clue deduction), and `MAZE_MEMORY` (4-way D-pad maze, shop curtain memory & 3-step coding bear).
+- **5 Three-Act (`Meet → Follow → Quiz`) Science & Encyclopedia Engines**: `ANIMAL_WORLD` (barn door & bush reveal), `VEHICLE_TOWN` (land/sea/sky dispatch & traffic lights), `DINO_WORLD` (rocking spotted dino egg hatch & fossil brush excavation), `VEGGIE_GARDEN` (root/vine/tree harvest & fruit cross-section lab), and `WEATHER_SEASONS` (parting clouds, rainbow water cycle & junior weather desk).
 
 ---
 
-## 7. Everyday Family Moments
+## 6. Two-Stage Treasure Chest & 17 Talking Die-Cut Stickers
 
-- **A Calm 8-Minute Evening Ritual**: Launch the TV straight onto *Today's Stage*, let your child press `OK` through a cohesive three-part adventure, pop open the sticker chest together, and wind down naturally when Sleeping Bear's starry eye-care screen appears—no meltdowns, no endless autoplay loops.
-- **Playful Bilingual Immersion**: Toggle between English, Chinese, and seven other interface languages from the top bar so children absorb everyday color, number, animal, and spatial vocabulary inside vivid, memorable contexts.
-- **One Big Screen for Growing Siblings**: Switch child profiles in two clicks so a toddler explores primary colors and animal sounds while an older sibling tackles 3×3 Treehouse Sudoku, mirror wings, and three-step coding on the very same television.
+- **Hands-On Treasure Chest Pop**: Completing a daily playlist or island quest drops a sparkling crimson-and-gold **Mystery Treasure Chest** onto center stage. Pressing `OK` pops the golden star lock, launching warm light beams and confetti as a **16-lobe scalloped die-cut sticker** leaps out with its celebratory voice line.
+- **Zero-Scroll `9×2` Sticker Home Wall**: All **17 talking collectibles** live on a single-screen `9×2` album wall. Joining the 12 classic forest medals (*Rainbow Basket, Magic Color Pot, Fluffy Sheep, Bear Trio, Happy Drum, Peek Bunny, Shape Carpenter, Berry Hedgehog, Pattern Captain, Forest Detective, River Captain, Maze Explorer*) are 5 new explorer badges: **Animal Ranger, Rescue Captain, Dino Explorer, Garden Chef,** and **Weather Wizard**.
+
+---
+
+## 7. Dual-Flavor Offline Neural Voice, 30-Day Parent Map & Family Care
+
+- **Visual `3×10` 30-Day Parent Curriculum Map**: A single-screen `3×10` stepping-stone map displays every mastered day, unlocked cognitive badge, and 3-part lesson breakdown across the active 30-day tier—with one-click **Jump & Play** or **Pin to Today's Stage**.
+- **2,967 Offline Bilingual Neural Voice Cues (`Lite` & `Full` Editions)**:
+  - Supports **9 UI Languages** (*Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, Vietnamese, Portuguese*).
+  - **2,967** warm bilingual storybook MP3 cues synthesized offline with **Qwen3-TTS-12Hz-1.7B** (*Serena* voice) and indexed via an **`O(1)` in-memory `HashMap`** so rapid D-pad navigation never blocks the UI thread.
+  - **`Lite` On-Demand Edition (`~25–26 MiB` single-ABI APK)** bundles 580 Tier-0 starter cues (`11.12 MiB`) and fetches 3 modular voice packs (`2,387` cues) via **Alibaba Cloud OSS + GitHub Release first-32KB dual-source racing + SHA-256 verification**, manageable anytime in **Parent Center → 🔊 Offline Voice Packs**; **`Full` Offline Edition (`~81–82 MiB` single-ABI APK)** embeds all 2,967 cues for 100% air-gapped classrooms. Custom external text is spoken offline via **Piper ONNX dynamic neural TTS**.
+- **Multi-Child Profiles & Starry Eye-Care Gate**: Separate avatars, age tiers, stars, and sticker walls for siblings—paired with a soothing moonlit **Starry Eye-Care Rest Screen** (featuring a tucked-in sleeping bear in a starry nightcap) and a parent math gate after completed daily sessions.

@@ -64,6 +64,7 @@ import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.RotatingSunburst
 import com.example.tvgame.ui.components.StickerRewardStage
+import com.example.tvgame.ui.components.StorybookSymbolText
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.TeachStageStep
 import com.example.tvgame.ui.components.TeachStageStrip
@@ -594,7 +595,7 @@ private fun ForestDpadMazeStage(
                                     audioManager.playSuccessChime()
                                     audioManager.speakEncouragement(language)
                                     scope.launch {
-                                        delay(1100L)
+                                        audioManager.awaitVoiceAndToddlerBuffer()
                                         if (roundIdx + 1 < maps.size) {
                                             roundIdx += 1
                                         } else {
@@ -882,7 +883,7 @@ private fun SquirrelShopMemoryStage(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1180L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < orders.size) {
                                                     roundIdx += 1
                                                 } else {
@@ -1078,7 +1079,7 @@ private fun CodingBearThreeStepStage(
                                 footprints = setOf(0 to 1, 1 to 1),
                                 modifier = Modifier.size(196.dp)
                             )
-                            Text(
+                            StorybookSymbolText(
                                 text = "▶  →  ▼  →  ▶",
                                 fontSize = 34.sp,
                                 fontWeight = FontWeight.ExtraBold,
@@ -1156,7 +1157,7 @@ private fun CodingBearThreeStepStage(
                                     .border(3.dp, if (i == puzzle.missingIndex) StarGold else MazeGreen, RoundedCornerShape(18.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
+                                StorybookSymbolText(
                                     text = shown?.symbol ?: "?",
                                     fontSize = 32.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -1221,7 +1222,7 @@ private fun CodingBearThreeStepStage(
                                                 }
                                                 audioManager.playSuccessChime()
                                                 audioManager.speakEncouragement(language)
-                                                delay(900L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < puzzles.size) {
                                                     roundIdx += 1
                                                 } else {
@@ -1244,7 +1245,7 @@ private fun CodingBearThreeStepStage(
                                     }
                                 ) {
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text(
+                                        StorybookSymbolText(
                                             text = optDir.symbol,
                                             fontSize = 44.sp,
                                             fontWeight = FontWeight.ExtraBold,

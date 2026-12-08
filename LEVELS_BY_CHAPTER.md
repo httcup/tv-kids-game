@@ -1,80 +1,44 @@
-# Level chapters vs content files
+# Level Chapters vs. Content Files
 
 **[简体中文](LEVELS_BY_CHAPTER.zh-CN.md)**
 
-The course in [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt) is one lesson a day. Home leads with today's lesson. Later lessons stay playable; opening one asks for a second OK.
+## 1. 4-Tier 120-Day Spiral Curriculum (`DailyCurriculum.kt` · 30 Days/Tier · 330 Daily Session Steps · 9 Islands)
 
-| Lesson | Unit | Goal | Pack |
-|--------|------|------|------|
-| 1–2 | Color | Red, yellow | `color_daily_red` · `color_daily_yellow` |
-| 3 | Color | Red & yellow review | `color_review_red_yellow` |
-| 4–6 | Color | Blue, green, orange | `color_daily_blue` · `green` · `orange` |
-| 7 | Color | Red + yellow = orange | Magic color pot |
-| 8 | Color | Five-color review | Fruit detective |
-| 9–11 | Number | 1, 2, 3 | `number_daily_1` · `_2` · `_3` |
-| 12 | Number | Review 1–3 | `number_review_1_3` |
-| 13–14 | Number | 4, 5 | `number_daily_4` · `_5` |
-| 15 | Number | More or less | Compare |
-| 16–18 | Size | Big / medium-small / line up | Bear sort rounds 1–2, 3–4, 5–6 |
+The spiral curriculum in [`DailyCurriculum.kt`](app/src/main/java/com/example/tvgame/data/DailyCurriculum.kt) spans **4 independent age tiers × 30 days = 120 daily blueprints (330 daily steps)** across **9 zero-scroll thematic islands** (`3 × 3` Home Grid, `9 × 2` 17-Sticker Home Wall, `3 × 10` 30-Day Parent Curriculum Map). Full syllabus: [`docs/AGE_CURRICULUM.md`](docs/AGE_CURRICULUM.md).
 
-## Color island (JSON by chapter)
+- **Age 2 Sensory Stage (30 days × 2 steps = 60 steps)**: Peek-a-boo, 5 fruit colors, feeding & dressing pairs, farm animals & tadpole-mom matching, road/sea/sky vehicles & fire trucks, gentle Brachiosaurus & hatching dino eggs, fresh veggies & sweet fruits, sunny/rainy skies & yellow rain umbrellas, and sound windows.
+- **Age 3 Sorting & Subitizing Stage (30 days × 3 steps = 90 steps)**: Circle/square/triangle workshop, 7-color rainbow orchard, `1–5` sheep & hedgehog take-N counting, animal diets & cozy homes, rescue heroes & builder trucks, Triceratops armor & dino mom nests, soil/tree/vine botany & fruit cross-sections, and four seasons & outdoor fun.
+- **Age 4 Pattern & Relation Stage (30 days × 3 steps = 90 steps)**: Dual-attribute patches, Master Paint Cauldron, `AB/AABB/ABC` pattern trains & life-cycle stories, `6–8` five-frame subitizing & Piaget conservation, animal coats/pawprints & skills, traffic-light safety, Pterosaur/sea reptiles & dino diets, rainbow healthy plates & corn-to-popcorn, and post-rain rainbow water science.
+- **Ages 5–6 Logic & Readiness Stage (30 days × 3 steps = 90 steps)**: `1–10` ten-frame pasture, Make-10 & subtraction river boats, Treehouse Sudoku & mirror symmetry, D-pad forest mazes & 3-step coding, space rockets & deep-sea submarines, dinosaur fossil excavation & prehistoric ecology, farm-to-table nutrition & botany fruit slices, and water cycle & junior meteorologist forecasting.
 
-Shared item dictionary: [`app/src/main/assets/color_match/items_fruits.json`](app/src/main/assets/color_match/items_fruits.json)
+## 2. Built-In Course & Engine Inventory (9 Islands · 197 Registered Plugins · 30 JSON Manifests · 15 Interactive Theater Engines)
 
-| Level plugin | Manifest | Chapter files (`questions` only) |
-|--------------|----------|-----------------------------------|
-| Level 1 | `color_match_level1_manifest.json` | `level1/ch01.json` (meet red: watch×2 + follow×2) · `ch02` (meet yellow: watch×2 + follow×2) · `ch03` (red/yellow quiz×2) |
-| Level 2 | `color_match_level2_manifest.json` | `level2/ch01` (1–3) · `ch02` (4–6) · `ch03` (7–8) |
-| Fruit detective | `color_match_detective_manifest.json` | `detective/ch01` (1–3) · `detective/ch02` (4–6) |
+| Island (`categoryId`) | Engine(s) | Built-In Courses & Highlights |
+| :--- | :--- | :--- |
+| **Color Island** (`color`) | `COLOR_LAB` + Multi-Attribute Visual Engines | **33 plugins**: 15 JSON manifests (`color_daily_*`, `color_rainbow_seven`, `color_mix_master`, etc.) + 5 color-shape/mirror stages |
+| **Number Island** (`number`) | `COUNT_STOP` · `BOAT_SPLIT` | **31 plugins**: 12 JSON manifests (`1–10` double five-frame sheep meadow, pasture compare) + Hedgehog take-N, Pinecone conservation, Make-5/Make-10 & subtraction boats |
+| **Logic Island** (`logic`) | `PEEK_PAIR` · `SHAPE_BUILDER` · `SORT_SPACE` · `PATTERN_TRAIN` · `GRID_SYMMETRY` · `MAZE_MEMORY` | **39 plugins**: Peek-a-boo, shape workshop, dual/triple-attribute detective, 3-bear size sorting, pattern trains, Treehouse Sudoku, mirror wings, D-pad mazes & 3-step coding |
+| **Animal Island** (`animal`) | `ANIMAL_WORLD` (`AnimalWorldScreen.kt`) | **18 plugins** (6 hub modes + 12 daily blueprints, 35 3D clay vector artworks): Farm friends, baby & mom, favorite foods, habitats, coats & pawprints, super skills |
+| **Vehicle Island** (`vehicle`) | `VEHICLE_TOWN` (`VehicleTownScreen.kt`) | **18 plugins** (6 hub modes + 12 daily blueprints, 29 3D clay vector artworks): Busy road wheels, land/sea/sky, rescue squad, builder trucks, traffic-light safety, rocket & sub fleet |
+| **Dino Island** (`dino`) | `DINO_WORLD` (`DinoWorldScreen.kt`) | **14 plugins** (6 hub modes + 8 daily blueprints, 28 3D clay vector artworks): Gentle giants, horns & armor, sky & sea reptiles, dino eggs & babies, dino diets & T-Rex, fossil diggers |
+| **Garden Island** (`garden`) | `VEGGIE_GARDEN` (`VeggieGardenScreen.kt`) | **14 plugins** (6 hub modes + 8 daily blueprints, 28 3D clay vector artworks): Crunchy veggies, sweet fruits, soil/vine/tree growth, fruit cross-section slices, rainbow nutrition, farm to table |
+| **Weather Island** (`weather`) | `WEATHER_SEASONS` (`WeatherSeasonsScreen.kt`) | **14 plugins** (6 hub modes + 8 daily blueprints, 28 3D clay vector artworks): Sun/rain/wind/snow, four seasons wheel, weather outfits, rainbow & water cycle, season fun, little forecaster |
+| **Music Island** (`music`) | `SOUND_WINDOW` + `MusicListen` | **16 plugins**: Animal/farm/weather/vehicle sound windows, fast/slow tempo, high/low pitch, rhythm echo, and 3-instrument listening concerts |
 
-In play, the top bar shows **level name · chapter name** alongside a visual **Watch › Follow › Quiz** stage indicator on tutorial packs; entering a new chapter plays a short chapter title.
+All **1,482** bilingual voice cues (`2,964` `zh_*.mp3` & `en_*.mp3` + `3` modeled instrument files = **`2,967`** `res/raw/` entries) are pre-generated offline using local `llama.cpp` + `Qwen3-TTS-12Hz-1.7B` with the gentle **Serena (`苏瑶`)** storybook voice (`scripts/voices/serena_suyao_ref.wav`).
 
-Legacy full-pack files (e.g. `color_match_level1.json`) remain as fallback; prefer editing chapter files + manifest.
+## 3. External Island, Custom Images & Content Pack Examples (`content_pack_example/` · 1 External "Space Island" + 6 Custom `PNG`/`WebP` Images + 13 Packs + 64 External MP3s)
 
-Loader & scaffolding: [`ColorMatchJsonLoader.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchJsonLoader.kt) · [`ColorMatchChapters.kt`](app/src/main/java/com/example/tvgame/game/ColorMatchChapters.kt)
+Push to an Android TV device or emulator via `./scripts/push_example_content_pack.sh --restart` (or `./scripts/push_example_content_pack.sh --space --restart` to sideload the 10th island **Space Island** with custom `PNG`/`WebP` clay illustrations and direct external MP3 audio):
 
-Level 1 follows a Montessori-inspired **Watch → Follow → Quiz** progression with progressive scaffolding fading. Optional `mode` on each question:
-
-| `mode` | Early-childhood stage & screen behavior | Star |
-|--------|-----------------------------------------|------|
-| `intro` | **Watch**: Beat 1 isolates stimulus (pure clay color disc → full-size hero fruit, zero distractors); Beat 2 contrasts a dimmed non-target (`✕`) beside the full-size spotlighted target (`✓`). Includes `🔊 Watch again` + `Next ▶` | no |
-| `practice` | **Follow (2-step fading)**: Beat 1 full guide (distractor dimmed + bouncing `▼ Try Me` pointer & color ring); Beat 2 fading guide (equal brightness + target moved to right with soft color-dot tag to practice D-pad movement) | yes |
-| `quiz` (default) | **Quiz (independent recall + rescue)**: 3 unguided choices; wrong picks name the chosen fruit's color first, dim tried wrong cards, and reveal a rescue pointer after 2 misses | yes |
-
-Replay (or a later visit after finishing the level) skips `intro` beats.
-
-### Add a chapter
-
-1. Add `chXX.json` under the right folder (`questions` array).
-2. Append to manifest `chapters`: `id`, multilingual `title`, `questionsAsset` path.
-3. No Kotlin changes required.
-
----
-
-## Number island · counting (`number_sheep_count_manifest.json` Watch → Follow → Quiz)
-
-Manifest: [`app/src/main/assets/number_sheep_count_manifest.json`](app/src/main/assets/number_sheep_count_manifest.json) · Scaffolding: [`NumberCountTeach.kt`](app/src/main/java/com/example/tvgame/game/NumberCountTeach.kt) · [`NumberCountScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCountScreen.kt)
-
-Supports optional `mode` (`intro` / `practice` / `quiz`, defaulting to `quiz`):
-
-| Chapter | Questions | Stage & content |
-|---------|-----------|-----------------|
-| Ch.1 Watch & Count 1–3 | 1–4 | `intro`×2 (one-to-one animated sheep hops `1..N` → cardinality number + dot card, un-scored) · `practice`×2 (Beat 1 2-choice full guide with sheep badges; Beat 2 equal brightness with target on right to train D-pad movement) |
-| Ch.2 Count 1–3 Quiz | 5–7 | `quiz`×3 (1, 2, 3 sheep across 3 unguided choices) |
-| Ch.3 Count 4–5 | 8–10 | `quiz`×3 (4, 5, 4 sheep; magnitude-aware gentle retry hints + automatic sheep numbering & rescue pointer after 2 misses) |
-
-## Number island · compare more
-
-[`NumberCompareScreen.kt`](app/src/main/java/com/example/tvgame/game/NumberCompareScreen.kt): `compareRounds` — 8 rounds; you may treat first/second half as two chapters (top bar not split yet).
-
----
-
-## Logic island
-
-[`LogicSortScreen.kt`](app/src/main/java/com/example/tvgame/game/LogicSortScreen.kt): 6 rounds; `logicChapterTitles` — one chapter title every **2 rounds** (3 chapters).
-
----
-
-## Color cauldron / music island
-
-Round lists still live in single code lists (`colorMixRounds`, `instrumentCatalog`). To split by chapter, follow the color-island manifest pattern or group with `chapter` comments in those lists.
+1. `islands/space_island.json` + `images/*.{png,webp}` + `packs/space_{rocket_voyage,sky_station,planet_explorer}_pack_manifest.json` + `audio/*.mp3` (**External 10th Island: Space Island `space`** · 6 custom `256×256` 3D clay `.png`/`.webp` artworks + *Starship Launchpad*, *Solar Sky Station*, and 100%-custom-image *Astronaut Planet Safari* + 64 direct external Serena MP3 cues in `content/audio/`, activating `3 × 3` D-pad Home pagination)
+2. `packs/logic_bear_camp_pack_manifest.json` (**Logic Island · Bear Cabin Tea Party** · `logic_bear_sort`, custom 3-beat Honey Bear chair-trial Act 1 + 1 guided + 5 colorful bear-family rounds)
+3. `packs/animal_safari_pack_manifest.json` (**Animal Island · Animal Ranger Camp** · `animal_world`, custom Tall Giraffe reveal Act 1 + 1 guided + 5 quiz rounds)
+4. `packs/vehicle_mission_pack_manifest.json` (**Vehicle Island · Fleet Dispatch Station** · `vehicle_town`, custom Helicopter rotor launch Act 1 + 1 guided + 5 quiz rounds)
+5. `packs/dino_expedition_pack_manifest.json` (**Dino Island · Amber Volcano Dino Camp** · `dino_world`, custom Spinosaurus hatch Act 1 + 1 guided + 5 quiz rounds)
+6. `packs/garden_harvest_pack_manifest.json` (**Garden Island · Garden Harvest Food Fest** · `veggie_garden`, custom Pineapple harvest Act 1 + 1 guided + 5 quiz rounds)
+7. `packs/weather_observatory_pack_manifest.json` (**Weather Island · Rainbow Sky Observatory** · `weather_seasons`, custom Rainbow reveal Act 1 + 1 guided + 5 quiz rounds)
+8. `summer_pack_manifest.json` (Color Island · Summer sample pack)
+9. `packs/orchard_feast_pack_manifest.json` (Color Island · 7-fruit harvest pack)
+10. `packs/pasture_party_pack_manifest.json` (Number Island · `4–10` double five-frame sheep pack)
+11. `packs/forest_symphony_pack_manifest.json` (Music Island · 8-round forest symphony pack)

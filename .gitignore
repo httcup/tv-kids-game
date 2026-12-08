@@ -33,3 +33,8 @@ captures/
 # Local TTS model caches & voice A/B preview outputs
 .models/
 qwen3_voice_samples/
+
+# Python bytecode & local agent scratch captures
+**/__pycache__/
+*.pyc
+.claude/scratch/

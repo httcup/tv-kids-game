@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "gameType": "weather_seasons",
+  "packId": "weather_observatory_external",
+  "mode": "RAINBOW_WATER_SCIENCE",
+  "plugin": {
+    "id": "ext_weather_sky_station",
+    "gameType": "weather_seasons",
+    "categoryId": "weather",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "彩虹云端观象台（外置包）",
+      "en": "Rainbow Sky Observatory"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "天气岛 · 彩虹云端观象台",
+      "en": "Weather Island · Sky Observatory"
+    }
+  },
+  "intro": {
+    "showcaseArt": "RAINBOW_BRIDGE",
+    "companionArt": "WIND_VANE",
+    "inviteVoice": {
+      "zh": "欢迎登上彩虹云端外置观象台！按一下确认键，拨开蓬松白云看看雨后天空的奇迹吧！",
+      "en": "Welcome to the Rainbow Sky Observatory! Press OK to part the clouds after a rain shower!"
+    },
+    "inviteAudioKey": "ext_weather_station_intro",
+    "revealVoice": {
+      "zh": "太漂亮啦！阳光穿过小雨滴折射出弯弯的七彩彩虹！再按确认键开始云端气象挑战吧！",
+      "en": "Gorgeous! Sunlight shining through raindrops painted a bright Rainbow! Press OK to begin!"
+    },
+    "revealAudioKey": "ext_weather_station_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_station_g1",
+      "isGuided": true,
+      "badgeArt": "SUNNY_SUN",
+      "promptTitle": {
+        "zh": "跟着选：雨后太阳照亮小水滴，天空架起了哪座七彩彩虹？",
+        "en": "Follow: Pick the colorful Rainbow bridge after rain"
+      },
+      "spokenPrompt": {
+        "zh": "刚下完雨太阳出来啦，跟着小箭头，找出天空中弯弯的七彩彩虹吧！",
+        "en": "Sunlight shines right after rain! Follow the arrow to pick the seven-color rainbow!"
+      },
+      "promptAudioKey": "weather_ext_station_g1_prompt",
+      "options": [
+        "RAINBOW_BRIDGE",
+        "FOGGY_MIST"
+      ],
+      "correctArt": "RAINBOW_BRIDGE"
+    },
+    {
+      "id": "ext_station_q1",
+      "isGuided": false,
+      "badgeArt": "WINDY_BREEZE",
+      "promptTitle": {
+        "zh": "观象台想知道风往哪边吹，要看屋顶旋转的哪件红色箭头仪器？",
+        "en": "Which rooftop instrument spins to point with the wind?"
+      },
+      "spokenPrompt": {
+        "zh": "呼呼大风吹过来，屋顶上哪一件带红箭头的气象仪器会转动指示风向？",
+        "en": "Breezy wind spins a red arrow on the roof to show wind direction! Pick the weather vane!"
+      },
+      "promptAudioKey": "weather_ext_station_q1_prompt",
+      "options": [
+        "WIND_VANE",
+        "THERMOMETER_WARM",
+        "YELLOW_UMBRELLA"
+      ],
+      "correctArt": "WIND_VANE"
+    },
+    {
+      "id": "ext_station_q2",
+      "isGuided": false,
+      "badgeArt": "THUNDER_CLOUD",
+      "promptTitle": {
+        "zh": "轰隆隆闪电雷雨来啦！不能站大树下，躲进哪里避雨最安全？",
+        "en": "Lightning thunderstorm! Where is the safest place to shelter?"
+      },
+      "spokenPrompt": {
+        "zh": "遇到轰隆隆的闪电雷雨天，千万别在大树下躲雨，快选温暖坚固的安全木屋吧！",
+        "en": "Rumble boom, lightning storm! Never hide under trees — pick the cozy safe house indoors!"
+      },
+      "promptAudioKey": "weather_ext_station_q2_prompt",
+      "options": [
+        "COZY_SAFE_HOUSE",
+        "SPRING_KITE",
+        "SUMMER_LOTUS"
+      ],
+      "correctArt": "COZY_SAFE_HOUSE"
+    },
+    {
+      "id": "ext_station_q3",
+      "isGuided": false,
+      "badgeArt": "SNOWFLAKE",
+      "promptTitle": {
+        "zh": "冰天雪地飘起六角白雪花，出门堆雪人要给小手戴什么保暖？",
+        "en": "Chilly snowflakes falling! What keeps little hands warm?"
+      },
+      "spokenPrompt": {
+        "zh": "冬天下雪好冻手呀，出门玩雪前，快给小手戴上哪双厚厚的红色保暖手套？",
+        "en": "Snowflakes are chilly! Before building a snowman, pick the cozy red mittens for your hands!"
+      },
+      "promptAudioKey": "weather_ext_station_q3_prompt",
+      "options": [
+        "WINTER_MITTENS",
+        "SUNGLASSES",
+        "SUN_STRAW_HAT"
+      ],
+      "correctArt": "WINTER_MITTENS"
+    },
+    {
+      "id": "ext_station_q4",
+      "isGuided": false,
+      "badgeArt": "SPRING_BLOSSOM",
+      "promptTitle": {
+        "zh": "春暖花开微风轻轻吹，去绿草地上拉着线放飞什么最好玩？",
+        "en": "Warm spring breeze! What colorful toy flies high on a string?"
+      },
+      "spokenPrompt": {
+        "zh": "春天桃花开了、微风轻轻吹，去草地上牵着细线把哪只春风风筝放上蓝天？",
+        "en": "Pink spring blossoms and a gentle breeze! Pick the colorful flying kite for meadow fun!"
+      },
+      "promptAudioKey": "weather_ext_station_q4_prompt",
+      "options": [
+        "SPRING_KITE",
+        "SNOWMAN",
+        "THERMOMETER_COLD"
+      ],
+      "correctArt": "SPRING_KITE"
+    },
+    {
+      "id": "ext_station_q5",
+      "isGuided": false,
+      "badgeArt": "WATER_VAPOR_SEA",
+      "promptTitle": {
+        "zh": "太阳晒暖大海，水蒸气升上高空遇冷抱成一团，变成了什么？",
+        "en": "Warm sea vapor rises high and cools into what in the sky?"
+      },
+      "spokenPrompt": {
+        "zh": "观象台科学终极题！大海升起的水蒸气飘到高空遇冷凝聚，会变成哪朵软白云？",
+        "en": "Final sky science quiz! Rising sea vapor cools high up in the sky to form which fluffy white cloud?"
+      },
+      "promptAudioKey": "weather_ext_station_q5_prompt",
+      "options": [
+        "FLUFFY_CLOUD",
+        "RAIN_BOOTS",
+        "HARVEST_BASKET"
+      ],
+      "correctArt": "FLUFFY_CLOUD"
+    }
+  ]
+}

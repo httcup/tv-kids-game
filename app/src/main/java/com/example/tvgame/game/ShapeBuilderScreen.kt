@@ -361,7 +361,7 @@ fun ShapeBuilderScreen(
                                             }
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1240L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIndex + 1 < rounds.size) {
                                                     roundIndex += 1
                                                 } else {

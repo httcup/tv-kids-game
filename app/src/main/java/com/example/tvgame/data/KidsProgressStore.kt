@@ -280,6 +280,111 @@ enum class StickerId(
             "Tìm thấy kho báu! Bé nhận được nhãn dán Nhà Thám Hiểm Mê Cung rồi!",
             "Tesouro encontrado! Você ganhou a figurinha Explorador do Labirinto!"
         )
+    ),
+    SAFARI_LION(
+        voiceRawKey = "sticker_safari_lion",
+        titleText = LocalizedText("动物小博士", "Animal Ranger", "どうぶつ博士", "동물 꼬마박사", "Explorador Animal", "Ami des Animaux", "動物小博士", "Bác Sĩ Thú Nhỏ", "Amigo dos Animais"),
+        islandNameText = LocalizedText("动物岛", "Animal Island", "どうぶつの島", "동물 섬", "Isla Animal", "Île Animaux", "動物島", "Đảo Động Vật", "Ilha dos Animais"),
+        unlockHintText = LocalizedText("动物岛认识小动物解锁", "Explore Animal Island", "どうぶつの島で解放", "동물 섬 완료", "Explora Isla Animal", "Finis Île Animaux", "動物島認識小動物解鎖", "Khám phá Đảo Động Vật", "Complete a Ilha dos Animais"),
+        lockedVoiceText = LocalizedText(
+            "去动物岛认识可爱的小动物、找妈妈和动物家园，打开百宝箱就能获得动物小博士贴纸啦！",
+            "Meet cute animals, find animal moms, and explore homes on Animal Island to unlock Animal Ranger!"
+        ),
+        voiceLineText = LocalizedText(
+            "嗷呜真神气！获得动物小博士贴纸啦！农场森林和大海的动物好朋友全都认识你咯！",
+            "Roar hooray! You unlocked the Animal Ranger sticker! Every farm, forest, and ocean friend loves you!",
+            "ガオー！どうぶつ博士シールだよ！いろんな動物となかよしになれたね！",
+            "어흥 멋져요! 동물 꼬마박사 스티커예요! 농장과 숲속 동물 친구들을 모두 알게 됐어요!",
+            "¡Grrr genial! ¡Ganaste la pegatina Explorador Animal!",
+            "Bravo ! Tu as gagné l'autocollant Ami des Animaux !",
+            "嗷嗚真神氣！獲得動物小博士貼紙啦！農場森林和大海的動物好朋友全都認識你咯！",
+            "Gào vui quá! Bé nhận được nhãn dán Bác Sĩ Thú Nhỏ rồi!",
+            "Uau! Você ganhou a figurinha Amigo dos Animais!"
+        )
+    ),
+    RESCUE_FIRETRUCK(
+        voiceRawKey = "sticker_rescue_firetruck",
+        titleText = LocalizedText("救援小车长", "Rescue Captain", "レスキュー隊長", "출동 꼬마대장", "Capitán Rescate", "Capitaine Secours", "救援小車長", "Đội Trưởng Xe Cứu Hộ", "Capitão Resgate"),
+        islandNameText = LocalizedText("交通岛", "Vehicle Island", "のりものの島", "탈것 섬", "Isla Vehículos", "Île Véhicules", "交通島", "Đảo Xe Cộ", "Ilha dos Veículos"),
+        unlockHintText = LocalizedText("交通岛认识车船飞机解锁", "Explore Vehicle Island", "のりものの島で解放", "탈것 섬 완료", "Explora Vehículos", "Finis Île Véhicules", "交通島認識車船飛機解鎖", "Khám phá Đảo Xe Cộ", "Complete a Ilha dos Veículos"),
+        lockedVoiceText = LocalizedText(
+            "去交通岛认识消防车、工程车、轮船和大飞机，打开百宝箱就能获得救援小车长贴纸啦！",
+            "Drive fire trucks, diggers, boats, and airplanes on Vehicle Island to unlock Rescue Captain!"
+        ),
+        voiceLineText = LocalizedText(
+            "哔呜哔呜出发啦！获得救援小车长贴纸啦！陆海空车队随时听候你的指挥！",
+            "Wee-oo wee-oo! You unlocked the Rescue Captain sticker! Land, sea, and sky vehicles are ready to roll!",
+            "ウーカンカン！レスキュー隊長シールだよ！のりもの大集合、しゅっぱつ進行！",
+            "삐뽀삐뽀 출동! 출동 꼬마대장 스티커를 받았어요! 육해공 탈것들이 모두 모였어요!",
+            "¡Uii-uuu! ¡Ganaste la pegatina Capitán Rescate!",
+            "Pin-pon ! Tu as gagné l'autocollant Capitaine Secours !",
+            "嗶嗚嗶嗚出發啦！獲得救援小車長貼紙啦！陸海空車隊隨時聽候你的指揮！",
+            "Bíp bíp xuất phát! Bé nhận được nhãn dán Đội Trưởng Xe Cứu Hộ rồi!",
+            "Bi-bi! Você ganhou a figurinha Capitão Resgate!"
+        )
+    ),
+    DINO_EXPLORER(
+        voiceRawKey = "sticker_dino_explorer",
+        titleText = LocalizedText("恐龙小专家", "Dino Explorer", "きょうりゅう博士", "공룡 꼬마박사", "Explorador Dino", "Explorateur Dino", "恐龍小專家", "Nhà Thám Hiểm Khủng Long", "Explorador de Dinos"),
+        islandNameText = LocalizedText("恐龙岛", "Dinosaur Island", "きょうりゅうの島", "공룡 섬", "Isla Dinosaurio", "Île Dinosaures", "恐龍島", "Đảo Khủng Long", "Ilha dos Dinossauros"),
+        unlockHintText = LocalizedText("恐龙岛认识恐龙与化石解锁", "Explore Dinosaur Island", "きょうりゅうの島で解放", "공룡 섬 완료", "Explora Dinosaurios", "Finis Île Dinosaures", "恐龍島認識恐龍與化石解鎖", "Khám phá Đảo Khủng Long", "Complete a Ilha dos Dinossauros"),
+        lockedVoiceText = LocalizedText(
+            "去恐龙岛孵化恐龙蛋、认识霸王龙三角龙和恐龙化石，打开百宝箱就能获得恐龙小专家贴纸啦！",
+            "Hatch dino eggs, meet T-Rex and Triceratops, and dig fossils on Dinosaur Island to unlock Dino Explorer!"
+        ),
+        voiceLineText = LocalizedText(
+            "咔嚓破壳啦！获得恐龙小专家贴纸啦！长脖子腕龙、三角龙和霸王龙都和你做好朋友咯！",
+            "Crack roar! You unlocked the Dino Explorer sticker! Brachiosaurus, Triceratops, and T-Rex are your dino buddies!",
+            "パカッガオー！きょうりゅう博士シールだよ！恐竜たちとなかよしになれたね！",
+            "우드득 어흥! 공룡 꼬마박사 스티커예요! 멋진 공룡 친구들을 모두 알게 됐어요!",
+            "¡Grrr genial! ¡Ganaste la pegatina Explorador Dino!",
+            "Bravo ! Tu as gagné l'autocollant Explorateur Dino !",
+            "咔嚓破殼啦！獲得恐龍小專家貼紙啦！長脖子腕龍、三角龍和霸王龍都和你做好朋友咯！",
+            "Rắc gào! Bé nhận được nhãn dán Nhà Thám Hiểm Khủng Long rồi!",
+            "Uau! Você ganhou a figurinha Explorador de Dinos!"
+        )
+    ),
+    VEGGIE_GARDENER(
+        voiceRawKey = "sticker_veggie_gardener",
+        titleText = LocalizedText("蔬果小园丁", "Garden Chef", "やさい畑の名人", "채소과일 꼬마농부", "Chef de la Huerta", "Petit Jardinier", "蔬果小園丁", "Nông Dân Rau Quả", "Pequeno Jardineiro"),
+        islandNameText = LocalizedText("蔬果岛", "Garden Island", "やさいと果物の島", "채소과일 섬", "Isla Huerta", "Île Potager", "蔬果島", "Đảo Rau Quả", "Ilha da Horta"),
+        unlockHintText = LocalizedText("蔬果岛采摘蔬菜水果解锁", "Explore Garden Island", "やさいの島で解放", "채소과일 섬 완료", "Explora la Huerta", "Finis Île Potager", "蔬果島採摘蔬菜水果解鎖", "Khám phá Đảo Rau Quả", "Complete a Ilha da Horta"),
+        lockedVoiceText = LocalizedText(
+            "去蔬果岛认识新鲜蔬菜、香甜水果和植物生长的秘密，打开百宝箱就能获得蔬果小园丁贴纸啦！",
+            "Harvest crunchy veggies and sweet fruits on Garden Island to unlock Garden Chef!"
+        ),
+        voiceLineText = LocalizedText(
+            "大丰收啦！获得蔬果小园丁贴纸啦！红番茄、甜玉米、脆西兰花，不挑食身体棒！",
+            "Harvest hooray! You unlocked the Garden Chef sticker! Fresh veggies and sweet fruits help you grow strong!",
+            "大豊作！やさい畑の名人シールだよ！やさいもくだものも大好きだね！",
+            "풍년이다! 채소과일 꼬마농부 스티커를 받았어요! 골고루 먹으면 튼튼해져요!",
+            "¡Qué rica cosecha! ¡Ganaste la pegatina Chef de la Huerta!",
+            "Super récolte ! Tu as gagné l'autocollant Petit Jardinier !",
+            "大豐收啦！獲得蔬果小園丁貼紙啦！紅番茄、甜玉米、脆西蘭花，不挑食身體棒！",
+            "Mùa màng bội thu! Bé nhận được nhãn dán Nông Dân Rau Quả rồi!",
+            "Colheita feliz! Você ganhou a figurinha Pequeno Jardineiro!"
+        )
+    ),
+    WEATHER_WIZARD(
+        voiceRawKey = "sticker_weather_wizard",
+        titleText = LocalizedText("气象小博士", "Weather Wizard", "おてんき博士", "날씨 꼬마박사", "Mago del Clima", "Expert Météo", "氣象小博士", "Tiến Sĩ Thời Tiết", "Mago do Clima"),
+        islandNameText = LocalizedText("天气岛", "Weather Island", "おてんきの島", "날씨계절 섬", "Isla del Clima", "Île Météo", "天氣島", "Đảo Thời Tiết", "Ilha do Clima"),
+        unlockHintText = LocalizedText("天气岛探索四季与彩虹解锁", "Explore Weather Island", "おてんきの島で解放", "날씨계절 섬 완료", "Explora el Clima", "Finis Île Météo", "天氣島探索四季與彩虹解鎖", "Khám phá Đảo Thời Tiết", "Complete a Ilha do Clima"),
+        lockedVoiceText = LocalizedText(
+            "去天气岛观察晴雨风雪、春夏秋冬和彩虹科学，打开百宝箱就能获得气象小博士贴纸啦！",
+            "Discover sunny skies, raindrops, rainbows, and the four seasons on Weather Island to unlock Weather Wizard!"
+        ),
+        voiceLineText = LocalizedText(
+            "阳光彩虹出现啦！获得气象小博士贴纸啦！春夏秋冬晴雨风雪，大自然的秘密你都懂咯！",
+            "Sunshine and rainbows! You unlocked the Weather Wizard sticker! Sun, rain, snow, and four seasons are your playground!",
+            "きらきら虹だ！おてんき博士シールだよ！春夏秋冬のおてんきバッチリだね！",
+            "반짝 무지개다! 날씨 꼬마박사 스티커예요! 사계절과 날씨 비밀을 척척 알아요!",
+            "¡Sol y arcoíris! ¡Ganaste la pegatina Mago del Clima!",
+            "Soleil et arc-en-ciel ! Tu as gagné l'autocollant Expert Météo !",
+            "陽光彩虹出現啦！獲得氣象小博士貼紙啦！春夏秋冬晴雨風雪，大自然的秘密你都懂咯！",
+            "Cầu vồng rực rỡ! Bé nhận được nhãn dán Tiến Sĩ Thời Tiết rồi!",
+            "Sol e arco-íris! Você ganhou a figurinha Mago do Clima!"
+        )
     );
 
     private val slug: String

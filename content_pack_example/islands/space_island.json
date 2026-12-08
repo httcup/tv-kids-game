@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "space",
+  "order": 10,
+  "accentColor": "#4F5BD5",
+  "depthColor": "#2E358F",
+  "icon": "space_astronaut_bear.png",
+  "title": {
+    "zh": "太空岛",
+    "en": "Space Island"
+  },
+  "subtitle": {
+    "zh": "火箭与星空",
+    "en": "Rockets & Stars"
+  },
+  "voicePrompt": {
+    "zh": "太空岛，坐上太空火箭，探索闪亮星空和太阳系空间站吧！",
+    "en": "Space Island! Hop aboard the Space Rocket to explore starry space and the Solar Sky Station!"
+  },
+  "voiceAudioKey": "ext_island_space",
+  "hubWelcomeVoice": {
+    "zh": "欢迎来到太空岛！选一个星际探险任务，按确认键点火出发吧！",
+    "en": "Welcome to Space Island! Pick a starry space mission and press OK to blast off!"
+  },
+  "hubWelcomeAudioKey": "ext_space_hub_welcome"
+}

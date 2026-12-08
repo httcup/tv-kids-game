@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Picture-book Android TV learning app: external question packs and an AI install-and-authoring prompt."
+      content="3D clay picture-book Android TV learning app for ages 2–6: 9 themed islands + external Space Island expansion, 120-day spiral curriculum, 2,967 offline bilingual neural voice cues, and AI-assisted setup."
     />
     <meta name="github-repo" content="https://github.com/sliiu/tv-kids-game" />
-    <meta property="og:title" content="Magic Forest Quest · Android TV for Kids" />
+    <meta property="og:title" content="Magic Forest Quest · 3D Picture-Book Android TV Learning (Ages 2–6)" />
     <meta
       property="og:description"
-      content="A soft picture-book Android TV learning framework with island mini-games, external JSON packs and AI-assisted setup."
+      content="9 built-in themed islands + external hot-expansion, 4-tier 120-day (330-part) spiral curriculum, 15 interactive TV engines, 17 talking stickers, and 2,967 offline neural voice cues."
     />
     <meta property="og:image" content="assets/magic-forest-splash.jpg" />
     <meta property="og:type" content="website" />
@@ -37,18 +37,56 @@
         <circle cx="17.5" cy="11.5" r="1" />
       </symbol>
       <symbol id="i-numbers" viewBox="0 0 24 24">
-        <path d="M4 7h16M4 12h16M4 17h10" />
-        <circle cx="18" cy="17" r="2.2" />
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <circle cx="8" cy="9.5" r="1.3" />
+        <circle cx="12" cy="9.5" r="1.3" />
+        <circle cx="16" cy="9.5" r="1.3" />
+        <circle cx="8" cy="14.5" r="1.3" />
+        <circle cx="12" cy="14.5" r="1.3" />
       </symbol>
       <symbol id="i-logic" viewBox="0 0 24 24">
-        <circle cx="6" cy="12" r="3" />
-        <circle cx="12" cy="12" r="2.2" />
-        <circle cx="18" cy="12" r="1.4" />
+        <polygon points="12,3 5,14 19,14" />
+        <rect x="7" y="14" width="10" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-animal" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="5.5" />
+        <circle cx="6.5" cy="7.5" r="2" />
+        <circle cx="17.5" cy="7.5" r="2" />
+        <circle cx="10" cy="12" r="0.9" />
+        <circle cx="14" cy="12" r="0.9" />
+        <path d="M10.5 15c.9.8 2.1.8 3 0" />
+      </symbol>
+      <symbol id="i-vehicle" viewBox="0 0 24 24">
+        <rect x="2.5" y="9" width="19" height="8" rx="2.5" />
+        <path d="M5 9V6.5h9V9" />
+        <circle cx="7.5" cy="18" r="2" />
+        <circle cx="16.5" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-dino" viewBox="0 0 24 24">
+        <path d="M5 18c3 0 5-1.5 6-4l2-6c.5-1.5 1.8-2.5 3.4-2.5H18c1.1 0 2 .9 2 2v1.5c0 1.1-.9 2-2 2h-1.5l-1 4.5V19H12v-2.5H8.5V19H5Z" />
+      </symbol>
+      <symbol id="i-garden" viewBox="0 0 24 24">
+        <path d="M12 7c3.5 0 6 2.6 6 6.2 0 4-2.8 7.3-6 7.3S6 17.2 6 13.2C6 9.6 8.5 7 12 7Z" />
+        <path d="M12 7V3.5" />
+        <path d="M12 5.5c1.5-1.8 3.5-2 5-1.2" />
+      </symbol>
+      <symbol id="i-weather" viewBox="0 0 24 24">
+        <path d="M4 17a8 8 0 0 1 16 0" />
+        <path d="M7.2 17a4.8 4.8 0 0 1 9.6 0" />
+        <path d="M3 17h18" />
       </symbol>
       <symbol id="i-music" viewBox="0 0 24 24">
         <path d="M9 18V5l10-2v13" />
         <circle cx="6" cy="18" r="3" />
         <circle cx="16" cy="16" r="3" />
+      </symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24">
+        <path d="M12 2.5c3.5 2.5 5 6.2 5 10.5l-5 4-5-4c0-4.3 1.5-8 5-10.5Z" />
+        <circle cx="12" cy="10" r="1.8" />
+        <path d="M7 13.5 4 17l3.5.5M17 13.5 20 17l-3.5.5M10 17l2 4.5 2-4.5" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none" />
       </symbol>
       <symbol id="i-star" viewBox="0 0 24 24">
         <path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z" />
@@ -81,10 +119,13 @@
         </a>
 
         <nav class="site-nav" aria-label="Main navigation" data-i18n-aria-label="navAria">
-          <a href="#features" data-i18n="navFeatures">玩法</a>
-          <a href="#islands" data-i18n="navIslands">岛屿</a>
-          <a href="#external" data-i18n="navExternal">题库</a>
-          <a href="#tutorial" data-i18n="navTutorial">AI 教程</a>
+          <a href="#promo" data-i18n="navPromo">宣传片</a>
+          <a href="#islands" data-i18n="navIslands">九大岛屿</a>
+          <a href="#curriculum" data-i18n="navCurriculum">分龄课程</a>
+          <a href="#features" data-i18n="navFeatures">核心能力</a>
+          <a href="#external" data-i18n="navExternal">热扩展</a>
+          <a href="#audio" data-i18n="navAudio">配套音频</a>
+          <a href="#tutorial" data-i18n="navTutorial">AI 装电视</a>
           <a href="#scripts" data-i18n="navScripts">脚本</a>
         </nav>
 
@@ -101,7 +142,7 @@
         <div class="hero-copy">
           <p class="hero-badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Android TV</span>
+            <span data-i18n="heroBadge">Android TV · 2–6 岁 · 纯遥控器操控</span>
           </p>
           <h1 id="hero-title" data-i18n="heroTitle">标题</h1>
           <p class="hero-lead" data-i18n="heroLead">简介</p>
@@ -109,18 +150,23 @@
             <button type="button" class="btn btn-primary" id="hero-copy" data-i18n="ctaAgent">
               复制提示词
             </button>
+            <a class="btn btn-secondary" href="#promo">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-play"></use></svg>
+              <span data-i18n="ctaPromo">观看 60fps 宣传片</span>
+            </a>
             <a
               class="btn btn-secondary"
               data-github="external"
               href="../EXTERNAL_CONTENT.md"
               data-i18n="ctaDocs"
-              >外置说明</a
+              >外置扩展说明</a
             >
           </div>
           <ul class="hero-meta" aria-label="Project highlights">
-            <li data-i18n="heroStatAge">3–5 岁</li>
-            <li data-i18n="heroStatLang">6 种语言</li>
-            <li data-i18n="heroStatRemote">遥控器友好</li>
+            <li data-i18n="heroStatAge">2–6 岁四阶分龄</li>
+            <li data-i18n="heroStatIslands">9+ 主题岛屿</li>
+            <li data-i18n="heroStatCurriculum">120 天 · 330 节课</li>
+            <li data-i18n="heroStatVoice">9 语界面 · 2,967 条离线配音</li>
             <li data-i18n="heroStatOpen">MIT 开源</li>
           </ul>
         </div>
@@ -143,18 +189,66 @@
             <img src="assets/magic-forest-icon-512.png" alt="" width="96" height="96" />
           </div>
           <div class="tv-remote-hint" data-i18n="remoteHint">
-            方向键移动 · Enter 确认 · Esc 返回
+            方向键移动 · OK 确认 · 返回键退出
           </div>
         </div>
       </section>
 
+      <!-- 60fps 3D Clay Motion Promo Video Showcase -->
+      <section class="section promo-showcase" id="promo" aria-labelledby="promo-title">
+        <div class="promo-head-row">
+          <div class="section-head promo-head">
+            <p class="eyebrow" data-i18n="promoEyebrow">3D 黏土绘本宣传片</p>
+            <h2 id="promo-title" data-i18n="promoTitle">30 秒看懂客厅大屏早教森林</h2>
+            <p class="section-intro" data-i18n="promoIntro"></p>
+          </div>
+          <div class="promo-controls">
+            <div class="promo-ratio-group" role="group" aria-label="Video aspect ratio">
+              <button
+                type="button"
+                class="ratio-btn is-active"
+                data-promo-ratio="16x9"
+                aria-pressed="true"
+                data-i18n="promoRatio16x9"
+              >
+                横屏 16:9
+              </button>
+              <button
+                type="button"
+                class="ratio-btn"
+                data-promo-ratio="9x16"
+                aria-pressed="false"
+                data-i18n="promoRatio9x16"
+              >
+                竖屏 9:16
+              </button>
+            </div>
+            <a class="promo-gallery-link" href="promo/index.html" data-i18n="promoAllLink">
+              查看双语全套 4 支展映页 →
+            </a>
+          </div>
+        </div>
+
+        <div class="promo-player-card" id="promo-player-wrap" data-ratio="16x9">
+          <video
+            id="promo-video-main"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/magic-forest-splash.jpg"
+            src="promo/magic-forest-promo-en-16x9.mp4"
+          ></video>
+        </div>
+      </section>
+
+      <!-- 3x3 Nine Built-in Islands + External Space Island Expansion -->
       <section class="section islands" id="islands" aria-labelledby="islands-title">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="islandsEyebrow">岛屿地图</p>
-          <h2 id="islands-title" data-i18n="islandsTitle">五座小岛，边玩边学</h2>
+          <p class="eyebrow" data-i18n="islandsEyebrow">3×3 一屏直达 + 外置翻页</p>
+          <h2 id="islands-title" data-i18n="islandsTitle">九大内置主题岛，免重装可拓展新岛</h2>
           <p class="section-intro" data-i18n="islandsIntro"></p>
         </div>
-        <div class="island-grid">
+        <div class="island-grid island-grid-9">
           <article class="island-card island-color">
             <div class="island-illustration">
               <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
@@ -176,12 +270,105 @@
             <h3 data-i18n="islandLogic">逻辑岛</h3>
             <p data-i18n="islandLogicDesc"></p>
           </article>
+          <article class="island-card island-animal">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-animal"></use></svg>
+            </div>
+            <h3 data-i18n="islandAnimal">动物岛</h3>
+            <p data-i18n="islandAnimalDesc"></p>
+          </article>
+          <article class="island-card island-vehicle">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-vehicle"></use></svg>
+            </div>
+            <h3 data-i18n="islandVehicle">交通岛</h3>
+            <p data-i18n="islandVehicleDesc"></p>
+          </article>
+          <article class="island-card island-dino">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-dino"></use></svg>
+            </div>
+            <h3 data-i18n="islandDino">恐龙岛</h3>
+            <p data-i18n="islandDinoDesc"></p>
+          </article>
+          <article class="island-card island-garden">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-garden"></use></svg>
+            </div>
+            <h3 data-i18n="islandGarden">蔬果岛</h3>
+            <p data-i18n="islandGardenDesc"></p>
+          </article>
+          <article class="island-card island-weather">
+            <div class="island-illustration">
+              <svg class="icon" aria-hidden="true"><use href="#i-weather"></use></svg>
+            </div>
+            <h3 data-i18n="islandWeather">天气岛</h3>
+            <p data-i18n="islandWeatherDesc"></p>
+          </article>
           <article class="island-card island-music">
             <div class="island-illustration">
               <svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg>
             </div>
             <h3 data-i18n="islandMusic">音乐岛</h3>
             <p data-i18n="islandMusicDesc"></p>
+          </article>
+        </div>
+
+        <div class="island-expansion-banner">
+          <div class="expansion-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg>
+          </div>
+          <div class="expansion-copy">
+            <strong data-i18n="islandSpaceTitle">◀ 岛屿 1/2 ▶ 外置第 10+ 座新岛热扩展（官方示例：太空岛）</strong>
+            <p data-i18n="islandSpaceDesc"></p>
+          </div>
+          <span class="expansion-pill" data-i18n="islandStickerPill">9×2 图鉴墙 · 17 枚有声贴纸</span>
+        </div>
+      </section>
+
+      <!-- 4-Tier x 30-Day = 120-Day (330-Part) Spiral Curriculum -->
+      <section class="section curriculum" id="curriculum" aria-labelledby="curr-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="currEyebrow">四阶分龄 · 蒙氏渐隐脚手架</p>
+          <h2 id="curr-title" data-i18n="currTitle">2–6 岁四阶 120 天螺旋课程（共 330 节）</h2>
+          <p class="section-intro" data-i18n="currIntro"></p>
+        </div>
+        <div class="tier-grid">
+          <article class="tier-card tier-2">
+            <div class="tier-top">
+              <span class="tier-age" data-i18n="tier2Age">2 岁</span>
+              <span class="tier-days" data-i18n="tier2Days">30 天 · 60 节</span>
+            </div>
+            <h3 data-i18n="tier2Name">感官萌芽班</h3>
+            <p class="tier-meta" data-i18n="tier2Meta">每日 2 节 · 约 4 分钟</p>
+            <p data-i18n="tier2Desc"></p>
+          </article>
+          <article class="tier-card tier-3">
+            <div class="tier-top">
+              <span class="tier-age" data-i18n="tier3Age">3 岁</span>
+              <span class="tier-days" data-i18n="tier3Days">30 天 · 90 节</span>
+            </div>
+            <h3 data-i18n="tier3Name">分类数感班</h3>
+            <p class="tier-meta" data-i18n="tier3Meta">每日 3 节 · 约 5–6 分钟</p>
+            <p data-i18n="tier3Desc"></p>
+          </article>
+          <article class="tier-card tier-4">
+            <div class="tier-top">
+              <span class="tier-age" data-i18n="tier4Age">4 岁</span>
+              <span class="tier-days" data-i18n="tier4Days">30 天 · 90 节</span>
+            </div>
+            <h3 data-i18n="tier4Name">规律关系班</h3>
+            <p class="tier-meta" data-i18n="tier4Meta">每日 3 节 · 约 7 分钟</p>
+            <p data-i18n="tier4Desc"></p>
+          </article>
+          <article class="tier-card tier-56">
+            <div class="tier-top">
+              <span class="tier-age" data-i18n="tier56Age">5–6 岁</span>
+              <span class="tier-days" data-i18n="tier56Days">30 天 · 90 节</span>
+            </div>
+            <h3 data-i18n="tier56Name">逻辑思维班</h3>
+            <p class="tier-meta" data-i18n="tier56Meta">每日 3 节 · 约 8–10 分钟</p>
+            <p data-i18n="tier56Desc"></p>
           </article>
         </div>
       </section>
@@ -200,15 +387,15 @@
             <p data-i18n="f1Body"></p>
           </article>
           <article class="card feature-card">
-            <div class="feature-icon feature-icon-blue">
-              <svg class="icon" aria-hidden="true"><use href="#i-plugin"></use></svg>
+            <div class="feature-icon feature-icon-gold">
+              <svg class="icon" aria-hidden="true"><use href="#i-voice"></use></svg>
             </div>
             <h3 data-i18n="f2Title">2</h3>
             <p data-i18n="f2Body"></p>
           </article>
           <article class="card feature-card">
-            <div class="feature-icon feature-icon-gold">
-              <svg class="icon" aria-hidden="true"><use href="#i-voice"></use></svg>
+            <div class="feature-icon feature-icon-blue">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
             </div>
             <h3 data-i18n="f3Title">3</h3>
             <p data-i18n="f3Body"></p>
@@ -225,7 +412,7 @@
 
       <section class="section" id="external" aria-labelledby="ext-title">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="externalEyebrow">内容扩展</p>
+          <p class="eyebrow" data-i18n="externalEyebrow">内容热扩展</p>
           <h2 id="ext-title" data-i18n="externalTitle">外置</h2>
         </div>
         <div class="external-layout">
@@ -238,13 +425,100 @@
           </div>
           <div class="mode-grid">
             <article class="mode-card">
-              <h3 data-i18n="externalModes">模式</h3>
+              <h3 data-i18n="externalModes">四类资产免重装直读</h3>
               <ul class="external-list">
+                <li data-i18n="modeIslands"></li>
+                <li data-i18n="modeImages"></li>
                 <li data-i18n="modeNew"></li>
-                <li data-i18n="modeReplace"></li>
+                <li data-i18n="modeAudio"></li>
               </ul>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- Companion Audio Generation Guide -->
+      <section class="section audio-guide" id="audio" aria-labelledby="audio-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="audioEyebrow">苏瑶（Serena）声线 · 离线语音管线</p>
+          <h2 id="audio-title" data-i18n="audioTitle">如何为新题与外置岛屿生成配套音频</h2>
+          <p class="section-intro" data-i18n="audioIntro"></p>
+        </div>
+
+        <div class="audio-tier-grid">
+          <article class="card audio-tier-card">
+            <span class="audio-priority-pill pill-gold" data-i18n="audioP1Badge">优先级 1 · 外置直读覆盖</span>
+            <h3 data-i18n="audioP1Title">content/audio/ 外置 MP3</h3>
+            <p data-i18n="audioP1Desc"></p>
+          </article>
+          <article class="card audio-tier-card">
+            <span class="audio-priority-pill pill-green" data-i18n="audioP2Badge">优先级 2 · 内置与按需分包</span>
+            <h3 data-i18n="audioP2Title">2,967 条苏瑶双语词条</h3>
+            <p data-i18n="audioP2Desc"></p>
+          </article>
+          <article class="card audio-tier-card">
+            <span class="audio-priority-pill pill-blue" data-i18n="audioP3Badge">优先级 3 · 零配置免配音兜底</span>
+            <h3 data-i18n="audioP3Title">Piper ONNX 离线动态 TTS</h3>
+            <p data-i18n="audioP3Desc"></p>
+          </article>
+        </div>
+
+        <div class="audio-columns">
+          <article class="audio-panel card-accent">
+            <h3 data-i18n="audioBindTitle">1. JSON 字段与 MP3 命名对照</h3>
+            <p class="audio-panel-lead" data-i18n="audioBindLead"></p>
+            <ul class="audio-key-list">
+              <li>
+                <code class="key-chip">voiceAudioKey / hubWelcomeAudioKey</code>
+                <span data-i18n="audioBindIsland"></span>
+              </li>
+              <li>
+                <code class="key-chip">plugin_title_&lt;plugin.id&gt;</code>
+                <span data-i18n="audioBindPlugin"></span>
+              </li>
+              <li>
+                <code class="key-chip">inviteAudioKey / revealAudioKey / promptAudioKey</code>
+                <span data-i18n="audioBindStage"></span>
+              </li>
+              <li>
+                <code class="key-chip">options[].audioKey / items[].audioKey</code>
+                <span data-i18n="audioBindOption"></span>
+              </li>
+            </ul>
+            <div class="code-block audio-tree-block">
+              <span data-i18n="audioTreeLabel">外置配套音频目录示例（太空岛 64 条双语 MP3）</span>
+              <pre class="audio-code"><code>content/audio/
+  zh_ext_island_space.mp3
+  en_ext_island_space.mp3
+  zh_ext_space_hub_welcome.mp3
+  en_ext_space_hub_welcome.mp3
+  zh_plugin_title_ext_space_planet_explorer.mp3
+  zh_ext_space_planet_q1_prompt.mp3
+  zh_ext_space_item_astronaut.mp3</code></pre>
+            </div>
+          </article>
+
+          <article class="audio-panel card-accent">
+            <h3 data-i18n="audioSynthTitle">2. 本机合成苏瑶同款高自然度 MP3</h3>
+            <p class="audio-panel-lead" data-i18n="audioSynthLead"></p>
+            <div class="code-block">
+              <span data-i18n="audioCmdExtLabel">方案 A：为外置新岛或新课包合成并推送（macOS / Linux）</span>
+              <pre class="audio-code"><code data-i18n="audioCmdExtCode"></code></pre>
+            </div>
+            <p class="audio-tip-note" data-i18n="audioQuickFallback"></p>
+            <div class="code-block">
+              <span data-i18n="audioCmdRawLabel">方案 B：开发者批量重生成内置 res/raw 与 Lite 语音分包</span>
+              <pre class="audio-code"><code data-i18n="audioCmdRawCode"></code></pre>
+            </div>
+            <div class="audio-doc-links">
+              <a class="promo-gallery-link" data-github="voice-guide" href="../VOICE_ASSET_GUIDE.md" data-i18n="audioDocVoiceGuide">
+                查看完整语音资产规范 →
+              </a>
+              <a class="promo-gallery-link" data-github="tts-packs" href="TTS_VOICE_PACKS.md" data-i18n="audioDocTtsPacks">
+                查看 Lite/Full 语音分包架构 →
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -360,8 +634,9 @@
         </div>
         <ul class="script-list">
           <li data-i18n="installInstall"></li>
-          <li data-i18n="installPush"></li>
+          <li data-i18n="installSpace"></li>
           <li data-i18n="installExample"></li>
+          <li data-i18n="installVoice"></li>
         </ul>
       </section>
 
@@ -371,7 +646,13 @@
           <span data-i18n="brandName">Magic Forest Quest</span>
         </div>
         <p data-i18n="footer"></p>
-        <a class="footer-github" data-github="root" href="#" data-i18n="github"></a>
+        <div class="footer-links">
+          <a class="footer-github" href="PRODUCT_INTRO.md" data-i18n="footerIntroZh">中文产品介绍</a>
+          <a class="footer-github" href="PRODUCT_INTRO.en.md" data-i18n="footerIntroEn">English Product Intro</a>
+          <a class="footer-github" href="promo/index.html" data-i18n="footerPromo">宣传视频全集</a>
+          <a class="footer-github" data-github="voice-guide" href="../VOICE_ASSET_GUIDE.md" data-i18n="footerVoiceGuide">语音生成规范</a>
+          <a class="footer-github" data-github="root" href="#" data-i18n="github"></a>
+        </div>
       </footer>
     </main>
 

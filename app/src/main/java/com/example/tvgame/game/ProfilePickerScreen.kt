@@ -52,6 +52,7 @@ import com.example.tvgame.ui.components.KidsLevelTopBar
 import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
+import com.example.tvgame.ui.components.StorybookLockGlyph
 import com.example.tvgame.ui.components.StorybookTvScaffold
 import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
@@ -71,14 +72,15 @@ private enum class ProfileMode {
     CREATE,
     PARENT_GATE,
     CURRICULUM_MAP,
+    VOICE_PACKS,
     MANAGE_PICK,
     MANAGE_EDIT
 }
 
 /**
- * 家庭多孩子档案切换、新建与家长中心（含本阶段 18 天可视化课程进度地图 + 任意课次手动跳选 + 年龄管理）：
+ * 家庭多孩子档案切换、新建与家长中心（含本阶段 30 天可视化课程进度地图 + 苏瑶离线语音包管理 + 年龄管理）：
  * - 普通模式：零键盘切换或添加新宝宝
- * - 家长中心模式：通过简单算式验证后，直达「本阶段 18 天课程进度地图」，查看掌握能力、手动跳选课程或修改年龄
+ * - 家长中心模式：通过简单算式验证后，直达「本阶段 30 天课程进度地图」，可进入「离线语音包管理」、手动跳选课程或修改年龄
  */
 @Composable
 fun ProfilePickerScreen(
@@ -112,6 +114,7 @@ fun ProfilePickerScreen(
     BackHandler {
         when (mode) {
             ProfileMode.SELECT -> onBack()
+            ProfileMode.VOICE_PACKS -> mode = ProfileMode.CURRICULUM_MAP
             ProfileMode.MANAGE_EDIT -> mode = ProfileMode.MANAGE_PICK
             ProfileMode.MANAGE_PICK -> mode = ProfileMode.CURRICULUM_MAP
             else -> mode = ProfileMode.SELECT
@@ -123,8 +126,9 @@ fun ProfilePickerScreen(
         val voice = when (mode) {
             ProfileMode.SELECT -> LocalizedText("现在是谁在玩呀？选一个宝宝头像，或者进入家长中心查看课程进度地图！", "Who is playing today? Pick a profile or open Parent Center!").get(lang)
             ProfileMode.CREATE -> LocalizedText("选一个可爱头像和宝宝年龄，就可以创建新档案啦！", "Pick a cute avatar and age to add a child!").get(lang)
-            ProfileMode.PARENT_GATE -> LocalizedText("请爸爸妈妈算一算，验证通过后进入 18 天课程进度地图与档案管理。", "Parent check! Solve the sum to open the 18-day curriculum map.").get(lang)
-            ProfileMode.CURRICULUM_MAP -> LocalizedText("家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。", "18-Day Curriculum Map: inspect skills and press OK to jump to any day.").get(lang)
+            ProfileMode.PARENT_GATE -> LocalizedText("请爸爸妈妈算一算，验证通过后进入 30 天课程进度地图与档案管理。", "Parent check! Solve the sum to open the 30-day curriculum map.").get(lang)
+            ProfileMode.CURRICULUM_MAP -> LocalizedText("家长课程进度地图：按方向键查看每天培养的能力，按确认键可跳选任意一天课程。", "30-Day Curriculum Map: inspect skills and press OK to jump to any day.").get(lang)
+            ProfileMode.VOICE_PACKS -> LocalizedText("苏瑶离线语音包管理：支持双源竞速按需下载，也可随时清理空间。", "Serena Offline Voice Packs: download on demand or free storage.").get(lang)
             ProfileMode.MANAGE_PICK -> LocalizedText("家长管理模式：请选择要修改年龄或删除的宝宝档案。", "Parent mode: pick a profile to edit age or delete.").get(lang)
             ProfileMode.MANAGE_EDIT -> LocalizedText("请选择新的年龄保存，或删除该档案。", "Pick a new age to save, or delete this profile.").get(lang)
         }
@@ -133,11 +137,16 @@ fun ProfilePickerScreen(
             ProfileMode.CREATE -> "profile_create_intro"
             ProfileMode.PARENT_GATE -> "profile_gate_intro"
             ProfileMode.CURRICULUM_MAP -> "parent_map_intro"
+            ProfileMode.VOICE_PACKS -> null
             ProfileMode.MANAGE_PICK -> "profile_manage_pick_intro"
             ProfileMode.MANAGE_EDIT -> "profile_manage_edit_intro"
         }
-        audioManager.speakByKey(voice, rawKey)
-        if (mode != ProfileMode.CURRICULUM_MAP) {
+        if (rawKey != null) {
+            audioManager.speakByKey(voice, rawKey)
+        } else {
+            audioManager.speak(voice)
+        }
+        if (mode != ProfileMode.CURRICULUM_MAP && mode != ProfileMode.VOICE_PACKS) {
             delay(120L)
             runCatching { firstFocus.requestFocus() }
         }
@@ -150,10 +159,10 @@ fun ProfilePickerScreen(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             KidsLevelTopBar(
-                islandTitle = if (mode == ProfileMode.CURRICULUM_MAP) {
-                    LocalizedText("家长中心 · 18天课程进度地图", "Parent Center · 18-Day Map", "18日間カリキュラムマップ", "18일 커리큘럼 진도 지도").get(lang)
-                } else {
-                    LocalizedText("家庭宝宝档案", "Family Profiles", "かぞくプロフィール", "가족 프로필", "Perfiles", "Profils").get(lang)
+                islandTitle = when (mode) {
+                    ProfileMode.CURRICULUM_MAP -> LocalizedText("家长中心 · 30天课程进度地图", "Parent Center · 30-Day Map", "30日間カリキュラムマップ", "30일 커리큘럼 진도 지도").get(lang)
+                    ProfileMode.VOICE_PACKS -> LocalizedText("家长中心 · 离线语音包管理", "Parent Center · Offline Voice Packs").get(lang)
+                    else -> LocalizedText("家庭宝宝档案", "Family Profiles", "かぞくプロフィール", "가족 프로필", "Perfiles", "Profils").get(lang)
                 },
                 accentColor = if (mode == ProfileMode.MANAGE_PICK || mode == ProfileMode.MANAGE_EDIT) IslandColorMain else IslandHomeMain,
                 earnedStars = progress.profiles.size,
@@ -281,10 +290,10 @@ fun ProfilePickerScreen(
                         }
                     }
 
-                    // 家长中心入口（18天课程进度地图 / 跳选课程 / 修改年龄）
+                    // 家长中心入口（30天课程地图 / 离线语音包 / 修改年龄）
                     ToyFocusCard(
                         modifier = Modifier
-                            .width(412.dp)
+                            .width(420.dp)
                             .height(54.dp),
                         baseColor = Color(0xFFFFF4E0),
                         depthColor = FocusRingGold.copy(alpha = 0.55f),
@@ -298,17 +307,28 @@ fun ProfilePickerScreen(
                             mode = ProfileMode.PARENT_GATE
                         }
                     ) {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                        ) {
+                            StorybookLockGlyph(
+                                tint = Color(0xFFD4941C),
+                                modifier = Modifier.size(16.dp)
+                            )
                             Text(
                                 text = LocalizedText(
-                                    "🔒 家长中心（18天课程地图 · 跳选课程 · 年龄设置）",
-                                    "🔒 Parent Center (18-Day Map · Jump Lesson · Age)",
-                                    "🔒 保護者センター（18日進度マップ・年齢設定）",
-                                    "🔒 보호자 센터 (18일 진도 지도 · 수업 선택 · 나이)"
+                                    "家长中心（30天课程地图 · 离线语音包 · 年龄设置）",
+                                    "Parent Center (30-Day Map · Voice Packs · Age)",
+                                    "保護者センター（30日進度マップ・音声パック・年齢設定）",
+                                    "보호자 센터 (30일 진도 지도 · 음성 팩 · 나이)"
                                 ).get(lang),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = TextWarmDark
+                                color = TextWarmDark,
+                                maxLines = 1
                             )
                         }
                     }
@@ -418,8 +438,8 @@ fun ProfilePickerScreen(
                             )
                             Text(
                                 text = gateError ?: LocalizedText(
-                                    "验证通过后可查看本阶段 18 天课程地图、手动跳课或修改年龄",
-                                    "Solve to open the 18-day curriculum map, jump days, or edit age"
+                                    "验证通过后可查看本阶段 30 天课程地图、离线语音包或修改年龄",
+                                    "Solve to open the 30-day curriculum map, voice packs, or edit age"
                                 ).get(lang),
                                 fontSize = 17.sp,
                                 color = if (gateError != null) IslandColorMain else TextWarmMuted,
@@ -470,7 +490,16 @@ fun ProfilePickerScreen(
                                 val nextProfile = progress.profiles[(curIdx + 1) % progress.profiles.size]
                                 onSwitchActiveProfileInMap(nextProfile)
                             }
-                        }
+                        },
+                        onOpenVoicePacks = { mode = ProfileMode.VOICE_PACKS }
+                    )
+                }
+
+                ProfileMode.VOICE_PACKS -> {
+                    ParentVoicePacksPanel(
+                        language = lang,
+                        audioManager = audioManager,
+                        onBackToMap = { mode = ProfileMode.CURRICULUM_MAP }
                     )
                 }
 
@@ -603,7 +632,7 @@ fun ProfilePickerScreen(
                                         ToyActionButton(
                                             text = LocalizedText("删除此档案", "Delete Profile").get(lang),
                                             containerColor = IslandColorMain,
-                                            onFocused = { audioManager.playFocusTick() },
+                                            onFocused = { audioManager.playGentleRetry() },
                                             onClick = {
                                                 audioManager.playGentleRetry()
                                                 onDeleteProfile(target.id)

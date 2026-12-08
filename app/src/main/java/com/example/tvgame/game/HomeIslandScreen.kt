@@ -1,5 +1,10 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
+import com.example.tvgame.ui.components.StorybookStarGlyph
+import com.example.tvgame.ui.components.StorybookHeartGlyph
+import com.example.tvgame.ui.components.StorybookCheckGlyph
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -32,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -57,6 +63,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -114,6 +125,7 @@ fun HomeIslandScreen(
     categories: List<GameCategory>,
     progress: KidsProgress,
     audioManager: KidsAudioManager,
+    splashVisible: Boolean = false,
     onStartTodayLesson: () -> Unit = {},
     onSelectCategory: (GameCategory) -> Unit,
     onOpenStickerHome: () -> Unit,
@@ -130,8 +142,32 @@ fun HomeIslandScreen(
     val profileFocus = remember { FocusRequester() }
     val stickerFocus = remember { FocusRequester() }
     val langButtonFocus = remember { FocusRequester() }
-    val islandFocuses = remember(categories.size) {
-        List(categories.size.coerceAtLeast(1)) { FocusRequester() }
+    val maxIslandsPerPage = 9
+    val totalIslandPages = ((categories.size - 1).coerceAtLeast(0) / maxIslandsPerPage) + 1
+    var islandPageIndex by remember(totalIslandPages) { mutableIntStateOf(0) }
+    val safeIslandPage = islandPageIndex.coerceIn(0, totalIslandPages - 1)
+    val pageCategories = remember(categories, safeIslandPage) {
+        categories.drop(safeIslandPage * maxIslandsPerPage).take(maxIslandsPerPage)
+    }
+    val islandFocuses = remember(safeIslandPage, pageCategories.size) {
+        List(pageCategories.size.coerceAtLeast(1)) { FocusRequester() }
+    }
+    var pendingCrossPageFocus by remember { mutableStateOf<Triple<Int, Int, Boolean>?>(null) }
+    LaunchedEffect(safeIslandPage, pendingCrossPageFocus, pageCategories.size) {
+        val req = pendingCrossPageFocus ?: return@LaunchedEffect
+        val (targetPage, desiredRow, landOnRightmostCol) = req
+        if (targetPage == safeIslandPage && pageCategories.isNotEmpty()) {
+            delay(45L)
+            val rows = if (categories.size >= 7) 3 else 2
+            val targetIdx = if (landOnRightmostCol) {
+                val lastCol = (pageCategories.size - 1) / rows
+                (lastCol * rows + desiredRow).coerceIn(0, pageCategories.lastIndex)
+            } else {
+                desiredRow.coerceIn(0, pageCategories.lastIndex)
+            }
+            runCatching { islandFocuses[targetIdx].requestFocus() }
+            pendingCrossPageFocus = null
+        }
     }
 
     var showExitDialog by remember { mutableStateOf(false) }
@@ -251,7 +287,8 @@ fun HomeIslandScreen(
         }
     }
 
-    LaunchedEffect(lang, progress.activeProfile.id, progress.activeProfile.age) {
+    LaunchedEffect(lang, progress.activeProfile.id, progress.activeProfile.age, splashVisible) {
+        if (splashVisible) return@LaunchedEffect
         delay(240L)
         if (!showLanguageDropdown && !showExitDialog && voicePackOverlay is VoicePackOverlayState.Hidden) {
             val primaryTarget = if (todayPlugin != null) heroFocus else islandFocuses[0]
@@ -262,7 +299,8 @@ fun HomeIslandScreen(
         audioManager.speakByKey(heroFocusVoice, heroFocusRawKey)
     }
 
-    LaunchedEffect(showLanguageDropdown, showExitDialog) {
+    LaunchedEffect(showLanguageDropdown, showExitDialog, splashVisible) {
+        if (splashVisible) return@LaunchedEffect
         if (!showLanguageDropdown && !showExitDialog && voicePackOverlay is VoicePackOverlayState.Hidden) {
             delay(80L)
             if (restoreFocusToLang) {
@@ -395,7 +433,10 @@ fun HomeIslandScreen(
                                         .background(StarGold),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(text = "★", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                    StorybookStarGlyph(
+                                        tint = Color.White,
+                                        modifier = Modifier.size(15.dp)
+                                    )
                                 }
                                 Text(
                                     text = "${progress.totalStars}",
@@ -423,9 +464,12 @@ fun HomeIslandScreen(
                                         .background(IslandHomeMain),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(text = "♥", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                    StorybookHeartGlyph(
+                                        tint = Color.White,
+                                        modifier = Modifier.size(15.dp)
+                                    )
                                 }
-                                Text(
+                                StorybookSymbolText(
                                     text = "${progress.unlockedStickers.size}/${StickerId.entries.size} ▸",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.ExtraBold,
@@ -435,12 +479,18 @@ fun HomeIslandScreen(
                         }
                     }
 
+                    val headerRowsPerCol = if (categories.size >= 7) 3 else 2
+                    val lastColFirstIdx = if (pageCategories.isNotEmpty()) {
+                        ((pageCategories.size - 1) / headerRowsPerCol) * headerRowsPerCol
+                    } else {
+                        0
+                    }
                     ToyFocusCard(
                         modifier = Modifier
                             .focusRequester(langButtonFocus)
                             .focusProperties {
                                 left = stickerFocus
-                                down = if (categories.size >= 2) islandFocuses[1] else firstIslandRequester
+                                down = if (pageCategories.isNotEmpty()) islandFocuses[lastColFirstIdx] else primaryDownTarget
                             }
                             .width(126.dp)
                             .height(58.dp),
@@ -466,10 +516,11 @@ fun HomeIslandScreen(
                 }
             }
 
-            // 中央双区同屏舞台：左「分龄今日连播小剧场」 + 右「四岛 2×2 同屏网格」
+            val sixIslandLayout = categories.size >= 5
+            // 中央双区同屏舞台：左「分龄今日连播小剧场」 + 右「六岛 3×2 同屏网格」（精确贴合 864dp 电视安全宽）
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = Arrangement.spacedBy(if (sixIslandLayout) 16.dp else 24.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (todayPlugin != null) {
@@ -483,6 +534,7 @@ fun HomeIslandScreen(
                         tomorrowPlugin = tomorrowPlugin,
                         rewardSticker = todayRewardSticker,
                         isStickerCollected = isTodayStickerCollected,
+                        compactStage = sixIslandLayout,
                         language = lang,
                         modifier = Modifier
                             .focusRequester(heroFocus)
@@ -503,7 +555,18 @@ fun HomeIslandScreen(
                 }
 
                 CompactIslandGrid(
-                    categories = categories,
+                    categories = pageCategories,
+                    totalIslandCount = categories.size,
+                    pageIndex = safeIslandPage,
+                    totalPages = totalIslandPages,
+                    onNavigatePage = { nextPage, desiredRow, landOnRightmostCol ->
+                        val bounded = nextPage.coerceIn(0, totalIslandPages - 1)
+                        if (bounded != safeIslandPage) {
+                            audioManager.playFocusTick()
+                            pendingCrossPageFocus = Triple(bounded, desiredRow, landOnRightmostCol)
+                            islandPageIndex = bounded
+                        }
+                    },
                     progress = progress,
                     language = lang,
                     islandFocuses = islandFocuses,
@@ -525,7 +588,7 @@ fun HomeIslandScreen(
                 onSelectLanguage = { picked ->
                     showLanguageDropdown = false
                     if (picked != lang) {
-                        if (voicePackDownloader.needsDownload(picked)) {
+                        if (voicePackDownloader.shouldOfferInteractivePrompt(picked)) {
                             voicePackOverlay = VoicePackOverlayState.OfferDownload(picked)
                         } else {
                             onSwitchLanguage(picked)
@@ -570,6 +633,7 @@ private fun TodayStorybookStageCard(
     tomorrowPlugin: MiniGamePlugin?,
     rewardSticker: StickerId,
     isStickerCollected: Boolean,
+    compactStage: Boolean = false,
     language: AppLanguage,
     modifier: Modifier = Modifier,
     onFocused: () -> Unit,
@@ -655,7 +719,7 @@ private fun TodayStorybookStageCard(
 
     ToyFocusCard(
         modifier = modifier
-            .width(436.dp)
+            .width(if (compactStage) 382.dp else 436.dp)
             .height(312.dp),
         baseColor = CreamCard,
         depthColor = if (todayPlan.completedToday) StageDoneGreen.copy(alpha = 0.65f) else FocusRingGold,
@@ -728,7 +792,7 @@ private fun TodayStorybookStageCard(
                     .border(2.dp, Color.White, RoundedCornerShape(16.dp))
                     .padding(horizontal = 12.dp, vertical = 5.dp)
             ) {
-                Text(
+                StorybookSymbolText(
                     text = todayPillText,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -753,7 +817,7 @@ private fun TodayStorybookStageCard(
                     language = language
                 )
 
-                if (showTomorrowTeaser && tomorrowPlugin != null) {
+                if (showTomorrowTeaser) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -915,18 +979,16 @@ private fun MiniPlaylistIconsStrip(
                             .border(1.dp, Color.White, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "✓",
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color.White
+                        StorybookCheckGlyph(
+                            tint = Color.White,
+                            modifier = Modifier.size(8.dp)
                         )
                     }
                 }
             }
 
             if (idx < stepPlugins.lastIndex) {
-                Text(
+                StorybookSymbolText(
                     text = "▸",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -1116,16 +1178,21 @@ private fun TodayChestRewardBadge(
                         .border(1.2.dp, Color.White, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = if (completedToday) "✓" else "★",
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White
-                    )
+                    if (completedToday) {
+                        StorybookCheckGlyph(
+                            tint = Color.White,
+                            modifier = Modifier.size(9.5.dp)
+                        )
+                    } else {
+                        StorybookStarGlyph(
+                            tint = Color.White,
+                            modifier = Modifier.size(10.dp)
+                        )
+                    }
                 }
             }
 
-            Text(
+            StorybookSymbolText(
                 text = collectedCaption,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -1317,6 +1384,10 @@ private fun PlayTriangleGlyph(
 @Composable
 private fun CompactIslandGrid(
     categories: List<GameCategory>,
+    totalIslandCount: Int = categories.size,
+    pageIndex: Int = 0,
+    totalPages: Int = 1,
+    onNavigatePage: (nextPage: Int, desiredRow: Int, landOnRightmostCol: Boolean) -> Unit = { _, _, _ -> },
     progress: KidsProgress,
     language: AppLanguage,
     islandFocuses: List<FocusRequester>,
@@ -1328,67 +1399,199 @@ private fun CompactIslandGrid(
 ) {
     if (categories.isEmpty()) return
 
-    val columns = categories.chunked(2)
+    val isPaged = totalPages > 1
+    val rowsPerCol = if (totalIslandCount >= 7) 3 else 2
+    val threeRowCompact = rowsPerCol == 3
+    val columns = categories.chunked(rowsPerCol)
     val childAge = progress.activeProfile.age
+    val compactColumns = totalIslandCount >= 5
+    val pagerFocus = remember(pageIndex, totalPages) { FocusRequester() }
 
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Column(
+        modifier = if (isPaged) Modifier.width(466.dp).height(312.dp) else Modifier,
+        horizontalAlignment = if (isPaged) Alignment.Start else Alignment.CenterHorizontally,
+        verticalArrangement = if (isPaged) Arrangement.SpaceBetween else Arrangement.Center
     ) {
-        columns.forEachIndexed { colIdx, colItems ->
-            Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                colItems.forEachIndexed { rowIdx, category ->
-                    val flatIdx = colIdx * 2 + rowIdx
-                    val catPlugins = GamePluginRegistry.getCuratedHubPlugins(
-                        categoryId = category.id,
-                        childAge = childAge,
-                        language = language
-                    )
-                    val doneCount = catPlugins.count {
-                        DailyCurriculum.isPluginMasteredInSet(it.id, progress.completedPlugins)
-                    }
-                    val totalCount = catPlugins.size
-                    val isAllDone = totalCount > 0 && doneCount >= totalCount
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(if (compactColumns) 11.dp else 16.dp),
+            verticalAlignment = if (isPaged) Alignment.Top else Alignment.CenterVertically
+        ) {
+            columns.forEachIndexed { colIdx, colItems ->
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(
+                        when {
+                            isPaged -> 7.dp
+                            threeRowCompact -> 9.dp
+                            else -> 16.dp
+                        }
+                    ),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    colItems.forEachIndexed { rowIdx, category ->
+                        val flatIdx = colIdx * rowsPerCol + rowIdx
+                        val catPlugins = GamePluginRegistry.getCuratedHubPlugins(
+                            categoryId = category.id,
+                            childAge = childAge,
+                            language = language
+                        )
+                        val doneCount = catPlugins.count {
+                            DailyCurriculum.isPluginMasteredInSet(it.id, progress.completedPlugins)
+                        }
+                        val totalCount = catPlugins.size
+                        val isAllDone = totalCount > 0 && doneCount >= totalCount
+                        val canFlipPrevPage = isPaged && colIdx == 0 && pageIndex > 0
+                        val canFlipNextPage = isPaged && colIdx == columns.lastIndex && pageIndex + 1 < totalPages
 
-                    CompactIslandTile(
-                        category = category,
-                        language = language,
-                        doneCount = doneCount,
-                        totalCount = totalCount,
-                        isAllDone = isAllDone,
-                        modifier = Modifier
-                            .focusRequester(islandFocuses[flatIdx])
-                            .focusProperties {
-                                if (colIdx == 0 && leftTargetFocus != null) {
-                                    left = leftTargetFocus
-                                } else if (colIdx > 0) {
-                                    val prevIdx = (colIdx - 1) * 2 + rowIdx
-                                    if (prevIdx in islandFocuses.indices) {
-                                        left = islandFocuses[prevIdx]
+                        CompactIslandTile(
+                            category = category,
+                            language = language,
+                            doneCount = doneCount,
+                            totalCount = totalCount,
+                            isAllDone = isAllDone,
+                            compactTile = compactColumns,
+                            threeRowCompact = threeRowCompact,
+                            pagedCompact = isPaged,
+                            modifier = Modifier
+                                .focusRequester(islandFocuses[flatIdx])
+                                .focusProperties {
+                                    if (canFlipPrevPage) {
+                                        left = islandFocuses[flatIdx]
+                                    } else if (colIdx == 0 && leftTargetFocus != null) {
+                                        left = leftTargetFocus
+                                    } else if (colIdx > 0) {
+                                        val prevIdx = ((colIdx - 1) * rowsPerCol + rowIdx).coerceAtMost(categories.lastIndex)
+                                        if (prevIdx in islandFocuses.indices) {
+                                            left = islandFocuses[prevIdx]
+                                        }
+                                    }
+                                    if (canFlipNextPage) {
+                                        right = islandFocuses[flatIdx]
+                                    } else if (colIdx + 1 < columns.size) {
+                                        val nextIdx = ((colIdx + 1) * rowsPerCol + rowIdx).coerceAtMost(categories.lastIndex)
+                                        if (nextIdx in islandFocuses.indices) {
+                                            right = islandFocuses[nextIdx]
+                                        }
+                                    }
+                                    if (rowIdx == 0) {
+                                        up = if (colIdx < columns.lastIndex) topLeftHeaderFocus else topRightHeaderFocus
+                                    } else {
+                                        up = islandFocuses[colIdx * rowsPerCol + rowIdx - 1]
+                                    }
+                                    if (rowIdx + 1 < colItems.size) {
+                                        down = islandFocuses[colIdx * rowsPerCol + rowIdx + 1]
+                                    } else if (isPaged) {
+                                        down = pagerFocus
                                     }
                                 }
-                                if (colIdx + 1 < columns.size) {
-                                    val nextIdx = ((colIdx + 1) * 2 + rowIdx).coerceAtMost(categories.lastIndex)
-                                    right = islandFocuses[nextIdx]
-                                }
-                                if (rowIdx == 0) {
-                                    up = if (colIdx == 0) topLeftHeaderFocus else topRightHeaderFocus
-                                } else {
-                                    up = islandFocuses[colIdx * 2]
-                                }
-                                if (rowIdx == 0 && colItems.size > 1) {
-                                    down = islandFocuses[colIdx * 2 + 1]
-                                }
+                                .onPreviewKeyEvent { ev ->
+                                    if (ev.type == KeyEventType.KeyDown) {
+                                        when {
+                                            ev.key == Key.DirectionRight && canFlipNextPage -> {
+                                                onNavigatePage(pageIndex + 1, rowIdx, false)
+                                                true
+                                            }
+                                            ev.key == Key.DirectionLeft && canFlipPrevPage -> {
+                                                onNavigatePage(pageIndex - 1, rowIdx, true)
+                                                true
+                                            }
+                                            else -> false
+                                        }
+                                    } else {
+                                        false
+                                    }
+                                },
+                            onFocused = {
+                                audioManager.playFocusTick()
+                                val islandVoiceKey = category.voiceRawKey
+                                    ?: category.voiceCue?.rawKey
+                                    ?: "island_${category.id.lowercase()}"
+                                audioManager.speakByKey(category.voicePrompt.get(language), islandVoiceKey)
                             },
-                        onFocused = {
-                            audioManager.playFocusTick()
-                            audioManager.speak(category.voicePrompt.get(language), category.voiceCue)
-                        },
-                        onSelected = { onSelectCategory(category) }
-                    )
+                            onSelected = { onSelectCategory(category) }
+                        )
+                    }
+                }
+            }
+        }
+
+        if (isPaged) {
+            val pagerLabel = LocalizedText(
+                "◀ 岛屿 ${pageIndex + 1}/$totalPages ▶",
+                "◀ Islands ${pageIndex + 1}/$totalPages ▶",
+                "◀ しま ${pageIndex + 1}/$totalPages ▶",
+                "◀ 섬 ${pageIndex + 1}/$totalPages ▶"
+            ).get(language)
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                ToyFocusCard(
+                    modifier = Modifier
+                        .focusRequester(pagerFocus)
+                        .focusProperties {
+                            up = islandFocuses[categories.lastIndex]
+                            if (pageIndex == 0 && leftTargetFocus != null) {
+                                left = leftTargetFocus
+                            } else {
+                                left = pagerFocus
+                            }
+                            right = pagerFocus
+                        }
+                        .onPreviewKeyEvent { ev ->
+                            if (ev.type == KeyEventType.KeyDown) {
+                                when {
+                                    ev.key == Key.DirectionRight && pageIndex + 1 < totalPages -> {
+                                        onNavigatePage(pageIndex + 1, 0, false)
+                                        true
+                                    }
+                                    ev.key == Key.DirectionLeft && pageIndex > 0 -> {
+                                        onNavigatePage(pageIndex - 1, 0, true)
+                                        true
+                                    }
+                                    else -> false
+                                }
+                            } else {
+                                false
+                            }
+                        }
+                        .height(30.dp),
+                    baseColor = CreamCard,
+                    depthColor = IslandHomeMain.copy(alpha = 0.45f),
+                    cornerRadius = 15.dp,
+                    focusedScale = 1.05f,
+                    onFocused = { audioManager.playFocusTick() },
+                    onSelected = {
+                        val next = (pageIndex + 1) % totalPages
+                        onNavigatePage(next, 0, false)
+                    }
+                ) { isPagerFocused ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        StorybookSymbolText(
+                            text = pagerLabel,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = if (isPagerFocused) IslandHomeMain else TextWarmDark
+                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            for (p in 0 until totalPages) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(if (p == pageIndex) 8.dp else 6.dp)
+                                        .clip(CircleShape)
+                                        .background(if (p == pageIndex) IslandHomeMain else CreamBorder)
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -1402,17 +1605,26 @@ private fun CompactIslandTile(
     doneCount: Int,
     totalCount: Int,
     isAllDone: Boolean,
+    compactTile: Boolean = false,
+    threeRowCompact: Boolean = false,
+    pagedCompact: Boolean = false,
     modifier: Modifier = Modifier,
     onFocused: () -> Unit,
     onSelected: () -> Unit
 ) {
+    val tileRadius = if (threeRowCompact) 22.dp else 28.dp
+    val tileHeight = when {
+        pagedCompact -> 88.dp
+        threeRowCompact -> 98.dp
+        else -> 148.dp
+    }
     ToyFocusCard(
         modifier = modifier
-            .width(190.dp)
-            .height(148.dp),
+            .width(if (compactTile) 148.dp else 190.dp)
+            .height(tileHeight),
         baseColor = CreamCard,
         depthColor = category.depthColor.copy(alpha = 0.52f),
-        cornerRadius = 28.dp,
+        cornerRadius = tileRadius,
         focusedScale = 1.07f,
         onFocused = onFocused,
         onSelected = onSelected
@@ -1420,7 +1632,7 @@ private fun CompactIslandTile(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .clip(RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(tileRadius))
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -1434,13 +1646,13 @@ private fun CompactIslandTile(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .padding(horizontal = if (threeRowCompact) 8.dp else 10.dp, vertical = if (threeRowCompact) 3.dp else 6.dp)
             ) {
                 FloatingJoyBox(
                     active = isFocused,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .size(76.dp)
+                        .size(if (threeRowCompact) 50.dp else 76.dp)
                 ) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -1453,21 +1665,21 @@ private fun CompactIslandTile(
                 if (totalCount > 0) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .clip(RoundedCornerShape(11.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(if (isAllDone) StarGold else Color.White.copy(alpha = 0.90f))
                             .border(
                                 width = 1.dp,
                                 color = if (isAllDone) Color.White else category.accentColor.copy(alpha = 0.35f),
-                                shape = RoundedCornerShape(11.dp)
+                                shape = RoundedCornerShape(10.dp)
                             )
-                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                            .padding(horizontal = if (threeRowCompact) 5.dp else 7.dp, vertical = if (threeRowCompact) 1.dp else 2.dp)
                     ) {
-                        Text(
+                        StorybookSymbolText(
                             text = if (isAllDone) "★" else "★ $doneCount/$totalCount",
-                            fontSize = 11.sp,
+                            fontSize = if (threeRowCompact) 10.sp else 11.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = if (isAllDone) Color.White else TextWarmDark
                         )
@@ -1479,12 +1691,12 @@ private fun CompactIslandTile(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(if (isFocused) category.accentColor else Color.White.copy(alpha = 0.88f))
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = 8.dp, vertical = if (threeRowCompact) 4.dp else 8.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = category.title.get(language),
-                    fontSize = 17.sp,
+                    fontSize = if (threeRowCompact) 15.sp else 17.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = if (isFocused) Color.White else TextWarmDark,
                     maxLines = 1,
@@ -1558,11 +1770,9 @@ private fun LanguageDropdownOverlay(
                                 color = if (isSelected) IslandHomeMain else TextWarmDark
                             )
                             if (isSelected) {
-                                Text(
-                                    text = "✓",
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = IslandHomeMain
+                                StorybookCheckGlyph(
+                                    tint = IslandHomeMain,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }

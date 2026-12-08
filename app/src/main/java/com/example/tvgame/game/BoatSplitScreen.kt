@@ -342,6 +342,7 @@ fun BoatSplitScreen(
                                             if (!currentRound.isGuided) {
                                                 earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
                                             }
+                                            val celebrationStartMs = audioManager.nowMonoMs()
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
@@ -351,7 +352,9 @@ fun BoatSplitScreen(
                                                 } else {
                                                     delay(560L)
                                                 }
-                                                delay(240L)
+                                                audioManager.awaitVoiceAndToddlerBuffer(
+                                                    startedAtMonoMs = celebrationStartMs
+                                                )
                                                 if (roundIdx + 1 < rounds.size) {
                                                     roundIdx += 1
                                                 } else {

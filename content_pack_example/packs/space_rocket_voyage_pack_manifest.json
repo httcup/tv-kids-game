@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "gameType": "vehicle_town",
+  "packId": "space_rocket_voyage_external",
+  "mode": "SPECIAL_MISSION_DISPATCH",
+  "plugin": {
+    "id": "ext_space_rocket_voyage",
+    "gameType": "vehicle_town",
+    "categoryId": "space",
+    "icon": "ROCKET",
+    "rewardSticker": "RESCUE_FIRETRUCK",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "星际火箭发射台",
+      "en": "Starship Launchpad"
+    },
+    "subtitle": {
+      "zh": "1引导+4闯关 · 太空岛外置",
+      "en": "1 Guide + 4 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "太空岛 · 星际火箭发射台",
+      "en": "Space Island · Launchpad"
+    }
+  },
+  "intro": {
+    "showcaseArt": "ROCKET",
+    "companionArt": "SCENE_OUTER_SPACE",
+    "inviteVoice": {
+      "zh": "欢迎来到太空岛星际火箭发射台！按一下确认键，点燃白色太空火箭飞向璀璨星空吧！",
+      "en": "Welcome to Space Island Starship Launchpad! Press OK to ignite our white Space Rocket toward the stars!"
+    },
+    "inviteAudioKey": "ext_space_voyage_intro",
+    "revealVoice": {
+      "zh": "三、二、一，发射升空！火箭冲进闪闪发光的太空轨道啦！再按确认键，开启五轮航天调度任务吧！",
+      "en": "Three, two, one, liftoff! Space Rocket soared into starry orbit! Press OK to start five space missions!"
+    },
+    "revealAudioKey": "ext_space_voyage_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_space_v_g1",
+      "isGuided": true,
+      "badgeArt": "SCENE_OUTER_SPACE",
+      "promptTitle": {
+        "zh": "跟着选：找出喷着火焰飞向璀璨星空的太空火箭",
+        "en": "Follow: Pick the Space Rocket flying to outer space"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出喷着橘红火焰、能把飞船送进太空轨道的太空火箭吧！",
+        "en": "Follow the arrow and pick the Space Rocket blasting flames into starry outer space!"
+      },
+      "promptAudioKey": "space_ext_voyage_g1_prompt",
+      "options": [
+        "ROCKET",
+        "SCHOOL_BUS"
+      ],
+      "correctArt": "ROCKET"
+    },
+    {
+      "id": "ext_space_v_q1",
+      "isGuided": false,
+      "badgeArt": "ROCKET",
+      "promptTitle": {
+        "zh": "太空火箭准备升空啦，它要飞向哪片闪着星球的轨道？",
+        "en": "Space Rocket is launching! Where does it fly?"
+      },
+      "spokenPrompt": {
+        "zh": "太空火箭越飞越高穿过大气层，快帮它找到闪着星球和星星的璀璨星空吧！",
+        "en": "Space Rocket flies high above the clouds! Pick the starry outer space orbit!"
+      },
+      "promptAudioKey": "space_ext_voyage_q1_prompt",
+      "options": [
+        "SCENE_OUTER_SPACE",
+        "SCENE_ASPHALT_ROAD",
+        "SCENE_BLUE_SEA"
+      ],
+      "correctArt": "SCENE_OUTER_SPACE"
+    },
+    {
+      "id": "ext_space_v_q2",
+      "isGuided": false,
+      "badgeArt": "SAFETY_HELMET",
+      "promptTitle": {
+        "zh": "小小宇航员出发前要保护好小脑袋，快戴上哪顶头盔？",
+        "en": "Which protective helmet keeps our little pilot's head safe?"
+      },
+      "spokenPrompt": {
+        "zh": "飞行员和宇航员训练时都要保护好头部，快挑出圆圆坚固的安全头盔吧！",
+        "en": "Pilots and astronauts always protect their heads! Pick the sturdy Safety Helmet!"
+      },
+      "promptAudioKey": "space_ext_voyage_q2_prompt",
+      "options": [
+        "SAFETY_HELMET",
+        "LIGHT_RED_STOP",
+        "ZEBRA_CROSSWALK"
+      ],
+      "correctArt": "SAFETY_HELMET"
+    },
+    {
+      "id": "ext_space_v_q3",
+      "isGuided": false,
+      "badgeArt": "SCENE_SKY_CLOUDS",
+      "promptTitle": {
+        "zh": "返回舱降落在草原上，派哪架旋翼直升机悬停迎接宇航员？",
+        "en": "The capsule landed! Which rotor craft hovers to greet the crew?"
+      },
+      "spokenPrompt": {
+        "zh": "太空返回舱平安着陆啦！快派出头顶大螺旋桨、能在空中稳稳悬停的直升机去迎接吧！",
+        "en": "The space capsule landed safely! Dispatch the Helicopter that hovers with a spinning rotor!"
+      },
+      "promptAudioKey": "space_ext_voyage_q3_prompt",
+      "options": [
+        "HELICOPTER",
+        "ROAD_ROLLER",
+        "BICYCLE"
+      ],
+      "correctArt": "HELICOPTER"
+    },
+    {
+      "id": "ext_space_v_q4",
+      "isGuided": false,
+      "badgeArt": "SCENE_BLUE_SEA",
+      "promptTitle": {
+        "zh": "如果太空探测器落入深海，要派哪艘潜艇潜入水下寻宝？",
+        "en": "A space probe splashed into the deep ocean! Who dives underwater?"
+      },
+      "spokenPrompt": {
+        "zh": "发射台终极任务！科研探测器溅落在大海深处，快派能潜入海底的黄色潜水艇找回它吧！",
+        "en": "Final launchpad mission! Pick the yellow Submarine to dive underwater and recover the space probe!"
+      },
+      "promptAudioKey": "space_ext_voyage_q4_prompt",
+      "options": [
+        "SUBMARINE",
+        "FIRE_TRUCK",
+        "BULLET_TRAIN"
+      ],
+      "correctArt": "SUBMARINE"
+    }
+  ]
+}

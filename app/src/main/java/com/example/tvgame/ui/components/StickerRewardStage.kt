@@ -237,11 +237,12 @@ fun StickerRewardStage(
         }
     }
 
-    // 第一阶段入场：聚焦神秘宝箱并播报开箱引导语音
+    // 第一阶段入场：聚焦神秘宝箱，稍作视觉落定后从容播报开箱引导语音
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { chestFocus.requestFocus() }
         audioManager.playSuccessChime()
+        delay(240L)
         audioManager.speakByKey(
             fallbackText = chestInviteVoice,
             rawKey = "chest_open_invite"
@@ -494,7 +495,7 @@ fun StickerRewardStage(
                         shape = RoundedCornerShape(28.dp),
                         shadowElevation = if (perf.enableRichShadows) 6.dp else 2.dp
                     ) {
-                        Text(
+                        StorybookSymbolText(
                             text = rewardBannerTitle,
                             fontSize = 27.sp,
                             fontWeight = FontWeight.ExtraBold,
@@ -959,9 +960,10 @@ private fun DailyStepBridgeStage(
         }
         burstKey += 1
         audioManager.playSuccessChime()
-        audioManager.speakByKey(bridgeVoice, bridgeRawKey)
         delay(80L)
         runCatching { nextBtnFocus.requestFocus() }
+        delay(200L)
+        audioManager.speakByKey(bridgeVoice, bridgeRawKey)
         popScale.animateTo(
             targetValue = 1f,
             animationSpec = if (perf.isLowPowerDevice) {
@@ -1147,12 +1149,19 @@ fun DailyStepTrainStrip(
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = if (isDone) "✓" else "$step",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = fg
-                    )
+                    if (isDone) {
+                        StorybookCheckGlyph(
+                            tint = fg,
+                            modifier = Modifier.size(17.dp)
+                        )
+                    } else {
+                        Text(
+                            text = "$step",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = fg
+                        )
+                    }
                 }
 
                 if (step < totalSteps) {
@@ -1182,6 +1191,11 @@ fun stickerThemeColor(sticker: StickerId): Color = when (sticker) {
     StickerId.FOREST_DETECTIVE -> Color(0xFF2D8A68)
     StickerId.RIVER_CAPTAIN -> Color(0xFF2189B8)
     StickerId.MAZE_EXPLORER -> Color(0xFFD97724)
+    StickerId.SAFARI_LION -> Color(0xFF3E9C66)
+    StickerId.RESCUE_FIRETRUCK -> Color(0xFFE85D3F)
+    StickerId.DINO_EXPLORER -> Color(0xFF56A84B)
+    StickerId.VEGGIE_GARDENER -> Color(0xFFF27D3B)
+    StickerId.WEATHER_WIZARD -> Color(0xFF38A3D1)
 }
 
 @Composable
@@ -1210,6 +1224,143 @@ fun StickerRewardArtwork(
         StickerId.FOREST_DETECTIVE -> ForestDetectiveStickerIllustration(modifier = modifier)
         StickerId.RIVER_CAPTAIN -> RiverCaptainStickerIllustration(modifier = modifier)
         StickerId.MAZE_EXPLORER -> MazeExplorerStickerIllustration(modifier = modifier)
+        StickerId.SAFARI_LION -> SafariLionStickerIllustration(modifier = modifier)
+        StickerId.RESCUE_FIRETRUCK -> RescueFiretruckStickerIllustration(modifier = modifier)
+        StickerId.DINO_EXPLORER -> DinoExplorerStickerIllustration(modifier = modifier)
+        StickerId.VEGGIE_GARDENER -> VeggieGardenerStickerIllustration(modifier = modifier)
+        StickerId.WEATHER_WIZARD -> WeatherWizardStickerIllustration(modifier = modifier)
+    }
+}
+
+/** 15. 恐龙小专家：从斑点恐龙蛋壳里欢快探头的绿色小腕龙/霸王龙宝宝 */
+@Composable
+fun DinoExplorerStickerIllustration(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.90f, w * 0.70f, h * 0.09f, alpha = 0.17f)
+        val dinoGreen = Color(0xFF5DBE54)
+        val crestOrange = Color(0xFFFF9F1C)
+        listOf(0.32f to 0.20f, 0.25f to 0.30f, 0.23f to 0.42f).forEach { (sx, sy) ->
+            drawClaySphere(Offset(w * sx, h * sy), w * 0.058f, crestOrange)
+        }
+        drawClaySphere(Offset(w * 0.47f, h * 0.34f), w * 0.22f, dinoGreen)
+        drawClayOval(Offset(w * 0.44f, h * 0.26f), Size(w * 0.34f, h * 0.22f), Color(0xFF72CF67))
+        drawClayOval(Offset(w * 0.36f, h * 0.44f), Size(w * 0.28f, h * 0.20f), Color(0xFFDFF7C8))
+        drawCircle(OutlineWarm, radius = w * 0.036f, center = Offset(w * 0.48f, h * 0.31f))
+        drawCircle(Color.White, radius = w * 0.013f, center = Offset(w * 0.47f, h * 0.30f))
+        drawCircle(Color(0xFFFF8FAB).copy(alpha = 0.75f), radius = w * 0.038f, center = Offset(w * 0.44f, h * 0.39f))
+        drawArc(
+            color = OutlineWarm,
+            startAngle = 15f,
+            sweepAngle = 125f,
+            useCenter = false,
+            topLeft = Offset(w * 0.53f, h * 0.38f),
+            size = Size(w * 0.16f, h * 0.08f),
+            style = Stroke(width = (w * 0.022f).coerceAtLeast(1.1f), cap = StrokeCap.Round)
+        )
+        val shell = Path().apply {
+            moveTo(w * 0.18f, h * 0.56f)
+            lineTo(w * 0.28f, h * 0.63f)
+            lineTo(w * 0.38f, h * 0.54f)
+            lineTo(w * 0.50f, h * 0.64f)
+            lineTo(w * 0.62f, h * 0.54f)
+            lineTo(w * 0.72f, h * 0.63f)
+            lineTo(w * 0.82f, h * 0.55f)
+            quadraticTo(w * 0.84f, h * 0.88f, w * 0.50f, h * 0.88f)
+            quadraticTo(w * 0.16f, h * 0.88f, w * 0.18f, h * 0.56f)
+            close()
+        }
+        drawPath(
+            path = shell,
+            brush = Brush.verticalGradient(listOf(Color(0xFFFFFCF2), Color(0xFFF3E5C8)))
+        )
+        drawCircle(Color(0xFF7BC96F), radius = w * 0.052f, center = Offset(w * 0.36f, h * 0.73f))
+        drawCircle(Color(0xFFFFB703), radius = w * 0.044f, center = Offset(w * 0.61f, h * 0.74f))
+        drawCircle(Color(0xFF7BC96F), radius = w * 0.034f, center = Offset(w * 0.49f, h * 0.80f))
+    }
+}
+
+/** 16. 蔬果小园丁：装满红番茄、甜胡萝卜、脆西兰花与金玉米的丰收田园竹篮 */
+@Composable
+fun VeggieGardenerStickerIllustration(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.90f, w * 0.72f, h * 0.09f, alpha = 0.17f)
+        drawClaySphere(Offset(w * 0.31f, h * 0.34f), w * 0.13f, Color(0xFF3E9C59))
+        drawClaySphere(Offset(w * 0.41f, h * 0.28f), w * 0.12f, Color(0xFF52B765))
+        drawClayOval(Offset(w * 0.53f, h * 0.18f), Size(w * 0.20f, h * 0.34f), Color(0xFFFFD13B))
+        drawClayOval(Offset(w * 0.49f, h * 0.34f), Size(w * 0.09f, h * 0.20f), Color(0xFF63C779))
+        drawClaySphere(Offset(w * 0.40f, h * 0.48f), w * 0.155f, Color(0xFFE63946))
+        drawOval(Color(0xFF52B765), Offset(w * 0.35f, h * 0.31f), Size(w * 0.10f, h * 0.05f))
+        val carrot = Path().apply {
+            moveTo(w * 0.58f, h * 0.38f)
+            lineTo(w * 0.79f, h * 0.44f)
+            lineTo(w * 0.62f, h * 0.66f)
+            close()
+        }
+        drawPath(carrot, Color(0xFFFF8C24))
+        drawClayOval(Offset(w * 0.69f, h * 0.27f), Size(w * 0.10f, h * 0.14f), Color(0xFF52B765))
+        val basket = Path().apply {
+            moveTo(w * 0.14f, h * 0.54f)
+            lineTo(w * 0.86f, h * 0.54f)
+            lineTo(w * 0.75f, h * 0.85f)
+            lineTo(w * 0.25f, h * 0.85f)
+            close()
+        }
+        drawPath(basket, Brush.verticalGradient(listOf(Color(0xFFE0A463), Color(0xFFA66832))))
+        drawRoundRect(Color(0xFFF3C68F), Offset(w * 0.12f, h * 0.51f), Size(w * 0.76f, h * 0.075f), CornerRadius(w * 0.04f, w * 0.04f))
+        for (bx in listOf(0.34f, 0.50f, 0.66f)) {
+            drawLine(Color(0xFF8C5223), Offset(w * bx, h * 0.59f), Offset(w * bx, h * 0.83f), strokeWidth = (w * 0.024f).coerceAtLeast(1.1f), cap = StrokeCap.Round)
+        }
+    }
+}
+
+/** 17. 气象小博士：七彩弯弯彩虹桥 + 金色微笑大太阳 + 软绵绵白云与晶莹水滴 */
+@Composable
+fun WeatherWizardStickerIllustration(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.90f, w * 0.72f, h * 0.09f, alpha = 0.16f)
+        val rainbowBands = listOf(
+            Color(0xFFFF595E) to 0.00f,
+            Color(0xFFFFCA3A) to 0.055f,
+            Color(0xFF8AC926) to 0.11f,
+            Color(0xFF38B6FF) to 0.165f
+        )
+        rainbowBands.forEach { (bandColor, inset) ->
+            drawArc(
+                color = bandColor,
+                startAngle = 185f,
+                sweepAngle = 170f,
+                useCenter = false,
+                topLeft = Offset(w * (0.14f + inset), h * (0.20f + inset)),
+                size = Size(w * (0.72f - inset * 2f), h * (0.68f - inset * 2f)),
+                style = Stroke(width = (w * 0.055f).coerceAtLeast(2f), cap = StrokeCap.Round)
+            )
+        }
+        val sunCenter = Offset(w * 0.70f, h * 0.30f)
+        for (i in 0 until 8) {
+            val a = (i * 45.0) * PI / 180.0
+            drawLine(
+                color = Color(0xFFFFB703),
+                start = Offset(sunCenter.x + (w * 0.16f * cos(a)).toFloat(), sunCenter.y + (h * 0.16f * sin(a)).toFloat()),
+                end = Offset(sunCenter.x + (w * 0.22f * cos(a)).toFloat(), sunCenter.y + (h * 0.22f * sin(a)).toFloat()),
+                strokeWidth = (w * 0.032f).coerceAtLeast(1.2f),
+                cap = StrokeCap.Round
+            )
+        }
+        drawClaySphere(sunCenter, w * 0.15f, Color(0xFFFFD43B))
+        drawProportionalCuteFace(sunCenter, w * 0.082f)
+        val cloudWhite = Color(0xFFFFFEFA)
+        drawClaySphere(Offset(w * 0.26f, h * 0.65f), w * 0.13f, cloudWhite)
+        drawClaySphere(Offset(w * 0.42f, h * 0.60f), w * 0.165f, cloudWhite)
+        drawClaySphere(Offset(w * 0.58f, h * 0.66f), w * 0.125f, cloudWhite)
+        drawClayOval(Offset(w * 0.20f, h * 0.64f), Size(w * 0.46f, h * 0.16f), cloudWhite)
+        drawClayOval(Offset(w * 0.34f, h * 0.80f), Size(w * 0.07f, h * 0.10f), Color(0xFF4CC9F0))
+        drawClayOval(Offset(w * 0.50f, h * 0.81f), Size(w * 0.07f, h * 0.10f), Color(0xFF4CC9F0))
     }
 }
 
@@ -1510,6 +1661,65 @@ private fun MazeExplorerStickerIllustration(modifier: Modifier = Modifier) {
         drawRoundRect(Color(0xFFFFE98A), Offset(potLeft + w * 0.03f, potTop + h * 0.04f), Size(w * 0.26f, h * 0.09f), CornerRadius(w * 0.05f, w * 0.05f))
         drawClayRoundBlock(Offset(potLeft - w * 0.02f, potTop - h * 0.06f), Size(w * 0.36f, h * 0.095f), Color(0xFFB56E3B), cornerRadius = w * 0.045f)
         drawFourPointSparkle(Offset(w * 0.78f, h * 0.24f), w * 0.08f, StarGold)
+    }
+}
+
+/** 13. 动物小博士：蓬松太阳鬃毛微笑小狮子 + 森林探险嫩叶徽章 */
+@Composable
+fun SafariLionStickerIllustration(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.90f, w * 0.66f, h * 0.09f, alpha = 0.17f)
+        val center = Offset(w * 0.50f, h * 0.49f)
+        val maneOrange = Color(0xFFE6832C)
+        val maneWarm = Color(0xFFF39C38)
+        for (i in 0 until 12) {
+            val a = (i * 30.0) * PI / 180.0
+            val mx = center.x + (w * 0.27f * cos(a)).toFloat()
+            val my = center.y + (h * 0.27f * sin(a)).toFloat()
+            drawClaySphere(Offset(mx, my), w * 0.115f, if (i % 2 == 0) maneOrange else maneWarm)
+        }
+        drawClaySphere(Offset(w * 0.30f, h * 0.27f), w * 0.095f, Color(0xFFF8C662))
+        drawClaySphere(Offset(w * 0.70f, h * 0.27f), w * 0.095f, Color(0xFFF8C662))
+        drawCircle(Color(0xFFFF9EBB), radius = w * 0.045f, center = Offset(w * 0.30f, h * 0.27f))
+        drawCircle(Color(0xFFFF9EBB), radius = w * 0.045f, center = Offset(w * 0.70f, h * 0.27f))
+        drawClaySphere(center, w * 0.245f, Color(0xFFFFD573))
+        drawClayOval(Offset(w * 0.36f, h * 0.51f), Size(w * 0.28f, h * 0.17f), Color(0xFFFFF6DE), highlightAlpha = 0.3f)
+        drawProportionalCuteFace(Offset(w * 0.50f, h * 0.47f), w * 0.125f, eyeColor = OutlineWarm)
+        drawClayOval(Offset(w * 0.455f, h * 0.50f), Size(w * 0.09f, h * 0.06f), Color(0xFFB55D35))
+        drawOval(Color(0xFF3E9C66), Offset(w * 0.67f, h * 0.72f), Size(w * 0.20f, h * 0.12f))
+        drawOval(Color(0xFF63C789), Offset(w * 0.72f, h * 0.65f), Size(w * 0.16f, h * 0.11f))
+    }
+}
+
+/** 14. 救援小车长：亮红圆润消防救援车 + 云梯 + 闪亮蓝警灯 */
+@Composable
+fun RescueFiretruckStickerIllustration(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        drawPictureBookGroundShadow(w * 0.50f, h * 0.89f, w * 0.76f, h * 0.09f, alpha = 0.18f)
+        // 顶部白色云梯
+        drawRoundRect(Color(0xFFFFFDF8), Offset(w * 0.14f, h * 0.21f), Size(w * 0.46f, h * 0.10f), CornerRadius(w * 0.04f, w * 0.04f))
+        drawRoundRect(Color(0xFFD6CFC2), Offset(w * 0.14f, h * 0.21f), Size(w * 0.46f, h * 0.10f), CornerRadius(w * 0.04f, w * 0.04f), style = Stroke((w * 0.022f).coerceAtLeast(1.1f)))
+        for (rx in listOf(0.22f, 0.32f, 0.42f, 0.52f)) {
+            drawLine(Color(0xFFD6CFC2), Offset(w * rx, h * 0.22f), Offset(w * rx, h * 0.30f), strokeWidth = (w * 0.022f).coerceAtLeast(1.1f))
+        }
+        // 车顶蓝警灯与星芒
+        drawClaySphere(Offset(w * 0.70f, h * 0.24f), w * 0.068f, Color(0xFF38B6FF))
+        drawFourPointSparkle(Offset(w * 0.82f, h * 0.17f), w * 0.065f, StarGold)
+        // 红色车身与车头
+        drawClayRoundBlock(Offset(w * 0.10f, h * 0.33f), Size(w * 0.50f, h * 0.41f), Color(0xFFE63946), cornerRadius = w * 0.08f)
+        drawClayRoundBlock(Offset(w * 0.54f, h * 0.30f), Size(w * 0.35f, h * 0.44f), Color(0xFFF2545B), cornerRadius = w * 0.09f)
+        // 金色车身救援条纹与天蓝前挡风窗
+        drawRoundRect(StarGold, Offset(w * 0.12f, h * 0.55f), Size(w * 0.75f, h * 0.065f), CornerRadius(w * 0.03f, w * 0.03f))
+        drawRoundRect(Color(0xFFD8F3FF), Offset(w * 0.62f, h * 0.37f), Size(w * 0.21f, h * 0.16f), CornerRadius(w * 0.045f, w * 0.045f))
+        // 前后大圆车轮
+        drawClaySphere(Offset(w * 0.28f, h * 0.76f), w * 0.12f, Color(0xFF343A40))
+        drawCircle(Color(0xFFFFFDF8), radius = w * 0.052f, center = Offset(w * 0.28f, h * 0.76f))
+        drawClaySphere(Offset(w * 0.70f, h * 0.76f), w * 0.12f, Color(0xFF343A40))
+        drawCircle(Color(0xFFFFFDF8), radius = w * 0.052f, center = Offset(w * 0.70f, h * 0.76f))
     }
 }
 

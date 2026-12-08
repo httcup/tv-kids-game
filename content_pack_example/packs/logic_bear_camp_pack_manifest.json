@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "gameType": "logic_bear_sort",
+  "packId": "logic_bear_cabin_external",
+  "plugin": {
+    "id": "ext_logic_bear_cabin_party",
+    "gameType": "logic_bear_sort",
+    "categoryId": "logic",
+    "ageMin": 2,
+    "ageMax": 6,
+    "title": {
+      "zh": "森林木屋小熊茶会（外置包）",
+      "en": "Bear Cabin Tea Party"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "逻辑岛 · 森林木屋小熊茶会",
+      "en": "Logic Island · Bear Tea Party"
+    }
+  },
+  "chapterTitles": [
+    {
+      "zh": "森林茶会迎宾",
+      "en": "Tea Party Welcome"
+    },
+    {
+      "zh": "多彩小熊对号入座",
+      "en": "Colorful Bear Seating"
+    }
+  ],
+  "intro": {
+    "bodyColor": "#C97A40",
+    "bellyColor": "#FFF3DF",
+    "inviteVoice": {
+      "zh": "欢迎来到森林木屋小熊茶会！桌边摆着大、中、小三把木椅，按一下确认键，看看蜂蜜大熊坐哪把椅子吧！",
+      "en": "Welcome to the Bear Cabin Tea Party! Look at the Big, Medium, and Small chairs — press OK to see where Honey Big Bear sits!"
+    },
+    "inviteAudioKey": "ext_logic_cabin_intro_invite",
+    "step1Voice": {
+      "zh": "哎呀，小木椅太窄啦，咯吱咯吱坐不下！蜂蜜大熊跳上左边最大的大木椅，稳稳当当！再按确认键吧！",
+      "en": "Oops, the tiny chair wobbles — too small! Honey Big Bear hops onto the Big Chair and fits just right! Press OK again!"
+    },
+    "step1AudioKey": "ext_logic_cabin_intro_step1",
+    "step2Voice": {
+      "zh": "太棒啦！中熊坐中木椅，小熊坐小木椅，大、中、小排成整齐茶会队形！再按确认键开始帮忙排座位吧！",
+      "en": "Hooray! Medium Bear sits on the medium chair and Small Bear on the small chair! Press OK to start seating our bear guests!"
+    },
+    "step2AudioKey": "ext_logic_cabin_intro_step2"
+  },
+  "rounds": [
+    {
+      "id": 1,
+      "bodyColor": "#C97A40",
+      "bellyColor": "#FFF3DF",
+      "initialOrder": [
+        "MEDIUM",
+        "LARGE",
+        "SMALL"
+      ],
+      "promptTitle": {
+        "zh": "跟着选：按箭头抱起蜂蜜小熊，对号坐上大中小木椅",
+        "en": "Follow: Pick each Honey Bear and match Big, Medium, Small chairs"
+      },
+      "spokenPrompt": {
+        "zh": "蜂蜜熊一家来喝下午茶啦！跟着小箭头先抱起小熊，再帮它们坐上大小正合适的木椅子吧！",
+        "en": "The Honey Bear family is here for tea! Follow the arrow to pick each bear and match the right-sized wooden chair!"
+      },
+      "promptAudioKey": "logic_ext_cabin_g1_prompt"
+    },
+    {
+      "id": 2,
+      "bodyColor": "#7E63C8",
+      "bellyColor": "#F2ECFF",
+      "initialOrder": [
+        "SMALL",
+        "LARGE",
+        "MEDIUM"
+      ],
+      "promptTitle": {
+        "zh": "蓝莓紫小熊来啦：比一比体型，帮三只小熊坐对木椅",
+        "en": "Blueberry Bears: Compare sizes and seat all three bears"
+      },
+      "spokenPrompt": {
+        "zh": "穿蓝莓紫绒毛衣的三只小熊来啦！仔细比一比谁大谁小，帮它们坐上对应的木椅子吧！",
+        "en": "Here come the three Blueberry Purple Bears! Compare their sizes and seat each bear on the matching chair!"
+      },
+      "promptAudioKey": "logic_ext_cabin_q1_prompt"
+    },
+    {
+      "id": 3,
+      "bodyColor": "#3E9E7E",
+      "bellyColor": "#E7FAF3",
+      "initialOrder": [
+        "LARGE",
+        "SMALL",
+        "MEDIUM"
+      ],
+      "promptTitle": {
+        "zh": "松林薄荷熊小队：按大、中、小帮它们整齐入座",
+        "en": "Pine Mint Bears: Seat Big, Medium, and Small in order"
+      },
+      "spokenPrompt": {
+        "zh": "松林里的薄荷绿小熊蹦蹦跳跳进屋啦！快帮大熊、中熊和小熊找到各自的木椅坐好吧！",
+        "en": "The Pine Mint Bears hopped into the cabin! Help Big Bear, Medium Bear, and Small Bear find their own chairs!"
+      },
+      "promptAudioKey": "logic_ext_cabin_q2_prompt"
+    },
+    {
+      "id": 4,
+      "bodyColor": "#EB8B38",
+      "bellyColor": "#FFF4E4",
+      "initialOrder": [
+        "MEDIUM",
+        "SMALL",
+        "LARGE"
+      ],
+      "promptTitle": {
+        "zh": "暖阳杏子熊一家：哪只坐大椅，哪只坐小椅？",
+        "en": "Sunshine Apricot Bears: Who fits the big and small chairs?"
+      },
+      "spokenPrompt": {
+        "zh": "暖洋洋的杏子橙小熊一家排排站！看看椅背的高矮宽窄，帮三只小熊稳稳坐下吧！",
+        "en": "The Sunshine Apricot Bears are waiting! Look at the tall and small chair backs and seat all three bears!"
+      },
+      "promptAudioKey": "logic_ext_cabin_q3_prompt"
+    },
+    {
+      "id": 5,
+      "bodyColor": "#3B9AC9",
+      "bellyColor": "#E6F6FD",
+      "initialOrder": [
+        "SMALL",
+        "MEDIUM",
+        "LARGE"
+      ],
+      "promptTitle": {
+        "zh": "冰川天蓝熊客人：不急不慌，把三把木椅全部坐满",
+        "en": "Glacier Sky Bears: Match every bear to its cozy chair"
+      },
+      "spokenPrompt": {
+        "zh": "冰川天蓝小熊来做客啦！大熊坐大椅、小熊坐小椅，把三把木椅子都坐得满满当当吧！",
+        "en": "Our Glacier Sky Bear guests arrived! Big Bear on the big chair, Small Bear on the small chair — fill all three seats!"
+      },
+      "promptAudioKey": "logic_ext_cabin_q4_prompt"
+    },
+    {
+      "id": 6,
+      "bodyColor": "#DF6589",
+      "bellyColor": "#FFF0F5",
+      "initialOrder": [
+        "LARGE",
+        "MEDIUM",
+        "SMALL"
+      ],
+      "promptTitle": {
+        "zh": "茶会压轴关：帮草莓粉小熊一家完成大中小排座！",
+        "en": "Tea Party Finale: Seat the Strawberry Pink Bear family!"
+      },
+      "spokenPrompt": {
+        "zh": "森林茶会最后一桌客人是草莓粉小熊！快帮大、中、小三只小熊全部找对座位开茶会吧！",
+        "en": "Final table of the tea party! Help the Strawberry Pink Bears match Big, Medium, and Small chairs to start the party!"
+      },
+      "promptAudioKey": "logic_ext_cabin_q5_prompt"
+    }
+  ]
+}

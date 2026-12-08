@@ -51,8 +51,8 @@ adb install -r tv-kids-game-v*.apk
 
 ```bash
 chmod +x gradlew
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleLiteDebug
+./gradlew :app:testLiteDebugUnitTest :app:testFullDebugUnitTest
 ```
 
 用 Android Studio 打开工程，在 **Android TV (1080p)** 模拟器运行 `app`。修改图标源文件 [`.github/magic-forest-logo.webp`](.github/magic-forest-logo.webp) 后可执行 `./scripts/render_app_icon.sh` 重新渲染启动图标。

@@ -39,39 +39,62 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun expanded72DayBlueprintsAndNewPacks_areRegisteredAndAutoActivatedAcrossAllFourTiers() {
+    fun expanded120DayBlueprintsAndNineIslands_areRegisteredAndAutoActivatedAcrossAllFourTiers() {
+        assertEquals(9, GamePluginRegistry.getCategories().size)
+        assertNotNull(GamePluginRegistry.getCategory("animal"))
+        assertNotNull(GamePluginRegistry.getCategory("vehicle"))
+        assertNotNull(GamePluginRegistry.getCategory("dino"))
+        assertNotNull(GamePluginRegistry.getCategory("garden"))
+        assertNotNull(GamePluginRegistry.getCategory("weather"))
+
         val newlyLitIds = listOf(
-            // Age 2 D01..D18 highlights
-            DailyCurriculum.AGE2_D01_PEEK_EARS,
-            DailyCurriculum.AGE2_D12_TODDLER_GALA,
-            DailyCurriculum.AGE2_D13_PURPLE_GRAPE,
-            DailyCurriculum.AGE2_D14_FARM_CHORUS,
-            DailyCurriculum.AGE2_D15_PINK_STRAWBERRY,
-            DailyCurriculum.AGE2_D16_FOREST_TREATS,
-            DailyCurriculum.AGE2_D17_PURPLE_PINK_BASKET,
-            DailyCurriculum.AGE2_D18_WIND_CAR_PARADE,
-            // Age 3 D01..D18 highlights
-            DailyCurriculum.AGE3_D01_ROUND_WHEEL,
-            DailyCurriculum.AGE3_D13_PURPLE_PINK_ORCHARD,
-            DailyCurriculum.AGE3_D14_FIVE_SHEEP_MEADOW,
-            DailyCurriculum.AGE3_D15_SHAPE_WORKSHOP,
-            DailyCurriculum.AGE3_D16_TEMPO_PITCH_CONCERT,
-            DailyCurriculum.AGE3_D17_RAINBOW_SEVEN_FRUITS,
-            DailyCurriculum.AGE3_D18_LITTLE_STEWARD_GALA,
-            // Age 4 D13..D18 highlights
-            DailyCurriculum.AGE4_D13_SHEEP_6_7_PASTURE,
-            DailyCurriculum.AGE4_D14_MASTER_ALCHEMY_POT,
-            DailyCurriculum.AGE4_D15_LIFE_CYCLE_TRILOGY,
-            DailyCurriculum.AGE4_D16_PASTURE_COMPARE_PLUS,
-            DailyCurriculum.AGE4_D17_FRUIT_STALL_GALA,
-            DailyCurriculum.AGE4_D18_DETECTIVE_GRAD_SHOW,
-            // Age 5-6 D13..D18 highlights
-            DailyCurriculum.AGE56_D13_SHEEP_8_9_MEADOW,
-            DailyCurriculum.AGE56_D14_BOAT_SUBTRACT_10,
-            DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL,
-            DailyCurriculum.AGE56_D16_PASTURE_EQUAL_MORE,
-            DailyCurriculum.AGE56_D17_TREEHOUSE_MASTER_CUP,
-            DailyCurriculum.AGE56_D18_ORCHESTRA_GRAD_GALA
+            // Dino, Garden & Weather standalone hub courses (18)
+            DailyCurriculum.DINO_GENTLE_GIANTS,
+            DailyCurriculum.DINO_HORNS_ARMOR,
+            DailyCurriculum.DINO_SKY_SEA,
+            DailyCurriculum.DINO_EGG_BABIES,
+            DailyCurriculum.DINO_DIETS_TEETH,
+            DailyCurriculum.DINO_FOSSIL_DIGGERS,
+            DailyCurriculum.GARDEN_CRUNCHY_VEGGIES,
+            DailyCurriculum.GARDEN_SWEET_FRUITS,
+            DailyCurriculum.GARDEN_WHERE_GROW,
+            DailyCurriculum.GARDEN_SLICED_SECRETS,
+            DailyCurriculum.GARDEN_RAINBOW_NUTRITION,
+            DailyCurriculum.GARDEN_FARM_TABLE,
+            DailyCurriculum.WEATHER_SKY_SYMBOLS,
+            DailyCurriculum.WEATHER_FOUR_SEASONS,
+            DailyCurriculum.WEATHER_DRESS_GEAR,
+            DailyCurriculum.WEATHER_RAINBOW_SCIENCE,
+            DailyCurriculum.WEATHER_SEASON_PLAY,
+            DailyCurriculum.WEATHER_FORECASTER,
+            // Age 2 D25..D30 Dino, Garden & Weather lessons
+            DailyCurriculum.AGE2_D25_GENTLE_BRACHIO,
+            DailyCurriculum.AGE2_D26_CRUNCHY_VEGGIES,
+            DailyCurriculum.AGE2_D27_SUN_RAIN_SNOW,
+            DailyCurriculum.AGE2_D28_HATCH_DINO_EGG,
+            DailyCurriculum.AGE2_D29_SWEET_FRUIT_PICK,
+            DailyCurriculum.AGE2_D30_UMBRELLA_RAIN_GEAR,
+            // Age 3 D25..D30 Dino, Garden & Weather lessons
+            DailyCurriculum.AGE3_D25_TRICERATOPS_ARMOR,
+            DailyCurriculum.AGE3_D26_SOIL_TREE_VINE,
+            DailyCurriculum.AGE3_D27_FOUR_SEASONS_WHEEL,
+            DailyCurriculum.AGE3_D28_DINO_MOM_NEST,
+            DailyCurriculum.AGE3_D29_FRUIT_SLICE_STAR,
+            DailyCurriculum.AGE3_D30_SEASON_OUTDOOR_FUN,
+            // Age 4 D25..D30 Dino, Garden & Weather lessons
+            DailyCurriculum.AGE4_D25_PTEROSAUR_SEA_DINO,
+            DailyCurriculum.AGE4_D26_RAINBOW_VEGGIE_PLATE,
+            DailyCurriculum.AGE4_D27_RAINBOW_AFTER_RAIN,
+            DailyCurriculum.AGE4_D28_TREX_PLANT_DIETS,
+            DailyCurriculum.AGE4_D29_POPCORN_FARM_KITCHEN,
+            DailyCurriculum.AGE4_D30_WEATHER_DRESS_SMART,
+            // Age 5-6 D25..D30 Dino, Garden & Weather lessons
+            DailyCurriculum.AGE56_D25_DINO_FOSSIL_HUNTER,
+            DailyCurriculum.AGE56_D26_FARM_TABLE_CHEF,
+            DailyCurriculum.AGE56_D27_WATER_CYCLE_MASTER,
+            DailyCurriculum.AGE56_D28_PREHISTORIC_ECOLOGY,
+            DailyCurriculum.AGE56_D29_BOTANY_SLICE_LAB,
+            DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST
         )
         for (id in newlyLitIds) {
             assertNotNull("Expected engine blueprint $id to be registered", GamePluginRegistry.getPlugin(id))
@@ -104,14 +127,14 @@ class DailyCurriculumTest {
         assertEquals(DailyCurriculum.AGE56_D02_FOREST_MAZE, age56Day1.tomorrowPluginId)
         assertEquals(DailyCurriculum.AGE56_D06_SHOP_MEMORY, age56Day1.steps[1].pluginId)
 
-        // Grand Slam: ALL 72 primary blueprints (4 tiers × 18 days) AND all extraSteps are 100% natively registered!
+        // Grand Slam: ALL 120 primary blueprints (4 tiers × 30 days) AND all extraSteps are 100% natively registered!
         for (tier in CurriculumTier.entries) {
-            val all18 = DailyCurriculum.orderedBlueprintIdsForTier(tier)
-            assertEquals(18, all18.size)
-            all18.forEach { bpId ->
+            val all30 = DailyCurriculum.orderedBlueprintIdsForTier(tier)
+            assertEquals(30, all30.size)
+            all30.forEach { bpId ->
                 assertNotNull("Expected $tier blueprint $bpId to be registered", GamePluginRegistry.getPlugin(bpId))
             }
-            assertEquals(all18, DailyCurriculum.orderedLessonsForTier(tier))
+            assertEquals(all30, DailyCurriculum.orderedLessonsForTier(tier))
         }
         DailyCurriculum.ALL_BLUEPRINTS.forEach { bp ->
             bp.extraSteps.forEach { extra ->
@@ -121,19 +144,19 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun fourIndependentAgeTiers_eachHave18DayBlueprint_72Total_andZeroFutureFlashbacks() {
+    fun fourIndependentAgeTiers_eachHave30DayBlueprint_120Total_andZeroFutureFlashbacks() {
         assertEquals(CurriculumTier.AGE_2, DailyCurriculum.tierForAge(2))
         assertEquals(CurriculumTier.AGE_3, DailyCurriculum.tierForAge(3))
         assertEquals(CurriculumTier.AGE_4, DailyCurriculum.tierForAge(4))
         assertEquals(CurriculumTier.AGE_5_6, DailyCurriculum.tierForAge(5))
         assertEquals(CurriculumTier.AGE_5_6, DailyCurriculum.tierForAge(6))
 
-        assertEquals(72, DailyCurriculum.ALL_BLUEPRINTS.size)
-        assertEquals(72, DailyCurriculum.ALL_BLUEPRINTS.map { it.blueprintId }.toSet().size)
+        assertEquals(120, DailyCurriculum.ALL_BLUEPRINTS.size)
+        assertEquals(120, DailyCurriculum.ALL_BLUEPRINTS.map { it.blueprintId }.toSet().size)
 
         for (tier in CurriculumTier.entries) {
             val syllabus = DailyCurriculum.syllabusForTier(tier)
-            assertEquals(18, syllabus.size)
+            assertEquals(30, syllabus.size)
             val bpIds = syllabus.map { it.blueprintId }
             syllabus.forEachIndexed { dayIdx, bp ->
                 assertEquals(dayIdx + 1, bp.dayNumber)
@@ -202,34 +225,34 @@ class DailyCurriculumTest {
     }
 
     @Test
-    fun parentCurriculumMap_manualJumpToExpandedDay15_pinsTodayPlanAndTracksMastery() {
+    fun parentCurriculumMap_manualJumpToExpandedDay30_pinsTodayPlanAndTracksMastery() {
         val store = KidsProgressStore(context)
         store.updateProfileAge("child_1", 5)
 
-        // Parent manually jumps to Day 15 (Full Ten-Sheep Pasture) in the expanded 18-Day Curriculum Map
-        val jumpedDay15 = store.assignTodayCurriculumDay(dayNumber = 15, todayDate = "2026-12-06")
-        assertEquals(CurriculumTier.AGE_5_6, jumpedDay15.tier)
-        assertEquals(15, jumpedDay15.dayNumber)
-        assertEquals(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL, jumpedDay15.todayPluginId)
-        assertEquals(0, jumpedDay15.completedStepsToday)
-        assertFalse(jumpedDay15.completedToday)
+        // Parent manually jumps to Day 30 (Chief Weather Wizard) in the expanded 30-Day Curriculum Map
+        val jumpedDay30 = store.assignTodayCurriculumDay(dayNumber = 30, todayDate = "2026-12-06")
+        assertEquals(CurriculumTier.AGE_5_6, jumpedDay30.tier)
+        assertEquals(30, jumpedDay30.dayNumber)
+        assertEquals(DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST, jumpedDay30.todayPluginId)
+        assertEquals(0, jumpedDay30.completedStepsToday)
+        assertFalse(jumpedDay30.completedToday)
 
         store.recordDailyStepComplete(
-            primaryPluginId = jumpedDay15.todayPluginId,
+            primaryPluginId = jumpedDay30.todayPluginId,
             completedStepsCount = 1,
-            stepPluginId = jumpedDay15.steps[0].pluginId,
-            stickersToUnlock = setOf(StickerId.FLUFFY_SHEEP),
-            starsEarned = 3,
+            stepPluginId = jumpedDay30.steps[0].pluginId,
+            stickersToUnlock = setOf(StickerId.WEATHER_WIZARD),
+            starsEarned = 4,
             todayDate = "2026-12-06"
         )
         val syllabus56 = DailyCurriculum.syllabusForTier(CurriculumTier.AGE_5_6)
-        assertTrue(DailyCurriculum.isDayBlueprintMastered(syllabus56[14], store.progress.value.completedPlugins))
+        assertTrue(DailyCurriculum.isDayBlueprintMastered(syllabus56[29], store.progress.value.completedPlugins))
         assertFalse(DailyCurriculum.isDayBlueprintMastered(syllabus56[0], store.progress.value.completedPlugins))
     }
 
     @Test
-    fun expanded12StickerAlbum_coversAllThemesAndUnlocksRichVarietyAcrossAllFourAgeStages() {
-        assertEquals(12, StickerId.entries.size)
+    fun expanded17StickerAlbum_coversAllThemesAndUnlocksRichVarietyAcrossAllFourAgeStages() {
+        assertEquals(17, StickerId.entries.size)
         val requiredNewThemes = setOf(
             StickerId.PEEK_BUNNY,
             StickerId.SHAPE_CARPENTER,
@@ -237,15 +260,20 @@ class DailyCurriculumTest {
             StickerId.PATTERN_CAPTAIN,
             StickerId.FOREST_DETECTIVE,
             StickerId.RIVER_CAPTAIN,
-            StickerId.MAZE_EXPLORER
+            StickerId.MAZE_EXPLORER,
+            StickerId.SAFARI_LION,
+            StickerId.RESCUE_FIRETRUCK,
+            StickerId.DINO_EXPLORER,
+            StickerId.VEGGIE_GARDENER,
+            StickerId.WEATHER_WIZARD
         )
         assertTrue(StickerId.entries.toSet().containsAll(requiredNewThemes))
 
-        // Every single one of the 12 stickers must be unlockable across the 72-day curriculum
+        // Every single one of the 17 stickers must be unlockable across the 120-day curriculum
         val allCurriculumStickers = mutableSetOf<StickerId>()
         for (tier in CurriculumTier.entries) {
             val tierStickers = mutableSetOf<StickerId>()
-            for (dayIdx in 0 until 18) {
+            for (dayIdx in 0 until 30) {
                 val steps = DailyCurriculum.blueprintStepsForDay(tier, dayIdx)
                 steps.forEach { step ->
                     val plugin = GamePluginRegistry.getPlugin(step.pluginId)
@@ -254,8 +282,8 @@ class DailyCurriculumTest {
                 }
             }
             assertTrue(
-                "Expected $tier to unlock at least 6 distinct themed stickers, got ${tierStickers.size}: $tierStickers",
-                tierStickers.size >= 6
+                "Expected $tier to unlock at least 11 distinct themed stickers, got ${tierStickers.size}: $tierStickers",
+                tierStickers.size >= 11
             )
             allCurriculumStickers += tierStickers
         }
@@ -309,25 +337,25 @@ class DailyCurriculumTest {
 
     @Test
     fun bespokeCourseTheaters_matchSyllabusTitlesAndRewardStickers() {
-        val bigUmbrella = GamePluginRegistry.getPlugin(DailyCurriculum.AGE2_D05_BIG_UMBRELLA)
-        assertNotNull(bigUmbrella)
-        assertEquals("大象的大雨伞", bigUmbrella!!.title.zh)
-        assertEquals("Big Umbrella for Elephant", bigUmbrella.title.en)
+        val brachio = GamePluginRegistry.getPlugin(DailyCurriculum.AGE2_D25_GENTLE_BRACHIO)
+        assertNotNull(brachio)
+        assertEquals("长脖子大腕龙", brachio!!.title.zh)
+        assertEquals(StickerId.DINO_EXPLORER, brachio.rewardSticker)
 
-        val cabinKnock12 = GamePluginRegistry.getPlugin(DailyCurriculum.AGE3_D02_COUNT_1_2)
-        assertNotNull(cabinKnock12)
-        assertEquals("敲木屋叫 1 和 2", cabinKnock12!!.title.zh)
-        assertEquals(StickerId.PEEK_BUNNY, cabinKnock12.rewardSticker)
+        val soilVine = GamePluginRegistry.getPlugin(DailyCurriculum.AGE3_D26_SOIL_TREE_VINE)
+        assertNotNull(soilVine)
+        assertEquals("拔萝卜与摘苹果", soilVine!!.title.zh)
+        assertEquals(StickerId.VEGGIE_GARDENER, soilVine.rewardSticker)
 
-        val shapeWorkshop = GamePluginRegistry.getPlugin(DailyCurriculum.AGE3_D15_SHAPE_WORKSHOP)
-        assertNotNull(shapeWorkshop)
-        assertEquals("形状木匠大工坊", shapeWorkshop!!.title.zh)
-        assertEquals(StickerId.SHAPE_CARPENTER, shapeWorkshop.rewardSticker)
+        val rainbowScience = GamePluginRegistry.getPlugin(DailyCurriculum.AGE4_D27_RAINBOW_AFTER_RAIN)
+        assertNotNull(rainbowScience)
+        assertEquals("雨后彩虹小科学", rainbowScience!!.title.zh)
+        assertEquals(StickerId.WEATHER_WIZARD, rainbowScience.rewardSticker)
 
-        val tenSheep = GamePluginRegistry.getPlugin(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL)
-        assertNotNull(tenSheep)
-        assertEquals("十全十美 10 只羊", tenSheep!!.title.zh)
-        assertEquals(StickerId.FLUFFY_SHEEP, tenSheep.rewardSticker)
+        val meteorologist = GamePluginRegistry.getPlugin(DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST)
+        assertNotNull(meteorologist)
+        assertEquals("首席气象小博士", meteorologist!!.title.zh)
+        assertEquals(StickerId.WEATHER_WIZARD, meteorologist.rewardSticker)
     }
 
     @Test
@@ -362,44 +390,78 @@ class DailyCurriculumTest {
         assertEquals(4, buildShopOrderRounds(seed = 1, isQuickReview = false).size)
         assertEquals(4, buildCodeBearPuzzles(seed = 1, isQuickReview = false).size)
 
+        // Animal, Vehicle, Dino, Garden & Weather engines (4 rounds standard, 5 rounds capstone, 3 rounds quick review)
+        AnimalLessonMode.entries.forEach { mode ->
+            assertEquals(4, buildAnimalWorldRounds(mode, seed = 42, isQuickReview = false, isCapstone = false).size)
+            assertEquals(5, buildAnimalWorldRounds(mode, seed = 42, isQuickReview = false, isCapstone = true).size)
+            assertEquals(3, buildAnimalWorldRounds(mode, seed = 42, isQuickReview = true, isCapstone = false).size)
+        }
+        VehicleLessonMode.entries.forEach { mode ->
+            assertEquals(4, buildVehicleTownRounds(mode, seed = 42, isQuickReview = false, isCapstone = false).size)
+            assertEquals(5, buildVehicleTownRounds(mode, seed = 42, isQuickReview = false, isCapstone = true).size)
+            assertEquals(3, buildVehicleTownRounds(mode, seed = 42, isQuickReview = true, isCapstone = false).size)
+        }
+        DinoLessonMode.entries.forEach { mode ->
+            assertEquals(4, buildDinoWorldRounds(mode, seed = 42, isQuickReview = false, isCapstone = false).size)
+            assertEquals(5, buildDinoWorldRounds(mode, seed = 42, isQuickReview = false, isCapstone = true).size)
+            assertEquals(3, buildDinoWorldRounds(mode, seed = 42, isQuickReview = true, isCapstone = false).size)
+        }
+        GardenLessonMode.entries.forEach { mode ->
+            assertEquals(4, buildVeggieGardenRounds(mode, seed = 42, isQuickReview = false, isCapstone = false).size)
+            assertEquals(5, buildVeggieGardenRounds(mode, seed = 42, isQuickReview = false, isCapstone = true).size)
+            assertEquals(3, buildVeggieGardenRounds(mode, seed = 42, isQuickReview = true, isCapstone = false).size)
+        }
+        WeatherLessonMode.entries.forEach { mode ->
+            assertEquals(4, buildWeatherSeasonsRounds(mode, seed = 42, isQuickReview = false, isCapstone = false).size)
+            assertEquals(5, buildWeatherSeasonsRounds(mode, seed = 42, isQuickReview = false, isCapstone = true).size)
+            assertEquals(3, buildWeatherSeasonsRounds(mode, seed = 42, isQuickReview = true, isCapstone = false).size)
+        }
+
         // Expanded 1..10 sheep number pack loads and scales distractor pool up to 10
         val tenPack = NumberCountLessonPack(GameContentJsonLoader.loadNumberCount(context, GameContentIds.NUMBER_DAILY_10))
-        val tenQuestions = enrichNumberQuizQuestions(tenPack.playableQuestions(true), seed = 7)
-        assertEquals(8, tenQuestions.size)
-        assertTrue(tenQuestions.any { it.sheepCount == 10 && 10 in it.options })
+        val fullTenQuestions = enrichNumberQuizQuestions(tenPack.playableQuestions(skipIntro = false), seed = 7)
+        val reviewTenQuestions = enrichNumberQuizQuestions(tenPack.playableQuestions(skipIntro = true), seed = 7)
+        assertEquals(8, fullTenQuestions.size)
+        assertEquals(6, reviewTenQuestions.size)
+        assertTrue(reviewTenQuestions.any { it.sheepCount == 10 && 10 in it.options })
     }
 
     @Test
-    fun colorNumberLogicAndMusicHubs_curateExpandedPacksAndSyncStars() {
-        val colorAge2 = GamePluginRegistry.getCuratedHubPlugins("color", childAge = 2).map { it.id }
-        assertTrue(DailyCurriculum.AGE2_D13_PURPLE_GRAPE in colorAge2)
-        assertTrue(DailyCurriculum.AGE2_D15_PINK_STRAWBERRY in colorAge2)
+    fun allNineIslandHubs_curateExpandedPacksAndSyncStarsWithoutDuplicates() {
+        val dinoAge2 = GamePluginRegistry.getCuratedHubPlugins("dino", childAge = 2).map { it.id }
+        assertTrue(DailyCurriculum.AGE2_D25_GENTLE_BRACHIO in dinoAge2)
+        assertTrue(DailyCurriculum.AGE2_D28_HATCH_DINO_EGG in dinoAge2)
 
-        val colorAge4 = GamePluginRegistry.getCuratedHubPlugins("color", childAge = 4).map { it.id }
-        assertTrue(DailyCurriculum.AGE4_D14_MASTER_ALCHEMY_POT in colorAge4)
-        assertTrue(DailyCurriculum.COLOR_RAINBOW_SEVEN in colorAge4)
+        val gardenAge4 = GamePluginRegistry.getCuratedHubPlugins("garden", childAge = 4).map { it.id }
+        assertTrue(DailyCurriculum.AGE4_D26_RAINBOW_VEGGIE_PLATE in gardenAge4)
+        assertTrue(DailyCurriculum.AGE4_D29_POPCORN_FARM_KITCHEN in gardenAge4)
 
-        val numberAge4 = GamePluginRegistry.getCuratedHubPlugins("number", childAge = 4).map { it.id }
-        assertTrue(DailyCurriculum.AGE4_D13_SHEEP_6_7_PASTURE in numberAge4)
-        assertTrue(DailyCurriculum.AGE4_D16_PASTURE_COMPARE_PLUS in numberAge4)
+        val weatherAge5 = GamePluginRegistry.getCuratedHubPlugins("weather", childAge = 5).map { it.id }
+        assertTrue(DailyCurriculum.AGE56_D27_WATER_CYCLE_MASTER in weatherAge5)
+        assertTrue(DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST in weatherAge5)
 
-        val numberAge5 = GamePluginRegistry.getCuratedHubPlugins("number", childAge = 5).map { it.id }
-        assertTrue(DailyCurriculum.AGE56_D13_SHEEP_8_9_MEADOW in numberAge5)
-        assertTrue(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL in numberAge5)
-
-        val musicAge3 = GamePluginRegistry.getCuratedHubPlugins("music", childAge = 3).map { it.id }
-        assertTrue(DailyCurriculum.MUSIC_FOREST_CONCERT in musicAge3)
+        // All-levels ordered view deduplicates equivalent blueprint & standalone hub cards across all 9 islands
+        for (catId in listOf("color", "number", "logic", "animal", "vehicle", "dino", "garden", "weather", "music")) {
+            val allHub = GamePluginRegistry.getAllHubPluginsOrdered(catId, childAge = 4)
+            assertTrue("Expected non-empty hub for $catId", allHub.isNotEmpty())
+        }
 
         assertTrue(
             DailyCurriculum.isPluginMasteredInSet(
-                DailyCurriculum.COLOR_DAY_6_PURPLE,
-                setOf(DailyCurriculum.AGE2_D13_PURPLE_GRAPE)
+                DailyCurriculum.DINO_FOSSIL_DIGGERS,
+                setOf(DailyCurriculum.AGE56_D25_DINO_FOSSIL_HUNTER)
             )
         )
         assertTrue(
             DailyCurriculum.isPluginMasteredInSet(
-                DailyCurriculum.NUMBER_DAY_10_TEN,
-                setOf(DailyCurriculum.AGE56_D15_TEN_SHEEP_FULL)
+                DailyCurriculum.GARDEN_FARM_TABLE,
+                setOf(DailyCurriculum.AGE56_D26_FARM_TABLE_CHEF)
+            )
+        )
+        assertTrue(
+            DailyCurriculum.isPluginMasteredInSet(
+                DailyCurriculum.WEATHER_FORECASTER,
+                setOf(DailyCurriculum.AGE56_D30_JUNIOR_METEOROLOGIST)
             )
         )
     }

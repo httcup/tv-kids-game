@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Fail if a release APK is missing bundled VoiceCue / instrument resources.
-# AAPT2 shortens zip entry names (res/6z.mp3); check resources.arsc names instead.
+# Supports optional second argument <min_mp3_count> (defaults to 29; lite passes >=500, full passes 2967).
 set -euo pipefail
 
 APK="${1:-}"
+MIN_MP3="${2:-29}"
 if [[ -z "$APK" || ! -f "$APK" ]]; then
-  echo "usage: $0 <path-to.apk>" >&2
+  echo "usage: $0 <path-to.apk> [min-mp3-count]" >&2
   exit 2
 fi
 
@@ -14,6 +15,12 @@ REQUIRED=(
   zh_island_color
   zh_island_number
   zh_island_logic
+  zh_island_music
+  zh_island_animal
+  zh_island_vehicle
+  zh_island_dino
+  zh_island_garden
+  zh_island_weather
   zh_island_home
   zh_color_hub_welcome
   zh_mix_red_yellow
@@ -27,6 +34,12 @@ REQUIRED=(
   en_island_color
   en_island_number
   en_island_logic
+  en_island_music
+  en_island_animal
+  en_island_vehicle
+  en_island_dino
+  en_island_garden
+  en_island_weather
   en_island_home
   en_color_hub_welcome
   en_mix_red_yellow
@@ -58,9 +71,9 @@ if (( ${#MISSING[@]} > 0 )); then
   exit 1
 fi
 
-if (( MP3_COUNT < 29 )); then
-  echo "APK has only $MP3_COUNT mp3 files (need >= 29 VoiceCue+instrument cues)" >&2
+if (( MP3_COUNT < MIN_MP3 )); then
+  echo "APK $(basename "$APK") has only $MP3_COUNT mp3 files (need >= $MIN_MP3)" >&2
   exit 1
 fi
 
-echo "OK: $APK contains ${#REQUIRED[@]} named cues ($MP3_COUNT mp3 files)"
+echo "OK: $(basename "$APK") contains ${#REQUIRED[@]} core named cues ($MP3_COUNT mp3 files, min=$MIN_MP3)"

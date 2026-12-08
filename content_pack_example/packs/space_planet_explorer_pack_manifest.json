@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "packId": "ext_space_planet_explorer_v1",
+  "gameType": "vehicle_town",
+  "mode": "SPECIAL_MISSION_DISPATCH",
+  "plugin": {
+    "id": "ext_space_planet_explorer",
+    "categoryId": "space",
+    "icon": "space_saturn_rings.webp",
+    "rewardSticker": "RESCUE_FIRETRUCK",
+    "title": {
+      "zh": "星际宇航员探秘",
+      "en": "Astronaut Planet Safari"
+    },
+    "subtitle": {
+      "zh": "外置新岛 · 自定义 PNG/WebP 太空图元",
+      "en": "New Island · Custom PNG/WebP Art"
+    },
+    "levelTitle": {
+      "zh": "太空岛 · 星际宇航员探秘",
+      "en": "Space Island · Astronaut Planet Safari"
+    },
+    "minAge": 3,
+    "maxAge": 6
+  },
+  "intro": {
+    "showcaseImage": "space_astronaut_bear.png",
+    "companionImage": "space_saturn_rings.webp",
+    "inviteVoice": {
+      "zh": "欢迎来到星际宇航员基地！太空舱门就要升起啦，按一下确认键，请戴透明头盔的宇航员小熊登场吧！",
+      "en": "Welcome to Astronaut Base! Press OK to open the hatch and meet Astronaut Bear in a bubble helmet!"
+    },
+    "inviteAudioKey": "ext_space_explorer_intro",
+    "revealVoice": {
+      "zh": "你好呀宇航员小熊！外面有戴金色光环的土星、月球探测车和天文望远镜！再按确认键开始星际探秘吧！",
+      "en": "Hello Astronaut Bear! Ringed Saturn, Moon Rover, and Star Telescope await outside! Press OK to explore!"
+    },
+    "revealAudioKey": "ext_space_explorer_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_space_exp_g1",
+      "isGuided": true,
+      "badgeImage": "space_saturn_rings.webp",
+      "correctId": "saturn_rings",
+      "promptAudioKey": "ext_space_exp_g1_prompt",
+      "promptTitle": {
+        "zh": "跟着选：哪颗星球腰间围着漂亮的金色大光环？",
+        "en": "Follow: Which planet wears golden rings around it?"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出腰间围着一圈漂亮金色光环的土星吧！",
+        "en": "Follow the arrow and pick golden Saturn wearing bright rings around its waist!"
+      },
+      "options": [
+        {
+          "id": "saturn_rings",
+          "image": "space_saturn_rings.webp",
+          "label": {
+            "zh": "光环土星",
+            "en": "Ringed Saturn"
+          },
+          "spokenName": {
+            "zh": "戴金色光环的土星",
+            "en": "Golden Ringed Saturn"
+          },
+          "audioKey": "ext_opt_space_saturn_rings"
+        },
+        {
+          "id": "moon_rover",
+          "image": "space_moon_rover.webp",
+          "label": {
+            "zh": "月球探测车",
+            "en": "Moon Rover"
+          },
+          "spokenName": {
+            "zh": "张开太阳能板跑的月球探测车",
+            "en": "Solar-powered Moon Rover"
+          },
+          "audioKey": "ext_opt_space_moon_rover"
+        }
+      ]
+    },
+    {
+      "id": "ext_space_exp_q1",
+      "isGuided": false,
+      "badgeImage": "space_crescent_moon.png",
+      "correctId": "crescent_moon",
+      "promptAudioKey": "ext_space_exp_q1_prompt",
+      "promptTitle": {
+        "zh": "夜空里弯弯像金色小船一样微笑的是谁？",
+        "en": "Who smiles in the night sky like a curved golden boat?"
+      },
+      "spokenPrompt": {
+        "zh": "夜空亮晶晶！弯弯的像金色小船一样挂在星星旁边的是哪轮弯月亮？",
+        "en": "Twinkle twinkle! Shaped like a curved golden boat beside the stars, pick the smiling Crescent Moon!"
+      },
+      "options": [
+        {
+          "id": "crescent_moon",
+          "image": "space_crescent_moon.png",
+          "label": {
+            "zh": "弯弯月亮",
+            "en": "Crescent Moon"
+          },
+          "spokenName": {
+            "zh": "像金色小船一样的弯弯月亮",
+            "en": "Smiling Golden Crescent Moon"
+          },
+          "audioKey": "ext_opt_space_crescent_moon"
+        },
+        {
+          "id": "saturn_rings",
+          "image": "space_saturn_rings.webp",
+          "label": {
+            "zh": "光环土星",
+            "en": "Ringed Saturn"
+          },
+          "spokenName": {
+            "zh": "戴金色光环的土星",
+            "en": "Golden Ringed Saturn"
+          },
+          "audioKey": "ext_opt_space_saturn_rings"
+        },
+        {
+          "id": "star_telescope",
+          "image": "space_star_telescope.webp",
+          "label": {
+            "zh": "天文望远镜",
+            "en": "Star Telescope"
+          },
+          "spokenName": {
+            "zh": "看清遥远星星的天文望远镜",
+            "en": "Astronomical Star Telescope"
+          },
+          "audioKey": "ext_opt_space_star_telescope"
+        }
+      ]
+    },
+    {
+      "id": "ext_space_exp_q2",
+      "isGuided": false,
+      "badgeImage": "space_moon_rover.webp",
+      "correctId": "moon_rover",
+      "promptAudioKey": "ext_space_exp_q2_prompt",
+      "promptTitle": {
+        "zh": "降落月球表面啦！谁张开蓝色太阳能板在坑洼地面行驶？",
+        "en": "On the Moon! Who rolls on wheels with blue solar wings?"
+      },
+      "spokenPrompt": {
+        "zh": "飞船降落在月球啦！派哪辆装有蓝色太阳能翼和雷达天线的月球探测车去考察岩石？",
+        "en": "We landed on the Moon! Send the wheeled Moon Rover with blue solar wings and a radar dish!"
+      },
+      "options": [
+        {
+          "id": "moon_rover",
+          "image": "space_moon_rover.webp",
+          "label": {
+            "zh": "月球探测车",
+            "en": "Moon Rover"
+          },
+          "spokenName": {
+            "zh": "张开太阳能板跑的月球探测车",
+            "en": "Solar-powered Moon Rover"
+          },
+          "audioKey": "ext_opt_space_moon_rover"
+        },
+        {
+          "id": "crescent_moon",
+          "image": "space_crescent_moon.png",
+          "label": {
+            "zh": "弯弯月亮",
+            "en": "Crescent Moon"
+          },
+          "spokenName": {
+            "zh": "像金色小船一样的弯弯月亮",
+            "en": "Smiling Golden Crescent Moon"
+          },
+          "audioKey": "ext_opt_space_crescent_moon"
+        },
+        {
+          "id": "friendly_ufo",
+          "image": "space_friendly_ufo.png",
+          "label": {
+            "zh": "星际小飞碟",
+            "en": "Star Saucer"
+          },
+          "spokenName": {
+            "zh": "闪着彩灯透明圆顶的星际小飞碟",
+            "en": "Glowing Glass-dome Star Saucer"
+          },
+          "audioKey": "ext_opt_space_friendly_ufo"
+        }
+      ]
+    },
+    {
+      "id": "ext_space_exp_q3",
+      "isGuided": false,
+      "badgeImage": "space_star_telescope.webp",
+      "correctId": "star_telescope",
+      "promptAudioKey": "ext_space_exp_q3_prompt",
+      "promptTitle": {
+        "zh": "站在天文台想把遥远的星星放大看清楚，要用哪件仪器？",
+        "en": "Which tool magnifies distant stars so we see them up close?"
+      },
+      "spokenPrompt": {
+        "zh": "星星离我们好远呀！架在木头三脚架上、对准星空放大观察的是哪台天文望远镜？",
+        "en": "Stars are far away! Standing on a wooden tripod aimed at the sky, pick the Star Telescope!"
+      },
+      "options": [
+        {
+          "id": "star_telescope",
+          "image": "space_star_telescope.webp",
+          "label": {
+            "zh": "天文望远镜",
+            "en": "Star Telescope"
+          },
+          "spokenName": {
+            "zh": "看清遥远星星的天文望远镜",
+            "en": "Astronomical Star Telescope"
+          },
+          "audioKey": "ext_opt_space_star_telescope"
+        },
+        {
+          "id": "astronaut_bear",
+          "image": "space_astronaut_bear.png",
+          "label": {
+            "zh": "宇航员小熊",
+            "en": "Astronaut Bear"
+          },
+          "spokenName": {
+            "zh": "戴透明太空头盔的宇航员小熊",
+            "en": "Astronaut Bear in a Space Helmet"
+          },
+          "audioKey": "ext_opt_space_astronaut_bear"
+        },
+        {
+          "id": "moon_rover",
+          "image": "space_moon_rover.webp",
+          "label": {
+            "zh": "月球探测车",
+            "en": "Moon Rover"
+          },
+          "spokenName": {
+            "zh": "张开太阳能板跑的月球探测车",
+            "en": "Solar-powered Moon Rover"
+          },
+          "audioKey": "ext_opt_space_moon_rover"
+        }
+      ]
+    },
+    {
+      "id": "ext_space_exp_q4",
+      "isGuided": false,
+      "badgeImage": "space_friendly_ufo.png",
+      "correctId": "friendly_ufo",
+      "promptAudioKey": "ext_space_exp_q4_prompt",
+      "promptTitle": {
+        "zh": "圆圆飞盘顶着透明玻璃罩、一圈彩灯亮晶晶的是谁？",
+        "en": "Who flies in a glowing purple saucer with a clear glass dome?"
+      },
+      "spokenPrompt": {
+        "zh": "看星空那边！圆圆紫色飞盘上面顶着透明圆玻璃罩，里面还有小外星朋友打招呼的是哪架星际小飞碟？",
+        "en": "Look up in space! With colorful lights and a friendly green alien inside a clear dome, pick the Star Saucer!"
+      },
+      "options": [
+        {
+          "id": "friendly_ufo",
+          "image": "space_friendly_ufo.png",
+          "label": {
+            "zh": "星际小飞碟",
+            "en": "Star Saucer"
+          },
+          "spokenName": {
+            "zh": "闪着彩灯透明圆顶的星际小飞碟",
+            "en": "Glowing Glass-dome Star Saucer"
+          },
+          "audioKey": "ext_opt_space_friendly_ufo"
+        },
+        {
+          "id": "saturn_rings",
+          "image": "space_saturn_rings.webp",
+          "label": {
+            "zh": "光环土星",
+            "en": "Ringed Saturn"
+          },
+          "spokenName": {
+            "zh": "戴金色光环的土星",
+            "en": "Golden Ringed Saturn"
+          },
+          "audioKey": "ext_opt_space_saturn_rings"
+        },
+        {
+          "id": "astronaut_bear",
+          "image": "space_astronaut_bear.png",
+          "label": {
+            "zh": "宇航员小熊",
+            "en": "Astronaut Bear"
+          },
+          "spokenName": {
+            "zh": "戴透明太空头盔的宇航员小熊",
+            "en": "Astronaut Bear in a Space Helmet"
+          },
+          "audioKey": "ext_opt_space_astronaut_bear"
+        }
+      ]
+    }
+  ]
+}

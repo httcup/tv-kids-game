@@ -1,5 +1,6 @@
 package com.example.tvgame.game
 
+import com.example.tvgame.ui.components.StorybookSymbolText
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -572,7 +573,7 @@ fun PineconeConservationScreen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1150L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < rounds.size) {
                                                     roundIdx += 1
                                                 } else {
@@ -897,7 +898,7 @@ private fun FruitStallCompare78Screen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1200L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (stepPtr + 1 < rounds.size) {
                                                     stepPtr += 1
                                                 } else {
@@ -1020,7 +1021,7 @@ private fun FruitStallCompare78Screen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1150L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (stepPtr + 1 < rounds.size) {
                                                     stepPtr += 1
                                                 } else {
@@ -1474,7 +1475,7 @@ private fun PiagetRowConservationScreen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1220L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < rounds.size) {
                                                     roundIdx += 1
                                                 } else {
@@ -1495,7 +1496,7 @@ private fun PiagetRowConservationScreen(
                                     }
                                 ) {
                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text(
+                                        StorybookSymbolText(
                                             text = choiceLabels[choice],
                                             fontSize = 23.sp,
                                             fontWeight = FontWeight.ExtraBold,

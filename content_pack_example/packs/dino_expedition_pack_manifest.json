@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "gameType": "dino_world",
+  "packId": "dino_expedition_external",
+  "mode": "FOSSIL_DIGGERS",
+  "plugin": {
+    "id": "ext_dino_jurassic_camp",
+    "gameType": "dino_world",
+    "categoryId": "dino",
+    "ageMin": 3,
+    "ageMax": 6,
+    "title": {
+      "zh": "琥珀火山寻宝营（外置包）",
+      "en": "Amber Volcano Dino Camp"
+    },
+    "subtitle": {
+      "zh": "1引导+5闯关 · 外置扩展",
+      "en": "1 Guide + 5 Quizzes"
+    },
+    "levelTitle": {
+      "zh": "恐龙岛 · 琥珀火山寻宝营",
+      "en": "Dino Island · Amber Dino Camp"
+    }
+  },
+  "intro": {
+    "showcaseArt": "SPINOSAURUS",
+    "companionArt": "GOLDEN_AMBER",
+    "inviteVoice": {
+      "zh": "欢迎来到琥珀火山外置寻宝营！按一下确认键，敲开火山脚下的神秘巨型恐龙蛋吧！",
+      "en": "Welcome to the Amber Volcano Dino Camp! Press OK to hatch the giant egg by the volcano!"
+    },
+    "inviteAudioKey": "ext_dino_camp_intro",
+    "revealVoice": {
+      "zh": "哇！背着彩色高船帆的背帆棘龙登场啦！再按确认键，开启六轮恐龙与化石寻宝吧！",
+      "en": "Wow! Mighty Spinosaurus with its tall colorful sail is here! Press OK to start the expedition!"
+    },
+    "revealAudioKey": "ext_dino_camp_reveal"
+  },
+  "rounds": [
+    {
+      "id": "ext_camp_g1",
+      "isGuided": true,
+      "badgeArt": "PREHISTORIC_FISH",
+      "promptTitle": {
+        "zh": "跟着选：找出背上竖着高高彩帆的背帆棘龙",
+        "en": "Follow: Pick Spinosaurus with a tall back sail"
+      },
+      "spokenPrompt": {
+        "zh": "跟着小箭头，找出背上竖着像小船帆一样彩帆、最爱抓鱼的背帆棘龙吧！",
+        "en": "Follow the arrow and pick Spinosaurus with a giant colorful sail on its back!"
+      },
+      "promptAudioKey": "dino_ext_camp_g1_prompt",
+      "options": [
+        "SPINOSAURUS",
+        "TRICERATOPS"
+      ],
+      "correctArt": "SPINOSAURUS"
+    },
+    {
+      "id": "ext_camp_q1",
+      "isGuided": false,
+      "badgeArt": "GOLDEN_AMBER",
+      "promptTitle": {
+        "zh": "松树树脂滴落变硬，亮晶晶包裹小昆虫的是哪颗琥珀？",
+        "en": "Which glowing gem trapped an ancient bug in resin?"
+      },
+      "spokenPrompt": {
+        "zh": "千万年前松树流下金黄树脂，把小虫子包在里面亮晶晶的，快找出金色琥珀吧！",
+        "en": "Golden pine resin hardened around a tiny ancient insect! Pick the glowing golden amber!"
+      },
+      "promptAudioKey": "dino_ext_camp_q1_prompt",
+      "options": [
+        "GOLDEN_AMBER",
+        "FOSSIL_SKULL",
+        "VOLCANO_ISLAND"
+      ],
+      "correctArt": "GOLDEN_AMBER"
+    },
+    {
+      "id": "ext_camp_q2",
+      "isGuided": false,
+      "badgeArt": "BLUE_PREHISTORIC_SEA",
+      "promptTitle": {
+        "zh": "没有翅膀也没有长脖子，在深海摇尾疾游的霸主是谁？",
+        "en": "Who rules the deep ancient sea with flippers and a big tail?"
+      },
+      "spokenPrompt": {
+        "zh": "住在史前深海里，用宽大尾鳍和鳍脚飞快游泳捕猎的是哪只深海沧龙？",
+        "en": "Swimming fast in the deep ancient sea with flippers and a strong tail — pick Mosasaurus!"
+      },
+      "promptAudioKey": "dino_ext_camp_q2_prompt",
+      "options": [
+        "MOSASAURUS",
+        "BRACHIOSAURUS",
+        "PTEROSAUR"
+      ],
+      "correctArt": "MOSASAURUS"
+    },
+    {
+      "id": "ext_camp_q3",
+      "isGuided": false,
+      "badgeArt": "ANKYLOSAURUS",
+      "promptTitle": {
+        "zh": "全身披着硬背甲，尾巴尖长着圆圆大骨锤的是哪只恐龙？",
+        "en": "Which armored dinosaur swings a round club tail?"
+      },
+      "spokenPrompt": {
+        "zh": "披着坚硬的棕色铠甲，尾巴末端还带着大骨锤保护自己的是哪只锤尾甲龙？",
+        "en": "Protected by tough armor plates and a heavy round tail club — find Ankylosaurus!"
+      },
+      "promptAudioKey": "dino_ext_camp_q3_prompt",
+      "options": [
+        "ANKYLOSAURUS",
+        "PARASAUROLOPHUS",
+        "PLESIOSAUR"
+      ],
+      "correctArt": "ANKYLOSAURUS"
+    },
+    {
+      "id": "ext_camp_q4",
+      "isGuided": false,
+      "badgeArt": "PACHYCEPHALOSAURUS",
+      "promptTitle": {
+        "zh": "谁头顶骨头又圆又厚，像戴着黄色安全帽一样？",
+        "en": "Which dinosaur wears a thick yellow dome helmet?"
+      },
+      "spokenPrompt": {
+        "zh": "仔细观察恐龙的头顶，像戴着圆拱形安全头盔一样的是哪只铁头肿头龙？",
+        "en": "Look at their heads! Which dinosaur has a thick round dome on top like a safety helmet?"
+      },
+      "promptAudioKey": "dino_ext_camp_q4_prompt",
+      "options": [
+        "PACHYCEPHALOSAURUS",
+        "STEGOSAURUS",
+        "TREX"
+      ],
+      "correctArt": "PACHYCEPHALOSAURUS"
+    },
+    {
+      "id": "ext_camp_q5",
+      "isGuided": false,
+      "badgeArt": "DIG_BRUSH",
+      "promptTitle": {
+        "zh": "大恐龙踩过湿泥地变成岩石，留下了哪块三趾足迹化石？",
+        "en": "Which rock fossil preserves a three-toed dino footprint?"
+      },
+      "spokenPrompt": {
+        "zh": "考古营最后一关！大恐龙在泥地上踩出的三个脚趾印，变成了哪块三趾足迹化石？",
+        "en": "Final fossil challenge! Which stone preserves the three-toed dinosaur footprint?"
+      },
+      "promptAudioKey": "dino_ext_camp_q5_prompt",
+      "options": [
+        "FOSSIL_FOOTPRINT",
+        "FOSSIL_SKELETON",
+        "SPOTTED_EGG_NEST"
+      ],
+      "correctArt": "FOSSIL_FOOTPRINT"
+    }
+  ]
+}

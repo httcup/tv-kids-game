@@ -6,26 +6,32 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.R
+import com.example.tvgame.ui.components.StorybookSymbolText
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.TextWarmDark
@@ -47,11 +53,21 @@ fun AppLaunchSplash(
     )
     if (!visible && alpha <= 0.01f) return
 
+    val splashFocus = remember { FocusRequester() }
+    LaunchedEffect(visible) {
+        if (visible) {
+            runCatching { splashFocus.requestFocus() }
+        }
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .alpha(alpha)
             .background(Color(0xFFD8EDE4))
+            .focusRequester(splashFocus)
+            .focusable(enabled = visible)
+            .onPreviewKeyEvent { visible }
     ) {
         Image(
             painter = painterResource(R.drawable.splash_magic_forest),
@@ -90,7 +106,7 @@ fun AppLaunchSplash(
                 .padding(bottom = 32.dp)
                 .border(3.dp, FocusRingGold, RoundedCornerShape(28.dp))
         ) {
-            Text(
+            StorybookSymbolText(
                 text = "★  魔法森林 · Magic Forest  ★",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,

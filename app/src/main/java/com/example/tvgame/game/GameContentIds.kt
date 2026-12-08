@@ -78,7 +78,12 @@ enum class ExternalGameType {
     NUMBER_COMPARE,
     LOGIC_BEAR_SORT,
     COLOR_MIX,
-    MUSIC_LISTEN;
+    MUSIC_LISTEN,
+    ANIMAL_WORLD,
+    VEHICLE_TOWN,
+    DINO_WORLD,
+    VEGGIE_GARDEN,
+    WEATHER_SEASONS;
 
     companion object {
         fun fromJson(value: String): ExternalGameType? = when (value.lowercase()) {
@@ -88,10 +93,29 @@ enum class ExternalGameType {
             "logic_bear_sort", "logic_sort" -> LOGIC_BEAR_SORT
             "color_mix", "color_mix_cauldron" -> COLOR_MIX
             "music_listen", "music_instrument_quiz" -> MUSIC_LISTEN
+            "animal_world", "animal" -> ANIMAL_WORLD
+            "vehicle_town", "vehicle" -> VEHICLE_TOWN
+            "dino_world", "dino" -> DINO_WORLD
+            "veggie_garden", "garden" -> VEGGIE_GARDEN
+            "weather_seasons", "weather" -> WEATHER_SEASONS
             else -> null
         }
     }
 }
+
+data class ExternalIslandMeta(
+    val id: String,
+    val title: com.example.tvgame.i18n.LocalizedText,
+    val subtitle: com.example.tvgame.i18n.LocalizedText,
+    val voicePrompt: com.example.tvgame.i18n.LocalizedText,
+    val voiceRawKey: String,
+    val hubWelcomeVoice: com.example.tvgame.i18n.LocalizedText? = null,
+    val hubWelcomeRawKey: String,
+    val accentColorHex: String = "#4F5BD5",
+    val depthColorHex: String = "#2E358F",
+    val iconToken: String? = null,
+    val order: Int = 100
+)
 
 data class ExternalGamePluginMeta(
     val pluginId: String,
@@ -101,5 +125,7 @@ data class ExternalGamePluginMeta(
     val ageRange: IntRange,
     val title: com.example.tvgame.i18n.LocalizedText,
     val subtitle: com.example.tvgame.i18n.LocalizedText,
-    val levelTitle: com.example.tvgame.i18n.LocalizedText
+    val levelTitle: com.example.tvgame.i18n.LocalizedText,
+    val iconToken: String? = null,
+    val rewardStickerOverride: com.example.tvgame.data.StickerId? = null
 )

@@ -5,6 +5,7 @@
 
   let releaseCache = null;
   let releasePromise = null;
+  let currentPromoRatio = "16x9";
 
   function detectLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -33,12 +34,20 @@
 
   function pickReleaseApkAsset(release) {
     if (!release?.assets?.length) return null;
-    const preferred = release.assets.find(
-      (a) =>
-        /tv-kids-game-v.*\.apk$/i.test(a.name) &&
-        !/debug/i.test(a.name)
+    const apks = release.assets.filter(
+      (a) => /\.apk$/i.test(a.name) && !/debug/i.test(a.name)
     );
-    return preferred || release.assets.find((a) => /\.apk$/i.test(a.name));
+    // Manual browser/USB download cannot detect TV CPU ABI; always prefer universal Lite APK
+    // (supports armeabi-v7a + arm64-v8a + x86_64) over per-ABI splits that fail on mismatched TVs.
+    const universalLite =
+      apks.find(
+        (a) =>
+          /^tv-kids-game-v[^/]*\.apk$/i.test(a.name) &&
+          !/(arm64-v8a|armeabi-v7a|x86_64|x86|-full-|-lite-)/i.test(a.name)
+      ) ||
+      apks.find((a) => /-lite-universal\.apk$/i.test(a.name)) ||
+      apks.find((a) => /-universal\.apk$/i.test(a.name));
+    return universalLite || apks[0] || release.assets.find((a) => /\.apk$/i.test(a.name));
   }
 
   function fillBrandPanel(lang) {
@@ -48,6 +57,36 @@
     const key = active.getAttribute("data-brand-steps");
     panel.setAttribute("data-i18n", key);
     panel.innerHTML = t(lang, key);
+  }
+
+  function syncPromoVideoSource(lang, ratio) {
+    const video = document.getElementById("promo-video-main");
+    const wrap = document.getElementById("promo-player-wrap");
+    if (!video || !wrap) return;
+    const videoLang = lang === "zh" ? "zh" : "en";
+    const nextSrc = "promo/magic-forest-promo-" + videoLang + "-" + ratio + ".mp4";
+    wrap.setAttribute("data-ratio", ratio);
+    document.querySelectorAll(".ratio-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-promo-ratio") === ratio;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (video.getAttribute("src") !== nextSrc) {
+      const wasPlaying = !video.paused && !video.ended;
+      const prevTime = video.currentTime || 0;
+      video.setAttribute("src", nextSrc);
+      video.load();
+      if (prevTime > 0) {
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (prevTime < video.duration) video.currentTime = prevTime;
+            if (wasPlaying) video.play().catch(() => {});
+          },
+          { once: true }
+        );
+      }
+    }
   }
 
   async function fetchLatestRelease() {
@@ -142,6 +181,30 @@
       btn.classList.toggle("is-active", isActive);
     });
 
+    const metaEl = document.querySelector('meta[name="github-repo"]');
+    const repo = metaEl?.content?.trim();
+    if (repo) {
+      document.querySelectorAll('[data-github="external"]').forEach((a) => {
+        a.href =
+          lang === "zh"
+            ? repo + "/blob/main/EXTERNAL_CONTENT.zh-CN.md"
+            : repo + "/blob/main/EXTERNAL_CONTENT.md";
+      });
+      document.querySelectorAll('[data-github="voice-guide"]').forEach((a) => {
+        a.href =
+          lang === "zh"
+            ? repo + "/blob/main/VOICE_ASSET_GUIDE.zh-CN.md"
+            : repo + "/blob/main/VOICE_ASSET_GUIDE.md";
+      });
+      document.querySelectorAll('[data-github="tts-packs"]').forEach((a) => {
+        a.href =
+          lang === "zh"
+            ? repo + "/blob/main/docs/TTS_VOICE_PACKS.zh-CN.md"
+            : repo + "/blob/main/docs/TTS_VOICE_PACKS.md";
+      });
+    }
+
+    syncPromoVideoSource(lang, currentPromoRatio);
     updateReleaseBadge();
     fillBrandPanel(lang);
     refreshPromptPreview(lang);
@@ -224,6 +287,8 @@
       const kind = a.getAttribute("data-github");
       if (kind === "root") a.href = repo;
       if (kind === "external") a.href = repo + "/blob/main/EXTERNAL_CONTENT.md";
+      if (kind === "voice-guide") a.href = repo + "/blob/main/VOICE_ASSET_GUIDE.md";
+      if (kind === "tts-packs") a.href = repo + "/blob/main/docs/TTS_VOICE_PACKS.md";
       if (kind === "releases") a.href = repo + "/releases/latest";
       if (kind === "agent-doc")
         a.href = repo + "/blob/main/skills/tv-kids-game/SKILL.md";
@@ -253,7 +318,16 @@
       refreshPromptPreview(lang);
     });
 
+    document.querySelectorAll(".ratio-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPromoRatio = btn.getAttribute("data-promo-ratio") || "16x9";
+        const activeLang = localStorage.getItem(STORAGE_KEY) || detectLang();
+        syncPromoVideoSource(activeLang, currentPromoRatio);
+      });
+    });
+
     const lang = detectLang();
+    applyLang(lang);
     document.querySelectorAll(".brand-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".brand-tab").forEach((b) => {
@@ -265,7 +339,7 @@
         fillBrandPanel(localStorage.getItem(STORAGE_KEY) || detectLang());
       });
     });
-    fetchLatestRelease().then(() => applyLang(localStorage.getItem(STORAGE_KEY) || detectLang()));
+    fetchLatestRelease().then(() => updateReleaseBadge());
 
     document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {
       copyPrompt(localStorage.getItem(STORAGE_KEY) || lang);

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "notes": "Lite APK bundles Tier-0 starter audio in res/raw and downloads language/course Serena MP3 packs into files/content/audio/packs/<packId>/ by racing Aliyun OSS against GitHub Release serena-audio-v1.",
+  "bundledStarter": {
+    "fileCount": 580,
+    "sizeBytes": 11657763
+  },
+  "packs": [
+    {
+      "packId": "serena_zh_courses",
+      "languageCode": "zh",
+      "tier": "courses",
+      "priority": 1,
+      "version": 1,
+      "zipFileName": "serena-zh-courses-v1.zip",
+      "fileCount": 945,
+      "sizeBytes": 26845793,
+      "sha256": "cb55b938b26b2c7d9369928c31f8ce1bc5c5af3860233cf962e5479d73f730a1",
+      "sampleFiles": [
+        "zh_animal_baby_g1_prompt.mp3",
+        "zh_wing_opt_yellow_red_shift.mp3"
+      ],
+      "title": {
+        "zh": "苏瑶中文 · 九岛完整课程语音包",
+        "en": "Serena Chinese · Full 9-Island Courses"
+      },
+      "subtitle": {
+        "zh": "覆盖九大主题岛全部关卡题干、引导与选项真人级离线配音",
+        "en": "All in-level prompts, guides, and option voices in Chinese"
+      },
+      "downloadUrl": "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/serena/v1/serena-zh-courses-v1.zip",
+      "downloadUrls": [
+        "https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-zh-courses-v1.zip",
+        "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-zh-courses-v1.zip",
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-zh-courses-v1.zip"
+      ]
+    },
+    {
+      "packId": "serena_en_core",
+      "languageCode": "en",
+      "tier": "core",
+      "priority": 1,
+      "version": 1,
+      "zipFileName": "serena-en-core-v1.zip",
+      "fileCount": 497,
+      "sizeBytes": 8539291,
+      "sha256": "a2d9f754e118b4039e684e7cbbf51eede46cd3645ba0e0b4d81afe0d19dda30a",
+      "sampleFiles": [
+        "en_boat_b5_g1_prompt.mp3",
+        "en_sticker_weather_wizard.mp3"
+      ],
+      "title": {
+        "zh": "苏瑶英文 · 全局导航与首日核心包",
+        "en": "Serena English · Global UI & Starter Pack"
+      },
+      "subtitle": {
+        "zh": "覆盖英文首页、17枚百宝箱贴纸、全部选关卡片标题与首日体验课",
+        "en": "English Home, 17 stickers, all level titles, and Day 1 lessons"
+      },
+      "downloadUrl": "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/serena/v1/serena-en-core-v1.zip",
+      "downloadUrls": [
+        "https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-core-v1.zip",
+        "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-core-v1.zip",
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-core-v1.zip"
+      ]
+    },
+    {
+      "packId": "serena_en_courses",
+      "languageCode": "en",
+      "tier": "courses",
+      "priority": 2,
+      "version": 1,
+      "zipFileName": "serena-en-courses-v1.zip",
+      "fileCount": 945,
+      "sizeBytes": 23362145,
+      "sha256": "1687001f3f7aea53fe4df05e24b6207799da7409884e710656388b2ccd8f6c83",
+      "sampleFiles": [
+        "en_animal_baby_g1_prompt.mp3",
+        "en_wing_opt_yellow_red_shift.mp3"
+      ],
+      "title": {
+        "zh": "苏瑶英文 · 九岛完整课程语音包",
+        "en": "Serena English · Full 9-Island Courses"
+      },
+      "subtitle": {
+        "zh": "覆盖九大主题岛全部英文关卡题干、引导与选项真人级离线配音",
+        "en": "All in-level prompts, guides, and option voices in English"
+      },
+      "downloadUrl": "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/serena/v1/serena-en-courses-v1.zip",
+      "downloadUrls": [
+        "https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-courses-v1.zip",
+        "https://gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-courses-v1.zip",
+        "https://edgeone.gh-proxy.com/https://github.com/sliiu/tv-kids-game/releases/download/serena-audio-v1/serena-en-courses-v1.zip"
+      ]
+    }
+  ]
+}

@@ -483,7 +483,7 @@ fun DualAttributePuzzleScreen(
                                             audioManager.playSuccessChime()
                                             audioManager.speakEncouragement(language)
                                             scope.launch {
-                                                delay(1180L)
+                                                audioManager.awaitVoiceAndToddlerBuffer()
                                                 if (roundIdx + 1 < rounds.size) {
                                                     roundIdx += 1
                                                 } else {

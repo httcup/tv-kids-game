@@ -51,8 +51,8 @@ Requires **JDK 17** (see `jvmToolchain` in Gradle).
 
 ```bash
 chmod +x gradlew
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleLiteDebug
+./gradlew :app:testLiteDebugUnitTest :app:testFullDebugUnitTest
 ```
 
 Open the repo in **Android Studio**, run the `app` module on an **Android TV (1080p)** emulator. The **launcher icon** matches the site logo; after editing [`.github/magic-forest-logo.webp`](.github/magic-forest-logo.webp), regenerate assets:
