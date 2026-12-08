@@ -3,9 +3,19 @@
   const TV_IP_KEY = "tvgame-tv-ip";
   const { LANGUAGES, langNames, meta, ui } = window.TVGAME_LOCALES;
 
+  function detectPreferredPromoRatio() {
+    const w = window.innerWidth || document.documentElement.clientWidth || 1280;
+    const h = window.innerHeight || document.documentElement.clientHeight || 720;
+    if (window.matchMedia && window.matchMedia("(max-width: 760px) and (orientation: portrait)").matches) {
+      return "9x16";
+    }
+    return h > w * 1.05 ? "9x16" : "16x9";
+  }
+
   let releaseCache = null;
   let releasePromise = null;
-  let currentPromoRatio = "16x9";
+  let currentPromoRatio = detectPreferredPromoRatio();
+  let manualPromoRatio = false;
 
   function detectLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -320,10 +330,37 @@
 
     document.querySelectorAll(".ratio-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        manualPromoRatio = true;
         currentPromoRatio = btn.getAttribute("data-promo-ratio") || "16x9";
         const activeLang = localStorage.getItem(STORAGE_KEY) || detectLang();
         syncPromoVideoSource(activeLang, currentPromoRatio);
       });
+    });
+
+    function autoSyncPromoRatio(forceFollowViewport) {
+      if (forceFollowViewport) manualPromoRatio = false;
+      if (manualPromoRatio) return;
+      const preferred = detectPreferredPromoRatio();
+      if (preferred !== currentPromoRatio) {
+        currentPromoRatio = preferred;
+        const activeLang = localStorage.getItem(STORAGE_KEY) || detectLang();
+        syncPromoVideoSource(activeLang, currentPromoRatio);
+      }
+    }
+
+    if (window.matchMedia) {
+      const portraitMq = window.matchMedia("(orientation: portrait)");
+      const onOrientationChange = () => autoSyncPromoRatio(true);
+      if (typeof portraitMq.addEventListener === "function") {
+        portraitMq.addEventListener("change", onOrientationChange);
+      } else if (typeof portraitMq.addListener === "function") {
+        portraitMq.addListener(onOrientationChange);
+      }
+    }
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => autoSyncPromoRatio(false), 180);
     });
 
     const lang = detectLang();

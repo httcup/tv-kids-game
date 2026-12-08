@@ -603,25 +603,6 @@ section[id] {
   box-shadow: 0 4px 10px rgba(53, 122, 82, 0.24);
 }
 
-.promo-gallery-link {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--forest-800);
-  text-decoration: none;
-  padding: 0.48rem 0.95rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1.5px solid rgba(40, 102, 70, 0.2);
-  transition: background 0.15s, transform 0.15s;
-}
-
-.promo-gallery-link:hover,
-.promo-gallery-link:focus-visible {
-  background: var(--mint-100);
-  transform: translateY(-1px);
-  outline: none;
-}
-
 .promo-player-card {
   background: rgba(255, 251, 242, 0.96);
   border: 2.5px solid var(--cream-border);
@@ -634,7 +615,7 @@ section[id] {
 }
 
 .promo-player-card[data-ratio="9x16"] {
-  max-width: 420px;
+  max-width: min(420px, 100%);
 }
 
 .promo-player-card video {
@@ -642,6 +623,10 @@ section[id] {
   width: 100%;
   border-radius: calc(var(--radius) - 2px);
   background: #1f1713;
+}
+
+.promo-player-card[data-ratio="9x16"] video {
+  max-height: 78vh;
 }
 
 /* Island map (3x3 Nine Built-In Islands + External Expansion Banner) */
