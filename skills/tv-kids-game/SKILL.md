@@ -187,12 +187,18 @@ When creating a new island or custom objects not covered by built-in tokens:
 
 ### B4. Preparing & Placing Companion Audio (Consult User First → Stage in `generated_content/audio/`)
 
+#### 3-Tier Runtime Playback Priority
+1. **Priority 1 — External root override**: `/sdcard/Android/data/com.example.tvgame/files/content/audio/<lang>_<audioKey>.mp3` (indexed in an `O(1)` in-memory `HashMap`, highest priority — hot-overrides any built-in or pack cue without rebuilding the APK).
+2. **Priority 2 — On-demand Serena packs & bundled `res/raw/`**: `content/audio/packs/<packId>/` (Lite Wi-Fi packs) and bundled `res/raw/` (580 Tier-0 starter cues in Lite, or all 2,967 Serena cues in Full).
+3. **Priority 3 — Zero-MP3 dynamic fallback**: On-device Piper ONNX offline TTS or system Android `TextToSpeech` speaking the JSON localized text fields.
+
 #### Naming & Placement Rules
 - **Local staging path**: `generated_content/audio/<lang>_<audioKey>.mp3` (also supports `.ogg`, `.wav`, `.m4a` when `.mp3` transcoding is unavailable; `.mp3` `24 kHz` mono `48 kbps` `-16 LUFS` + `70 ms` tail pad is preferred).
-- **Target TV path**: `/sdcard/Android/data/com.example.tvgame/files/content/audio/<lang>_<audioKey>.mp3` (indexed in an `O(1)` in-memory `HashMap` at highest override priority).
+- **Target TV path**: `/sdcard/Android/data/com.example.tvgame/files/content/audio/<lang>_<audioKey>.mp3`.
 - **Key format**: `^[a-z][a-z0-9_]*$`, producing `zh_<audioKey>.mp3` and `en_<audioKey>.mp3`:
   - `islands/*.json`: `voiceAudioKey` (default `ext_island_<id>`) & `hubWelcomeAudioKey` (default `ext_<id>_hub_welcome`)
   - `packs/*_manifest.json`: Auto-derived `plugin_title_<plugin.id>` (`plugin.title`), `intro.inviteAudioKey` / `revealAudioKey` / `step1AudioKey` / `step2AudioKey`, `rounds[].promptAudioKey`, custom `rounds[].options[].audioKey`, and `questions[].promptAudioKey` / `items[].audioKey`.
+  - Example layout (`content/audio/`): `zh_ext_island_space.mp3`, `en_ext_island_space.mp3`, `zh_ext_space_hub_welcome.mp3`, `zh_plugin_title_ext_space_planet_explorer.mp3`, `zh_ext_space_planet_q1_prompt.mp3`, `zh_ext_space_item_astronaut.mp3`.
 - **Inspect / export checklist first**:
   ```bash
   python3 scripts/generate_external_audio.py generated_content --dry-run --export-plan /tmp/audio_plan.json
