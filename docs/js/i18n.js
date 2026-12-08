@@ -69,21 +69,75 @@
     panel.innerHTML = t(lang, key);
   }
 
+  const OSS_PROMO_BASE = "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/promo/";
+  let preferredPromoBase = "promo/";
+  let promoProbeStarted = false;
+
+  function probeFastestPromoBase(lang, ratio) {
+    if (promoProbeStarted || typeof fetch !== "function" || typeof Promise.any !== "function") return;
+    promoProbeStarted = true;
+    const probeFile = "magic-forest-promo-en-16x9.mp4";
+    const candidates = [
+      { base: OSS_PROMO_BASE, url: OSS_PROMO_BASE + probeFile },
+      { base: "promo/", url: "promo/" + probeFile },
+    ];
+    Promise.any(
+      candidates.map((c) => {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+        return fetch(c.url, { method: "HEAD", signal: ctrl ? ctrl.signal : undefined })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return c.base;
+          })
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+          });
+      })
+    )
+      .then((winnerBase) => {
+        if (winnerBase && winnerBase !== preferredPromoBase) {
+          preferredPromoBase = winnerBase;
+          const activeLang = localStorage.getItem(STORAGE_KEY) || lang;
+          syncPromoVideoSource(activeLang, currentPromoRatio);
+        }
+      })
+      .catch(() => {});
+  }
+
   function syncPromoVideoSource(lang, ratio) {
     const video = document.getElementById("promo-video-main");
     const wrap = document.getElementById("promo-player-wrap");
     if (!video || !wrap) return;
+    probeFastestPromoBase(lang, ratio);
     const videoLang = lang === "zh" ? "zh" : "en";
-    const nextSrc = "promo/magic-forest-promo-" + videoLang + "-" + ratio + ".mp4";
+    const fileName = "magic-forest-promo-" + videoLang + "-" + ratio + ".mp4";
+    const nextSrc = preferredPromoBase + fileName;
     wrap.setAttribute("data-ratio", ratio);
     document.querySelectorAll(".ratio-btn").forEach((btn) => {
       const active = btn.getAttribute("data-promo-ratio") === ratio;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    if (!video.dataset.fallbackBound) {
+      video.dataset.fallbackBound = "1";
+      video.addEventListener("error", () => {
+        const cur = video.getAttribute("src") || "";
+        const curName = cur.split("/").pop();
+        if (!curName) return;
+        const altBase = cur.startsWith(OSS_PROMO_BASE) ? "promo/" : OSS_PROMO_BASE;
+        const altSrc = altBase + curName;
+        if (video.dataset.triedFallback === altSrc) return;
+        video.dataset.triedFallback = altSrc;
+        preferredPromoBase = altBase;
+        video.setAttribute("src", altSrc);
+        video.load();
+      });
+    }
     if (video.getAttribute("src") !== nextSrc) {
       const wasPlaying = !video.paused && !video.ended;
       const prevTime = video.currentTime || 0;
+      delete video.dataset.triedFallback;
       video.setAttribute("src", nextSrc);
       video.load();
       if (prevTime > 0) {
