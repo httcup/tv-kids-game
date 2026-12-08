@@ -112,33 +112,40 @@
     if (releasePromise) return releasePromise;
     const OSS_LATEST_JSON =
       "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/releases/latest/latest.json";
-    releasePromise = (async () => {
-      for (const endpoint of [window.TVGAME_PROMPT.GITHUB_API_LATEST, OSS_LATEST_JSON]) {
-        if (!endpoint) continue;
-        try {
-          const res = await fetch(endpoint, {
-            headers: endpoint.includes("api.github.com")
-              ? { Accept: "application/vnd.github+json" }
-              : undefined,
-          });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const asset = pickReleaseApkAsset(data);
-          releaseCache = {
-            tag_name: data.tag_name || "latest",
-            html_url: data.html_url || window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
-            apkUrl: asset?.browser_download_url || null,
-          };
-          return releaseCache;
-        } catch {
-          // try next mirror
-        }
+    async function fetchEndpoint(endpoint) {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+      try {
+        const res = await fetch(endpoint, {
+          signal: controller ? controller.signal : undefined,
+          headers: endpoint.includes("api.github.com")
+            ? { Accept: "application/vnd.github+json" }
+            : undefined,
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        if (timer) clearTimeout(timer);
       }
-      releaseCache = {
-        tag_name: "latest",
-        html_url: window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
-        apkUrl: null,
-      };
+    }
+    releasePromise = (async () => {
+      try {
+        // Race Aliyun OSS direct and GitHub direct so both domestic and overseas users get instant response
+        const candidates = [OSS_LATEST_JSON, window.TVGAME_PROMPT.GITHUB_API_LATEST].filter(Boolean);
+        const data = await Promise.any(candidates.map(fetchEndpoint));
+        const asset = pickReleaseApkAsset(data);
+        releaseCache = {
+          tag_name: data.tag_name || "latest",
+          html_url: data.html_url || window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+          apkUrl: asset?.browser_download_url || null,
+        };
+      } catch {
+        releaseCache = {
+          tag_name: "latest",
+          html_url: window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+          apkUrl: null,
+        };
+      }
       return releaseCache;
     })();
     return releasePromise;

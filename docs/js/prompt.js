@@ -10,6 +10,8 @@ window.TVGAME_PROMPT = {
     "https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md",
   SKILL_OSS_URL:
     "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/skill/SKILL.md",
+  SKILL_PROXY_URL:
+    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md",
   SKILL_GITEE_URL:
     "https://gitee.com/sliiu/tv-kids-game/raw/main/skills/tv-kids-game/SKILL.md",
 
@@ -27,18 +29,19 @@ window.TVGAME_PROMPT = {
       .replaceAll("{{GITEE_REPO}}", this.GITEE_REPO)
       .replaceAll("{{SKILL_URL}}", this.SKILL_URL)
       .replaceAll("{{SKILL_OSS_URL}}", this.SKILL_OSS_URL)
+      .replaceAll("{{SKILL_PROXY_URL}}", this.SKILL_PROXY_URL)
       .replaceAll("{{SKILL_GITEE_URL}}", this.SKILL_GITEE_URL)
       .trim();
   },
 
   _template: `Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.
 
-Skill (raw markdown, required reading — try GitHub first, or use China-direct OSS / Gitee mirrors):
-- GitHub: {{SKILL_URL}}
-- Aliyun OSS (China direct): {{SKILL_OSS_URL}}
-- Gitee mirror: {{SKILL_GITEE_URL}}
+Skill (raw markdown, required reading — prefer Aliyun OSS / GitHub direct first; use proxy/Gitee fallback if blocked):
+- Aliyun OSS (direct): {{SKILL_OSS_URL}}
+- GitHub (direct): {{SKILL_URL}}
+- Proxy / Gitee fallback: {{SKILL_PROXY_URL}} or {{SKILL_GITEE_URL}}
 
-If you cannot fetch any URL above, clone {{GITEE_REPO}} (or {{GITHUB_REPO}}) and open \`skills/tv-kids-game/SKILL.md\`.
+If you cannot fetch any URL above, clone {{GITHUB_REPO}} (or {{GITEE_REPO}}) and open \`skills/tv-kids-game/SKILL.md\`.
 
 **Site language:** {{LANG_NAME}} (\`{{LANG}}\`). Talk to the user in this language. Question JSON still needs at least \`zh\` and \`en\`.
 
