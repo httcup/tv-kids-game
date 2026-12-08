@@ -5,8 +5,13 @@
  */
 window.TVGAME_PROMPT = {
   GITHUB_REPO: "https://github.com/sliiu/tv-kids-game",
+  GITEE_REPO: "https://gitee.com/sliiu/tv-kids-game",
   SKILL_URL:
     "https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md",
+  SKILL_OSS_URL:
+    "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/skill/SKILL.md",
+  SKILL_GITEE_URL:
+    "https://gitee.com/sliiu/tv-kids-game/raw/main/skills/tv-kids-game/SKILL.md",
 
   build(tvIp, lang, langName) {
     const ip = (tvIp || "").trim() || "<YOUR_TV_IP>";
@@ -19,22 +24,27 @@ window.TVGAME_PROMPT = {
       .replaceAll("{{LANG}}", code)
       .replaceAll("{{LANG_NAME}}", name)
       .replaceAll("{{GITHUB_REPO}}", this.GITHUB_REPO)
+      .replaceAll("{{GITEE_REPO}}", this.GITEE_REPO)
       .replaceAll("{{SKILL_URL}}", this.SKILL_URL)
+      .replaceAll("{{SKILL_OSS_URL}}", this.SKILL_OSS_URL)
+      .replaceAll("{{SKILL_GITEE_URL}}", this.SKILL_GITEE_URL)
       .trim();
   },
 
   _template: `Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.
 
-Skill (raw markdown, required reading):
-{{SKILL_URL}}
+Skill (raw markdown, required reading — try GitHub first, or use China-direct OSS / Gitee mirrors):
+- GitHub: {{SKILL_URL}}
+- Aliyun OSS (China direct): {{SKILL_OSS_URL}}
+- Gitee mirror: {{SKILL_GITEE_URL}}
 
-If you cannot fetch that URL, clone {{GITHUB_REPO}} and open \`skills/tv-kids-game/SKILL.md\`.
+If you cannot fetch any URL above, clone {{GITEE_REPO}} (or {{GITHUB_REPO}}) and open \`skills/tv-kids-game/SKILL.md\`.
 
 **Site language:** {{LANG_NAME}} (\`{{LANG}}\`). Talk to the user in this language. Question JSON still needs at least \`zh\` and \`en\`.
 
 **TV (do not ask again unless connect fails):** \`{{TV_ADB}}\` (IP \`{{TV_IP}}\`, default port 5555).
 
-Install the **current** GitHub latest Release. Do not use a version, tag, or APK URL from this message.
+Install the **current** latest Release (resolved at run time from GitHub \`releases/latest\` or Aliyun OSS \`releases/latest/latest.json\`). Do not use a version, tag, or APK URL from this message.
 
-Start at track A (connect, download releases/latest, install, launch with \`am start\`). Then ask whether they want extra questions, using the examples in the skill. Do not write JSON until they say yes.`,
+Start at track A (connect, download latest release APK, install, launch with \`am start\`). Then ask whether they want extra questions, using the examples in the skill. Do not write JSON until they say yes.`,
 };

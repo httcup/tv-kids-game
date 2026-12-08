@@ -110,26 +110,35 @@
     }
     if (releaseCache) return releaseCache;
     if (releasePromise) return releasePromise;
+    const OSS_LATEST_JSON =
+      "https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/releases/latest/latest.json";
     releasePromise = (async () => {
-      try {
-        const res = await fetch(window.TVGAME_PROMPT.GITHUB_API_LATEST, {
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!res.ok) throw new Error("release api");
-        const data = await res.json();
-        const asset = pickReleaseApkAsset(data);
-        releaseCache = {
-          tag_name: data.tag_name || "latest",
-          html_url: data.html_url || window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
-          apkUrl: asset?.browser_download_url || null,
-        };
-      } catch {
-        releaseCache = {
-          tag_name: "latest",
-          html_url: window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
-          apkUrl: null,
-        };
+      for (const endpoint of [window.TVGAME_PROMPT.GITHUB_API_LATEST, OSS_LATEST_JSON]) {
+        if (!endpoint) continue;
+        try {
+          const res = await fetch(endpoint, {
+            headers: endpoint.includes("api.github.com")
+              ? { Accept: "application/vnd.github+json" }
+              : undefined,
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const asset = pickReleaseApkAsset(data);
+          releaseCache = {
+            tag_name: data.tag_name || "latest",
+            html_url: data.html_url || window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+            apkUrl: asset?.browser_download_url || null,
+          };
+          return releaseCache;
+        } catch {
+          // try next mirror
+        }
       }
+      releaseCache = {
+        tag_name: "latest",
+        html_url: window.TVGAME_PROMPT.GITHUB_REPO + "/releases/latest",
+        apkUrl: null,
+      };
       return releaseCache;
     })();
     return releasePromise;

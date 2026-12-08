@@ -66,11 +66,13 @@ If the user or project site already supplied the TV IP, use it directly (`{{TV_I
    | `x86_64` (Intel/AMD Android TV emulator) or unknown ABI | `tv-kids-game-v*.apk` (Lite Universal, ~50 MiB) | `tv-kids-game-v*-full-universal.apk` |
    | `x86` only (no `x86_64` / `armeabi-v7a` / `arm64-v8a`) | **Unsupported** — inform user; do not install mismatched ARM APK | **Unsupported** |
 
-3. **Download latest Release APK matching the TV's ABI** — Set `FLAVOR=lite` (default) or `FLAVOR=full` (when the user explicitly requests a 100% offline TV install). The selector checks every ABI in `$ABILIST` in priority order and **only** falls back to that flavor's universal APK (never to a mismatched ABI or `*-debug.apk`):
+3. **Download latest Release APK matching the TV's ABI (with China-direct Aliyun OSS fallback)** — Set `FLAVOR=lite` (default) or `FLAVOR=full` (when the user explicitly requests a 100% offline TV install). Try GitHub `releases/latest` first; if unreachable or timed out (common in mainland China without proxy), automatically fall back to Aliyun OSS (`latest.json` + direct OSS APK URL):
    ```bash
    FLAVOR=lite   # or "full" for 100% offline all-in-one install
-   REL_JSON=$(curl -fsSL -H "Accept: application/vnd.github+json" \
-     https://api.github.com/repos/sliiu/tv-kids-game/releases/latest)
+   REL_JSON=$(curl -fsSL --connect-timeout 8 -H "Accept: application/vnd.github+json" \
+     https://api.github.com/repos/sliiu/tv-kids-game/releases/latest 2>/dev/null || \
+     curl -fsSL --connect-timeout 8 \
+     https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/releases/latest/latest.json)
    url=$(printf '%s\n' "$REL_JSON" | python3 -c '
    import json, sys
 
@@ -117,7 +119,11 @@ If the user or project site already supplied the TV IP, use it directly (`{{TV_I
    sys.stderr.write(f"Selected APK: {picked_name} (TV ABIs: {abilist})\n")
    print(pick["browser_download_url"])
    ' "$ABILIST" "$FLAVOR")
-   curl -fsSL -L -o /tmp/tv-kids-game.apk "$url"
+   # Download APK; if GitHub download is blocked/slow, fall back to Aliyun OSS or gh-proxy
+   OSS_APK="https://sliiu-open.oss-cn-shanghai.aliyuncs.com/tv-kids-game/releases/latest/$(basename "$url")"
+   curl -fsSL --connect-timeout 10 -L -o /tmp/tv-kids-game.apk "$url" || \
+     curl -fsSL --connect-timeout 10 -L -o /tmp/tv-kids-game.apk "$OSS_APK" || \
+     curl -fsSL --connect-timeout 10 -L -o /tmp/tv-kids-game.apk "https://edgeone.gh-proxy.com/$url"
    ```
 4. **Install & launch (with ABI / upgrade error recovery)**
    ```bash
