@@ -50,7 +50,10 @@ export class QuizScene {
 
   _speak() {
     const r = this.rounds[this.index];
-    if (r && r.voice) this.app.audio.play(r.voice);
+    if (!r) return;
+    // 有录制语音就播（颜色岛），否则直接把题干原文念出来 —— 念的和写的永远一致
+    if (r.voice) this.app.audio.play(r.voice);
+    else this.app.audio.say(r.prompt);
   }
 
   update(dt) {

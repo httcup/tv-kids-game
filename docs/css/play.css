@@ -75,35 +75,22 @@ body {
   50%      { transform: translateY(-9px) scale(1.04); }
 }
 
-.rotate {
-  position: absolute;
-  inset: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  background: linear-gradient(180deg, #eaf7e6 0%, #cfe9c7 100%);
-  color: var(--forest);
-  font-size: 17px;
-  letter-spacing: .08em;
-  z-index: 20;
-}
+/* 竖屏不提示"请把设备横过来"，直接把横版画面转 90° 铺满屏幕。
+   画布本身仍是横版尺寸（宽=屏幕高），引擎只负责把点击坐标转回去。 */
+@media (orientation: portrait) {
+  #stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
 
-.rotate-icon {
-  width: 58px;
-  height: 88px;
-  border: 3px solid var(--forest);
-  border-radius: 12px;
-  opacity: .75;
-  animation: turn 2.4s ease-in-out infinite;
-}
-
-@keyframes turn {
-  0%, 30%   { transform: rotate(0deg); }
-  60%, 100% { transform: rotate(-90deg); }
-}
-
-@media (orientation: portrait) and (max-width: 820px) {
-  .rotate { display: flex; }
+  @supports (width: 100dvh) {
+    #stage {
+      width: 100dvh;
+      height: 100dvw;
+    }
+  }
 }

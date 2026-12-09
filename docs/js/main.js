@@ -38,7 +38,16 @@ setTimeout(() => {
 // 切后台时停掉语音，避免回来还在播
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) audio.stop();
+  else audio.unlock();
 });
+
+// 手机上音频必须由真实手势解锁。这里挂一个全局监听：
+// 首次负责静音预热，之后每次点击顺手把被挂起的 AudioContext 唤醒。
+const wakeAudio = () => audio.unlock();
+window.addEventListener('pointerdown', wakeAudio, { passive: true });
+window.addEventListener('touchstart', wakeAudio, { passive: true });
+window.addEventListener('keydown', wakeAudio);
+window.addEventListener('focus', wakeAudio);
 
 // 阻止双击缩放 / 双指手势
 document.addEventListener('gesturestart', (e) => e.preventDefault());

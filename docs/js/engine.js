@@ -1,5 +1,6 @@
 // 画布引擎：固定逻辑高度、按高度等比缩放、DPR 封顶 2。
 // 逻辑高度恒为 360，宽度随设备宽高比变化（手机 16:9~2.2:1、iPad 4:3 都能自适应）。
+// 竖屏时 CSS 会把画布整体转 90°，这里负责把点击坐标换算回画布自身坐标。
 
 export const LOGICAL_H = 360;
 const MIN_W = 420;
@@ -14,6 +15,8 @@ export class Engine {
     this.H = LOGICAL_H;
     this.scale = 1;
     this.dpr = 1;
+    this.offsetX = 0;
+    this.rotated = false;
     this.scene = null;
     this.time = 0;
 
@@ -25,16 +28,31 @@ export class Engine {
 
     this._onResize = () => this.resize();
     window.addEventListener('resize', this._onResize);
-    window.addEventListener('orientationchange', this._onResize);
+    // 转屏时浏览器改完媒体查询有延迟，多补几次
+    window.addEventListener('orientationchange', () => {
+      this.resize();
+      setTimeout(this._onResize, 120);
+      setTimeout(this._onResize, 420);
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', this._onResize);
+    }
 
     this._bindPointer();
     this.resize();
   }
 
   resize() {
-    const rect = this.canvas.getBoundingClientRect();
-    const cssW = Math.max(1, rect.width);
-    const cssH = Math.max(1, rect.height);
+    const el = this.canvas;
+    // offsetWidth/Height 是元素自身的布局尺寸（不受 transform 影响）；
+    // getBoundingClientRect() 返回的是旋转之后的外接矩形，用来判断有没有被转 90°。
+    const layoutW = Math.max(1, el.offsetWidth || el.clientWidth || 1);
+    const layoutH = Math.max(1, el.offsetHeight || el.clientHeight || 1);
+    const rect = el.getBoundingClientRect();
+    this.rotated = layoutW > layoutH && rect.height > rect.width;
+
+    const cssW = layoutW;
+    const cssH = layoutH;
     this.dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
 
     const bw = Math.round(cssW * this.dpr);
@@ -60,10 +78,26 @@ export class Engine {
 
   _bindPointer() {
     const toLocal = (ev) => {
-      const rect = this.canvas.getBoundingClientRect();
+      const el = this.canvas;
+      let cx;
+      let cy;
+
+      if (this.rotated) {
+        // 画布被 rotate(90deg)：视觉位移 (dx, dy) 对应画布本地 (dy, -dx)
+        const rect = el.getBoundingClientRect();
+        const dx = ev.clientX - rect.left - rect.width / 2;
+        const dy = ev.clientY - rect.top - rect.height / 2;
+        cx = dy + el.offsetWidth / 2;
+        cy = -dx + el.offsetHeight / 2;
+      } else {
+        const rect = el.getBoundingClientRect();
+        cx = ev.clientX - rect.left;
+        cy = ev.clientY - rect.top;
+      }
+
       return {
-        x: (ev.clientX - rect.left - this.offsetX) / this.scale,
-        y: (ev.clientY - rect.top) / this.scale,
+        x: (cx - this.offsetX) / this.scale,
+        y: cy / this.scale,
       };
     };
 

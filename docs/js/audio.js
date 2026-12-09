@@ -1,4 +1,6 @@
 // 音频：语音走 HTMLAudioElement（iOS 静音键不会掐断），音效走 Web Audio 合成。
+// 颜色岛用原项目 Serena 录好的语音；其余岛的题干用 speechSynthesis 朗读原文，
+// 保证念出来的话和屏幕上的字永远一致。
 
 const BASE = './audio/zh/';
 
@@ -9,10 +11,6 @@ const CLIPS = [
   'zh_island_music',
   'zh_q_color_red', 'zh_q_color_yellow', 'zh_q_color_blue', 'zh_q_color_green',
   'zh_q_color_orange', 'zh_q_color_purple', 'zh_q_color_pink',
-  // 8 个新岛的题干
-  'zh_num_sheep_count_c1_q1', 'zh_sort_bs_q1_prompt', 'zh_animal_food_q1_prompt',
-  'zh_vehicle_road_q1_prompt', 'zh_dino_skysea_q1_prompt', 'zh_garden_grow_q1_prompt',
-  'zh_weather_outfit_q1_prompt', 'zh_sound_window_intro',
 ];
 
 // 语音文件缺失时的兜底文案
@@ -27,14 +25,6 @@ const FALLBACK_TEXT = {
   zh_q_color_orange: '哪一个是橙色',
   zh_q_color_purple: '哪一个是紫色',
   zh_q_color_pink: '哪一个是粉色',
-  zh_num_sheep_count_c1_q1: '数一数，有几只小羊',
-  zh_sort_bs_q1_prompt: '比一比，谁最大',
-  zh_animal_food_q1_prompt: '它爱吃什么',
-  zh_vehicle_road_q1_prompt: '谁在哪里跑',
-  zh_dino_skysea_q1_prompt: '哪一只恐龙住在这里',
-  zh_garden_grow_q1_prompt: '我们一起来浇水吧',
-  zh_weather_outfit_q1_prompt: '这样的天气要带什么',
-  zh_sound_window_intro: '听一听，是什么声音',
 };
 
 export class AudioKit {
@@ -44,6 +34,14 @@ export class AudioKit {
     this.ctx = null;
     this._unlocked = false;
     this._current = null;
+    this._voice = undefined;
+
+    // 有些浏览器首次拿不到音色列表，等它准备好了再清缓存
+    if ('speechSynthesis' in window) {
+      try {
+        speechSynthesis.addEventListener('voiceschanged', () => { this._voice = undefined; });
+      } catch { /* 忽略 */ }
+    }
   }
 
   preload() {
@@ -55,33 +53,55 @@ export class AudioKit {
     }
   }
 
-  // 必须在真实手势里调用，否则 iOS 不会出声
+  // Web Audio 上下文：懒创建，每次发声前都顺手 resume 一次。
+  // 手机切后台、来电、静音键都会把 ctx 挂起，不 resume 就再也没声音。
+  _ensureCtx() {
+    if (!this.ctx) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      } catch { /* 忽略 */ }
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      try { this.ctx.resume(); } catch { /* 忽略 */ }
+    }
+    return this.ctx;
+  }
+
+  // 必须在真实手势里调用，否则 iOS / 安卓都不会出声。
+  // 每次点击都调一遍：首次做静音预热，之后只负责把 ctx 唤醒。
   unlock() {
+    const ctx = this._ensureCtx();
+
     if (this._unlocked) return;
     this._unlocked = true;
 
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        this.ctx = new AC();
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-        const g = this.ctx.createGain();
+      if (ctx) {
+        const g = ctx.createGain();
         g.gain.value = 0;
-        g.connect(this.ctx.destination);
-        const o = this.ctx.createOscillator();
+        g.connect(ctx.destination);
+        const o = ctx.createOscillator();
         o.connect(g);
         o.start();
-        o.stop(this.ctx.currentTime + 0.01);
+        o.stop(ctx.currentTime + 0.01);
       }
     } catch { /* 忽略 */ }
 
+    // 逐个静音播一下再暂停，拿到各浏览器的播放许可。
+    // 暂停要等 play() 的 promise 落地，否则同步 pause 会让 play 直接 abort，
+    // 有些机型就当作"没解锁"。同时别把正在播的那条掐掉。
     for (const el of this.pool.values()) {
       el.muted = true;
       const p = el.play();
-      if (p && p.catch) p.catch(() => {});
-      el.pause();
-      try { el.currentTime = 0; } catch { /* 忽略 */ }
-      el.muted = false;
+      const done = () => {
+        if (this._current !== el) {
+          try { el.pause(); el.currentTime = 0; } catch { /* 忽略 */ }
+        }
+        el.muted = false;
+      };
+      if (p && p.then) p.then(done, () => { el.muted = false; });
+      else done();
     }
   }
 
@@ -117,27 +137,56 @@ export class AudioKit {
     }
   }
 
-  _speak(name) {
-    if (this.muted || !('speechSynthesis' in window)) return;
-    const text = FALLBACK_TEXT[name];
-    if (!text) return;
+  // ------------------------------------------------------------ 朗读
+
+  // 优先挑一个中文音色；某些浏览器首次 getVoices() 是空的，靠 voiceschanged 补
+  _zhVoice() {
+    if (this._voice !== undefined) return this._voice;
+    this._voice = null;
+    try {
+      const vs = speechSynthesis.getVoices() || [];
+      this._voice = vs.find((v) => /^zh[-_]CN/i.test(v.lang))
+        || vs.find((v) => /^zh/i.test(v.lang))
+        || null;
+    } catch { /* 忽略 */ }
+    return this._voice;
+  }
+
+  // 直接朗读一段文字。题干走这条路，念的和屏幕上的字必然一致。
+  say(text) {
+    if (this.muted || !text) return false;
+    if (!('speechSynthesis' in window)) return false;
+    this.stop();
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-CN';
-      u.rate = 0.92;
-      u.pitch = 1.12;
+      u.rate = 0.86;
+      u.pitch = 1.08;
+      u.volume = 1;
+      const v = this._zhVoice();
+      if (v) u.voice = v;
       speechSynthesis.speak(u);
-    } catch { /* 忽略 */ }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  _speak(name) {
+    const text = FALLBACK_TEXT[name];
+    if (!text) return;
+    this.say(text);
   }
 
   // ------------------------------------------------------------ 音效
 
   _beep({ freq = 660, to = 880, dur = 0.12, type = 'sine', vol = 0.14, delay = 0 }) {
-    if (!this.ctx || this.muted) return;
-    const t0 = this.ctx.currentTime + delay;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    const ctx = this._ensureCtx();
+    if (!ctx || this.muted) return;
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, t0);
     osc.frequency.exponentialRampToValueAtTime(Math.max(40, to), t0 + dur);
@@ -170,9 +219,9 @@ export class AudioKit {
 
   // 音乐岛专用：四种乐器用不同的合成方式，孩子能靠音色分辨
   playInstrument(kind) {
-    if (this.muted || !this.ctx) return;
-    const ctx = this.ctx;
-    if (ctx.state === 'suspended') ctx.resume();
+    if (this.muted) return;
+    const ctx = this._ensureCtx();
+    if (!ctx) return;
     const t = ctx.currentTime + 0.02;
 
     const tone = (freq, at, dur, type = 'sine', vol = 0.14, glideTo = null) => {

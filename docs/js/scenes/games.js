@@ -30,7 +30,6 @@ export function numberConfig() {
       return nums.map((n) => {
         const wrongs = pickN([1, 2, 3, 4, 5].filter((x) => x !== n), 2);
         return {
-          voice: 'zh_num_sheep_count_c1_q1',
           prompt: '数一数，有几只小羊？',
           stimulus: { count: n },
           options: shuffle([n, ...wrongs]).map((v) => ({
@@ -94,7 +93,6 @@ export function logicConfig() {
         const scales = shuffle(SIZES);
         const target = mode === 'max' ? Math.max(...scales) : Math.min(...scales);
         return {
-          voice: 'zh_sort_bs_q1_prompt',
           prompt: mode === 'max' ? '哪一只熊最大？' : '哪一只熊最小？',
           options: scales.map((s, i) => ({
             key: 'b' + i, kind: 'bear', scale: s, color: '#b98a5c',
@@ -130,7 +128,6 @@ export function animalConfig() {
       return shuffle(PAIRS).map((p) => {
         const wrongs = pickN(FOODS.filter((f) => f !== p.food), 2);
         return {
-          voice: 'zh_animal_food_q1_prompt',
           prompt: `${p.label}爱吃什么？`,
           stimulus: { animal: p.animal },
           options: shuffle([p.food, ...wrongs]).map((f) => ({
@@ -166,9 +163,9 @@ export function animalConfig() {
 
 export function vehicleConfig() {
   const SET = [
-    { kind: 'car', color: '#ef7b6c', place: '马路上跑', voice: 'zh_vehicle_road_q1_prompt' },
-    { kind: 'boat', color: '#5b9be8', place: '水里开', voice: 'zh_vehicle_road_q1_prompt' },
-    { kind: 'plane', color: '#8d8ee8', place: '天上飞', voice: 'zh_vehicle_road_q1_prompt' },
+    { kind: 'car', color: '#ef7b6c', place: '马路上跑' },
+    { kind: 'boat', color: '#5b9be8', place: '水里开' },
+    { kind: 'plane', color: '#8d8ee8', place: '天上飞' },
   ];
   return {
     hasStimulus: false,
@@ -176,7 +173,6 @@ export function vehicleConfig() {
     doneTitle: '都找到啦！',
     buildRounds() {
       return shuffle(SET).map((t) => ({
-        voice: t.voice,
         prompt: `谁在${t.place}？`,
         options: SET.map((o) => ({ key: o.kind, kind: o.kind, color: o.color })),
         answer: t.kind,
@@ -203,7 +199,6 @@ export function dinoConfig() {
     doneTitle: '恐龙专家！',
     buildRounds() {
       return shuffle(SET).map((t) => ({
-        voice: 'zh_dino_skysea_q1_prompt',
         prompt: `哪一只恐龙住在${t.place}？`,
         options: SET.map((o) => ({ key: o.kind, kind: o.kind, color: o.color })),
         answer: t.kind,
@@ -230,7 +225,6 @@ export function weatherConfig() {
     doneTitle: '准备得真好！',
     buildRounds() {
       return SET.map((t) => ({
-        voice: 'zh_weather_outfit_q1_prompt',
         prompt: t.prompt,
         stimulus: { weather: t.weather },
         options: SET.map((o) => ({ key: o.item, kind: o.item, color: o.color })),
@@ -414,7 +408,7 @@ export class GardenScene {
 
   enter() {
     this.enterAt = performance.now();
-    this.app.audio.play('zh_garden_grow_q1_prompt');
+    this.app.audio.say('浇三次水，小花就会开');
   }
 
   exit() {
