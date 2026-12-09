@@ -58,22 +58,34 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // 页面与脚本走「网络优先」：一发布就能拿到新版本，断网时再回落缓存
+  const fresh = req.mode === 'navigate' || /\.(?:html|js|css|webmanifest)$/.test(url.pathname);
+
   event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+
+    if (fresh) {
+      try {
+        const res = await fetch(req);
+        if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
+        return res;
+      } catch {
+        const hit = await caches.match(req, { ignoreSearch: true })
+          || (req.mode === 'navigate' ? await caches.match('./index.html') : null);
+        if (hit) return hit;
+        throw new Error('offline');
+      }
+    }
+
+    // 音频、图标等大文件走「缓存优先」
     const cached = await caches.match(req, { ignoreSearch: true });
     if (cached) return cached;
 
     try {
       const res = await fetch(req);
-      if (res && res.status === 200 && res.type === 'basic') {
-        const cache = await caches.open(VERSION);
-        cache.put(req, res.clone());
-      }
+      if (res && res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
       return res;
     } catch {
-      if (req.mode === 'navigate') {
-        const fallback = await caches.match('./index.html');
-        if (fallback) return fallback;
-      }
       throw new Error('offline');
     }
   })());

@@ -52,6 +52,15 @@ if ('serviceWorker' in navigator) {
       .then((rs) => rs.forEach((r) => r.unregister()))
       .catch(() => {});
   } else {
+    // 新版本接管后自动刷新一次，避免老用户停在旧代码上
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
