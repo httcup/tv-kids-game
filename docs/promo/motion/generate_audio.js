@@ -1,9 +1,10 @@
 /**
- * 30.0s Stereo 48kHz Pure Instrumental Storybook Score + Frame-Synced Tactile Motion SFX
- * Zero TTS / Zero Voiceover — Clean, Warm Acoustic Marimba, Celesta, Felt Piano & Pizzicato Strings
+ * 30.0s Stereo 48kHz Storybook Instrumental Score + Frame-Synced Tactile Motion SFX
+ * + Sidechain-Ducked Bilingual TTS Voiceover (Qwen3-TTS Serena 苏瑶 `zh` / `en`, or `'clean'`)
  */
 
 const fs = require('fs');
+const path = require('path');
 
 const SAMPLE_RATE = 48000;
 const DURATION = 30.0;
@@ -122,7 +123,7 @@ function addSoftWoodShaker(L, R, startSec, amp = 0.018, pan = 0.2) {
   let prev = 0;
   for (let i = 0; i < len && i0 + i < TOTAL_SAMPLES; i++) {
     seed = (seed * 16807) % 2147483647;
-    const white = (seed / 1073741823.5) - 1.0;
+    const white = seed / 1073741823.5 - 1.0;
     const hp = white - prev;
     prev = white * 0.85;
     const t = i / SAMPLE_RATE;
@@ -183,6 +184,130 @@ function addSparkleSweep(L, R, startSec, baseMidi = 77, count = 6, stepSec = 0.0
   }
 }
 
+/**
+ * Parse a 16-bit PCM WAV file (48 kHz mono or stereo) into Float32Array mono samples [-1, 1].
+ */
+function readPcm16WavMono(wavPath) {
+  const buf = fs.readFileSync(wavPath);
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') {
+    throw new Error(`Invalid WAV header in ${wavPath}`);
+  }
+  let pos = 12;
+  let channels = 1;
+  let sampleRate = SAMPLE_RATE;
+  let bitsPerSample = 16;
+  let dataOffset = -1;
+  let dataSize = 0;
+
+  while (pos + 8 <= buf.length) {
+    const chunkId = buf.toString('ascii', pos, pos + 4);
+    const chunkSize = buf.readUInt32LE(pos + 4);
+    if (chunkId === 'fmt ') {
+      const audioFormat = buf.readUInt16LE(pos + 8);
+      if (audioFormat !== 1) {
+        throw new Error(`Expected PCM WAV (format=1), got ${audioFormat} in ${wavPath}`);
+      }
+      channels = buf.readUInt16LE(pos + 10);
+      sampleRate = buf.readUInt32LE(pos + 12);
+      bitsPerSample = buf.readUInt16LE(pos + 22);
+    } else if (chunkId === 'data') {
+      dataOffset = pos + 8;
+      dataSize = chunkSize;
+      break;
+    }
+    pos += 8 + chunkSize + (chunkSize % 2);
+  }
+
+  if (dataOffset < 0 || bitsPerSample !== 16) {
+    throw new Error(`Unsupported WAV layout in ${wavPath} (bits=${bitsPerSample})`);
+  }
+
+  const frameBytes = channels * 2;
+  const numFrames = Math.floor(Math.min(dataSize, buf.length - dataOffset) / frameBytes);
+  const rawMono = new Float32Array(numFrames);
+  for (let i = 0; i < numFrames; i++) {
+    let sum = 0;
+    for (let c = 0; c < channels; c++) {
+      sum += buf.readInt16LE(dataOffset + i * frameBytes + c * 2) / 32768.0;
+    }
+    rawMono[i] = sum / channels;
+  }
+
+  if (sampleRate === SAMPLE_RATE) {
+    return rawMono;
+  }
+
+  // Linear resample fallback if WAV is not already 48 kHz
+  const outLen = Math.round((numFrames * SAMPLE_RATE) / sampleRate);
+  const out = new Float32Array(outLen);
+  const ratio = sampleRate / SAMPLE_RATE;
+  for (let i = 0; i < outLen; i++) {
+    const srcPos = i * ratio;
+    const idx = Math.floor(srcPos);
+    const frac = srcPos - idx;
+    const a = rawMono[Math.min(numFrames - 1, idx)];
+    const b = rawMono[Math.min(numFrames - 1, idx + 1)];
+    out[i] = a + (b - a) * frac;
+  }
+  return out;
+}
+
+function loadVoiceoverTrack(lang, voManifestPath) {
+  const voL = new Float32Array(TOTAL_SAMPLES);
+  const voR = new Float32Array(TOTAL_SAMPLES);
+  const speechGate = new Float32Array(TOTAL_SAMPLES);
+
+  if (!lang || lang === 'clean') {
+    return { voL, voR, speechGate, hasVoiceover: false };
+  }
+
+  const manifestFile = voManifestPath || '/tmp/magic_forest_vo/manifest.json';
+  if (!fs.existsSync(manifestFile)) {
+    throw new Error(`Voiceover manifest missing: ${manifestFile}. Run generate_voiceover.py first.`);
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  const cues = (manifest.cues && manifest.cues[lang]) || [];
+  if (cues.length === 0) {
+    throw new Error(`No '${lang}' voiceover cues found in ${manifestFile}`);
+  }
+
+  const preDuckSamples = Math.floor(0.11 * SAMPLE_RATE);
+  const postDuckSamples = Math.floor(0.18 * SAMPLE_RATE);
+  const voGain = 0.96;
+
+  for (const cue of cues) {
+    const samples = readPcm16WavMono(cue.wavPath);
+    const startIdx = Math.max(0, Math.floor(cue.startSec * SAMPLE_RATE));
+    const endIdx = Math.min(TOTAL_SAMPLES, startIdx + samples.length);
+
+    for (let i = startIdx; i < endIdx; i++) {
+      const s = samples[i - startIdx] * voGain;
+      voL[i] += s;
+      voR[i] += s;
+    }
+
+    const g0 = Math.max(0, startIdx - preDuckSamples);
+    const g1 = Math.min(TOTAL_SAMPLES, endIdx + postDuckSamples);
+    for (let i = g0; i < g1; i++) {
+      speechGate[i] = 1.0;
+    }
+  }
+
+  // Smooth one-pole attack/release follower on speechGate so music ducks/swells organically
+  const smoothDuck = new Float32Array(TOTAL_SAMPLES);
+  const attCoeff = 1 - Math.exp(-1 / (0.085 * SAMPLE_RATE));
+  const relCoeff = 1 - Math.exp(-1 / (0.26 * SAMPLE_RATE));
+  let env = 0;
+  for (let i = 0; i < TOTAL_SAMPLES; i++) {
+    const target = speechGate[i];
+    const coeff = target > env ? attCoeff : relCoeff;
+    env += (target - env) * coeff;
+    smoothDuck[i] = env;
+  }
+
+  return { voL, voR, speechGate: smoothDuck, hasVoiceover: true };
+}
+
 function writeStereoWav(filePath, L, R) {
   const dataBytes = TOTAL_SAMPLES * 4;
   const buf = Buffer.alloc(44 + dataBytes);
@@ -202,16 +327,17 @@ function writeStereoWav(filePath, L, R) {
 
   let offset = 44;
   for (let i = 0; i < TOTAL_SAMPLES; i++) {
-    const sL = Math.tanh(L[i] * 1.02) * 0.88;
-    const sR = Math.tanh(R[i] * 1.02) * 0.88;
+    const sL = Math.tanh(L[i] * 1.04) * 0.90;
+    const sR = Math.tanh(R[i] * 1.04) * 0.90;
     buf.writeInt16LE(Math.round(sL * 32767), offset);
     buf.writeInt16LE(Math.round(sR * 32767), offset + 2);
     offset += 4;
   }
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, buf);
 }
 
-function generateSoundtrack(_lang, outWavPath) {
+function generateSoundtrack(lang, outWavPath, voManifestPath) {
   const musicL = new Float32Array(TOTAL_SAMPLES);
   const musicR = new Float32Array(TOTAL_SAMPLES);
   const sfxL = new Float32Array(TOTAL_SAMPLES);
@@ -276,11 +402,11 @@ function generateSoundtrack(_lang, outWavPath) {
     addCelestaNote(musicL, musicR, 13 * bar + beat * 1.8 + idx * 0.055, m, 2.2, 0.072, -0.3 + idx * 0.12);
   });
 
-  // ==================== Frame-Synced Motion UI SFX (Zero TTS!) ====================
+  // ==================== Frame-Synced Motion UI SFX ====================
   addSparkleSweep(sfxL, sfxR, 0.30, 77, 5, 0.06, 0.072);
   addDpadClick(sfxL, sfxR, 2.15, true);
 
-  // Act 2: D-Pad hops across Today's Stage -> Color -> Animal -> Dino -> Weather -> Space Island Pager
+  // Act 2: D-Pad / Touch hops across Today's Stage -> Color -> Animal -> Dino -> Weather -> Space Island Pager
   addDpadClick(sfxL, sfxR, 5.35, true);
   addDpadClick(sfxL, sfxR, 6.15, false);
   addDpadClick(sfxL, sfxR, 7.05, false);
@@ -306,14 +432,20 @@ function generateSoundtrack(_lang, outWavPath) {
   addDpadClick(sfxL, sfxR, 22.45, true);
   addSparkleSweep(sfxL, sfxR, 22.52, 77, 7, 0.05, 0.105);
 
+  const { voL, voR, speechGate, hasVoiceover } = loadVoiceoverTrack(lang, voManifestPath);
+
   const masterL = new Float32Array(TOTAL_SAMPLES);
   const masterR = new Float32Array(TOTAL_SAMPLES);
   for (let i = 0; i < TOTAL_SAMPLES; i++) {
     const t = i / SAMPLE_RATE;
     const masterFade =
-      Math.min(1, t / 0.20) * (t > 29.05 ? Math.max(0, 1 - (t - 29.05) / 0.92) : 1.0);
-    masterL[i] = (musicL[i] + sfxL[i]) * masterFade;
-    masterR[i] = (musicR[i] + sfxR[i]) * masterFade;
+      Math.min(1, t / 0.16) * (t > 29.25 ? Math.max(0, 1 - (t - 29.25) / 0.72) : 1.0);
+    const duck = hasVoiceover ? speechGate[i] : 0;
+    const musicGain = 1.0 - 0.66 * duck; // 1.00 in gaps -> 0.34 (-9.4 dB) under voiceover
+    const sfxGain = 1.0 - 0.46 * duck;   // 1.00 in gaps -> 0.54 (-5.3 dB) under voiceover
+
+    masterL[i] = (musicL[i] * musicGain + sfxL[i] * sfxGain) * masterFade + voL[i];
+    masterR[i] = (musicR[i] * musicGain + sfxR[i] * sfxGain) * masterFade + voR[i];
   }
 
   writeStereoWav(outWavPath, masterL, masterR);
@@ -321,9 +453,10 @@ function generateSoundtrack(_lang, outWavPath) {
 }
 
 if (require.main === module) {
-  const out = '/tmp/magic_forest_audio_clean.wav';
-  generateSoundtrack('zh', out);
-  console.log('Generated clean TTS-free soundtrack:', out);
+  const langArg = process.argv[2] || 'zh';
+  const out = process.argv[3] || `/tmp/magic_forest_audio_${langArg}.wav`;
+  generateSoundtrack(langArg, out);
+  console.log(`Generated '${langArg}' soundtrack:`, out);
 }
 
 module.exports = { generateSoundtrack };

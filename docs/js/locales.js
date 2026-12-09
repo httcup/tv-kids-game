@@ -56,7 +56,7 @@ window.TVGAME_LOCALES = {
       promoEyebrow: "60FPS 立体绘本宣传片",
       promoTitle: "30 秒看懂客厅大屏早教森林",
       promoIntro:
-        "原创马林巴与钢片琴纯器乐配乐 + 帧同步遥控器与开箱音效（零 TTS 语音干扰），完整呈现 3×3 九岛同屏网格、外置太空岛翻页、120 天螺旋课程、15 套交互剧场与 17 枚有声贴纸。",
+        "苏瑶（Serena）温柔双语旁白解说 + 原创马林巴与钢片琴绘本配乐（智能闪避混音）与帧同步交互音效，30 秒完整呈现电视遥控器 + 平板/手机触控全端体验、3×3 九岛同屏网格、外置太空岛翻页、120 天螺旋课程、15 套交互剧场与 17 枚有声贴纸。",
       promoRatio16x9: "横屏 16:9",
       promoRatio9x16: "竖屏 9:16",
       promoAllLink: "打开双语全套 4 支展映页 →",
@@ -297,7 +297,7 @@ window.TVGAME_LOCALES = {
       promoEyebrow: "60FPS PICTURE-BOOK MOTION PROMO",
       promoTitle: "See Magic Forest Quest in 30 Seconds",
       promoIntro:
-        "Original acoustic marimba & celesta score with frame-synced D-pad and treasure-chest SFX (zero TTS voiceover clutter)—showcasing the 3×3 nine-island grid, Space Island paging, 120-day spiral path, 15 interactive stages, and 17 talking stickers.",
+        "Warm bilingual Serena voiceover narration mixed over an original acoustic marimba & celesta score with frame-synced remote & touch SFX—showcasing TV remote + tablet/phone touch play, the 3×3 nine-island grid, Space Island paging, 120-day spiral path, 15 interactive stages, and 17 talking stickers.",
       promoRatio16x9: "Landscape 16:9",
       promoRatio9x16: "Vertical 9:16",
       promoAllLink: "Open All 4 Bilingual Promo Videos →",

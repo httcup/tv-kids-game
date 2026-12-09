@@ -1733,6 +1733,187 @@ function renderAct6({ t, w, h, isVertical, lang }) {
   }
 }
 
+// ==================== Bilingual / English Subtitle Overlay ====================
+const fs = require('fs');
+const VO_MANIFEST_PATH = '/tmp/magic_forest_vo/manifest.json';
+
+const DEFAULT_SUBTITLE_CUES = [
+  {
+    act: 1,
+    startSec: 0.18,
+    endSec: 4.35,
+    zhText: '欢迎来到魔法森林！遥控器和触屏都能玩哦！',
+    enText: 'Welcome to Magic Forest! Play by TV remote, or tap any screen!',
+  },
+  {
+    act: 2,
+    startSec: 5.18,
+    endSec: 9.75,
+    zhText: '每天三节小剧场，九大主题岛，还能扩展新岛屿呢！',
+    enText: 'Three daily mini-stages, nine fun islands, plus new worlds to explore!',
+  },
+  {
+    act: 3,
+    startSec: 10.68,
+    endSec: 15.35,
+    zhText: '二到六岁分龄螺旋课，蒙氏三步引导，轻松学会啦！',
+    enText: 'Age-matched spiral lessons for ages 2 to 6, with gentle 3-step guidance!',
+  },
+  {
+    act: 4,
+    startSec: 16.18,
+    endSec: 20.85,
+    zhText: '十五套互动小剧场，混色、数感与百科探秘超好玩！',
+    enText: 'Fifteen fun stages bring color mixing, math, and science to life!',
+  },
+  {
+    act: 5,
+    startSec: 21.66,
+    endSec: 25.75,
+    zhText: '打开有声贴纸宝箱，家长省心又护眼哦！',
+    enText: 'Open the talking sticker chest, easy for parents and gentle on eyes!',
+  },
+  {
+    act: 6,
+    startSec: 26.30,
+    endSec: 29.40,
+    zhText: '魔法森林，免费开源快出发吧！',
+    enText: "Magic Forest Quest — free, open source, let's go!",
+  },
+];
+
+let cachedVoMtime = -1;
+let cachedVoManifest = null;
+
+function getSubtitleCuesForLang(lang) {
+  try {
+    if (fs.existsSync(VO_MANIFEST_PATH)) {
+      const st = fs.statSync(VO_MANIFEST_PATH);
+      if (st.mtimeMs !== cachedVoMtime) {
+        cachedVoManifest = JSON.parse(fs.readFileSync(VO_MANIFEST_PATH, 'utf8'));
+        cachedVoMtime = st.mtimeMs;
+      }
+      const list = cachedVoManifest?.cues?.[lang];
+      if (Array.isArray(list) && list.length > 0) {
+        return list.map((c, idx) => ({
+          startSec: c.startSec,
+          endSec: c.endSec,
+          zhText: c.zhText || DEFAULT_SUBTITLE_CUES[idx]?.zhText || c.text,
+          enText: c.enText || DEFAULT_SUBTITLE_CUES[idx]?.enText || c.text,
+        }));
+      }
+    }
+  } catch (_) {
+    // Use fallback timings
+  }
+  return DEFAULT_SUBTITLE_CUES;
+}
+
+function splitBalancedTwoLines(str) {
+  const words = String(str).trim().split(/\s+/);
+  if (words.length <= 4) return [str];
+  const totalLen = str.length;
+  const target = totalLen * 0.5;
+  let bestIdx = Math.floor(words.length / 2);
+  let bestDist = Infinity;
+  let acc = 0;
+  for (let i = 1; i < words.length; i++) {
+    acc += words[i - 1].length + (i > 1 ? 1 : 0);
+    const commaBonus = words[i - 1].endsWith(',') || words[i - 1].endsWith('!') ? -5 : 0;
+    const dist = Math.abs(acc - target) + commaBonus;
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  }
+  return [words.slice(0, bestIdx).join(' '), words.slice(bestIdx).join(' ')];
+}
+
+function fitFontSize(text, initialFs, minFs, maxWidth) {
+  let fsVal = initialFs;
+  const wEst = P.estimateTextWidth(text, fsVal);
+  if (wEst > maxWidth && wEst > 0) {
+    fsVal = Math.max(minFs, fsVal * (maxWidth / wEst) * 0.98);
+  }
+  return fsVal;
+}
+
+function drawSubtitleOverlay({ t, w, h, isVertical, lang }) {
+  const cues = getSubtitleCuesForLang(lang);
+  const active = cues.find((c) => t >= c.startSec - 0.08 && t <= c.endSec + 0.18);
+  if (!active) return '';
+
+  const inP = P.easeOutCubic(P.progress(t, active.startSec - 0.08, 0.20));
+  const outP = P.easeInOutCubic(P.progress(t, active.endSec - 0.02, 0.20));
+  const op = clamp01(inP * (1 - outP));
+  if (op <= 0.01) return '';
+
+  const slideY = (1 - inP) * 10 - outP * 4;
+  const cx = w / 2;
+  const maxPillW = isVertical ? w - 72 : w - 180;
+  const padX = isVertical ? 34 : 42;
+  const maxTextW = maxPillW - padX * 2;
+
+  if (lang === 'zh') {
+    // Bilingual subtitle: Primary Chinese + Secondary English
+    const zhFs = fitFontSize(active.zhText, isVertical ? 29.5 : 29.5, 22, maxTextW);
+    const enFs = fitFontSize(active.enText, isVertical ? 18.5 : 19.5, 14.5, maxTextW);
+    const zhW = P.estimateTextWidth(active.zhText, zhFs);
+    const enW = P.estimateTextWidth(active.enText, enFs);
+    const pillW = Math.min(maxPillW, Math.max(zhW, enW) + padX * 2);
+    const pillH = isVertical ? 96 : 92;
+    const pillCy = isVertical ? 1816 : 1010;
+    const px = cx - pillW / 2;
+    const py = pillCy - pillH / 2;
+
+    return `
+    <g opacity="${op.toFixed(3)}" transform="translate(0, ${slideY.toFixed(2)})">
+      <rect x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="25" fill="#120B08" opacity="0.46"/>
+      <rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="25" fill="#231812" fill-opacity="0.90" stroke="#FFB703" stroke-width="2.6"/>
+      <text x="${cx}" y="${(py + (isVertical ? 41 : 40)).toFixed(1)}" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="900" font-size="${zhFs.toFixed(1)}" fill="#FFFDF7">${P.esc(active.zhText)}</text>
+      <text x="${cx}" y="${(py + (isVertical ? 74 : 72)).toFixed(1)}" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="700" font-size="${enFs.toFixed(1)}" fill="#FFE08A">${P.esc(active.enText)}</text>
+    </g>`;
+  }
+
+  // English subtitle (1 line on 16:9, auto 1-2 balanced lines on 9:16)
+  const oneLineW = P.estimateTextWidth(active.enText, isVertical ? 24.5 : 26.5);
+  if (!isVertical || oneLineW <= maxTextW) {
+    const enFs = fitFontSize(active.enText, isVertical ? 24.5 : 26.5, 18.5, maxTextW);
+    const enW = P.estimateTextWidth(active.enText, enFs);
+    const pillW = Math.min(maxPillW, enW + padX * 2);
+    const pillH = 66;
+    const pillCy = isVertical ? 1820 : 1016;
+    const px = cx - pillW / 2;
+    const py = pillCy - pillH / 2;
+    return `
+    <g opacity="${op.toFixed(3)}" transform="translate(0, ${slideY.toFixed(2)})">
+      <rect x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="23" fill="#120B08" opacity="0.46"/>
+      <rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="23" fill="#231812" fill-opacity="0.90" stroke="#FFB703" stroke-width="2.6"/>
+      <text x="${cx}" y="${(py + 42).toFixed(1)}" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="800" font-size="${enFs.toFixed(1)}" fill="#FFFDF7">${P.esc(active.enText)}</text>
+    </g>`;
+  }
+
+  const [line1, line2] = splitBalancedTwoLines(active.enText);
+  const fs1 = fitFontSize(line1, 23.5, 17.5, maxTextW);
+  const fs2 = fitFontSize(line2, 23.5, 17.5, maxTextW);
+  const enFs = Math.min(fs1, fs2);
+  const pillW = Math.min(
+    maxPillW,
+    Math.max(P.estimateTextWidth(line1, enFs), P.estimateTextWidth(line2, enFs)) + padX * 2
+  );
+  const pillH = 92;
+  const pillCy = 1816;
+  const px = cx - pillW / 2;
+  const py = pillCy - pillH / 2;
+  return `
+  <g opacity="${op.toFixed(3)}" transform="translate(0, ${slideY.toFixed(2)})">
+    <rect x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="25" fill="#120B08" opacity="0.46"/>
+    <rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="25" fill="#231812" fill-opacity="0.90" stroke="#FFB703" stroke-width="2.6"/>
+    <text x="${cx}" y="${(py + 39).toFixed(1)}" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="800" font-size="${enFs.toFixed(1)}" fill="#FFFDF7">${P.esc(line1)}</text>
+    <text x="${cx}" y="${(py + 71).toFixed(1)}" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="800" font-size="${enFs.toFixed(1)}" fill="#FFFDF7">${P.esc(line2)}</text>
+  </g>`;
+}
+
 // ==================== Master Frame Composer ====================
 const ACTS = [
   { start: 0.0, end: 5.0, fn: renderAct1 },
@@ -1777,12 +1958,17 @@ function renderFrameSvg({ t, w, h, lang }) {
     }
   }
 
+  const stageLiftY = isVertical ? -16 : -18;
+  const subtitleLayer = drawSubtitleOverlay({ t, w, h, isVertical, lang });
   const progW = w * clamp01(t / 30.0);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
     ${P.buildGlobalDefs()}
     ${P.drawStorybookBackdrop(w, h, t, goldenBoost)}
-    ${activeLayers}
+    <g transform="translate(0, ${stageLiftY})">
+      ${activeLayers}
+    </g>
+    ${subtitleLayer}
     <rect x="0" y="${h - 8}" width="${progW.toFixed(1)}" height="8" fill="#FFB703" opacity="0.82"/>
   </svg>`;
 }
