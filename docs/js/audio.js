@@ -34,12 +34,12 @@ export class AudioKit {
     this.ctx = null;
     this._unlocked = false;
     this._current = null;
-    this._voice = undefined;
+    this._voices = new Map();
 
     // 有些浏览器首次拿不到音色列表，等它准备好了再清缓存
     if ('speechSynthesis' in window) {
       try {
-        speechSynthesis.addEventListener('voiceschanged', () => { this._voice = undefined; });
+        speechSynthesis.addEventListener('voiceschanged', () => { this._voices.clear(); });
       } catch { /* 忽略 */ }
     }
   }
@@ -139,38 +139,48 @@ export class AudioKit {
 
   // ------------------------------------------------------------ 朗读
 
-  // 优先挑一个中文音色；某些浏览器首次 getVoices() 是空的，靠 voiceschanged 补
-  _zhVoice() {
-    if (this._voice !== undefined) return this._voice;
-    this._voice = null;
+  // 按语言挑音色；某些浏览器首次 getVoices() 是空的，靠 voiceschanged 补
+  _voiceFor(lang) {
+    const key = (lang || 'zh-CN').slice(0, 2).toLowerCase();
+    if (this._voices.has(key)) return this._voices.get(key);
+    let picked = null;
     try {
       const vs = speechSynthesis.getVoices() || [];
-      this._voice = vs.find((v) => /^zh[-_]CN/i.test(v.lang))
-        || vs.find((v) => /^zh/i.test(v.lang))
+      const norm = (v) => (v.lang || '').replace('_', '-').toLowerCase();
+      picked = vs.find((v) => norm(v) === (lang || 'zh-CN').toLowerCase())
+        || vs.find((v) => norm(v).startsWith(key))
         || null;
     } catch { /* 忽略 */ }
-    return this._voice;
+    this._voices.set(key, picked);
+    return picked;
   }
 
   // 直接朗读一段文字。题干走这条路，念的和屏幕上的字必然一致。
-  say(text) {
+  say(text, lang = 'zh-CN') {
     if (this.muted || !text) return false;
     if (!('speechSynthesis' in window)) return false;
     this.stop();
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 0.86;
+      u.lang = lang;
+      u.rate = lang.startsWith('zh') ? 0.86 : 0.92;
       u.pitch = 1.08;
       u.volume = 1;
-      const v = this._zhVoice();
+      const v = this._voiceFor(lang);
       if (v) u.voice = v;
       speechSynthesis.speak(u);
       return true;
     } catch {
       return false;
     }
+  }
+
+  // 答对时的统一反馈：一句短促的 "GOOD"
+  praise() {
+    if (this.say('GOOD', 'en-US')) return;
+    // 没有语音合成能力时退回录制音，至少还有声音
+    this.play('zh_feedback_great');
   }
 
   _speak(name) {

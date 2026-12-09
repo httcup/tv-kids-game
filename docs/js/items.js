@@ -40,31 +40,33 @@ const ITEMS = {
   // ---------------- 数字：小羊
   sheep(ctx, s) {
     ctx.shadowColor = 'transparent';
+    // 四条细腿
     ctx.fillStyle = '#8f9a86';
-    for (const dx of [-0.28, -0.09, 0.09, 0.28]) {
-      rr(ctx, dx * s - s * 0.045, s * 0.34, s * 0.09, s * 0.28, s * 0.045);
+    for (const dx of [-0.32, -0.12, 0.1, 0.3]) {
+      rr(ctx, dx * s - s * 0.05, s * 0.26, s * 0.1, s * 0.38, s * 0.05);
       ctx.fill();
     }
+    // 蓬松的羊毛：一堆圆堆成云朵
     shadeOn(ctx, s);
     ctx.fillStyle = '#fffdf4';
-    circle(ctx, -s * 0.26, s * 0.02, s * 0.34);
-    ctx.fill();
-    circle(ctx, s * 0.24, s * 0.02, s * 0.34);
-    ctx.fill();
-    circle(ctx, 0, -s * 0.14, s * 0.4);
-    ctx.fill();
+    for (const [dx, dy, r] of [
+      [0, 0.02, 0.44], [-0.34, -0.02, 0.3], [0.3, -0.02, 0.3],
+      [-0.18, -0.24, 0.27], [0.18, -0.24, 0.27], [0, 0.24, 0.3],
+    ]) {
+      circle(ctx, dx * s, dy * s, r * s);
+      ctx.fill();
+    }
+    // 头
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#e6ddc8';
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.46, s * 0.28);
-    ctx.quadraticCurveTo(0, s * 0.5, s * 0.46, s * 0.28);
-    ctx.quadraticCurveTo(0, s * 0.16, -s * 0.46, s * 0.28);
-    ctx.fill();
     ctx.fillStyle = '#4b4a44';
-    circle(ctx, s * 0.46, -s * 0.06, s * 0.2);
+    ellipse(ctx, s * 0.62, -s * 0.1, s * 0.2, s * 0.22, 0.2);
     ctx.fill();
+    // 耳朵
+    ellipse(ctx, s * 0.48, -s * 0.26, s * 0.12, s * 0.065, -0.5);
+    ctx.fill();
+    // 眼睛
     ctx.fillStyle = '#fffdf4';
-    circle(ctx, s * 0.52, -s * 0.1, s * 0.045);
+    circle(ctx, s * 0.68, -s * 0.14, s * 0.048);
     ctx.fill();
   },
 
@@ -187,84 +189,166 @@ const ITEMS = {
 
   // ---------------- 食物
   carrot(ctx, s) {
+    ctx.shadowColor = 'transparent';
+
+    // 缨子：三片细长叶子从根颈散开
+    ctx.fillStyle = '#5fb257';
+    ellipse(ctx, -s * 0.26, -s * 0.6, s * 0.15, s * 0.31, -0.52);
+    ctx.fill();
+    ellipse(ctx, s * 0.26, -s * 0.6, s * 0.15, s * 0.31, 0.52);
+    ctx.fill();
+    ellipse(ctx, 0, -s * 0.72, s * 0.14, s * 0.33, 0);
+    ctx.fill();
+    // 根颈
+    ctx.fillStyle = '#4d9c48';
+    ellipse(ctx, 0, -s * 0.38, s * 0.19, s * 0.11, 0);
+    ctx.fill();
+
+    // 萝卜身：上宽下尖的锥形
     shadeOn(ctx, s);
     ctx.fillStyle = bodyGrad(ctx, '#ef8a3c', s);
     ctx.beginPath();
-    ctx.moveTo(-s * 0.34, -s * 0.34);
-    ctx.quadraticCurveTo(s * 0.42, -s * 0.4, s * 0.1, s * 0.86);
-    ctx.quadraticCurveTo(-s * 0.16, s * 0.3, -s * 0.34, -s * 0.34);
+    ctx.moveTo(-s * 0.4, -s * 0.32);
+    ctx.quadraticCurveTo(-s * 0.44, s * 0.14, 0, s * 0.92);
+    ctx.quadraticCurveTo(s * 0.44, s * 0.14, s * 0.4, -s * 0.32);
+    ctx.quadraticCurveTo(0, -s * 0.54, -s * 0.4, -s * 0.32);
     ctx.closePath();
     ctx.fill();
+
+    // 横纹
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#6cbb63';
-    for (const dx of [-0.2, 0, 0.2]) {
-      ellipse(ctx, dx * s, -s * 0.56, s * 0.13, s * 0.26, dx * 1.2);
-      ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+    ctx.lineWidth = s * 0.055;
+    ctx.lineCap = 'round';
+    for (const [dy, half] of [[0.02, 0.26], [0.28, 0.17], [0.52, 0.085]]) {
+      ctx.beginPath();
+      ctx.moveTo(-s * half, s * dy);
+      ctx.quadraticCurveTo(0, s * (dy + 0.08), s * half, s * dy);
+      ctx.stroke();
     }
   },
 
   honey(ctx, s) {
     shadeOn(ctx, s);
-    ctx.fillStyle = bodyGrad(ctx, '#e0a33c', s);
-    rr(ctx, -s * 0.5, -s * 0.24, s, s * 0.92, s * 0.16);
+
+    // 罐身：上窄下宽的陶罐
+    ctx.fillStyle = bodyGrad(ctx, '#e8a63c', s);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.46, -s * 0.26);
+    ctx.quadraticCurveTo(-s * 0.68, s * 0.16, -s * 0.42, s * 0.56);
+    ctx.quadraticCurveTo(0, s * 0.8, s * 0.42, s * 0.56);
+    ctx.quadraticCurveTo(s * 0.68, s * 0.16, s * 0.46, -s * 0.26);
+    ctx.closePath();
     ctx.fill();
+
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#f6d98a';
-    ellipse(ctx, 0, -s * 0.24, s * 0.5, s * 0.14);
+    // 罐口
+    ctx.fillStyle = '#f7dc94';
+    ellipse(ctx, 0, -s * 0.26, s * 0.48, s * 0.15);
     ctx.fill();
-    ctx.fillStyle = '#c9812c';
-    rr(ctx, -s * 0.5, s * 0.16, s, s * 0.16, s * 0.04);
+    // 木塞
+    ctx.fillStyle = '#c98a4e';
+    rr(ctx, -s * 0.19, -s * 0.58, s * 0.38, s * 0.26, s * 0.09);
+    ctx.fill();
+    ctx.fillStyle = '#a8723d';
+    rr(ctx, -s * 0.19, -s * 0.44, s * 0.38, s * 0.08, s * 0.03);
+    ctx.fill();
+
+    // 罐身上的蜂巢纹
+    ctx.strokeStyle = 'rgba(150, 92, 26, 0.42)';
+    ctx.lineWidth = s * 0.055;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+      const px = Math.cos(a) * s * 0.2;
+      const py = s * 0.14 + Math.sin(a) * s * 0.2;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    // 高光
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    ellipse(ctx, -s * 0.28, s * 0.1, s * 0.08, s * 0.19, 0.22);
     ctx.fill();
   },
 
   banana(ctx, s, color = '#f2c14e') {
     ctx.shadowColor = 'transparent';
-    // 月牙形：外弧 + 内弧围成一个尖头香蕉
-    const g = ctx.createLinearGradient(-s * 0.6, -s * 0.7, s * 0.6, s * 0.5);
-    g.addColorStop(0, lighten(color, 0.34));
+    // 用内外两条同心圆弧围出一个有厚度的月牙：R 外 0.95、内 0.5，厚度 0.45
+    const cy = -s * 0.55;
+    const a0 = Math.PI * 0.17;
+    const a1 = Math.PI * 0.83;
+
+    const g = ctx.createLinearGradient(-s * 0.7, -s * 0.4, s * 0.7, s * 0.3);
+    g.addColorStop(0, lighten(color, 0.36));
     g.addColorStop(0.5, color);
-    g.addColorStop(1, darken(color, 0.18));
+    g.addColorStop(1, darken(color, 0.2));
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.moveTo(-s * 0.78, s * 0.2);
-    ctx.quadraticCurveTo(-s * 0.24, -s * 0.86, s * 0.72, -s * 0.34);
-    ctx.quadraticCurveTo(s * 0.16, -s * 0.34, -s * 0.62, s * 0.4);
+    ctx.arc(0, cy, s * 0.95, a0, a1);
+    ctx.arc(0, cy, s * 0.5, a1, a0, true);
     ctx.closePath();
     ctx.fill();
 
-    // 两端的小梗
-    ctx.strokeStyle = '#8a6a30';
-    ctx.lineWidth = s * 0.11;
+    // 内缘一道浅色棱，让月牙有体积
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.lineWidth = s * 0.07;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-s * 0.78, s * 0.2);
-    ctx.lineTo(-s * 0.9, s * 0.36);
+    ctx.arc(0, cy, s * 0.72, Math.PI * 0.26, Math.PI * 0.74);
     ctx.stroke();
+
+    // 两端的深色蕉尖
+    const tipR = s * 0.725;
+    ctx.fillStyle = '#9a7530';
+    for (const a of [a0, a1]) {
+      ellipse(ctx, Math.cos(a) * tipR, cy + Math.sin(a) * tipR,
+        s * 0.075, s * 0.13, a - Math.PI / 2);
+      ctx.fill();
+    }
+
+    // 一端的短梗
+    ctx.strokeStyle = '#7d5c24';
+    ctx.lineWidth = s * 0.12;
     ctx.beginPath();
-    ctx.moveTo(s * 0.72, -s * 0.34);
-    ctx.lineTo(s * 0.84, -s * 0.44);
+    ctx.moveTo(Math.cos(a1) * s * 0.9, cy + Math.sin(a1) * s * 0.9);
+    ctx.lineTo(Math.cos(a1) * s * 1.06, cy + Math.sin(a1) * s * 1.06);
     ctx.stroke();
   },
 
   worm(ctx, s, color = '#f2a0a8') {
     ctx.shadowColor = 'transparent';
+    // 身体：一条拱起来的粗波浪
     ctx.strokeStyle = bodyGrad(ctx, color, s);
-    ctx.lineWidth = s * 0.32;
+    ctx.lineWidth = s * 0.34;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(-s * 0.6, s * 0.36);
-    ctx.bezierCurveTo(-s * 0.12, s * 0.78, s * 0.26, -s * 0.06, s * 0.5, -s * 0.42);
+    ctx.moveTo(-s * 0.62, s * 0.32);
+    ctx.bezierCurveTo(-s * 0.2, s * 0.9, s * 0.3, s * 0.34, s * 0.36, -s * 0.14);
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
-    ctx.lineWidth = s * 0.06;
-    for (const [px, py] of [[-0.34, 0.46], [-0.02, 0.36], [0.22, 0.06]]) {
+
+    // 头
+    ctx.fillStyle = bodyGrad(ctx, color, s);
+    circle(ctx, s * 0.4, -s * 0.3, s * 0.22);
+    ctx.fill();
+
+    // 环节
+    ctx.strokeStyle = 'rgba(186, 88, 108, 0.26)';
+    ctx.lineWidth = s * 0.05;
+    for (const [px, py] of [[-0.36, 0.5], [-0.08, 0.52], [0.18, 0.24]]) {
       ctx.beginPath();
-      ctx.moveTo(px * s - s * 0.1, py * s + s * 0.02);
-      ctx.lineTo(px * s + s * 0.08, py * s - s * 0.12);
+      ctx.moveTo(px * s - s * 0.12, py * s - s * 0.02);
+      ctx.lineTo(px * s + s * 0.1, py * s + s * 0.12);
       ctx.stroke();
     }
+
+    // 眼睛
     ctx.fillStyle = '#3c3a34';
-    circle(ctx, s * 0.56, -s * 0.46, s * 0.06);
+    circle(ctx, s * 0.47, -s * 0.36, s * 0.055);
+    ctx.fill();
+    circle(ctx, s * 0.31, -s * 0.39, s * 0.055);
     ctx.fill();
   },
 
@@ -320,68 +404,123 @@ const ITEMS = {
   plane(ctx, s, color = '#8d8ee8') {
     shadeOn(ctx, s);
     ctx.fillStyle = bodyGrad(ctx, color, s);
-    // 机身（俯视，机头朝上）
-    ellipse(ctx, 0, 0, s * 0.18, s * 0.82);
-    ctx.fill();
-    // 主翼
+
+    // 机身：机头尖、中部宽、机尾收
     ctx.beginPath();
-    ctx.moveTo(-s * 0.94, s * 0.2);
-    ctx.lineTo(-s * 0.18, -s * 0.14);
-    ctx.lineTo(s * 0.18, -s * 0.14);
-    ctx.lineTo(s * 0.94, s * 0.2);
-    ctx.lineTo(s * 0.2, s * 0.26);
-    ctx.lineTo(-s * 0.2, s * 0.26);
+    ctx.moveTo(0, -s * 0.94);
+    ctx.quadraticCurveTo(s * 0.17, -s * 0.58, s * 0.16, s * 0.02);
+    ctx.lineTo(s * 0.13, s * 0.7);
+    ctx.quadraticCurveTo(s * 0.06, s * 0.84, 0, s * 0.84);
+    ctx.quadraticCurveTo(-s * 0.06, s * 0.84, -s * 0.13, s * 0.7);
+    ctx.lineTo(-s * 0.16, s * 0.02);
+    ctx.quadraticCurveTo(-s * 0.17, -s * 0.58, 0, -s * 0.94);
     ctx.closePath();
     ctx.fill();
+
+    // 后掠主翼
+    for (const dir of [1, -1]) {
+      ctx.beginPath();
+      ctx.moveTo(dir * s * 0.14, -s * 0.16);
+      ctx.lineTo(dir * s * 0.9, s * 0.3);
+      ctx.quadraticCurveTo(dir * s * 0.98, s * 0.42, dir * s * 0.82, s * 0.42);
+      ctx.lineTo(dir * s * 0.1, s * 0.22);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     // 尾翼
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.46, s * 0.68);
-    ctx.lineTo(-s * 0.12, s * 0.5);
-    ctx.lineTo(s * 0.12, s * 0.5);
-    ctx.lineTo(s * 0.46, s * 0.68);
-    ctx.lineTo(s * 0.12, s * 0.74);
-    ctx.lineTo(-s * 0.12, s * 0.74);
-    ctx.closePath();
-    ctx.fill();
+    for (const dir of [1, -1]) {
+      ctx.beginPath();
+      ctx.moveTo(dir * s * 0.1, s * 0.56);
+      ctx.lineTo(dir * s * 0.42, s * 0.86);
+      ctx.quadraticCurveTo(dir * s * 0.44, s * 0.92, dir * s * 0.32, s * 0.9);
+      ctx.lineTo(dir * s * 0.06, s * 0.74);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     ctx.shadowColor = 'transparent';
-    // 座舱
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-    ellipse(ctx, 0, -s * 0.4, s * 0.11, s * 0.15);
-    ctx.fill();
-    ctx.fillStyle = darken(color, 0.2);
-    circle(ctx, 0, s * 0.62, s * 0.06);
+    // 舷窗
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    for (const dy of [-0.46, -0.26]) {
+      circle(ctx, 0, dy * s, s * 0.055);
+      ctx.fill();
+    }
+    // 机头高光
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+    ellipse(ctx, 0, -s * 0.72, s * 0.06, s * 0.09);
     ctx.fill();
   },
 
   // ---------------- 恐龙
   trex(ctx, s) {
     shadeOn(ctx, s);
-    ctx.fillStyle = bodyGrad(ctx, '#6cbb63', s);
-    ellipse(ctx, 0, s * 0.16, s * 0.5, s * 0.36);
-    ctx.fill();
+    const body = bodyGrad(ctx, '#6cbb63', s);
+    ctx.fillStyle = body;
+
+    // 尾巴：从臀部向左后方收细
     ctx.beginPath();
-    ctx.moveTo(-s * 0.42, s * 0.08);
-    ctx.quadraticCurveTo(-s * 0.95, s * 0.02, -s * 0.86, -s * 0.34);
-    ctx.quadraticCurveTo(-s * 0.6, -s * 0.06, -s * 0.4, s * 0.0);
+    ctx.moveTo(-s * 0.16, s * 0.02);
+    ctx.quadraticCurveTo(-s * 0.66, s * 0.12, -s * 0.98, -s * 0.2);
+    ctx.quadraticCurveTo(-s * 0.62, -s * 0.12, -s * 0.14, -s * 0.18);
     ctx.closePath();
     ctx.fill();
-    rr(ctx, -s * 0.26, s * 0.3, s * 0.2, s * 0.34, s * 0.08);
+
+    // 身体
+    ellipse(ctx, 0, s * 0.1, s * 0.46, s * 0.37);
     ctx.fill();
-    rr(ctx, s * 0.08, s * 0.3, s * 0.2, s * 0.34, s * 0.08);
+
+    // 两条粗腿
+    rr(ctx, -s * 0.28, s * 0.28, s * 0.21, s * 0.42, s * 0.09);
     ctx.fill();
-    circle(ctx, s * 0.4, -s * 0.34, s * 0.3);
+    rr(ctx, s * 0.05, s * 0.28, s * 0.21, s * 0.42, s * 0.09);
     ctx.fill();
+
+    // 脖子
+    ctx.beginPath();
+    ctx.moveTo(s * 0.14, s * 0.06);
+    ctx.quadraticCurveTo(s * 0.34, -s * 0.24, s * 0.46, -s * 0.4);
+    ctx.lineTo(s * 0.7, -s * 0.26);
+    ctx.quadraticCurveTo(s * 0.46, -s * 0.04, s * 0.4, s * 0.16);
+    ctx.closePath();
+    ctx.fill();
+
+    // 头 + 吻部
+    circle(ctx, s * 0.52, -s * 0.44, s * 0.25);
+    ctx.fill();
+    ellipse(ctx, s * 0.72, -s * 0.36, s * 0.22, s * 0.15, 0.22);
+    ctx.fill();
+
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = darken('#6cbb63', 0.25);
-    ctx.beginPath();
-    ctx.moveTo(s * 0.3, -s * 0.6);
-    ctx.lineTo(s * 0.44, -s * 0.74);
-    ctx.lineTo(s * 0.5, -s * 0.56);
-    ctx.closePath();
-    ctx.fill();
+    // 背上的小棘
+    ctx.fillStyle = darken('#6cbb63', 0.22);
+    for (const [dx, dy, w] of [[-0.3, -0.16, 0.1], [-0.1, -0.24, 0.11], [0.1, -0.24, 0.1]]) {
+      ctx.beginPath();
+      ctx.moveTo(dx * s - w * s, dy * s);
+      ctx.lineTo(dx * s, dy * s - w * s * 1.5);
+      ctx.lineTo(dx * s + w * s, dy * s);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 眼睛
     ctx.fillStyle = '#3c3a34';
-    circle(ctx, s * 0.5, -s * 0.4, s * 0.07);
+    circle(ctx, s * 0.56, -s * 0.52, s * 0.06);
     ctx.fill();
+    // 嘴
+    ctx.strokeStyle = '#3c3a34';
+    ctx.lineWidth = s * 0.05;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(s * 0.56, -s * 0.3);
+    ctx.lineTo(s * 0.86, -s * 0.28);
+    ctx.stroke();
+    // 小短手
+    ctx.strokeStyle = darken('#6cbb63', 0.18);
+    ctx.lineWidth = s * 0.1;
+    ctx.beginPath();
+    ctx.moveTo(s * 0.3, s * 0.04);
+    ctx.lineTo(s * 0.42, s * 0.18);
+    ctx.stroke();
   },
 
   ptero(ctx, s) {
@@ -503,26 +642,48 @@ const ITEMS = {
   scarf(ctx, s, color = '#ef92b4') {
     ctx.shadowColor = 'transparent';
     ctx.lineCap = 'round';
-    // 绕在脖子上的一圈
     ctx.strokeStyle = bodyGrad(ctx, color, s);
-    ctx.lineWidth = s * 0.34;
+
+    // 绕在脖子上的那一圈
+    ctx.lineWidth = s * 0.3;
     ctx.beginPath();
-    ctx.moveTo(-s * 0.76, -s * 0.24);
-    ctx.quadraticCurveTo(-s * 0.12, -s * 0.76, s * 0.52, -s * 0.22);
+    ctx.moveTo(-s * 0.62, -s * 0.36);
+    ctx.quadraticCurveTo(0, -s * 0.82, s * 0.62, -s * 0.36);
     ctx.stroke();
-    // 垂下来的一条
+
+    // 左右两条垂下来（长短不一，避免看成倒 U）
+    ctx.lineWidth = s * 0.26;
     ctx.beginPath();
-    ctx.moveTo(s * 0.2, -s * 0.36);
-    ctx.quadraticCurveTo(s * 0.46, s * 0.14, s * 0.34, s * 0.62);
+    ctx.moveTo(-s * 0.54, -s * 0.32);
+    ctx.quadraticCurveTo(-s * 0.5, s * 0.1, -s * 0.42, s * 0.48);
     ctx.stroke();
-    // 流苏
-    ctx.strokeStyle = darken(color, 0.2);
-    ctx.lineWidth = s * 0.08;
-    for (const dx of [-0.16, 0, 0.16]) {
+    ctx.beginPath();
+    ctx.moveTo(s * 0.52, -s * 0.32);
+    ctx.quadraticCurveTo(s * 0.48, s * 0.28, s * 0.32, s * 0.68);
+    ctx.stroke();
+
+    // 针织横纹
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = s * 0.05;
+    for (const [x, y] of [
+      [-0.51, -0.06], [-0.47, 0.2], [0.48, -0.02], [0.43, 0.26], [0.38, 0.5],
+    ]) {
       ctx.beginPath();
-      ctx.moveTo(s * 0.34 + dx * s, s * 0.62);
-      ctx.lineTo(s * 0.34 + dx * s * 1.2, s * 0.86);
+      ctx.moveTo((x - 0.1) * s, y * s);
+      ctx.lineTo((x + 0.1) * s, y * s);
       ctx.stroke();
+    }
+
+    // 流苏
+    ctx.strokeStyle = darken(color, 0.22);
+    ctx.lineWidth = s * 0.06;
+    for (const [x, y] of [[-0.42, 0.48], [0.32, 0.68]]) {
+      for (const dx of [-0.07, 0, 0.07]) {
+        ctx.beginPath();
+        ctx.moveTo((x + dx) * s, y * s);
+        ctx.lineTo((x + dx * 1.15) * s, (y + 0.18) * s);
+        ctx.stroke();
+      }
     }
   },
 

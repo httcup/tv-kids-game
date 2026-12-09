@@ -339,42 +339,49 @@ export function drawFruit(ctx, kind, cx, cy, s, color) {
       break;
     }
     case 'banana': {
-      // 月牙形：外弧 + 内弧围成一个尖头香蕉
+      // 内外两条同心圆弧围出有厚度的月牙（R 外 0.95、内 0.5）
+      const cy = -s * 0.55;
+      const a0 = Math.PI * 0.17;
+      const a1 = Math.PI * 0.83;
+
       ctx.shadowColor = 'rgba(70, 100, 60, 0.16)';
       ctx.shadowBlur = s * 0.2;
       ctx.shadowOffsetY = s * 0.1;
-      const g = ctx.createLinearGradient(-s * 0.6, -s * 0.7, s * 0.6, s * 0.5);
-      g.addColorStop(0, lighten(color, 0.34));
+      const g = ctx.createLinearGradient(-s * 0.7, -s * 0.4, s * 0.7, s * 0.3);
+      g.addColorStop(0, lighten(color, 0.36));
       g.addColorStop(0.5, color);
-      g.addColorStop(1, darken(color, 0.18));
+      g.addColorStop(1, darken(color, 0.2));
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.moveTo(-s * 0.78, s * 0.2);
-      ctx.quadraticCurveTo(-s * 0.24, -s * 0.86, s * 0.72, -s * 0.34);
-      ctx.quadraticCurveTo(s * 0.16, -s * 0.34, -s * 0.62, s * 0.4);
+      ctx.arc(0, cy, s * 0.95, a0, a1);
+      ctx.arc(0, cy, s * 0.5, a1, a0, true);
       ctx.closePath();
       ctx.fill();
 
       ctx.shadowColor = 'transparent';
-      // 蕉身的一道浅色棱
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+      // 内缘浅色棱
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
       ctx.lineWidth = s * 0.07;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(-s * 0.56, s * 0.14);
-      ctx.quadraticCurveTo(-s * 0.14, -s * 0.58, s * 0.5, -s * 0.3);
+      ctx.arc(0, cy, s * 0.72, Math.PI * 0.26, Math.PI * 0.74);
       ctx.stroke();
 
-      // 两端的小梗
-      ctx.strokeStyle = '#8a6a30';
-      ctx.lineWidth = s * 0.11;
+      // 两端深色蕉尖
+      const tipR = s * 0.725;
+      ctx.fillStyle = '#9a7530';
+      for (const a of [a0, a1]) {
+        ellipse(ctx, Math.cos(a) * tipR, cy + Math.sin(a) * tipR,
+          s * 0.075, s * 0.13, a - Math.PI / 2);
+        ctx.fill();
+      }
+
+      // 一端的短梗
+      ctx.strokeStyle = '#7d5c24';
+      ctx.lineWidth = s * 0.12;
       ctx.beginPath();
-      ctx.moveTo(-s * 0.78, s * 0.2);
-      ctx.lineTo(-s * 0.9, s * 0.36);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(s * 0.72, -s * 0.34);
-      ctx.lineTo(s * 0.84, -s * 0.44);
+      ctx.moveTo(Math.cos(a1) * s * 0.9, cy + Math.sin(a1) * s * 0.9);
+      ctx.lineTo(Math.cos(a1) * s * 1.06, cy + Math.sin(a1) * s * 1.06);
       ctx.stroke();
       break;
     }

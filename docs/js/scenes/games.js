@@ -440,7 +440,7 @@ export class GardenScene {
       this.confetti.length = 0;
       if (this.seedIndex >= this.total) {
         this.state = 'done';
-        this.app.audio.play('zh_feedback_great');
+        this.app.audio.praise();
       } else {
         this.state = 'grow';
       }
@@ -501,7 +501,7 @@ export class GardenScene {
       this.stars += 1;
       this.doneAt = performance.now();
       this.app.audio.ding();
-      this.app.audio.play('zh_feedback_great');
+      this.app.audio.praise();
       this._burst(this.plantCx, this.plantCy - 30);
     }
   }

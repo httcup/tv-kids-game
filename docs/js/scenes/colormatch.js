@@ -92,7 +92,7 @@ export class ColorMatchScene {
       this.index += 1;
       if (this.index >= this.rounds.length) {
         this.state = 'done';
-        this.app.audio.play('zh_feedback_great');
+        this.app.audio.praise();
       } else {
         this._ask();
       }
@@ -195,7 +195,7 @@ export class ColorMatchScene {
       card.popT = 1;
 
       this.app.audio.ding();
-      this.app.audio.play('zh_feedback_great');
+      this.app.audio.praise();
 
       const cx = card.x + card.w / 2;
       const cy = card.y + card.h * 0.42;
