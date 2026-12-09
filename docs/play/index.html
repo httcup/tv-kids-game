@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>魔法森林探险 · 网页版</title>
+<meta name="description" content="面向 2–6 岁儿童的 2.5D 绘本式早教森林游戏，网页版原型。">
+<meta name="theme-color" content="#8fd47a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="魔法森林">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./css/play.css">
+</head>
+<body>
+<canvas id="stage" aria-label="魔法森林探险游戏画面" role="img"></canvas>
+
+<div id="boot" class="boot">
+  <div class="boot-tree" aria-hidden="true"></div>
+  <p class="boot-text">正在打开森林…</p>
+</div>
+
+<div id="rotate" class="rotate">
+  <div class="rotate-icon" aria-hidden="true"></div>
+  <p>请把设备横过来</p>
+</div>
+
+<script>
+window.addEventListener('error', function (e) {
+  var t = document.querySelector('.boot-text');
+  if (t) t.textContent = '森林暂时打不开了，刷新试试';
+});
+window.addEventListener('unhandledrejection', function () {
+  var t = document.querySelector('.boot-text');
+  if (t) t.textContent = '森林暂时打不开了，刷新试试';
+});
+</script>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

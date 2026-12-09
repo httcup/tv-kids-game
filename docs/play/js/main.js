@@ -1,0 +1,52 @@
+import { Engine } from './engine.js';
+import { AudioKit } from './audio.js';
+import { SplashScene } from './scenes/splash.js';
+import { HomeScene } from './scenes/home.js';
+import { ColorMatchScene } from './scenes/colormatch.js';
+
+const canvas = document.getElementById('stage');
+const engine = new Engine(canvas);
+const audio = new AudioKit();
+audio.preload();
+
+const app = {
+  engine,
+  audio,
+  go: (scene) => engine.go(scene),
+  makeHome: () => new HomeScene(app),
+  makeColorMatch: (island) => new ColorMatchScene(app, island),
+};
+
+engine.go(new SplashScene(app));
+engine.start();
+
+// 收起启动遮罩（不依赖 rAF，后台标签页也能正常收起）
+setTimeout(() => {
+  const boot = document.getElementById('boot');
+  if (!boot) return;
+  boot.classList.add('is-gone');
+  setTimeout(() => boot.remove(), 500);
+}, 300);
+
+// 切后台时停掉语音，避免回来还在播
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) audio.stop();
+});
+
+// 阻止双击缩放 / 双指手势
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+
+// PWA 离线缓存（本地开发时反注册，避免缓存掩盖改动）
+const DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if ('serviceWorker' in navigator) {
+  if (DEV) {
+    navigator.serviceWorker.getRegistrations()
+      .then((rs) => rs.forEach((r) => r.unregister()))
+      .catch(() => {});
+  } else {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+}
