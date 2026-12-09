@@ -104,14 +104,14 @@ jobs:
           name: ${{ steps.meta.outputs.tag }} (versionName ${{ steps.ver.outputs.name }})
           generate_release_notes: true
           body: |
-            ## Android TV install (Lite On-Demand & Full Offline Flavors)
+            ## Android TV, Tablet & Phone Install (Lite On-Demand & Full Offline Flavors)
 
-            - **Recommended Smart TV (32-bit `armeabi-v7a`):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-armeabi-v7a.apk`
-            - **Recommended 4K TV Box (64-bit `arm64-v8a`):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-arm64-v8a.apk`
+            - **Recommended Android Phone / Tablet / 64-bit 4K TV Box (`arm64-v8a`):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-arm64-v8a.apk`
+            - **Recommended 32-bit Smart TV (`armeabi-v7a`: Xiaomi / Sony / TCL / Hisense):** `tv-kids-game-${{ steps.meta.outputs.tag }}-lite-armeabi-v7a.apk`
             - **Lite Universal (`armeabi-v7a` + `arm64-v8a` + `x86_64`, safe fallback):** `tv-kids-game-${{ steps.meta.outputs.tag }}.apk`
             - **100% Offline All-in-One (`full` flavor, all 2,967 Serena MP3s bundled):**
+              - 64-bit Phone / Tablet / TV Box (`arm64-v8a`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-arm64-v8a.apk`
               - 32-bit Smart TV (`armeabi-v7a`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-armeabi-v7a.apk`
-              - 64-bit TV Box (`arm64-v8a`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-arm64-v8a.apk`
               - Universal (`armeabi-v7a` + `arm64-v8a` + `x86_64`): `tv-kids-game-${{ steps.meta.outputs.tag }}-full-universal.apk`
 
             **Serena Voice Packs (`lite` auto-fetches over Wi-Fi via OSS + GitHub 32KB racing, or manage in Parent Center -> Offline Voice Packs):**

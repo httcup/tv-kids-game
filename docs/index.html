@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Tactile 2.5D picture-book Android TV learning app for ages 2–6: 9 themed islands + external Space Island expansion, 120-day spiral curriculum, 2,967 offline bilingual neural voice cues, and Agent-assisted setup."
+      content="Tactile 2.5D picture-book learning app for Android TV, Tablets & Phones (ages 2–6): 9 themed islands + external Space Island expansion, 120-day spiral curriculum, 2,967 offline bilingual neural voice cues, and Agent-assisted setup."
     />
     <meta name="github-repo" content="https://github.com/sliiu/tv-kids-game" />
-    <meta property="og:title" content="Magic Forest Quest · Tactile Picture-Book Android TV Learning (Ages 2–6)" />
+    <link rel="canonical" href="https://forest.sliiu.app/" />
+    <meta property="og:url" content="https://forest.sliiu.app/" />
+    <meta property="og:title" content="Magic Forest Quest · Tactile Picture-Book Learning for Android TV, Tablet & Phone (Ages 2–6)" />
     <meta
       property="og:description"
-      content="9 built-in themed islands + external hot-expansion, 4-tier 120-day (330-part) spiral curriculum, 15 interactive TV engines, 17 talking stickers, and 2,967 offline neural voice cues."
+      content="Couch D-pad remote on Android TV + direct touch on Android Tablets & Phones. 9+ themed islands, 4-tier 120-day (330-part) spiral curriculum, 17 talking stickers, and 2,967 offline neural voice cues."
     />
-    <meta property="og:image" content="assets/magic-forest-splash.jpg" />
+    <meta property="og:image" content="https://forest.sliiu.app/assets/magic-forest-splash.jpg" />
     <meta property="og:type" content="website" />
     <title>Magic Forest Quest</title>
     <link rel="icon" type="image/png" href="assets/favicon-128.png" />
@@ -109,6 +111,11 @@
         <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
         <circle cx="12" cy="12" r="3" />
       </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v11" />
+        <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
+        <path d="M4 19.5h16" />
+      </symbol>
     </svg>
 
     <header class="site-header">
@@ -139,7 +146,7 @@
         <div class="hero-copy">
           <p class="hero-badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Android TV · 2–6 岁 · 纯遥控器操控</span>
+            <span data-i18n="heroBadge">Android TV · 平板 · 手机 · 2–6 岁</span>
           </p>
           <h1 id="hero-title" data-i18n="heroTitle">标题</h1>
           <p class="hero-lead" data-i18n="heroLead">简介</p>
@@ -147,6 +154,15 @@
             <button type="button" class="btn btn-primary" id="hero-copy" data-i18n="ctaAgent">
               复制到 Agent
             </button>
+            <a
+              class="btn btn-secondary"
+              data-apk-download
+              data-github="releases"
+              href="https://github.com/sliiu/tv-kids-game/releases/latest"
+            >
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="ctaDownloadApk">下载安卓 APK</span>
+            </a>
             <a class="btn btn-secondary" href="#promo">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-play"></use></svg>
               <span data-i18n="ctaPromo">观看 60fps 宣传片</span>

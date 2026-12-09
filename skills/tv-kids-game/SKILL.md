@@ -8,9 +8,9 @@ metadata:
 
 # Magic Forest Quest — TV Install & External Content Generation
 
-Android TV 3D clay picture-book early-learning app (`com.example.tvgame`, ages 2–6). Two tracks: **A. Install + launch**, then **ask** whether to customize content; **B. External hot-expansion** (new islands, level packs, custom 3D clay `PNG`/`WebP` images, and companion audio) without rebuilding the APK.
+Android TV, Tablet & Phone 3D clay picture-book early-learning app (`com.example.tvgame`, ages 2–6). Two tracks: **A. Install + launch**, then **ask** whether to customize content; **B. External hot-expansion** (new islands, level packs, custom 3D clay `PNG`/`WebP` images, and companion audio) without rebuilding the APK.
 
-Repo: https://github.com/sliiu/tv-kids-game
+Repo: https://github.com/sliiu/tv-kids-game · Site: https://forest.sliiu.app/
 
 ## Hard rules
 
@@ -43,7 +43,7 @@ If the user or project site already supplied the TV IP, use it directly (`{{TV_I
 
 ## A. Install and launch
 
-1. **Prerequisites** — `adb` in `PATH`, computer and TV on the same LAN, and TV **USB debugging + network/wireless debugging** enabled (brand guides: https://sliiu.github.io/tv-kids-game/#tutorial). On Android 11+ wireless-only TVs: `adb pair IP:PAIR_PORT` (6-digit code), then `adb connect IP:WIRELESS_PORT` (different ports).
+1. **Prerequisites** — `adb` in `PATH`, computer and TV/device on the same LAN, and **USB debugging + network/wireless debugging** enabled (brand guides: https://forest.sliiu.app/#tutorial). On Android 11+ wireless-only devices: `adb pair IP:PAIR_PORT` (6-digit code), then `adb connect IP:WIRELESS_PORT` (different ports).
 2. **Connect & detect TV supported ABIs** — Always read `ro.product.cpu.abilist` first (comma-separated in priority order) with fallback to `ro.product.cpu.abi`, because many Smart TVs have 64-bit hardware but run a 32-bit (`armeabi-v7a`-only) Android OS:
    ```bash
    adb kill-server && adb start-server
@@ -59,9 +59,9 @@ If the user or project site already supplied the TV IP, use it directly (`{{TV_I
 
    **Release APK Flavor & ABI Matrix** (supported native ABIs: `armeabi-v7a`, `arm64-v8a`, `x86_64`; 32-bit `x86`-only devices are unsupported):
 
-   | TV ABI (`ro.product.cpu.abilist`) | `lite` (Default, Wi‑Fi on-demand voice packs) | `full` (100% offline, all 2,967 Serena MP3s bundled) |
+   | Device ABI (`ro.product.cpu.abilist`) | `lite` (Default, Wi‑Fi on-demand voice packs) | `full` (100% offline, all 2,967 Serena MP3s bundled) |
    |---|---|---|
-   | Includes `arm64-v8a` (64-bit TV Box / Shield / Apple-Silicon TV emulator) | `tv-kids-game-v*-lite-arm64-v8a.apk` (~26 MiB) | `tv-kids-game-v*-full-arm64-v8a.apk` (~81 MiB) |
+   | Includes `arm64-v8a` (64-bit TV Box / Shield / Android Phone & Tablet / Apple-Silicon emulator) | `tv-kids-game-v*-lite-arm64-v8a.apk` (~26 MiB) | `tv-kids-game-v*-full-arm64-v8a.apk` (~81 MiB) |
    | `armeabi-v7a` only (most 32-bit Smart TVs: Xiaomi / Redmi / Sony / TCL) | `tv-kids-game-v*-lite-armeabi-v7a.apk` (~25 MiB) | `tv-kids-game-v*-full-armeabi-v7a.apk` (fallback `*-full-universal.apk`) |
    | `x86_64` (Intel/AMD Android TV emulator) or unknown ABI | `tv-kids-game-v*.apk` (Lite Universal, ~50 MiB) | `tv-kids-game-v*-full-universal.apk` |
    | `x86` only (no `x86_64` / `armeabi-v7a` / `arm64-v8a`) | **Unsupported** — inform user; do not install mismatched ARM APK | **Unsupported** |

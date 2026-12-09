@@ -10,9 +10,9 @@ The marketing site is a static site in this folder (`/docs`).
 2. Open **Settings → Pages**.
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
 4. Set **Branch** to `main` (or your default branch) and folder to **`/docs`**, then save.
-5. After a minute or two, visit:  
-   `https://sliiu.github.io/tv-kids-game/`  
-   (For org repos: `https://<org>.github.io/<repo>/`.)
+5. Visit the live site configured via [`CNAME`](CNAME):  
+   **https://forest.sliiu.app/**  
+   *(If deploying a fork without a custom `CNAME`, delete `docs/CNAME` and visit `https://<user>.github.io/<repo>/`.)*
 
 ## Repo link in the site
 

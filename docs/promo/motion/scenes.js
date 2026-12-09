@@ -11,21 +11,21 @@ const P = require('./svg_primitives');
 
 const COPY = {
   zh: {
-    brandBadge: '★ 魔法森林探险 · Android TV 绘本早教剧场',
-    act1Title1: '把客厅电视大屏',
-    act1Title2: '变成 3D 黏土早教森林',
-    act1Sub: '专为 2–6 岁设计 · 远距护眼观看 · 零识字全语音陪伴',
+    brandBadge: '★ 魔法森林探险 · 电视 · 平板 · 手机全端通用',
+    act1Title1: '电视大屏与平板手机',
+    act1Title2: '秒变 3D 黏土早教森林',
+    act1Sub: '专为 2–6 岁设计 · 电视遥控器 + 平板/手机触控双原生',
     act1Pills: [
-      { dot: '#FFB703', text: '纯遥控器操控' },
+      { dot: '#FFB703', text: '遥控器 + 触控通用' },
       { dot: '#38B6E8', text: '9大岛+外置扩展' },
       { dot: '#43B581', text: '四阶 120 天课程' },
     ],
-    tvHudReady: '★ 今日小剧场 · 按 OK 开启探险',
-    tvHudWait: '● 按遥控器 OK 键唤醒森林',
+    tvHudReady: '★ 今日小剧场 · 电视/平板/手机已就绪',
+    tvHudWait: '● 按遥控器 OK 或轻触屏幕唤醒森林',
 
-    act2Eyebrow: '零识字门槛 · 一屏直达与外置热扩展',
+    act2Eyebrow: '遥控器移焦 + 触屏直点 · 一屏直达与外置热扩展',
     act2Title: '左「今日连播剧场」× 右「3×3 九大主题岛」',
-    act2Sub: '方向键 + OK 孩子独立畅玩 · 免重装 APK 可热扩展第 10+ 座新岛',
+    act2Sub: '电视方向键 / 平板手机直点横滑 · 免重装可热扩展第 10+ 座新岛',
     stageBadge: '★ 4岁规律班 · 第 25 天',
     mysterySticker: '神秘贴纸 ?',
     stageLessonTitle: '咔嚓恐龙蛋探秘',
@@ -57,19 +57,19 @@ const COPY = {
     montessoriPrompts: [
       '看一看：认识圆圆亮亮的红苹果！',
       '跟一跟：跟着小箭头，选出红苹果！',
-      '测一测：自己找出红彤彤的大苹果，按 OK！',
+      '测一测：按 OK 或轻触卡片，找出红彤彤的大苹果！',
     ],
     tryArrow: '▼ 试一试',
     watchTag: '★ 红苹果',
     solvedTag: '★ 答对啦 ✓',
 
-    act4Eyebrow: '原生电视大屏交互 · 数理逻辑 × 自然百科全覆盖',
-    act4Title: '15 套互动剧场引擎，每一次按 OK 都是奇妙实验',
+    act4Eyebrow: '电视遥控器 + 平板/手机触控双原生 · 全科覆盖',
+    act4Title: '15 套互动剧场引擎，按 OK 或轻点都是奇妙实验',
     act4Sub: '十大数理逻辑律动引擎 + 五大「认 → 跟 → 测」三幕式百科剧场',
     engines: [
       { tag: '色彩炼金', title: '大师颜料魔法锅', desc: '红 + 黄 = 神奇亮橙色 ★' },
       { tag: '具象加减', title: '渡河十格小木船', desc: '已坐 7 只 + 空 3 格 = 凑满 10' },
-      { tag: '空间编程', title: '树屋数独 & 编程', desc: '3×3 交叉排除 · 三步指令寻宝' },
+      { tag: '空间编程', title: '树屋数独 & 迷宫', desc: '方向键/滑屏走格 · 三步指令寻宝' },
       { tag: '史前恐龙', title: '恐龙破壳 & 考古', desc: '敲开斑点恐龙蛋 · 刷出神秘化石' },
       { tag: '陆海空调度', title: '救援车队 & 航天', desc: '消防车出动 · 红绿灯与星际火箭' },
       { tag: '生态与气象', title: '四季彩虹 & 田园', desc: '雨后彩虹科学 · 动物生态与果蔬' },
@@ -78,41 +78,41 @@ const COPY = {
     act5Eyebrow: '正向激励闭环 × 双形态离线语音与安心守护',
     act5Title: '开启 17 枚有声贴纸宝箱 · 家长省心更护眼',
     act5Sub: '9×2 有声贴纸墙 · 3×10 三十天家长地图 · 2,967 条离线双语配音',
-    chestLocked: '★ 按 OK 键开启神秘贴纸百宝箱！',
+    chestLocked: '★ 按 OK 或点一点开启神秘贴纸百宝箱！',
     chestOpened: '★ 解锁有声贴纸 · 收入 9×2 图鉴墙（共 17 枚）',
     stickerNames: ['躲猫猫小兔', '动物小博士', '恐龙小专家', '救援小车长', '气象小博士'],
     parentMapTitle: '家长 30 天（3×10）课程地图',
-    parentMapDesc: '一屏总览 330 节掌握度 · 支持任意天一键跳播',
+    parentMapDesc: '触屏点选预览 / 遥控器一键跳播任意天',
     eyeCareTitle: '2,967 条离线配音 & 星空护眼锁',
     eyeCareDesc: 'Lite 按需竞速包 / Full 纯离线 · 算式解锁',
     voicePill: '🔊 苏瑶双语包 ✓',
     gatePill: '家长解锁 7+5=12 ✓',
 
     act6Title: '魔法森林探险',
-    act6Sub: '每天 5–10 分钟，陪伴 2–6 岁孩子的客厅 3D 绘本启蒙时光',
+    act6Sub: '电视遥控器 + 平板/手机触控全端通用 · 陪伴 2–6 岁快乐启蒙',
     act6Badges: [
-      { dot: '#43B581', text: '九大主题岛 + 外置热扩展' },
+      { dot: '#43B581', text: '电视 · 平板 · 手机通用' },
       { dot: '#38B6E8', text: '9 语界面 · 2,967 条离线配音' },
-      { dot: '#FFB703', text: '120 天螺旋课 · 17 枚贴纸' },
+      { dot: '#FFB703', text: '9+ 岛屿 · 120 天螺旋课' },
     ],
-    act6Cta: '按遥控器 OK 键，开启今日森林小剧场 ★',
+    act6Cta: '全端免费开源 · forest.sliiu.app ★',
   },
   en: {
-    brandBadge: '★ Magic Forest Quest · Android TV Learning',
-    act1Title1: 'Turn Your Family TV',
-    act1Title2: 'Into a 3D Clay Forest',
-    act1Sub: 'Ages 2–6 · Eye-Friendly 10-Foot Viewing · Full Voice Guidance',
+    brandBadge: '★ Magic Forest Quest · TV · Tablet · Phone',
+    act1Title1: 'TV, Tablet & Phone',
+    act1Title2: 'One 3D Clay Forest',
+    act1Sub: 'Ages 2–6 · Couch TV Remote + Direct Tablet & Phone Touch',
     act1Pills: [
-      { dot: '#FFB703', text: 'Pure D-Pad Remote' },
+      { dot: '#FFB703', text: 'Remote + Touch' },
       { dot: '#38B6E8', text: '9+ Islands & Packs' },
       { dot: '#43B581', text: '120-Day Curriculum' },
     ],
-    tvHudReady: "★ Today's Stage · Press OK to Play",
-    tvHudWait: '● Press OK on Your Remote to Begin',
+    tvHudReady: "★ Today's Stage · Ready on Every Screen",
+    tvHudWait: '● Press OK or Tap Screen to Begin',
 
-    act2Eyebrow: 'ZERO READING · 3×3 ISLAND GRID + HOT EXPANSION',
+    act2Eyebrow: 'REMOTE & TOUCH NATIVE · 3×3 GRID + HOT EXPANSION',
     act2Title: "Today's Stage × 9 Built-In Islands on One Screen",
-    act2Sub: 'Simple Arrows + OK · Drop in External Islands Like Space Island',
+    act2Sub: 'D-Pad Remote or Direct Tap & Swipe · Add External Islands Like Space',
     stageBadge: '★ Age 4 Tier · Day 25',
     mysterySticker: 'Mystery ?',
     stageLessonTitle: 'Hatching Dino Quest',
@@ -144,19 +144,19 @@ const COPY = {
     montessoriPrompts: [
       'Watch: Meet the bright round Red Apple!',
       'Follow: Guided pointer leads right to Red Apple!',
-      'Quiz: Pick the bright Red Apple on your own!',
+      'Quiz: Press OK or Tap the bright Red Apple!',
     ],
     tryArrow: '▼ Try Me',
     watchTag: '★ Red Apple',
     solvedTag: '★ Great Job ✓',
 
-    act4Eyebrow: 'PURPOSE-BUILT FOR LIVING-ROOM BIG SCREENS',
-    act4Title: '15 Interactive Theater Engines in Motion',
+    act4Eyebrow: 'TV REMOTE + TABLET & PHONE TOUCH · ALL-IN-ONE',
+    act4Title: '15 Interactive Theater Engines on Every Screen',
     act4Sub: '10 Math, Logic & Rhythm Stages + 5 Three-Act Science Worlds',
     engines: [
       { tag: 'COLOR LAB', title: 'Master Paint Pot', desc: 'Red + Yellow = Bright Orange ★' },
       { tag: 'NUMBER BONDS', title: 'Make-10 River Boat', desc: '7 Frogs + 3 Open Seats = 10' },
-      { tag: 'LOGIC & CODE', title: 'Sudoku & Coding', desc: '3×3 Treehouse & 3-Step Bear' },
+      { tag: 'LOGIC & CODE', title: 'Sudoku & Mazes', desc: 'D-Pad / Swipe Maze & 3-Step Bear' },
       { tag: 'DINO WORLD', title: 'Dino Egg & Fossils', desc: 'Crack Eggs & Brush Fossils' },
       { tag: 'VEHICLE TOWN', title: 'Rescue & Rockets', desc: 'Firetrucks, Signals & Space' },
       { tag: 'NATURE & SKY', title: 'Seasons & Ecology', desc: 'Rainbow Science, Animals & Garden' },
@@ -165,24 +165,24 @@ const COPY = {
     act5Eyebrow: 'JOYFUL REWARDS × OFFLINE VOICE & EYE CARE',
     act5Title: '17 Talking Stickers · 30-Day Map & Voice Packs',
     act5Sub: '9×2 Die-Cut Album · 3×10 Parent Skill Map · 2,967 Offline Cues',
-    chestLocked: '★ Press OK to Pop Open the Sticker Chest!',
+    chestLocked: '★ Press OK or Tap to Open the Sticker Chest!',
     chestOpened: '★ 17 Talking Stickers · Saved to 9×2 Album!',
     stickerNames: ['Peek Bunny', 'Animal Ranger', 'Dino Explorer', 'Rescue Capt.', 'Weather Wiz'],
     parentMapTitle: '30-Day (3×10) Parent Skill Map',
-    parentMapDesc: 'Track all 330 parts & jump to any day in 1 click',
+    parentMapDesc: 'Tap to preview goals or jump to any day',
     eyeCareTitle: '2,967 Voice Cues & Eye Care',
     eyeCareDesc: 'Lite On-Demand / Full Offline · Math Gate',
     voicePill: '🔊 Serena Packs ✓',
     gatePill: 'Gate: 7+5=12 ✓',
 
     act6Title: 'Magic Forest Quest',
-    act6Sub: '5–10 Joyful Minutes a Day on the Family Big Screen',
+    act6Sub: 'TV Remote + Tablet & Phone Touch · Joyful Learning for Ages 2–6',
     act6Badges: [
-      { dot: '#43B581', text: '9+ Islands & Hot Expansion' },
+      { dot: '#43B581', text: 'TV · Tablet · Phone' },
       { dot: '#38B6E8', text: '9 Languages · 2,967 Voice Cues' },
-      { dot: '#FFB703', text: '120-Day Path · 17 Stickers' },
+      { dot: '#FFB703', text: '9+ Islands · 120-Day Path' },
     ],
-    act6Cta: "Press OK to Start Today's Forest Stage ★",
+    act6Cta: 'Play on Every Screen · forest.sliiu.app ★',
   },
 };
 
@@ -379,14 +379,33 @@ function renderAct1({ t, w, h, isVertical, lang }) {
         ${pillsSvg}
       </g>
 
-      <g transform="translate(1364, 440) scale(${(0.86 + 0.14 * tvPop).toFixed(3)}) translate(-1364, -440)" opacity="${clamp01(tvPop)}">
-        ${drawSmartTv25D(964, 178, 816, 494)}
+      <g transform="translate(1364, 420) scale(${(0.86 + 0.14 * tvPop).toFixed(3)}) translate(-1364, -420)" opacity="${clamp01(tvPop)}">
+        ${drawSmartTv25D(968, 154, 808, 486)}
       </g>
+      ${P.drawTabletTouch25D({
+        cx: 1126,
+        cy: 758 + Math.sin(t * 2.3 + 0.4) * 5,
+        w: 282,
+        h: 188,
+        scale: P.easeOutBack(P.progress(t, 0.36, 0.72)),
+        tiltDeg: -6,
+        tapActive: okPressed,
+        tapPulse: pressPulse,
+      })}
+      ${P.drawPhoneTouch25D({
+        cx: 1438,
+        cy: 790 + Math.sin(t * 2.5 + 1.1) * 5,
+        w: 196,
+        h: 102,
+        scale: P.easeOutBack(P.progress(t, 0.42, 0.72)),
+        tiltDeg: 5,
+        tapActive: okPressed,
+      })}
       ${P.drawRemoteController25D({
-        cx: 1712,
-        cy: 766 + Math.sin(t * 2.6 + 1) * 6,
-        scale: 0.88 * P.easeOutBack(P.progress(t, 0.45, 0.7)),
-        tiltDeg: -13,
+        cx: 1724,
+        cy: 758 + Math.sin(t * 2.6 + 1) * 6,
+        scale: 0.86 * P.easeOutBack(P.progress(t, 0.48, 0.7)),
+        tiltDeg: -12,
         activeBtn: okPressed && t < 3.1 ? 'OK' : null,
         pressPulse,
       })}
@@ -439,24 +458,41 @@ function renderAct1({ t, w, h, isVertical, lang }) {
         <text x="${w / 2}" y="490" text-anchor="middle" font-family="${P.FONT_STACK}" font-weight="700" font-size="${lang === 'zh' ? 23.5 : 20.5}" fill="#655244">${P.esc(c.act1Sub)}</text>
       </g>
 
-      <g transform="translate(540, 845) scale(${(0.86 + 0.14 * tvPop).toFixed(3)}) translate(-540, -845)">
-        ${drawSmartTv25D(88, 554, 904, 540)}
+      <g transform="translate(540, 804) scale(${(0.86 + 0.14 * tvPop).toFixed(3)}) translate(-540, -804)">
+        ${drawSmartTv25D(96, 526, 888, 516)}
       </g>
 
       ${pillsSvg}
 
-      ${P.drawClayBear(172, 1560, 118, true, t * 5)}
-      ${P.drawClayDino(324, 1584, 114)}
-      ${P.drawClayFiretruck(756, 1592, 112)}
-      ${P.drawClayBunny(908, 1570, 116, Math.sin(t * 4.5) * 6)}
+      ${P.drawClayBear(148, 1618, 108, true, t * 5)}
+      ${P.drawTabletTouch25D({
+        cx: 356,
+        cy: 1528 + Math.sin(t * 2.3 + 0.4) * 5,
+        w: 274,
+        h: 184,
+        scale: 0.96 * P.easeOutBack(P.progress(t, 0.38, 0.7)),
+        tiltDeg: -6,
+        tapActive: okPressed,
+        tapPulse: pressPulse,
+      })}
+      ${P.drawPhoneTouch25D({
+        cx: 604,
+        cy: 1564 + Math.sin(t * 2.5 + 1.1) * 5,
+        w: 188,
+        h: 98,
+        scale: 0.96 * P.easeOutBack(P.progress(t, 0.44, 0.7)),
+        tiltDeg: 5,
+        tapActive: okPressed,
+      })}
       ${P.drawRemoteController25D({
-        cx: 540,
-        cy: 1555 + Math.sin(t * 2.5) * 6,
-        scale: 0.92 * P.easeOutBack(P.progress(t, 0.45, 0.7)),
-        tiltDeg: -8,
+        cx: 812,
+        cy: 1526 + Math.sin(t * 2.5) * 6,
+        scale: 0.84 * P.easeOutBack(P.progress(t, 0.48, 0.7)),
+        tiltDeg: -10,
         activeBtn: okPressed && t < 3.1 ? 'OK' : null,
         pressPulse,
       })}
+      ${P.drawClayBunny(942, 1624, 106, Math.sin(t * 4.5) * 6)}
     </g>`;
   }
 }
@@ -682,7 +718,7 @@ function renderAct2({ t, w, h, isVertical, lang }) {
     </g>`;
   }
 
-  function drawExternalIslandPagerBar(cx, cy) {
+  function drawExternalIslandPagerBar(cx, cy, showTouchTap = false, tapScale = 1) {
     const focused = focusTarget === 9;
     const hBar = 54;
     const p1W = P.measurePillWidth(c.pagerText, 16.5, 16);
@@ -712,7 +748,7 @@ function renderAct2({ t, w, h, isVertical, lang }) {
       ${P.drawClayRocket(innerLeft + p1W + 64, cy + 1, 36)}
       <text x="${innerLeft + p1W + 90}" y="${cy + 6}" font-family="${P.FONT_STACK}" font-weight="800" font-size="${extFs}" fill="#3949AB">${P.esc(c.pagerExt)}</text>
     `;
-    return P.drawToyCard25D({
+    const cardSvg = P.drawToyCard25D({
       x,
       y,
       w: barW,
@@ -725,6 +761,10 @@ function renderAct2({ t, w, h, isVertical, lang }) {
       shadow: 'shadowSm',
       children,
     });
+    const tapSvg = showTouchTap
+      ? P.drawTouchHandBadge(innerLeft + p1W - 4, cy + 20, 0.90, tapScale)
+      : '';
+    return cardSvg + tapSvg;
   }
 
   if (!isVertical) {
@@ -741,12 +781,21 @@ function renderAct2({ t, w, h, isVertical, lang }) {
       gridSvg += drawCompactIslandTile(i, gridX + col * (iw + gapX), gridY + row * (ih + gapY), iw, ih);
     }
     const gridW = iw * 3 + gapX * 2;
+    let touchBadge2H = '';
+    if (focusTarget >= 0 && focusTarget < 9) {
+      const fCol = focusTarget % 3;
+      const fRow = Math.floor(focusTarget / 3);
+      const tx = gridX + fCol * (iw + gapX) + iw - 28;
+      const ty = gridY + fRow * (ih + gapY) + ih - 24;
+      touchBadge2H = P.drawTouchHandBadge(tx, ty, 0.94, 1 - 0.1 * (1 - pressPulse));
+    }
     return `
     <g opacity="${enter.toFixed(3)}">
       ${drawSectionHeader({ cx: w / 2, y: 58, eyebrow: c.act2Eyebrow, title: c.act2Title, sub: c.act2Sub, isVertical, lang, enterP: enter })}
       ${drawHeroTheaterCard(88, 228, 632, 666, focusTarget === -1)}
       ${gridSvg}
-      ${drawExternalIslandPagerBar(gridX + gridW / 2, 864, 620)}
+      ${drawExternalIslandPagerBar(gridX + gridW / 2, 864, focusTarget === 9, 1 - 0.1 * (1 - pressPulse))}
+      ${touchBadge2H}
       ${P.drawRemoteController25D({
         cx: 1748,
         cy: 566,
@@ -769,18 +818,36 @@ function renderAct2({ t, w, h, isVertical, lang }) {
       const row = Math.floor(i / 3);
       gridSvg += drawCompactIslandTile(i, gridX + col * (iw + gapX), gridY + row * (ih + gapY), iw, ih);
     }
+    let touchBadge2V = '';
+    if (focusTarget >= 0 && focusTarget < 9) {
+      const fCol = focusTarget % 3;
+      const fRow = Math.floor(focusTarget / 3);
+      const tx = gridX + fCol * (iw + gapX) + iw - 26;
+      const ty = gridY + fRow * (ih + gapY) + ih - 22;
+      touchBadge2V = P.drawTouchHandBadge(tx, ty, 0.96, 1 - 0.1 * (1 - pressPulse));
+    }
     return `
     <g opacity="${enter.toFixed(3)}">
       ${drawSectionHeader({ cx: w / 2, y: 88, eyebrow: c.act2Eyebrow, title: c.act2Title, sub: c.act2Sub, isVertical, lang, enterP: enter })}
       ${drawHeroTheaterCard(76, 272, 928, 366, focusTarget === -1)}
       ${gridSvg}
-      ${drawExternalIslandPagerBar(540, 1318, 660)}
-      ${P.drawClayBear(210, 1660, 126, true, t * 5)}
-      ${P.drawClayDino(870, 1668, 128)}
-      ${P.drawRemoteController25D({
+      ${drawExternalIslandPagerBar(540, 1318, focusTarget === 9, 1 - 0.1 * (1 - pressPulse))}
+      ${touchBadge2V}
+      ${P.drawClayBear(174, 1660, 120, true, t * 5)}
+      ${P.drawTabletTouch25D({
         cx: 540,
         cy: 1648,
-        scale: 0.74,
+        w: 244,
+        h: 164,
+        scale: 0.92,
+        tiltDeg: -4,
+        tapActive: true,
+        tapPulse: pressPulse,
+      })}
+      ${P.drawRemoteController25D({
+        cx: 856,
+        cy: 1644,
+        scale: 0.72,
         tiltDeg: -10,
         activeBtn,
         pressPulse,
@@ -959,6 +1026,7 @@ function renderAct3({ t, w, h, isVertical, lang }) {
         <rect x="${centers[1] - slotW / 2}" y="${slotY}" width="${slotW}" height="${slotH}" rx="26" fill="#FFF9E6" stroke="${solved ? '#43B581' : '#FFB703'}" stroke-width="6" filter="url(#glowGold)"/>
         ${P.drawClayApple(centers[1], slotY + slotH * 0.56, 44)}
         ${topAppleBadge}
+        ${mStage === 2 ? P.drawTouchHandBadge(centers[1] + slotW * 0.36, slotY + slotH * 0.80, 0.94, solved ? 0.90 : 1.0) : ''}
       </g>
 
       <g opacity="${distractorOp}">
@@ -1510,10 +1578,37 @@ function renderAct6({ t, w, h, isVertical, lang }) {
         padY: 15,
       })}
 
-      ${P.drawClayBear(cardX + 114, cardY + 236, 152, true, t * 5.2)}
-      ${P.drawClayDino(cardX + 242, cardY + 266, 134)}
-      ${P.drawClayLion(cardX + cardW - 244, cardY + 266, 132)}
-      ${P.drawClayBunny(cardX + cardW - 114, cardY + 248, 148, Math.sin(t * 4.6) * 7)}
+      ${P.drawClayBear(cardX + 114, cardY + 216, 148, true, t * 5.2)}
+      ${P.drawClayDino(cardX + 242, cardY + 248, 130)}
+      ${P.drawClayLion(cardX + cardW - 244, cardY + 248, 128)}
+      ${P.drawClayBunny(cardX + cardW - 114, cardY + 228, 144, Math.sin(t * 4.6) * 7)}
+      ${P.drawTabletTouch25D({
+        cx: cardX + 178,
+        cy: cardY + 592,
+        w: 224,
+        h: 148,
+        scale: 0.78,
+        tiltDeg: -7,
+        tapActive: true,
+        tapPulse: (t * 0.9) % 1,
+      })}
+      ${P.drawPhoneTouch25D({
+        cx: cardX + cardW - 232,
+        cy: cardY + 610,
+        w: 176,
+        h: 92,
+        scale: 0.78,
+        tiltDeg: 5,
+        tapActive: true,
+      })}
+      ${P.drawRemoteController25D({
+        cx: cardX + cardW - 108,
+        cy: cardY + 586,
+        scale: 0.62,
+        tiltDeg: -10,
+        activeBtn: 'OK',
+        pressPulse: (t * 0.9) % 1,
+      })}
     `;
 
     return `
@@ -1574,7 +1669,7 @@ function renderAct6({ t, w, h, isVertical, lang }) {
 
       ${P.drawPillBadge({
         cx,
-        cy: cardY + 890,
+        cy: cardY + 872,
         text: c.act6Cta,
         fontSize: lang === 'zh' ? 23.5 : 22.5,
         bg: '#43B581',
@@ -1586,10 +1681,35 @@ function renderAct6({ t, w, h, isVertical, lang }) {
         padY: 14,
       })}
 
-      ${P.drawClayBear(cardX + 145, cardY + 1028, 134, true, t * 5.2)}
-      ${P.drawClayDino(cardX + 340, cardY + 1036, 128)}
-      ${P.drawClayFiretruck(cardX + 580, cardY + 1044, 126)}
-      ${P.drawClayBunny(cardX + cardW - 145, cardY + 1034, 132, Math.sin(t * 4.6) * 7)}
+      ${P.drawClayBear(cardX + 126, cardY + 1028, 122, true, t * 5.2)}
+      ${P.drawTabletTouch25D({
+        cx: cardX + 336,
+        cy: cardY + 1030,
+        w: 222,
+        h: 148,
+        scale: 0.78,
+        tiltDeg: -6,
+        tapActive: true,
+        tapPulse: (t * 0.9) % 1,
+      })}
+      ${P.drawPhoneTouch25D({
+        cx: cardX + 544,
+        cy: cardY + 1044,
+        w: 174,
+        h: 92,
+        scale: 0.78,
+        tiltDeg: 5,
+        tapActive: true,
+      })}
+      ${P.drawRemoteController25D({
+        cx: cardX + 694,
+        cy: cardY + 1024,
+        scale: 0.58,
+        tiltDeg: -10,
+        activeBtn: 'OK',
+        pressPulse: (t * 0.9) % 1,
+      })}
+      ${P.drawClayBunny(cardX + cardW - 116, cardY + 1030, 120, Math.sin(t * 4.6) * 7)}
     `;
 
     return `

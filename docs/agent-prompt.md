@@ -2,7 +2,7 @@
 
 **[简体中文](agent-prompt.zh-CN.md)**
 
-The Pages site fills the TV IP and the **current site language**, then tells the assistant to **execute** the English skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md). The skill downloads whatever GitHub currently marks as the latest Release. Prefer copying from the [project site](https://sliiu.github.io/tv-kids-game/#tutorial). Manual paste:
+The Pages site fills the TV IP and the **current site language**, then tells the assistant to **execute** the English skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md). The skill downloads whatever GitHub currently marks as the latest Release. Prefer copying from the [project site](https://forest.sliiu.app/#tutorial). Manual paste:
 
 ```markdown
 Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.

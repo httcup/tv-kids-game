@@ -9,7 +9,7 @@
 1. 将仓库推到 GitHub。
 2. **Settings → Pages** → **Deploy from a branch**。
 3. 分支选 `main`，文件夹选 **`/docs`**。
-4. 访问 **https://sliiu.github.io/tv-kids-game/**
+4. 访问已绑定 [`CNAME`](CNAME) 自定义域名的在线站点：**https://forest.sliiu.app/**（若 fork 仓库未使用自定义域名，请删除 `docs/CNAME` 并访问 `https://<user>.github.io/<repo>/`）。
 
 ## 仓库链接
 

@@ -1,7 +1,7 @@
 # Magic Forest Quest · Product Introduction
 
-> **Turn your living-room TV into a tactile 2.5D picture-book learning theater for ages 2–6.**  
-> Eye-friendly 10-foot viewing · Pure TV remote control · 9 built-in islands + external hot-expansion · 4-tier 120-day (330-part) spiral curriculum · 2,967 offline bilingual neural voice cues
+> **Turn your living-room TV, Android tablet, or phone into a tactile 2.5D picture-book learning theater for ages 2–6.**  
+> Couch TV remote + direct tablet/phone touch · 9 built-in islands + external hot-expansion · 4-tier 120-day (330-part) spiral curriculum · 2,967 offline bilingual neural voice cues · Site: [forest.sliiu.app](https://forest.sliiu.app/)
 
 ---
 
@@ -16,7 +16,8 @@ Young children aged 2 to 6 thrive on wonder and hands-on discovery, yet close-up
 | Dimension | Core Experience & Upgraded Specifications |
 | :--- | :--- |
 | **Target Ages** | **Ages 2–6** across four developmentally distinct tiers (Age 2, Age 3, Age 4, and Ages 5–6) |
-| **Control Model** | **Pure D-Pad Remote Play** (`▲ ▼ ◀ ▶` to move focus · `OK` to interact · `↩` safe back)—zero touch or reading required |
+| **Supported Devices** | **Android TV / Streaming Boxes, Android Tablets (including Foldables) & Android Phones** (`minSdk 21`, `sensorLandscape` + cutout-safe adaptive `≥ 864×488dp` picture-book viewport) |
+| **Control Model** | **D-Pad Remote on TV** (`▲ ▼ ◀ ▶` · `OK` · `↩`) + **Direct Touch on Tablet & Phone** (3D squishy toy press, no misleading stuck focus ring, top-left `↩` back pill, tap-to-replay Bear bubble, and tap/swipe/on-screen arrows for mazes) |
 | **Curriculum Scope** | **4 Age Tiers × 30 Days = 120 Spiral Daily Blueprints (330 daily playlist parts total)** with mid-session resume |
 | **Island World** | **9 Built-in Islands** on a zero-scroll **`3×3` Home Grid** (Color, Number, Logic, Animal, Vehicle, Dino, Garden, Weather, Music) + **External 10th+ Island Paging (`Space Island`)** |
 | **Theater Engines** | **15 Native TV Interactive Engines** spanning math, logic, spatial coding, music rhythm, and 5 three-act nature/science worlds |

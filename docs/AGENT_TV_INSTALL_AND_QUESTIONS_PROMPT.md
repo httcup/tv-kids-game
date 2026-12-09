@@ -7,4 +7,4 @@ The install-and-authoring procedure is the English skill:
 - [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md)
 - Raw: https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md
 
-Copy the filled prompt from the [project site](https://sliiu.github.io/tv-kids-game/#tutorial) (or [agent-prompt.md](agent-prompt.md)). It includes the site language. The assistant must fetch that skill, download the **current** `releases/latest` APK (not a pinned version), launch the app, then ask whether to add questions before writing JSON.
+Copy the filled prompt from the [project site](https://forest.sliiu.app/#tutorial) (or [agent-prompt.md](agent-prompt.md)). It includes the site language. The assistant must fetch that skill, download the **current** `releases/latest` APK (not a pinned version), launch the app, then ask whether to add questions before writing JSON.

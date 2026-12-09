@@ -4,7 +4,9 @@
  * Placeholders: {{TV_IP}}, {{TV_ADB}}, {{LANG}}, {{LANG_NAME}}, {{GITHUB_REPO}}, {{SKILL_URL}}
  */
 window.TVGAME_PROMPT = {
+  SITE_URL: "https://forest.sliiu.app/",
   GITHUB_REPO: "https://github.com/sliiu/tv-kids-game",
+  GITHUB_API_LATEST: "https://api.github.com/repos/sliiu/tv-kids-game/releases/latest",
   GITEE_REPO: "https://gitee.com/sliiu/tv-kids-game",
   SKILL_URL:
     "https://raw.githubusercontent.com/sliiu/tv-kids-game/main/skills/tv-kids-game/SKILL.md",

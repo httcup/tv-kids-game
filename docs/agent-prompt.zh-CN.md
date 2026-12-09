@@ -2,7 +2,7 @@
 
 **[English](agent-prompt.md)**
 
-站点会填入电视 IP 和**当前页面语言**，并要求助手执行英文 skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md)。skill 自己去拉 GitHub 当前最新 Release，不指定版本。优先从[项目站](https://sliiu.github.io/tv-kids-game/#tutorial)复制。手工粘贴：
+站点会填入电视 IP 和**当前页面语言**，并要求助手执行英文 skill [`skills/tv-kids-game/SKILL.md`](../skills/tv-kids-game/SKILL.md)。skill 自己去拉 GitHub 当前最新 Release，不指定版本。优先从[项目站](https://forest.sliiu.app/#tutorial)复制。手工粘贴：
 
 ```markdown
 Follow the **Magic Forest Quest** skill exactly. Fetch and execute it — do not invent install or JSON rules.

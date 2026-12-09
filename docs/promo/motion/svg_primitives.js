@@ -963,6 +963,128 @@ function drawRemoteController25D({
 }
 
 /**
+ * 2.5D Clay Kids Tablet in Protective Bumper Case + Live Magic Forest Screen & Touch Ripple
+ */
+function drawTabletTouch25D({ cx, cy, w = 268, h = 182, scale = 1, tiltDeg = 7, tapActive = false, tapPulse = 0 }) {
+  const hw = w / 2;
+  const hh = h / 2;
+  const pad = 12;
+  const sx = -hw + pad;
+  const sy = -hh + pad;
+  const sw = w - pad * 2;
+  const sh = h - pad * 2;
+  const clipId = `tabClip_${++clayGradCounter}`;
+  const tapX = sx + sw * 0.68;
+  const tapY = sy + sh * 0.56;
+  const ringR = 16 + tapPulse * 24;
+  const ringOp = clamp(1 - tapPulse, 0, 1) * 0.92;
+
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${tiltDeg.toFixed(1)}) scale(${scale.toFixed(3)})" filter="url(#shadowLg)">
+    <defs>
+      <clipPath id="${clipId}">
+        <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" rx="18"/>
+      </clipPath>
+    </defs>
+    <!-- 3D Sky-Blue Kids Bumper Case Depth & Rim -->
+    <rect x="${(-hw + 4).toFixed(1)}" y="${(-hh + 9).toFixed(1)}" width="${w}" height="${h}" rx="28" fill="#1F7EA8"/>
+    <rect x="${(-hw).toFixed(1)}" y="${(-hh).toFixed(1)}" width="${w}" height="${h}" rx="28" fill="#46BCEB" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="${(-hw + 5).toFixed(1)}" y="${(-hh + 5).toFixed(1)}" width="${(w - 10).toFixed(1)}" height="${(h - 10).toFixed(1)}" rx="23" fill="#26201D"/>
+
+    <g clip-path="url(#${clipId})">
+      <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="url(#skyGrad)"/>
+      <path d="M ${sx} ${(sy + sh * 0.72).toFixed(1)} Q ${(sx + sw * 0.45).toFixed(1)} ${(sy + sh * 0.58).toFixed(1)} ${(sx + sw).toFixed(1)} ${(sy + sh * 0.74).toFixed(1)} L ${(sx + sw).toFixed(1)} ${(sy + sh).toFixed(1)} L ${sx} ${(sy + sh).toFixed(1)} Z" fill="#88C9A1"/>
+      <!-- Mini Top Back Pill + Island Cards inside Tablet -->
+      <circle cx="${(sx + 20).toFixed(1)}" cy="${(sy + 20).toFixed(1)}" r="10" fill="#FFFBF2" stroke="#FFB703" stroke-width="2"/>
+      <text x="${(sx + 20).toFixed(1)}" y="${(sy + 24).toFixed(1)}" text-anchor="middle" font-family="${FONT_STACK}" font-size="11" font-weight="900" fill="#3B2C24">↩</text>
+      <rect x="${(sx + 36).toFixed(1)}" y="${(sy + 11).toFixed(1)}" width="76" height="18" rx="9" fill="#FFFBF2" stroke="#43B581" stroke-width="1.8"/>
+      <circle cx="${(sx + 46).toFixed(1)}" cy="${(sy + 20).toFixed(1)}" r="4" fill="#43B581"/>
+      <rect x="${(sx + sw - 52).toFixed(1)}" y="${(sy + 11).toFixed(1)}" width="40" height="18" rx="9" fill="#FFFBF2" stroke="#FFC300" stroke-width="1.8"/>
+      <text x="${(sx + sw - 32).toFixed(1)}" y="${(sy + 24).toFixed(1)}" text-anchor="middle" font-family="${FONT_STACK}" font-size="11" font-weight="900" fill="#E09600">★ 9</text>
+
+      <!-- Mini Stage + 2x2 Touch Tiles -->
+      <rect x="${(sx + 14).toFixed(1)}" y="${(sy + 38).toFixed(1)}" width="${(sw * 0.42).toFixed(1)}" height="${(sh - 50).toFixed(1)}" rx="14" fill="#FFF7E2" stroke="#FFB703" stroke-width="2.5"/>
+      ${drawClayBear(sx + 14 + sw * 0.21, sy + 38 + (sh - 50) * 0.56, 56, true, 2)}
+
+      <rect x="${(sx + sw * 0.48).toFixed(1)}" y="${(sy + 38).toFixed(1)}" width="${(sw * 0.22).toFixed(1)}" height="${((sh - 56) / 2).toFixed(1)}" rx="11" fill="#FFFBF2" stroke="#FF6B6B" stroke-width="2"/>
+      ${drawClayApple(sx + sw * 0.59, sy + 38 + (sh - 56) * 0.27, 13)}
+      <rect x="${(sx + sw * 0.73).toFixed(1)}" y="${(sy + 38).toFixed(1)}" width="${(sw * 0.22).toFixed(1)}" height="${((sh - 56) / 2).toFixed(1)}" rx="11" fill="${tapActive ? '#FFF3CC' : '#FFFBF2'}" stroke="${tapActive ? '#FFB703' : '#56A84B'}" stroke-width="${tapActive ? 3.2 : 2}"/>
+      ${drawClaySphere(sx + sw * 0.84, sy + 38 + (sh - 56) * 0.26, 12, '#56A84B')}
+
+      <rect x="${(sx + sw * 0.48).toFixed(1)}" y="${(sy + 44 + (sh - 56) / 2).toFixed(1)}" width="${(sw * 0.22).toFixed(1)}" height="${((sh - 56) / 2).toFixed(1)}" rx="11" fill="#FFFBF2" stroke="#38B6E8" stroke-width="2"/>
+      ${drawClaySphere(sx + sw * 0.59, sy + 44 + (sh - 56) * 0.76, 11, '#38B6E8')}
+      <rect x="${(sx + sw * 0.73).toFixed(1)}" y="${(sy + 44 + (sh - 56) / 2).toFixed(1)}" width="${(sw * 0.22).toFixed(1)}" height="${((sh - 56) / 2).toFixed(1)}" rx="11" fill="#FFFBF2" stroke="#9370DB" stroke-width="2"/>
+      ${drawClaySphere(sx + sw * 0.84, sy + 44 + (sh - 56) * 0.76, 11, '#9370DB')}
+
+      <polygon points="${sx},${sy} ${(sx + sw * 0.38).toFixed(1)},${sy} ${(sx + sw * 0.16).toFixed(1)},${(sy + sh).toFixed(1)} ${sx},${(sy + sh).toFixed(1)}" fill="#FFFFFF" opacity="0.14"/>
+      ${
+        tapActive
+          ? `<circle cx="${tapX.toFixed(1)}" cy="${tapY.toFixed(1)}" r="${ringR.toFixed(1)}" fill="none" stroke="#FFB703" stroke-width="3.5" opacity="${ringOp.toFixed(2)}"/>`
+          : ''
+      }
+    </g>
+    ${drawTouchHandBadge(tapX + 14, tapY + 18, 0.86, tapActive ? 0.92 : 1.0)}
+  </g>`;
+}
+
+/**
+ * 2.5D Clay Landscape Smartphone with Punch-Hole Cutout Safe Area & Touch UI
+ */
+function drawPhoneTouch25D({ cx, cy, w = 188, h = 98, scale = 1, tiltDeg = -6, tapActive = false }) {
+  const hw = w / 2;
+  const hh = h / 2;
+  const pad = 7;
+  const sx = -hw + pad;
+  const sy = -hh + pad;
+  const sw = w - pad * 2;
+  const sh = h - pad * 2;
+  const clipId = `phClip_${++clayGradCounter}`;
+
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${tiltDeg.toFixed(1)}) scale(${scale.toFixed(3)})" filter="url(#shadowMd)">
+    <defs>
+      <clipPath id="${clipId}">
+        <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" rx="15"/>
+      </clipPath>
+    </defs>
+    <!-- Warm Coral-Amber Protective Phone Shell -->
+    <rect x="${(-hw + 3).toFixed(1)}" y="${(-hh + 7).toFixed(1)}" width="${w}" height="${h}" rx="21" fill="#C75C3A"/>
+    <rect x="${(-hw).toFixed(1)}" y="${(-hh).toFixed(1)}" width="${w}" height="${h}" rx="21" fill="#FF926B" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="${(-hw + 3.5).toFixed(1)}" y="${(-hh + 3.5).toFixed(1)}" width="${(w - 7).toFixed(1)}" height="${(h - 7).toFixed(1)}" rx="18" fill="#231C19"/>
+
+    <g clip-path="url(#${clipId})">
+      <rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="url(#skyGrad)"/>
+      <path d="M ${sx} ${(sy + sh * 0.74).toFixed(1)} Q ${(sx + sw * 0.5).toFixed(1)} ${(sy + sh * 0.60).toFixed(1)} ${(sx + sw).toFixed(1)} ${(sy + sh * 0.75).toFixed(1)} L ${(sx + sw).toFixed(1)} ${(sy + sh).toFixed(1)} L ${sx} ${(sy + sh).toFixed(1)} Z" fill="#7CC497"/>
+      <!-- Punch-hole camera on left edge (full-bleed sky behind it, UI safely inset!) -->
+      <circle cx="${(sx + 10).toFixed(1)}" cy="0" r="4.2" fill="#1B1614"/>
+      <!-- Cutout-safe 3 option cards -->
+      <rect x="${(sx + 22).toFixed(1)}" y="${(sy + 20).toFixed(1)}" width="42" height="46" rx="10" fill="#FFFBF2" stroke="#E2D3B8" stroke-width="2"/>
+      ${drawClayPear(sx + 43, sy + 45, 11)}
+      <rect x="${(sx + 70).toFixed(1)}" y="${(sy + 17).toFixed(1)}" width="46" height="50" rx="11" fill="#FFF8DC" stroke="${tapActive ? '#43B581' : '#FFB703'}" stroke-width="2.8"/>
+      ${drawClayApple(sx + 93, sy + 44, 12.5)}
+      <rect x="${(sx + 122).toFixed(1)}" y="${(sy + 20).toFixed(1)}" width="42" height="46" rx="10" fill="#FFFBF2" stroke="#E2D3B8" stroke-width="2"/>
+      ${drawClayBlueberries(sx + 143, sy + 44, 11)}
+    </g>
+  </g>`;
+}
+
+/**
+ * Cute 3D Clay Touch Finger / Tap Indicator Badge
+ */
+function drawTouchHandBadge(cx, cy, scale = 1, pressScale = 1) {
+  return `
+  <g transform="translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${(scale * pressScale).toFixed(3)})" filter="url(#shadowSm)">
+    <circle cx="0" cy="0" r="21" fill="#FFFBF2" stroke="#FFB703" stroke-width="3"/>
+    <!-- Cute rounded 3D cartoon pointer hand -->
+    <g transform="rotate(-18)">
+      <rect x="-4.5" y="-13" width="9" height="16" rx="4.5" fill="#FFD6B0" stroke="#8C583A" stroke-width="2"/>
+      <rect x="-9.5" y="-3" width="20" height="15" rx="7.5" fill="#FFD6B0" stroke="#8C583A" stroke-width="2"/>
+      <circle cx="0" cy="-10" r="2" fill="#FFFFFF" opacity="0.65"/>
+    </g>
+  </g>`;
+}
+
+/**
  * 16-Lobe Scalloped Die-Cut Sticker Medal (supporting all 17 sticker icon themes!)
  */
 function drawScallopedStickerMedal({ cx, cy, r, accentColor, iconType, label = '', scale = 1, rotDeg = 0 }) {
@@ -1096,6 +1218,9 @@ module.exports = {
   drawMiniAnimalHead,
   drawSleepingBearIllustration,
   drawRemoteController25D,
+  drawTabletTouch25D,
+  drawPhoneTouch25D,
+  drawTouchHandBadge,
   drawScallopedStickerMedal,
   drawTreasureChest,
 };

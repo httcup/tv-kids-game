@@ -295,10 +295,18 @@
   }
 
   function updateReleaseBadge() {
+    if (!releaseCache) return;
     const el = document.getElementById("release-badge");
-    if (!el || !releaseCache) return;
-    const lang = localStorage.getItem(STORAGE_KEY) || detectLang();
-    el.textContent = t(lang, "releaseBadge").replace("{{TAG}}", releaseCache.tag_name);
+    if (el) {
+      const lang = localStorage.getItem(STORAGE_KEY) || detectLang();
+      el.textContent = t(lang, "releaseBadge").replace("{{TAG}}", releaseCache.tag_name);
+    }
+    const directUrl = releaseCache.apkUrl || releaseCache.html_url;
+    if (directUrl) {
+      document.querySelectorAll("[data-apk-download]").forEach((a) => {
+        a.href = directUrl;
+      });
+    }
   }
 
   function refreshPromptPreview(lang) {
