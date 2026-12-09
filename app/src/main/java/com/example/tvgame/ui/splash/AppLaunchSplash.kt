@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.R
 import com.example.tvgame.ui.components.StorybookSymbolText
+import com.example.tvgame.ui.theme.AdaptiveStorybookViewport
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.TextWarmDark
@@ -97,22 +98,24 @@ fun AppLaunchSplash(
                 )
         )
 
-        Surface(
-            color = CreamCard.copy(alpha = 0.94f),
-            shape = RoundedCornerShape(28.dp),
-            shadowElevation = 6.dp,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 32.dp)
-                .border(3.dp, FocusRingGold, RoundedCornerShape(28.dp))
-        ) {
-            StorybookSymbolText(
-                text = "★  魔法森林 · Magic Forest  ★",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = TextWarmDark,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 9.dp)
-            )
+        AdaptiveStorybookViewport {
+            Surface(
+                color = CreamCard.copy(alpha = 0.94f),
+                shape = RoundedCornerShape(28.dp),
+                shadowElevation = 6.dp,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 6.dp)
+                    .border(3.dp, FocusRingGold, RoundedCornerShape(28.dp))
+            ) {
+                StorybookSymbolText(
+                    text = "★  魔法森林 · Magic Forest  ★",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextWarmDark,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 9.dp)
+                )
+            }
         }
     }
 }

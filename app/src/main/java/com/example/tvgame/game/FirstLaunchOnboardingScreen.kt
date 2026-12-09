@@ -47,12 +47,14 @@ import com.example.tvgame.ui.components.LittleBearAvatar
 import com.example.tvgame.ui.components.MascotPromptBubble
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.StorybookTvScaffold
+import com.example.tvgame.ui.components.TouchBackPillButton
 import com.example.tvgame.ui.components.ToyActionButton
 import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.IslandHomeMain
+import com.example.tvgame.ui.theme.LocalDeviceFormFactor
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
@@ -79,8 +81,11 @@ fun FirstLaunchOnboardingScreen(
     var voiceOverlay by remember { mutableStateOf<VoicePackOverlayState>(VoicePackOverlayState.Hidden) }
 
     val context = LocalContext.current
+    val formFactor = LocalDeviceFormFactor.current
     val voiceDownloader = remember { TtsVoicePackDownloader(context) }
-    val uiStrings = remember(selectedLanguage) { onboardingStrings(selectedLanguage) }
+    val uiStrings = remember(selectedLanguage, formFactor.isTouchDevice) {
+        onboardingStrings(selectedLanguage, isTouchDevice = formFactor.isTouchDevice)
+    }
     val langFocusRequesters = remember {
         List(AppLanguage.entries.size) { FocusRequester() }
     }
@@ -128,25 +133,36 @@ fun FirstLaunchOnboardingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                MascotPromptBubble(
-                    title = when (step) {
-                        OnboardingStep.LANGUAGE -> uiStrings.titleLanguage
-                        OnboardingStep.AGE -> uiStrings.titleAge
-                        else -> uiStrings.titleAge
-                    },
-                    subtitle = when (step) {
-                        OnboardingStep.LANGUAGE -> uiStrings.subLanguage
-                        OnboardingStep.AGE -> uiStrings.subAge
-                        else -> null
-                    },
-                    accentColor = IslandHomeMain,
-                    leadingContent = {
-                        LittleBearAvatar(
-                            cheer = step == OnboardingStep.AGE,
-                            modifier = Modifier.size(58.dp)
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    if (formFactor.isTouchDevice && step == OnboardingStep.AGE) {
+                        TouchBackPillButton(
+                            accentColor = IslandHomeMain,
+                            onBack = { step = OnboardingStep.LANGUAGE },
+                            modifier = Modifier.align(Alignment.CenterStart)
                         )
                     }
-                )
+                    Box(modifier = Modifier.align(Alignment.Center)) {
+                        MascotPromptBubble(
+                            title = when (step) {
+                                OnboardingStep.LANGUAGE -> uiStrings.titleLanguage
+                                OnboardingStep.AGE -> uiStrings.titleAge
+                                else -> uiStrings.titleAge
+                            },
+                            subtitle = when (step) {
+                                OnboardingStep.LANGUAGE -> uiStrings.subLanguage
+                                OnboardingStep.AGE -> uiStrings.subAge
+                                else -> null
+                            },
+                            accentColor = IslandHomeMain,
+                            leadingContent = {
+                                LittleBearAvatar(
+                                    cheer = step == OnboardingStep.AGE,
+                                    modifier = Modifier.size(58.dp)
+                                )
+                            }
+                        )
+                    }
+                }
 
                 when (step) {
                     OnboardingStep.LANGUAGE -> {
@@ -216,7 +232,7 @@ fun FirstLaunchOnboardingScreen(
                             }
 
                             ToyActionButton(
-                                text = onboardingStrings(selectedLanguage).btnNext,
+                                text = onboardingStrings(selectedLanguage, formFactor.isTouchDevice).btnNext,
                                 containerColor = IslandHomeMain,
                                 onFocused = { audioManager.playFocusTick() },
                                 onClick = { step = OnboardingStep.AGE },
@@ -369,12 +385,16 @@ private data class OnboardingStrings(
     val guideAgeBack: String
 )
 
-private fun onboardingStrings(lang: AppLanguage): OnboardingStrings {
+private fun onboardingStrings(lang: AppLanguage, isTouchDevice: Boolean = false): OnboardingStrings {
     val zh = lang == AppLanguage.ZH || lang == AppLanguage.ZH_TW
     return if (zh) {
         OnboardingStrings(
             titleLanguage = "欢迎来到魔法森林！先选一种语言吧",
-            subLanguage = "已按电视系统预选；按 ▲▼ 切换，按 OK 选中，再按 OK 进入下一步",
+            subLanguage = if (isTouchDevice) {
+                "已按系统语言预选；点选一种语言后再点下一步"
+            } else {
+                "已按电视系统预选；按 ▲▼ 切换，按 OK 选中，再按 OK 进入下一步"
+            },
             titleAge = "宝宝今年几岁啦？",
             subAge = "系统会自动匹配适龄螺旋小剧场（其他年龄关卡也可自由探索）",
             ageHint = { range -> "适合 $range 岁的内容" },
@@ -389,7 +409,11 @@ private fun onboardingStrings(lang: AppLanguage): OnboardingStrings {
     } else {
         OnboardingStrings(
             titleLanguage = "Welcome to Magic Forest! Pick a language",
-            subLanguage = "Pre-selected from your TV; use ▲▼ to move, OK to select, OK again to continue",
+            subLanguage = if (isTouchDevice) {
+                "Pre-selected from your device; tap a language, then tap Next"
+            } else {
+                "Pre-selected from your TV; use ▲▼ to move, OK to select, OK again to continue"
+            },
             titleAge = "How old is your child?",
             subAge = "We match daily spiral stages to your child's age while keeping all levels open",
             ageHint = { range -> "Great for ages $range" },

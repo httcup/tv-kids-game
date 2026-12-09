@@ -50,6 +50,7 @@ import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
 import com.example.tvgame.ui.components.RemoteGuideBar
 import com.example.tvgame.ui.components.ToyFocusCard
+import com.example.tvgame.ui.theme.AdaptiveStorybookViewport
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.TextWarmDark
@@ -109,34 +110,37 @@ fun EyeCareRestScreen(
         runCatching { firstFocus.requestFocus() }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color(0xFF1F2B4D), Color(0xFF2D3E68), Color(0xFF3E517A))
-                )
+    AdaptiveStorybookViewport(
+        backdrop = {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color(0xFF1F2B4D), Color(0xFF2D3E68), Color(0xFF3E517A))
+                        )
+                    )
             )
-            .padding(horizontal = 48.dp, vertical = 28.dp)
-    ) {
-        // 温柔星空与弯月装饰
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val w = size.width
-            val h = size.height
-            // 弯月
-            drawCircle(Color(0xFFFBE79A), radius = 44f, center = Offset(w * 0.88f, h * 0.14f))
-            drawCircle(Color(0xFF1F2B4D), radius = 38f, center = Offset(w * 0.895f, h * 0.125f))
-            // 柔和星星
-            listOf(
-                Offset(w * 0.10f, h * 0.12f),
-                Offset(w * 0.22f, h * 0.24f),
-                Offset(w * 0.72f, h * 0.18f),
-                Offset(w * 0.80f, h * 0.30f),
-                Offset(w * 0.15f, h * 0.44f)
-            ).forEach { pos ->
-                drawCircle(Color(0xFFFFF3B0).copy(alpha = 0.8f), radius = 5f, center = pos)
+            // 温柔星空与弯月装饰
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                // 弯月
+                drawCircle(Color(0xFFFBE79A), radius = 44f, center = Offset(w * 0.88f, h * 0.14f))
+                drawCircle(Color(0xFF1F2B4D), radius = 38f, center = Offset(w * 0.895f, h * 0.125f))
+                // 柔和星星
+                listOf(
+                    Offset(w * 0.10f, h * 0.12f),
+                    Offset(w * 0.22f, h * 0.24f),
+                    Offset(w * 0.72f, h * 0.18f),
+                    Offset(w * 0.80f, h * 0.30f),
+                    Offset(w * 0.15f, h * 0.44f)
+                ).forEach { pos ->
+                    drawCircle(Color(0xFFFFF3B0).copy(alpha = 0.8f), radius = 5f, center = pos)
+                }
             }
         }
+    ) {
 
         Column(
             modifier = Modifier.fillMaxSize(),

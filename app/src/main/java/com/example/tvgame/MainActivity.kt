@@ -1,6 +1,7 @@
 package com.example.tvgame
 
 import android.content.ComponentCallbacks2
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -24,6 +25,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.LocalKidsAudioManager
 import com.example.tvgame.audio.serena.SerenaAudioPackManager
 import com.example.tvgame.data.DailyCurriculum
 import com.example.tvgame.data.DailySessionStep
@@ -127,6 +129,7 @@ class MainActivity : ComponentActivity() {
 
             Box(modifier = Modifier.fillMaxSize()) {
                 TvKidsEduTheme {
+                    CompositionLocalProvider(LocalKidsAudioManager provides audioManager) {
                     if (showOnboarding) {
                         FirstLaunchOnboardingScreen(
                             audioManager = audioManager,
@@ -366,8 +369,9 @@ class MainActivity : ComponentActivity() {
                             }
                         )
                     }
+                    }
+                    AppLaunchSplash(visible = showLaunchSplash)
                 }
-                AppLaunchSplash(visible = showLaunchSplash)
             }
         }
     }
@@ -382,8 +386,28 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            hideSystemBarsImmersive()
+        }
+    }
+
     private fun configureTvWindow() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val lp = window.attributes
+            lp.layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            } else {
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+            window.attributes = lp
+        }
+        hideSystemBarsImmersive()
+    }
+
+    private fun hideSystemBarsImmersive() {
         runCatching {
             WindowCompat.setDecorFitsSystemWindows(window, false)
             val controller = WindowInsetsControllerCompat(window, window.decorView)

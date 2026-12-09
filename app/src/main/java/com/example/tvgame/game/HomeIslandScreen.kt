@@ -15,6 +15,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,6 +71,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -585,6 +589,10 @@ fun HomeIslandScreen(
             LanguageDropdownOverlay(
                 currentLanguage = lang,
                 audioManager = audioManager,
+                onDismiss = {
+                    showLanguageDropdown = false
+                    restoreFocusToLang = true
+                },
                 onSelectLanguage = { picked ->
                     showLanguageDropdown = false
                     if (picked != lang) {
@@ -1408,7 +1416,36 @@ private fun CompactIslandGrid(
     val pagerFocus = remember(pageIndex, totalPages) { FocusRequester() }
 
     Column(
-        modifier = if (isPaged) Modifier.width(466.dp).height(312.dp) else Modifier,
+        modifier = if (isPaged) {
+            Modifier
+                .width(466.dp)
+                .height(312.dp)
+                .pointerInput(pageIndex, totalPages) {
+                    var dragSum = 0f
+                    var flipped = false
+                    val threshold = 42.dp.toPx()
+                    detectHorizontalDragGestures(
+                        onDragStart = {
+                            dragSum = 0f
+                            flipped = false
+                        },
+                        onHorizontalDrag = { change, dragAmount ->
+                            dragSum += dragAmount
+                            if (!flipped && dragSum <= -threshold && pageIndex + 1 < totalPages) {
+                                flipped = true
+                                change.consume()
+                                onNavigatePage(pageIndex + 1, 0, false)
+                            } else if (!flipped && dragSum >= threshold && pageIndex > 0) {
+                                flipped = true
+                                change.consume()
+                                onNavigatePage(pageIndex - 1, 0, true)
+                            }
+                        }
+                    )
+                }
+        } else {
+            Modifier
+        },
         horizontalAlignment = if (isPaged) Alignment.Start else Alignment.CenterHorizontally,
         verticalArrangement = if (isPaged) Arrangement.SpaceBetween else Arrangement.Center
     ) {
@@ -1711,9 +1748,12 @@ private fun CompactIslandTile(
 private fun LanguageDropdownOverlay(
     currentLanguage: AppLanguage,
     audioManager: KidsAudioManager,
+    onDismiss: () -> Unit = {},
     onSelectLanguage: (AppLanguage) -> Unit
 ) {
     val activeFocus = remember { FocusRequester() }
+    val backdropInteraction = remember { MutableInteractionSource() }
+    val cardInteraction = remember { MutableInteractionSource() }
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { activeFocus.requestFocus() }
@@ -1723,6 +1763,7 @@ private fun LanguageDropdownOverlay(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.28f))
+            .clickable(interactionSource = backdropInteraction, indication = null, onClick = onDismiss)
             .padding(top = 74.dp),
         contentAlignment = Alignment.TopEnd
     ) {
@@ -1733,6 +1774,7 @@ private fun LanguageDropdownOverlay(
             modifier = Modifier
                 .width(248.dp)
                 .heightIn(max = 390.dp)
+                .clickable(interactionSource = cardInteraction, indication = null) { }
                 .border(4.dp, FocusRingGold, RoundedCornerShape(28.dp))
         ) {
             LazyColumn(
@@ -1792,6 +1834,8 @@ private fun HomeExitDialog(
 ) {
     val strings = AppStringsProvider.get(language)
     val continueFocus = remember { FocusRequester() }
+    val backdropInteraction = remember { MutableInteractionSource() }
+    val cardInteraction = remember { MutableInteractionSource() }
     LaunchedEffect(Unit) {
         delay(80L)
         runCatching { continueFocus.requestFocus() }
@@ -1800,7 +1844,8 @@ private fun HomeExitDialog(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.45f)),
+            .background(Color.Black.copy(alpha = 0.45f))
+            .clickable(interactionSource = backdropInteraction, indication = null, onClick = onContinue),
         contentAlignment = Alignment.Center
     ) {
         Surface(
@@ -1808,6 +1853,7 @@ private fun HomeExitDialog(
             color = CreamCard,
             modifier = Modifier
                 .width(480.dp)
+                .clickable(interactionSource = cardInteraction, indication = null) { }
                 .border(4.dp, IslandHomeMain, RoundedCornerShape(34.dp))
         ) {
             Column(

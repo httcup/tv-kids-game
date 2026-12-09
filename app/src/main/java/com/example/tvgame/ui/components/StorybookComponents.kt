@@ -1,5 +1,6 @@
 package com.example.tvgame.ui.components
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -15,6 +16,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -72,6 +75,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.example.tvgame.audio.LocalKidsAudioManager
+import com.example.tvgame.audio.LocalPromptReplayAction
+import com.example.tvgame.ui.theme.AdaptiveStorybookViewport
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingBright
@@ -79,7 +85,9 @@ import com.example.tvgame.ui.theme.FocusRingGold
 import com.example.tvgame.ui.theme.HillBack
 import com.example.tvgame.ui.theme.HillFar
 import com.example.tvgame.ui.theme.HillFront
+import com.example.tvgame.ui.theme.LocalDeviceFormFactor
 import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
+import com.example.tvgame.ui.theme.rememberIsDpadNavigationActive
 import com.example.tvgame.ui.theme.OutlineWarm
 import com.example.tvgame.ui.theme.SkyBottom
 import com.example.tvgame.ui.theme.SkyMid
@@ -107,7 +115,7 @@ fun StorybookTvScaffold(
 ) {
     var lastDpadTime by remember { mutableLongStateOf(0L) }
 
-    Box(
+    AdaptiveStorybookViewport(
         modifier = Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { keyEvent ->
@@ -122,23 +130,17 @@ fun StorybookTvScaffold(
                     lastDpadTime = now
                 }
                 false
-            }
-    ) {
-        // 独立绘本背景层：将路径与渐变缓存到 drawWithCache，状态读取下沉到绘制阶段，零额外重组
-        StorybookLivingBackground(
-            skyTopColor = skyTopColor,
-            skyBottomColor = skyBottomColor,
-            modifier = Modifier.fillMaxSize()
-        )
-
-        // TV 5% 过扫描安全边距（适配老旧电视过扫描裁剪）
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 48.dp, vertical = 26.dp),
-            content = content
-        )
-    }
+            },
+        backdrop = {
+            // 独立绘本背景层：原生全屏铺满（含超宽手机两侧与挖孔边缘），路径与渐变缓存到 drawWithCache，零额外重组
+            StorybookLivingBackground(
+                skyTopColor = skyTopColor,
+                skyBottomColor = skyBottomColor,
+                modifier = Modifier.fillMaxSize()
+            )
+        },
+        content = content
+    )
 }
 
 @Composable
@@ -413,8 +415,13 @@ fun ToyFocusCard(
     content: @Composable BoxScope.(isFocused: Boolean) -> Unit
 ) {
     val perf = LocalTvPerformanceProfile.current
+    val isDpadActive = rememberIsDpadNavigationActive()
     val density = LocalDensity.current
-    var isFocused by remember { mutableStateOf(false) }
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    var rawFocused by remember { mutableStateOf(false) }
+    val isFocused = rawFocused && isDpadActive
+    val isHighlighted = isFocused || isPressed
     var lastSelectMs by remember { mutableLongStateOf(0L) }
 
     val triggerSelect: () -> Unit = {
@@ -425,10 +432,15 @@ fun ToyFocusCard(
         }
     }
 
+    val targetScale = when {
+        isPressed -> 0.96f
+        isFocused -> focusedScale
+        else -> 1.0f
+    }
     val scaleState = animateFloatAsState(
-        targetValue = if (isFocused) focusedScale else 1.0f,
-        animationSpec = if (perf.isLowPowerDevice) {
-            tween(durationMillis = 120, easing = FastOutSlowInEasing)
+        targetValue = targetScale,
+        animationSpec = if (perf.isLowPowerDevice || isPressed) {
+            tween(durationMillis = if (isPressed) 75 else 120, easing = FastOutSlowInEasing)
         } else {
             spring(
                 dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -437,10 +449,15 @@ fun ToyFocusCard(
         },
         label = "toy_card_scale"
     )
+    val targetLiftPx = when {
+        isPressed -> with(density) { 2.dp.toPx() }
+        isFocused -> with(density) { (-6).dp.toPx() }
+        else -> 0f
+    }
     val liftPxState = animateFloatAsState(
-        targetValue = if (isFocused) with(density) { (-6).dp.toPx() } else 0f,
-        animationSpec = if (perf.isLowPowerDevice) {
-            tween(durationMillis = 120, easing = FastOutSlowInEasing)
+        targetValue = targetLiftPx,
+        animationSpec = if (perf.isLowPowerDevice || isPressed) {
+            tween(durationMillis = if (isPressed) 75 else 120, easing = FastOutSlowInEasing)
         } else {
             spring(dampingRatio = Spring.DampingRatioMediumBouncy)
         },
@@ -466,7 +483,7 @@ fun ToyFocusCard(
 
     Box(
         modifier = modifier
-            .zIndex(if (isFocused) 1f else 0f)
+            .zIndex(if (isHighlighted) 1f else 0f)
             .graphicsLayer {
                 val s = scaleState.value
                 scaleX = s
@@ -476,12 +493,12 @@ fun ToyFocusCard(
                 clip = true
             }
             .onFocusChanged { state ->
-                val newlyFocused = state.isFocused && !isFocused
-                if (isFocused != state.isFocused) {
-                    isFocused = state.isFocused
-                    onFocusStateChanged(state.isFocused)
+                val newlyFocused = state.isFocused && !rawFocused
+                if (rawFocused != state.isFocused) {
+                    rawFocused = state.isFocused
+                    onFocusStateChanged(state.isFocused && isDpadActive)
                 }
-                if (newlyFocused) onFocused()
+                if (newlyFocused && isDpadActive) onFocused()
             }
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.type == KeyEventType.KeyUp &&
@@ -497,11 +514,14 @@ fun ToyFocusCard(
                 }
             }
             .focusable()
-            .clickable { triggerSelect() }
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null
+            ) { triggerSelect() }
     ) {
         // 积木 3D 底部厚度（小高度胶囊自动收窄底座厚度，防止挤压文字垂直居中空间）
         val depthOffset = if (cornerRadius <= 18.dp) 4.dp else 7.dp
-        val activeBaseDepth = if (isFocused) {
+        val activeBaseDepth = if (isHighlighted) {
             lerp(depthColor, FocusRingGold, 0.55f)
         } else {
             depthColor
@@ -515,6 +535,7 @@ fun ToyFocusCard(
         )
 
         val faceShadowElevation = when {
+            isPressed -> 2.dp
             !perf.enableRichShadows -> if (isFocused) 6.dp else 2.dp
             isFocused -> 13.dp
             else -> 4.dp
@@ -522,11 +543,11 @@ fun ToyFocusCard(
 
         // 卡片本体与双层绘本高光焦点框
         val resolvedBorderColor = when {
-            isFocused -> (selectedRingColor ?: focusBorderColor)
+            isHighlighted -> (selectedRingColor ?: focusBorderColor)
             selectedRingColor != null -> selectedRingColor
             else -> depthColor.copy(alpha = 0.50f)
         }
-        val borderWidthDp = if (isFocused) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp
+        val borderWidthDp = if (isHighlighted) 4.5.dp else if (selectedRingColor != null) 4.dp else 1.5.dp
         Box(
             modifier = Modifier
                 .matchParentSize()
@@ -535,8 +556,8 @@ fun ToyFocusCard(
                     elevation = faceShadowElevation,
                     shape = shape,
                     clip = true,
-                    ambientColor = if (isFocused) focusShadowColor.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.35f),
-                    spotColor = if (isFocused) focusShadowColor.copy(alpha = 0.45f) else Color.Black.copy(alpha = 0.28f)
+                    ambientColor = if (isHighlighted) focusShadowColor.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.35f),
+                    spotColor = if (isHighlighted) focusShadowColor.copy(alpha = 0.45f) else Color.Black.copy(alpha = 0.28f)
                 )
                 .clip(shape)
                 .background(baseColor)
@@ -559,7 +580,7 @@ fun ToyFocusCard(
                 modifier = Modifier
                     .matchParentSize()
                     .let { mod ->
-                        if (isFocused) {
+                        if (isHighlighted) {
                             mod
                                 .padding(3.5.dp)
                                 .border(1.8.dp, FocusRingWarmWhite.copy(alpha = 0.90f), innerRimShape)
@@ -573,13 +594,13 @@ fun ToyFocusCard(
                         onDrawBehind {
                             drawPaperSheenStrip(
                                 cornerRadius = radiusPx,
-                                alpha = if (isFocused) 0.38f else 0.24f
+                                alpha = if (isHighlighted) 0.38f else 0.24f
                             )
                         }
                     },
                 contentAlignment = Alignment.Center
             ) {
-                content(isFocused)
+                content(isHighlighted)
             }
         }
     }
@@ -704,6 +725,58 @@ fun RotatingSunburst(
 }
 
 @Composable
+fun TouchBackPillButton(
+    accentColor: Color = FocusRingGold,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val perf = LocalTvPerformanceProfile.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    var lastTapMs by remember { mutableLongStateOf(0L) }
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.93f else 1f,
+        animationSpec = tween(80),
+        label = "touch_back_scale"
+    )
+
+    Surface(
+        color = if (isPressed) Color(0xFFFFF2D6) else CreamCard,
+        shape = CircleShape,
+        shadowElevation = if (isPressed || !perf.enableRichShadows) 1.dp else 4.dp,
+        modifier = modifier
+            .size(46.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null
+            ) {
+                val now = System.currentTimeMillis()
+                if (now - lastTapMs >= SELECT_DEBOUNCE_MS) {
+                    lastTapMs = now
+                    onBack()
+                }
+            }
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxSize()
+                .border(2.8.dp, accentColor.copy(alpha = 0.78f), CircleShape)
+        ) {
+            RemoteKeyGlyphIcon(
+                glyph = RemoteKeyGlyph.RETURN,
+                tint = TextWarmDark,
+                modifier = Modifier.size(21.dp)
+            )
+        }
+    }
+}
+
+@Composable
 fun KidsLevelTopBar(
     islandTitle: String,
     accentColor: Color,
@@ -712,39 +785,52 @@ fun KidsLevelTopBar(
     centerContent: (@Composable () -> Unit)? = null
 ) {
     val perf = LocalTvPerformanceProfile.current
+    val formFactor = LocalDeviceFormFactor.current
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(
-            color = CreamCard,
-            shape = RoundedCornerShape(28.dp),
-            shadowElevation = if (perf.enableRichShadows) 5.dp else 1.dp,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.weight(1f, fill = false)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .border(3.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(28.dp))
-                    .padding(horizontal = 20.dp, vertical = 9.dp)
+            if (formFactor.isTouchDevice && backDispatcher != null) {
+                TouchBackPillButton(
+                    accentColor = accentColor,
+                    onBack = { backDispatcher.onBackPressed() }
+                )
+            }
+            Surface(
+                color = CreamCard,
+                shape = RoundedCornerShape(28.dp),
+                shadowElevation = if (perf.enableRichShadows) 5.dp else 1.dp
             ) {
-                Canvas(modifier = Modifier.size(16.dp)) {
-                    drawClaySphere(
-                        center = Offset(size.width * 0.5f, size.height * 0.5f),
-                        radius = size.minDimension * 0.48f,
-                        baseColor = accentColor
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .border(3.dp, accentColor.copy(alpha = 0.65f), RoundedCornerShape(28.dp))
+                        .padding(horizontal = 20.dp, vertical = 9.dp)
+                ) {
+                    Canvas(modifier = Modifier.size(16.dp)) {
+                        drawClaySphere(
+                            center = Offset(size.width * 0.5f, size.height * 0.5f),
+                            radius = size.minDimension * 0.48f,
+                            baseColor = accentColor
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = islandTitle,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = TextWarmDark,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = islandTitle,
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = TextWarmDark,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
         }
 
@@ -862,11 +948,43 @@ fun MascotPromptBubble(
     leadingContent: (@Composable () -> Unit)? = null
 ) {
     val perf = LocalTvPerformanceProfile.current
+    val formFactor = LocalDeviceFormFactor.current
+    val customReplay = LocalPromptReplayAction.current
+    val audioManager = LocalKidsAudioManager.current
+    val canReplayOnTap = customReplay != null || audioManager != null
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed && formFactor.isTouchDevice) 0.97f else 1f,
+        animationSpec = tween(75),
+        label = "bubble_press"
+    )
     val hasSubtitle = !subtitle.isNullOrBlank()
     Surface(
         shape = RoundedCornerShape(36.dp),
         color = CreamCard,
-        shadowElevation = if (perf.enableRichShadows) 8.dp else 2.dp
+        shadowElevation = if (perf.enableRichShadows) 8.dp else 2.dp,
+        modifier = Modifier
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
+            }
+            .let { mod ->
+                if (canReplayOnTap) {
+                    mod.clickable(
+                        interactionSource = interactionSource,
+                        indication = null
+                    ) {
+                        if (customReplay != null) {
+                            customReplay()
+                        } else {
+                            audioManager?.replayLastSpoken()
+                        }
+                    }
+                } else {
+                    mod
+                }
+            }
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -881,7 +999,10 @@ fun MascotPromptBubble(
                 LittleBearAvatar(modifier = Modifier.size(56.dp))
             }
 
-            Column(verticalArrangement = Arrangement.Center) {
+            Column(
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.weight(1f, fill = false)
+            ) {
                 StorybookSymbolText(
                     text = title,
                     fontSize = 26.sp,
@@ -899,6 +1020,22 @@ fun MascotPromptBubble(
                         color = TextWarmMuted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            if (formFactor.isTouchDevice && canReplayOnTap) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(accentColor.copy(alpha = 0.14f))
+                        .border(1.5.dp, accentColor.copy(alpha = 0.42f), CircleShape)
+                ) {
+                    StorybookSpeakerWaveIcon(
+                        tint = Color(0xFFE07A3C),
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }
@@ -1367,6 +1504,7 @@ private val KeycapPrefixes = listOf(
  */
 @Composable
 fun RemoteGuideBar(hints: List<String>) {
+    val isDpadActive = rememberIsDpadNavigationActive()
     val normalizedHints = remember(hints) {
         hints
             .flatMap { raw -> raw.split("·") }
@@ -1374,6 +1512,11 @@ fun RemoteGuideBar(hints: List<String>) {
             .filter { it.isNotEmpty() }
     }
     if (normalizedHints.isEmpty()) return
+
+    if (!isDpadActive) {
+        TouchActionGuideBar(normalizedHints = normalizedHints)
+        return
+    }
 
     Surface(
         color = CreamCard.copy(alpha = 0.94f),
@@ -1395,6 +1538,107 @@ fun RemoteGuideBar(hints: List<String>) {
                             .size(4.dp)
                             .clip(CircleShape)
                             .background(CreamBorder)
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 手机与平板触屏模式下的底部轻量可点击操作胶囊（自动隐藏电视遥控器方向键提示，提供一键「重听语音」与「返回」触控热区）。
+ */
+@Composable
+private fun TouchActionGuideBar(normalizedHints: List<String>) {
+    val customReplay = LocalPromptReplayAction.current
+    val audioManager = LocalKidsAudioManager.current
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+
+    val hasBackHint = remember(normalizedHints) {
+        normalizedHints.any { it.contains("↩") }
+    }
+    val canReplay = customReplay != null || audioManager != null
+    val canGoBack = hasBackHint && backDispatcher != null
+
+    if (!canReplay && !canGoBack) {
+        Spacer(modifier = Modifier.height(8.dp))
+        return
+    }
+
+    Surface(
+        color = CreamCard.copy(alpha = 0.94f),
+        shape = RoundedCornerShape(24.dp),
+        shadowElevation = 2.dp
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .border(1.8.dp, CreamBorder, RoundedCornerShape(24.dp))
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+        ) {
+            if (canReplay) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFFF6EFE2))
+                        .border(1.2.dp, Color(0xFFE0D1B8), RoundedCornerShape(14.dp))
+                        .clickable {
+                            if (customReplay != null) {
+                                customReplay()
+                            } else {
+                                audioManager?.replayLastSpoken()
+                            }
+                        }
+                        .padding(horizontal = 12.dp)
+                ) {
+                    StorybookSpeakerWaveIcon(
+                        tint = Color(0xFFE07A3C),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    RemoteKeyGlyphIcon(
+                        glyph = RemoteKeyGlyph.REPLAY,
+                        tint = TextWarmDark,
+                        modifier = Modifier.size(13.dp)
+                    )
+                }
+            }
+
+            if (canReplay && canGoBack) {
+                Box(
+                    modifier = Modifier
+                        .size(4.dp)
+                        .clip(CircleShape)
+                        .background(CreamBorder)
+                )
+            }
+
+            if (canGoBack) {
+                var lastTapMs by remember { mutableLongStateOf(0L) }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    modifier = Modifier
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Color(0xFFF6EFE2))
+                        .border(1.2.dp, Color(0xFFE0D1B8), RoundedCornerShape(14.dp))
+                        .clickable {
+                            val now = System.currentTimeMillis()
+                            if (now - lastTapMs >= SELECT_DEBOUNCE_MS) {
+                                lastTapMs = now
+                                backDispatcher?.onBackPressed()
+                            }
+                        }
+                        .padding(horizontal = 12.dp)
+                ) {
+                    RemoteKeyGlyphIcon(
+                        glyph = RemoteKeyGlyph.RETURN,
+                        tint = TextWarmDark,
+                        modifier = Modifier.size(14.dp)
                     )
                 }
             }

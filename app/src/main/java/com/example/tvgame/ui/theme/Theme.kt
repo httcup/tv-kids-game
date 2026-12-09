@@ -107,7 +107,11 @@ private val KidsTvTypography: Typography = Typography().let { base ->
 @Composable
 fun TvKidsEduTheme(content: @Composable () -> Unit) {
     val perfProfile = rememberTvPerformanceProfile()
-    CompositionLocalProvider(LocalTvPerformanceProfile provides perfProfile) {
+    val formFactor = rememberDeviceFormFactor()
+    CompositionLocalProvider(
+        LocalTvPerformanceProfile provides perfProfile,
+        LocalDeviceFormFactor provides formFactor
+    ) {
         MaterialTheme(
             colorScheme = KidsTvColorScheme,
             typography = KidsTvTypography,

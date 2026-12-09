@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.LocalPromptReplayAction
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
@@ -79,6 +81,7 @@ import com.example.tvgame.ui.components.ToyFocusCard
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
+import com.example.tvgame.ui.theme.LocalDeviceFormFactor
 import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
@@ -242,6 +245,14 @@ fun MusicListenScreen(
                 }
             )
         } else {
+            val formFactor = LocalDeviceFormFactor.current
+            CompositionLocalProvider(
+                LocalPromptReplayAction provides {
+                    if (!isTransitioning) {
+                        playInstrumentThenPrompt(useIntroGuidance = false)
+                    }
+                }
+            ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -279,12 +290,21 @@ fun MusicListenScreen(
                         "¡Escucha! ¿Qué instrumento suena?",
                         "Écoute ! Quel instrument chante ?"
                     ).get(language),
-                    subtitle = LocalizedText(
-                        "◀ ▶ 选乐器  ·  ● OK 确认  ·  ▲ 再听一遍",
-                        "◀ ▶ Pick Instrument  ·  ● OK Confirm  ·  ▲ Listen Again",
-                        "◀ ▶ えらぶ  ·  ● OK けってい  ·  ▲ もういちどきく",
-                        "◀ ▶ 악기 선택  ·  ● OK 확인  ·  ▲ 다시 듣기"
-                    ).get(language),
+                    subtitle = if (formFactor.isTouchDevice) {
+                        LocalizedText(
+                            "点选乐器卡片  ·  点下方按钮再听一遍",
+                            "Tap an Instrument  ·  Tap Below to Listen Again",
+                            "楽器をタップ  ·  もういちどきく",
+                            "악기를 터치  ·  다시 듣기"
+                        ).get(language)
+                    } else {
+                        LocalizedText(
+                            "◀ ▶ 选乐器  ·  ● OK 确认  ·  ▲ 再听一遍",
+                            "◀ ▶ Pick Instrument  ·  ● OK Confirm  ·  ▲ Listen Again",
+                            "◀ ▶ えらぶ  ·  ● OK けってい  ·  ▲ もういちどきく",
+                            "◀ ▶ 악기 선택  ·  ● OK 확인  ·  ▲ 다시 듣기"
+                        ).get(language)
+                    },
                     accentColor = MusicAccent,
                     leadingContent = {
                         LittleBearAvatar(
@@ -558,6 +578,7 @@ fun MusicListenScreen(
                 }
 
                 RemoteGuideBar(hints = listOf("▲ 🔊 重听", "◀ ▶", "● OK", "↩"))
+            }
             }
 
             CelebrationConfettiOverlay(burstKey = earnedStars)

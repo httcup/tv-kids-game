@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -533,10 +535,13 @@ private fun AheadLessonConfirm(
     val go = LocalizedText("继续学", "Start anyway", "つづける", "시작하기", "Empezar", "Commencer", "繼續學", "Học tiếp", "Começar").get(language)
     val back = LocalizedText("先不学", "Not now", "やめる", "나중에", "Ahora no", "Pas maintenant", "先不學", "Để sau", "Agora não").get(language)
 
+    val backdropInteraction = remember { MutableInteractionSource() }
+    val cardInteraction = remember { MutableInteractionSource() }
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.38f)),
+            .background(Color.Black.copy(alpha = 0.38f))
+            .clickable(interactionSource = backdropInteraction, indication = null, onClick = onCancel),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -544,6 +549,7 @@ private fun AheadLessonConfirm(
                 .width(560.dp)
                 .clip(RoundedCornerShape(32.dp))
                 .background(CreamCard)
+                .clickable(interactionSource = cardInteraction, indication = null) { }
                 .border(4.dp, accentColor, RoundedCornerShape(32.dp))
                 .padding(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

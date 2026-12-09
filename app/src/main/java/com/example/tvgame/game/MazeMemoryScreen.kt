@@ -6,11 +6,16 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -18,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +52,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -77,11 +84,14 @@ import com.example.tvgame.ui.components.drawPictureBookGroundShadow
 import com.example.tvgame.ui.theme.CreamBorder
 import com.example.tvgame.ui.theme.CreamCard
 import com.example.tvgame.ui.theme.FocusRingGold
+import com.example.tvgame.ui.theme.LocalDeviceFormFactor
 import com.example.tvgame.ui.theme.OutlineWarm
 import com.example.tvgame.ui.theme.StarGold
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.math.sign
 import kotlin.random.Random
 
 enum class Age56MazeMemoryMode {
@@ -534,10 +544,43 @@ private fun ForestDpadMazeStage(
                 RemoteGuideBar(hints = listOf("● OK", "↩"))
             }
         } else {
+            val formFactor = LocalDeviceFormFactor.current
             val boardFocus = remember(roundIdx, sessionSeed) { FocusRequester() }
             LaunchedEffect(roundIdx, sessionSeed) {
                 delay(90L)
                 runCatching { boardFocus.requestFocus() }
+            }
+
+            fun tryStepBear(dir: StepDir) {
+                if (isTransitioning) return
+                val nr = bearPos.first + dir.dr
+                val nc = bearPos.second + dir.dc
+                val next = nr to nc
+                if (nr in 0 until currentMap.rows && nc in 0 until currentMap.cols && next !in currentMap.rocks) {
+                    bearPos = next
+                    audioManager.playFocusTick()
+                    if (next == currentMap.goal) {
+                        isTransitioning = true
+                        if (!currentMap.isGuided) {
+                            earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
+                        }
+                        audioManager.playSuccessChime()
+                        audioManager.speakEncouragement(language)
+                        scope.launch {
+                            audioManager.awaitVoiceAndToddlerBuffer()
+                            if (roundIdx + 1 < maps.size) {
+                                roundIdx += 1
+                            } else {
+                                isComplete = true
+                            }
+                            isTransitioning = false
+                        }
+                    }
+                } else {
+                    scope.launch {
+                        listOf(-10f, 10f, -6f, 6f, 0f).forEach { bumpShake.animateTo(it, tween(55)) }
+                    }
+                }
             }
 
             Column(
@@ -554,82 +597,183 @@ private fun ForestDpadMazeStage(
                 )
 
                 MascotPromptBubble(
-                    title = LocalizedText(
-                        "按遥控器 ▲ ▼ ◀ ▶ 方向键，带小熊走到蜂蜜罐！",
-                        "Press ▲ ▼ ◀ ▶ to guide Bear to the Honey Jar!"
-                    ).get(language),
+                    title = if (formFactor.isTouchDevice) {
+                        LocalizedText(
+                            "点格子、滑一滑或点方向键，带小熊走到蜂蜜罐！",
+                            "Tap tiles, swipe, or tap arrows to guide Bear to the Honey Jar!"
+                        ).get(language)
+                    } else {
+                        LocalizedText(
+                            "按遥控器 ▲ ▼ ◀ ▶ 方向键，带小熊走到蜂蜜罐！",
+                            "Press ▲ ▼ ◀ ▶ to guide Bear to the Honey Jar!"
+                        ).get(language)
+                    },
                     subtitle = null,
                     accentColor = MazeGreen
                 )
 
-                Box(
-                    modifier = Modifier
-                        .size(278.dp)
-                        .offset { IntOffset(bumpShake.value.roundToInt(), 0) }
-                        .clip(RoundedCornerShape(30.dp))
-                        .background(Color(0xFFD8F3DC))
-                        .border(4.dp, FocusRingGold, RoundedCornerShape(30.dp))
-                        .focusRequester(boardFocus)
-                        .focusable()
-                        .onKeyEvent { ev ->
-                            if (ev.type != KeyEventType.KeyDown || isTransitioning) return@onKeyEvent false
-                            val dir = when (ev.key) {
-                                Key.DirectionUp -> StepDir.UP
-                                Key.DirectionDown -> StepDir.DOWN
-                                Key.DirectionLeft -> StepDir.LEFT
-                                Key.DirectionRight -> StepDir.RIGHT
-                                else -> null
-                            } ?: return@onKeyEvent false
-
-                            val nr = bearPos.first + dir.dr
-                            val nc = bearPos.second + dir.dc
-                            val next = nr to nc
-                            if (nr in 0 until currentMap.rows && nc in 0 until currentMap.cols && next !in currentMap.rocks) {
-                                bearPos = next
-                                audioManager.playFocusTick()
-                                if (next == currentMap.goal) {
-                                    isTransitioning = true
-                                    if (!currentMap.isGuided) {
-                                        earnedStars = (earnedStars + 1).coerceAtMost(totalStars)
-                                    }
-                                    audioManager.playSuccessChime()
-                                    audioManager.speakEncouragement(language)
-                                    scope.launch {
-                                        audioManager.awaitVoiceAndToddlerBuffer()
-                                        if (roundIdx + 1 < maps.size) {
-                                            roundIdx += 1
-                                        } else {
-                                            isComplete = true
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(278.dp)
+                            .offset { IntOffset(bumpShake.value.roundToInt(), 0) }
+                            .clip(RoundedCornerShape(30.dp))
+                            .background(Color(0xFFD8F3DC))
+                            .border(4.dp, FocusRingGold, RoundedCornerShape(30.dp))
+                            .focusRequester(boardFocus)
+                            .focusable()
+                            .pointerInput(roundIdx, sessionSeed, currentMap) {
+                                val minSwipePx = 22.dp.toPx()
+                                val padPx = 14.dp.toPx()
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false)
+                                    val startPos = down.position
+                                    var lastPos = startPos
+                                    var swiped = false
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                        lastPos = change.position
+                                        val dx = lastPos.x - startPos.x
+                                        val dy = lastPos.y - startPos.y
+                                        if (!swiped && (abs(dx) >= minSwipePx || abs(dy) >= minSwipePx)) {
+                                            swiped = true
+                                            change.consume()
+                                            val swipeDir = if (abs(dx) >= abs(dy)) {
+                                                if (dx > 0f) StepDir.RIGHT else StepDir.LEFT
+                                            } else {
+                                                if (dy > 0f) StepDir.DOWN else StepDir.UP
+                                            }
+                                            tryStepBear(swipeDir)
                                         }
-                                        isTransitioning = false
+                                        if (!change.pressed) break
                                     }
-                                }
-                            } else {
-                                scope.launch {
-                                    listOf(-10f, 10f, -6f, 6f, 0f).forEach { bumpShake.animateTo(it, tween(55)) }
+                                    if (!swiped) {
+                                        val gridW = (size.width - padPx * 2f).coerceAtLeast(1f)
+                                        val gridH = (size.height - padPx * 2f).coerceAtLeast(1f)
+                                        val tapCol = (((lastPos.x - padPx) / gridW) * currentMap.cols)
+                                            .toInt()
+                                            .coerceIn(0, currentMap.cols - 1)
+                                        val tapRow = (((lastPos.y - padPx) / gridH) * currentMap.rows)
+                                            .toInt()
+                                            .coerceIn(0, currentMap.rows - 1)
+                                        val cur = bearPos
+                                        val dr = tapRow - cur.first
+                                        val dc = tapCol - cur.second
+                                        val tapDir = when {
+                                            dr == 0 && dc == 0 -> null
+                                            dr == 0 -> if (dc > 0) StepDir.RIGHT else StepDir.LEFT
+                                            dc == 0 -> if (dr > 0) StepDir.DOWN else StepDir.UP
+                                            else -> {
+                                                val vDir = if (dr > 0) StepDir.DOWN else StepDir.UP
+                                                val hDir = if (dc > 0) StepDir.RIGHT else StepDir.LEFT
+                                                val vNext = (cur.first + dr.sign) to cur.second
+                                                val hNext = cur.first to (cur.second + dc.sign)
+                                                val vOpen = vNext.first in 0 until currentMap.rows && vNext !in currentMap.rocks
+                                                val hOpen = hNext.second in 0 until currentMap.cols && hNext !in currentMap.rocks
+                                                when {
+                                                    vOpen && !hOpen -> vDir
+                                                    hOpen && !vOpen -> hDir
+                                                    abs(dc) >= abs(dr) -> hDir
+                                                    else -> vDir
+                                                }
+                                            }
+                                        }
+                                        if (tapDir != null) {
+                                            tryStepBear(tapDir)
+                                        }
+                                    }
                                 }
                             }
-                            true
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    ForestGridMazeCanvas(
-                        rows = currentMap.rows,
-                        cols = currentMap.cols,
-                        bearPos = bearPos,
-                        goalPos = currentMap.goal,
-                        rocks = currentMap.rocks,
-                        footprints = currentMap.hintFootprints,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(14.dp)
-                    )
+                            .onKeyEvent { ev ->
+                                if (ev.type != KeyEventType.KeyDown || isTransitioning) return@onKeyEvent false
+                                val dir = when (ev.key) {
+                                    Key.DirectionUp -> StepDir.UP
+                                    Key.DirectionDown -> StepDir.DOWN
+                                    Key.DirectionLeft -> StepDir.LEFT
+                                    Key.DirectionRight -> StepDir.RIGHT
+                                    else -> null
+                                } ?: return@onKeyEvent false
+                                tryStepBear(dir)
+                                true
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        ForestGridMazeCanvas(
+                            rows = currentMap.rows,
+                            cols = currentMap.cols,
+                            bearPos = bearPos,
+                            goalPos = currentMap.goal,
+                            rocks = currentMap.rocks,
+                            footprints = currentMap.hintFootprints,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(14.dp)
+                        )
+                    }
+
+                    if (formFactor.isTouchDevice) {
+                        MazeTouchArrowPad(onStep = ::tryStepBear)
+                    }
                 }
 
                 RemoteGuideBar(hints = listOf("▲ ▼ ◀ ▶ 走格", "↩"))
             }
 
             CelebrationConfettiOverlay(burstKey = earnedStars)
+        }
+    }
+}
+
+@Composable
+private fun MazeTouchArrowPad(
+    onStep: (StepDir) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        MazeArrowCapButton(symbol = "▲", onClick = { onStep(StepDir.UP) })
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MazeArrowCapButton(symbol = "◀", onClick = { onStep(StepDir.LEFT) })
+            Spacer(modifier = Modifier.width(44.dp))
+            MazeArrowCapButton(symbol = "▶", onClick = { onStep(StepDir.RIGHT) })
+        }
+        MazeArrowCapButton(symbol = "▼", onClick = { onStep(StepDir.DOWN) })
+    }
+}
+
+@Composable
+private fun MazeArrowCapButton(
+    symbol: String,
+    onClick: () -> Unit
+) {
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
+        color = CreamCard,
+        shape = RoundedCornerShape(20.dp),
+        shadowElevation = 4.dp,
+        modifier = Modifier
+            .size(62.dp)
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxSize()
+                .border(3.dp, MazeGreen.copy(alpha = 0.72f), RoundedCornerShape(20.dp))
+        ) {
+            StorybookSymbolText(
+                text = symbol,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = MazeGreen
+            )
         }
     }
 }

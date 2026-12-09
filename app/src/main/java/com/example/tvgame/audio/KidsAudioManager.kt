@@ -14,6 +14,7 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import androidx.compose.runtime.compositionLocalOf
 import com.example.tvgame.audio.tts.EmbeddedPiperSpeaker
 import com.example.tvgame.audio.tts.PiperSherpaSpeaker
 import com.example.tvgame.game.ExternalContentStorage
@@ -151,6 +152,12 @@ class KidsAudioManager(
 
     @Volatile
     private var activeTtsUtteranceId: String? = null
+
+    @Volatile
+    private var lastReplayableText: String = ""
+
+    @Volatile
+    private var lastReplayableRawKey: String? = null
 
     fun currentVoiceDurationMs(): Long = lastRawDurationMs
 
@@ -291,6 +298,10 @@ class KidsAudioManager(
         pendingReplayJob = null
         stopCurrentVoice()
         voiceStartMonoMs = nowMonoMs()
+        if (shouldRecordAsReplayable(rawKey, fallbackText)) {
+            lastReplayableText = fallbackText
+            lastReplayableRawKey = rawKey
+        }
         val effectiveKey = rawKey?.takeIf { it.isNotBlank() }
             ?: VoiceRawResources.rawKeyForText(currentLanguage.code, fallbackText)
         if (!effectiveKey.isNullOrBlank()) {
@@ -751,6 +762,10 @@ class KidsAudioManager(
             val defaultGentle = KidsVoicePhrases.gentleWrongHint(language)
             speak(defaultGentle, VoiceCue.FEEDBACK_RETRY)
         }
+        if (questionFallback.isNotBlank() || !questionRawKey.isNullOrBlank()) {
+            lastReplayableText = questionFallback
+            lastReplayableRawKey = questionRawKey
+        }
         pendingReplayJob?.cancel()
         pendingReplayJob = scope.launch {
             awaitVoiceAndToddlerBuffer(
@@ -764,6 +779,25 @@ class KidsAudioManager(
                 speakByKey(fallbackText = questionFallback, rawKey = questionRawKey)
             }
         }
+    }
+
+    private fun shouldRecordAsReplayable(rawKey: String?, fallbackText: String): Boolean {
+        if (fallbackText.isBlank() && rawKey.isNullOrBlank()) return false
+        val key = rawKey?.lowercase(Locale.ROOT).orEmpty()
+        return key != VoiceCue.FEEDBACK_GREAT.rawKey &&
+            key != VoiceCue.FEEDBACK_RETRY.rawKey &&
+            key != "back_to_home" &&
+            key != VoiceCue.EXIT_CONFIRM.rawKey
+    }
+
+    /** 触屏点击小熊提示气泡或重听键时，重播最近一条题目/引导语音。 */
+    fun replayLastSpoken(): Boolean {
+        val text = lastReplayableText
+        val key = lastReplayableRawKey
+        if (text.isBlank() && key.isNullOrBlank()) return false
+        playFocusTick()
+        speakByKey(fallbackText = text, rawKey = key)
+        return true
     }
 
     private fun estimateSpeechDurationMs(text: String): Long {
@@ -884,3 +918,8 @@ private object WarmUiSfx {
         }
     }
 }
+
+val LocalKidsAudioManager = compositionLocalOf<KidsAudioManager?> { null }
+
+/** 可由具备独立音效线索的关卡（如听音之窗、音乐岛）覆盖，供触屏点击小熊提示气泡或重听键时完整重放音效+语音。 */
+val LocalPromptReplayAction = compositionLocalOf<(() -> Unit)?> { null }

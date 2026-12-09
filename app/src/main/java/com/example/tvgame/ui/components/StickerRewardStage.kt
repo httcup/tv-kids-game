@@ -77,6 +77,7 @@ import com.example.tvgame.ui.theme.IslandColorMain
 import com.example.tvgame.ui.theme.IslandHomeMain
 import com.example.tvgame.ui.theme.IslandLogicMain
 import com.example.tvgame.ui.theme.IslandNumberMain
+import com.example.tvgame.ui.theme.LocalDeviceFormFactor
 import com.example.tvgame.ui.theme.LocalTvPerformanceProfile
 import com.example.tvgame.ui.theme.OutlineWarm
 import com.example.tvgame.ui.theme.StarGold
@@ -134,6 +135,7 @@ fun StickerRewardStage(
     val stickerAccent = remember(effectiveSticker) { stickerThemeColor(effectiveSticker) }
     val strings = AppStringsProvider.get(language)
     val perf = LocalTvPerformanceProfile.current
+    val formFactor = LocalDeviceFormFactor.current
     val scope = rememberCoroutineScope()
 
     val chestFocus = remember { FocusRequester() }
@@ -166,18 +168,32 @@ fun StickerRewardStage(
         ).get(language)
     }
 
-    val chestPromptTitle = remember(language) {
-        LocalizedText(
-            zh = "🎁 闯关成功！按确认键打开贴纸宝箱！",
-            en = "🎁 Quest Clear! Press OK to open the sticker chest!",
-            ja = "🎁 クリア！OK でたからばこをあけよう！",
-            ko = "🎁 성공! 확인 버튼으로 보물상자를 열어요!",
-            es = "🎁 ¡Pulsa OK para abrir el cofre!",
-            fr = "🎁 Appuie sur OK pour ouvrir le coffre !",
-            zhTw = "🎁 闖關成功！按確認鍵打開貼紙寶箱！",
-            vi = "🎁 Bấm OK để mở rương nhãn dán!",
-            pt = "🎁 Aperte OK para abrir o baú!"
-        ).get(language)
+    val chestPromptTitle = remember(language, formFactor.isTouchDevice) {
+        if (formFactor.isTouchDevice) {
+            LocalizedText(
+                zh = "🎁 闯关成功！点一点打开贴纸宝箱！",
+                en = "🎁 Quest Clear! Tap to open the sticker chest!",
+                ja = "🎁 クリア！タップしてたからばこをあけよう！",
+                ko = "🎁 성공! 터치해서 보물상자를 열어요!",
+                es = "🎁 ¡Toca para abrir el cofre!",
+                fr = "🎁 Touche pour ouvrir le coffre !",
+                zhTw = "🎁 闖關成功！點一點打開貼紙寶箱！",
+                vi = "🎁 Chạm để mở rương nhãn dán!",
+                pt = "🎁 Toque para abrir o baú!"
+            ).get(language)
+        } else {
+            LocalizedText(
+                zh = "🎁 闯关成功！按确认键打开贴纸宝箱！",
+                en = "🎁 Quest Clear! Press OK to open the sticker chest!",
+                ja = "🎁 クリア！OK でたからばこをあけよう！",
+                ko = "🎁 성공! 확인 버튼으로 보물상자를 열어요!",
+                es = "🎁 ¡Pulsa OK para abrir el cofre!",
+                fr = "🎁 Appuie sur OK pour ouvrir le coffre !",
+                zhTw = "🎁 闖關成功！按確認鍵打開貼紙寶箱！",
+                vi = "🎁 Bấm OK để mở rương nhãn dán!",
+                pt = "🎁 Aperte OK para abrir o baú!"
+            ).get(language)
+        }
     }
 
     // 即使宝宝在开箱前误按遥控器返回键，也先安全落库本关星星与贴纸，绝不丢失进度

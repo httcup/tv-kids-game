@@ -17,6 +17,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +68,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.tvgame.audio.KidsAudioManager
+import com.example.tvgame.audio.LocalPromptReplayAction
 import com.example.tvgame.data.StickerId
 import com.example.tvgame.i18n.AppLanguage
 import com.example.tvgame.i18n.AppStringsProvider
@@ -408,6 +411,9 @@ fun SoundWindowScreen(
                 runCatching { introFocus.requestFocus() }
             }
 
+            CompositionLocalProvider(
+                LocalPromptReplayAction provides { playCueMotifAndVoice(introToken) }
+            ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -489,6 +495,7 @@ fun SoundWindowScreen(
 
                 RemoteGuideBar(hints = listOf("● OK", "▲ 🔊 重听", "↩"))
             }
+            }
         } else {
             val firstFocus = remember(roundIdx, sessionSeed) { FocusRequester() }
             var suppressFirstVoice by remember(roundIdx, sessionSeed) { mutableStateOf(true) }
@@ -497,6 +504,13 @@ fun SoundWindowScreen(
                 runCatching { firstFocus.requestFocus() }
             }
 
+            CompositionLocalProvider(
+                LocalPromptReplayAction provides {
+                    if (!isTransitioning) {
+                        playCueMotifAndVoice(currentRound.target)
+                    }
+                }
+            ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -535,7 +549,13 @@ fun SoundWindowScreen(
                     token = currentRound.target,
                     isOpen = windowRevealed,
                     isPlayingSound = isPlayingClue,
-                    modifier = Modifier.size(132.dp)
+                    modifier = Modifier
+                        .size(132.dp)
+                        .clickable {
+                            if (!isTransitioning) {
+                                playCueMotifAndVoice(currentRound.target)
+                            }
+                        }
                 )
 
                 key(sessionSeed, roundIdx, currentRound.id) {
@@ -688,6 +708,7 @@ fun SoundWindowScreen(
                 }
 
                 RemoteGuideBar(hints = listOf("▲ 🔊 重听", "◀ ▶", "● OK", "↩"))
+            }
             }
 
             CelebrationConfettiOverlay(burstKey = earnedStars)

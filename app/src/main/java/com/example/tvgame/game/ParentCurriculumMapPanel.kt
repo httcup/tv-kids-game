@@ -57,6 +57,7 @@ import com.example.tvgame.ui.theme.IslandLogicMain
 import com.example.tvgame.ui.theme.StarGold
 import com.example.tvgame.ui.theme.TextWarmDark
 import com.example.tvgame.ui.theme.TextWarmMuted
+import com.example.tvgame.ui.theme.rememberIsDpadNavigationActive
 import kotlinx.coroutines.delay
 
 private val MapMasteredGreen = Color(0xFF4CAF75)
@@ -80,6 +81,7 @@ fun ParentCurriculumMapPanel(
     onOpenVoicePacks: () -> Unit = {}
 ) {
     val lang = progress.language
+    val isDpadActive = rememberIsDpadNavigationActive()
     val activeChild = progress.activeProfile
     val tier = DailyCurriculum.tierForAge(activeChild.age)
     val syllabus = remember(tier) { DailyCurriculum.syllabusForTier(tier) }
@@ -422,9 +424,15 @@ fun ParentCurriculumMapPanel(
                                     audioManager.playFocusTick()
                                 },
                                 onSelected = {
-                                    inspectedDayIndex = idx
-                                    audioManager.playSuccessChime()
-                                    onJumpAndPlayDay(bp.dayNumber)
+                                    if (!isDpadActive && inspectedDayIndex != idx) {
+                                        // 触屏模式首次点击先切换预览当日培养目标与「设为今日课/立即开播」详情，再次点击直接开播
+                                        inspectedDayIndex = idx
+                                        audioManager.playFocusTick()
+                                    } else {
+                                        inspectedDayIndex = idx
+                                        audioManager.playSuccessChime()
+                                        onJumpAndPlayDay(bp.dayNumber)
+                                    }
                                 }
                             )
                         }
