@@ -3,6 +3,7 @@ import { AudioKit } from './audio.js';
 import { SplashScene } from './scenes/splash.js';
 import { HomeScene } from './scenes/home.js';
 import { ColorMatchScene } from './scenes/colormatch.js';
+import { makeGameScene, GardenScene } from './scenes/games.js';
 
 const canvas = document.getElementById('stage');
 const engine = new Engine(canvas);
@@ -15,6 +16,12 @@ const app = {
   go: (scene) => engine.go(scene),
   makeHome: () => new HomeScene(app),
   makeColorMatch: (island) => new ColorMatchScene(app, island),
+  // 所有岛屿的入口：颜色岛是原版一比一移植，花园是浇水养成，其余走通用答题框架
+  startIsland: (island) => {
+    if (island.id === 'color') return new ColorMatchScene(app, island);
+    if (island.id === 'garden') return new GardenScene(app, island);
+    return makeGameScene(app, island) || new ColorMatchScene(app, island);
+  },
 };
 
 engine.go(new SplashScene(app));

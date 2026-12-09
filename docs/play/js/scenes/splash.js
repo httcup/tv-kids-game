@@ -115,7 +115,7 @@ export class SplashScene {
     ctx.fillText('魔法森林探险', cx, 228);
     ctx.fillStyle = 'rgba(74, 139, 69, 0.72)';
     ctx.font = '400 11.5px "PingFang SC", system-ui, sans-serif';
-    ctx.fillText('网页版原型 · 颜色岛', cx, 254);
+    ctx.fillText('网页版 · 九个岛都能玩', cx, 254);
     ctx.restore();
 
     // 开始按钮

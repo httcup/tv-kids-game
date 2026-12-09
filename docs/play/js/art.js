@@ -339,32 +339,43 @@ export function drawFruit(ctx, kind, cx, cy, s, color) {
       break;
     }
     case 'banana': {
-      // 用一条粗弧线画蕉身，两端圆头自然形成蕉尖
-      const g = ctx.createLinearGradient(-s * 0.8, -s * 0.2, s * 0.8, s * 0.3);
-      g.addColorStop(0, lighten(color, 0.3));
-      g.addColorStop(0.55, color);
-      g.addColorStop(1, darken(color, 0.14));
-      ctx.strokeStyle = g;
-      ctx.lineWidth = s * 0.48;
-      ctx.lineCap = 'round';
+      // 月牙形：外弧 + 内弧围成一个尖头香蕉
+      ctx.shadowColor = 'rgba(70, 100, 60, 0.16)';
+      ctx.shadowBlur = s * 0.2;
+      ctx.shadowOffsetY = s * 0.1;
+      const g = ctx.createLinearGradient(-s * 0.6, -s * 0.7, s * 0.6, s * 0.5);
+      g.addColorStop(0, lighten(color, 0.34));
+      g.addColorStop(0.5, color);
+      g.addColorStop(1, darken(color, 0.18));
+      ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(0, -s * 0.6, s * 0.84, Math.PI * 0.2, Math.PI * 0.8);
-      ctx.stroke();
+      ctx.moveTo(-s * 0.78, s * 0.2);
+      ctx.quadraticCurveTo(-s * 0.24, -s * 0.86, s * 0.72, -s * 0.34);
+      ctx.quadraticCurveTo(s * 0.16, -s * 0.34, -s * 0.62, s * 0.4);
+      ctx.closePath();
+      ctx.fill();
 
       ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(150, 110, 40, 0.4)';
-      ctx.lineWidth = s * 0.045;
+      // 蕉身的一道浅色棱
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+      ctx.lineWidth = s * 0.07;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(0, -s * 0.6, s * 0.84, Math.PI * 0.3, Math.PI * 0.7);
+      ctx.moveTo(-s * 0.56, s * 0.14);
+      ctx.quadraticCurveTo(-s * 0.14, -s * 0.58, s * 0.5, -s * 0.3);
       ctx.stroke();
 
-      ctx.fillStyle = '#8a6a30';
-      const a0 = Math.PI * 0.2;
-      const a1 = Math.PI * 0.8;
-      circle(ctx, Math.cos(a0) * s * 0.84, -s * 0.6 + Math.sin(a0) * s * 0.84, s * 0.07);
-      ctx.fill();
-      circle(ctx, Math.cos(a1) * s * 0.84, -s * 0.6 + Math.sin(a1) * s * 0.84, s * 0.07);
-      ctx.fill();
+      // 两端的小梗
+      ctx.strokeStyle = '#8a6a30';
+      ctx.lineWidth = s * 0.11;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.78, s * 0.2);
+      ctx.lineTo(-s * 0.9, s * 0.36);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(s * 0.72, -s * 0.34);
+      ctx.lineTo(s * 0.84, -s * 0.44);
+      ctx.stroke();
       break;
     }
     case 'grape': {

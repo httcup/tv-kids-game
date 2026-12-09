@@ -3,14 +3,14 @@
 
 export const ISLANDS = [
   { id: 'color',   name: '颜色',   en: 'Colors',   kind: 'color',   color: '#ef7b6c', voice: 'zh_island_color',   ready: true },
-  { id: 'number',  name: '数字',   en: 'Numbers',  kind: 'number',  color: '#5b9be8', voice: 'zh_island_number',  ready: false },
-  { id: 'logic',   name: '逻辑',   en: 'Logic',    kind: 'logic',   color: '#a98ae0', voice: 'zh_island_logic',   ready: false },
-  { id: 'animal',  name: '动物',   en: 'Animals',  kind: 'animal',  color: '#6fc47a', voice: 'zh_island_animal',  ready: false },
-  { id: 'vehicle', name: '交通',   en: 'Vehicles', kind: 'vehicle', color: '#f0a94c', voice: 'zh_island_vehicle', ready: false },
-  { id: 'dino',    name: '恐龙',   en: 'Dinos',    kind: 'dino',    color: '#4fbfae', voice: 'zh_island_dino',    ready: false },
-  { id: 'garden',  name: '花园',   en: 'Garden',   kind: 'garden',  color: '#ef92b4', voice: 'zh_island_garden',  ready: false },
-  { id: 'weather', name: '天气',   en: 'Weather',  kind: 'weather', color: '#6cc3e8', voice: 'zh_island_weather', ready: false },
-  { id: 'music',   name: '音乐',   en: 'Music',    kind: 'music',   color: '#8d8ee8', voice: 'zh_island_music',   ready: false },
+  { id: 'number',  name: '数字',   en: 'Numbers',  kind: 'number',  color: '#5b9be8', voice: 'zh_island_number',  ready: true },
+  { id: 'logic',   name: '逻辑',   en: 'Logic',    kind: 'logic',   color: '#a98ae0', voice: 'zh_island_logic',   ready: true },
+  { id: 'animal',  name: '动物',   en: 'Animals',  kind: 'animal',  color: '#6fc47a', voice: 'zh_island_animal',  ready: true },
+  { id: 'vehicle', name: '交通',   en: 'Vehicles', kind: 'vehicle', color: '#f0a94c', voice: 'zh_island_vehicle', ready: true },
+  { id: 'dino',    name: '恐龙',   en: 'Dinos',    kind: 'dino',    color: '#4fbfae', voice: 'zh_island_dino',    ready: true },
+  { id: 'garden',  name: '花园',   en: 'Garden',   kind: 'garden',  color: '#ef92b4', voice: 'zh_island_garden',  ready: true },
+  { id: 'weather', name: '天气',   en: 'Weather',  kind: 'weather', color: '#6cc3e8', voice: 'zh_island_weather', ready: true },
+  { id: 'music',   name: '音乐',   en: 'Music',    kind: 'music',   color: '#8d8ee8', voice: 'zh_island_music',   ready: true },
 ];
 
 // 每个颜色配一个水果/植物，孩子靠"物体颜色"来认，而不是纯色块

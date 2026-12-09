@@ -108,7 +108,7 @@ export class HomeScene {
   _activate(island) {
     this.app.audio.tap();
     if (island.ready) {
-      this.app.go(this.app.makeColorMatch(island));
+      this.app.go(this.app.startIsland(island));
       return;
     }
     this.app.audio.play(island.voice);

@@ -1,4 +1,4 @@
-const VERSION = 'mf-play-v2';
+const VERSION = 'mf-play-v3';
 
 const SHELL = [
   './',
@@ -10,9 +10,12 @@ const SHELL = [
   './js/art.js',
   './js/audio.js',
   './js/data.js',
+  './js/items.js',
   './js/scenes/splash.js',
   './js/scenes/home.js',
   './js/scenes/colormatch.js',
+  './js/scenes/quiz.js',
+  './js/scenes/games.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -25,6 +28,9 @@ const AUDIO = [
   'zh_island_music',
   'zh_q_color_red', 'zh_q_color_yellow', 'zh_q_color_blue', 'zh_q_color_green',
   'zh_q_color_orange', 'zh_q_color_purple', 'zh_q_color_pink',
+  'zh_num_sheep_count_c1_q1', 'zh_sort_bs_q1_prompt', 'zh_animal_food_q1_prompt',
+  'zh_vehicle_road_q1_prompt', 'zh_dino_skysea_q1_prompt', 'zh_garden_grow_q1_prompt',
+  'zh_weather_outfit_q1_prompt', 'zh_sound_window_intro',
 ].map((n) => `./audio/zh/${n}.mp3`);
 
 self.addEventListener('install', (event) => {
