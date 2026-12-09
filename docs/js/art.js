@@ -407,19 +407,56 @@ export function drawFruit(ctx, kind, cx, cy, s, color) {
       break;
     }
     case 'leaf': {
+      // 杏仁形叶片：两端尖、中间宽，斜着放；再加主脉和侧脉
+      const ax = -s * 0.92;
+      const ay = s * 0.52;
+      const bx = s * 0.88;
+      const by = -s * 0.52;
+
       ctx.fillStyle = shade(body);
       ctx.beginPath();
-      ctx.moveTo(-s * 0.85, s * 0.5);
-      ctx.quadraticCurveTo(-s * 0.4, -s * 0.9, s * 0.86, -s * 0.34);
-      ctx.quadraticCurveTo(s * 0.3, s * 0.85, -s * 0.85, s * 0.5);
+      ctx.moveTo(ax, ay);
+      ctx.quadraticCurveTo(-s * 0.5, -s * 0.72, bx, by);
+      ctx.quadraticCurveTo(s * 0.12, s * 0.62, ax, ay);
       ctx.closePath();
       ctx.fill();
+
       ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-      ctx.lineWidth = s * 0.06;
+      // 主叶脉
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.lineWidth = s * 0.065;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(-s * 0.72, s * 0.4);
-      ctx.quadraticCurveTo(-s * 0.1, -s * 0.1, s * 0.72, -s * 0.26);
+      ctx.moveTo(ax * 0.92, ay * 0.92);
+      ctx.quadraticCurveTo(-s * 0.08, -s * 0.04, bx * 0.92, by * 0.92);
+      ctx.stroke();
+
+      // 侧脉：沿主脉等距分叉
+      ctx.lineWidth = s * 0.042;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len = Math.hypot(dx, dy) || 1;
+      const px = -dy / len;
+      const py = dx / len;
+      for (const t of [0.26, 0.48, 0.7]) {
+        const cx2 = ax + dx * t;
+        const cy2 = ay + dy * t;
+        for (const sign of [1, -1]) {
+          ctx.beginPath();
+          ctx.moveTo(cx2, cy2);
+          ctx.lineTo(cx2 + px * s * 0.26 * sign + dx / len * s * 0.1,
+            cy2 + py * s * 0.26 * sign + dy / len * s * 0.1);
+          ctx.stroke();
+        }
+      }
+
+      // 叶柄
+      ctx.strokeStyle = '#8a6a30';
+      ctx.lineWidth = s * 0.09;
+      ctx.beginPath();
+      ctx.moveTo(ax * 0.96, ay * 0.96);
+      ctx.lineTo(ax * 1.16, ay * 1.16);
       ctx.stroke();
       break;
     }
